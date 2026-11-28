@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 import platform
 from datetime import datetime, timezone
 from pathlib import Path
@@ -110,6 +111,48 @@ def _gate_records(path: Path | None) -> dict[str, dict[str, Any]]:
         return {}
     gate = _parse_gate_file(path)
     return {record.parameter: record.to_dict() for record in gate.records}
+
+
+def _refuse_already_converted_value(
+    name: str, value: Any, input_unit: Any, metadata: dict[str, Any]
+) -> None:
+    """Refuse an old artifact whose converted value carries the original unit.
+
+    A v1/v2 artifact written by the old exporter has the converted value beside
+    the source unit, while its metadata still records the original and the
+    canonical value/unit.  Converting that value again would silently change
+    the science, so the file is rejected instead.
+    """
+    if not isinstance(input_unit, str) or not input_unit or input_unit == NOT_RECORDED:
+        return
+    canonical = metadata.get("canonical") or {}
+    if not isinstance(canonical, dict):
+        return
+    canonical_value = canonical.get("value")
+    canonical_unit = canonical.get("unit")
+    if not isinstance(canonical_value, (int, float)) or isinstance(canonical_value, bool):
+        return
+    if not isinstance(canonical_unit, str) or not canonical_unit:
+        return
+    if not math.isclose(float(value), float(canonical_value), rel_tol=1e-9, abs_tol=0.0):
+        return
+    from ...registry.units import to_canonical
+
+    try:
+        actual_unit, factor = to_canonical(input_unit)
+    except KeyError:
+        return
+    if actual_unit == canonical_unit and factor == 1:
+        return
+    raise ExportError(
+        "Export artifact pairs an already converted value with its original unit.",
+        why=(f"{name}: value {value!r} is already in canonical unit {canonical_unit!r}, "
+             f"but the value is labelled {input_unit!r}."),
+        action=(
+            "Regenerate the artifact with the current exporter; "
+            "do not convert an already converted value again."
+        ),
+    )
 
 
 def _dossier_metadata(src: Path) -> tuple[dict[str, dict[str, Any]], dict[str, str]]:
@@ -304,6 +347,7 @@ def export(
         elif isinstance(value, (int, float)) and not isinstance(value, bool):
             # Direct input: convert only from a unit the input itself states.
             input_unit = entry.data.get("unit", NOT_RECORDED)
+            _refuse_already_converted_value(name, value, input_unit, metadata)
             from ...registry.units import to_canonical
             if input_unit and input_unit != NOT_RECORDED:
                 try:

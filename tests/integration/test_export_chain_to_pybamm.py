@@ -283,6 +283,79 @@ def test_reexport_preserves_converted_si_value(tmp_path):
     assert overlay["Negative particle radius [m]"] == 5.86e-06
 
 
+# --- JSON units and re-export regression ------------------------------------
+
+def _um_radius_assembly(tmp_path: Path) -> Path:
+    _init(tmp_path)
+    quote = "the negative particle radius is 5.86 um measured by SEM"
+    candidate = _candidate_from_quote("neg_particle_radius", 5.86, "um", quote)
+    _, final = _chain_to_pybamm(tmp_path, candidate, quote)
+    return final
+
+
+def _export_json(tmp_path: Path, source: Path, output: Path, schema: int) -> None:
+    assert main([*_config(tmp_path), "--quiet", "export", "--format", "json",
+                 "--schema-version", str(schema), "--from", str(source),
+                 "--output", str(output), "--overwrite"]) == 0
+
+
+def test_json_export_labels_value_with_its_own_unit(tmp_path):
+    """JSON v1 and v2 label 5.86e-06 with m; 5.86 um stays in metadata."""
+    final = _um_radius_assembly(tmp_path)
+    for schema in (1, 2):
+        out = tmp_path / f"labels{schema}.json"
+        _export_json(tmp_path, final, out, schema)
+        entry = json.loads(out.read_text(encoding="utf-8"))["parameters"]["neg_particle_radius"]
+        assert entry["value"] == 5.86e-06, entry
+        assert entry["unit"] == "m", entry
+        if schema == 2:
+            assert entry["original"] == {"value": 5.86, "unit": "um"}, entry
+            assert entry["canonical"] == {"value": 5.86e-06, "unit": "m"}, entry
+
+
+def test_old_code_converted_value_beside_original_unit_is_refused(tmp_path):
+    """A converted value labelled with the original unit must not convert again."""
+    final = _um_radius_assembly(tmp_path)
+    legacy = tmp_path / "legacy.json"
+    _export_json(tmp_path, final, legacy, 2)
+    raw = json.loads(legacy.read_text(encoding="utf-8"))
+    # Reproduce the old writer: converted value, original unit beside it.
+    raw["parameters"]["neg_particle_radius"]["unit"] = "um"
+    legacy.write_text(json.dumps(raw), encoding="utf-8")
+
+    output = tmp_path / "should_not_exist.py"
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        rc = main([*_config(tmp_path), "--quiet", "--json", "export", "--format", "pybamm",
+                   "--from", str(legacy), "--output", str(output)])
+    assert rc == 2, buf.getvalue()
+    diagnostics = json.loads(buf.getvalue())["diagnostics"]
+    assert diagnostics[0]["what"] == (
+        "Export artifact pairs an already converted value with its original unit."
+    ), diagnostics
+    assert "neg_particle_radius" in diagnostics[0]["why"], diagnostics
+    assert "5.86e-06" in diagnostics[0]["why"], diagnostics
+    assert not output.exists()
+
+
+def test_two_schema2_round_trips_reach_pybamm_with_si_value(tmp_path):
+    """Two successive v2 JSON re-exports still yield 5.86e-06 m in PyBaMM."""
+    final = _um_radius_assembly(tmp_path)
+    first = tmp_path / "round1.json"
+    second = tmp_path / "round2.json"
+    _export_json(tmp_path, final, first, 2)
+    _export_json(tmp_path, first, second, 2)
+
+    overlay_file = tmp_path / "round2.py"
+    envelope = _cli_json(tmp_path, ["export", "--format", "pybamm",
+                                    "--from", str(second), "--output", str(overlay_file)])
+    assert envelope["data"]["attestation"]["level"] == "ATTESTED", envelope["data"]["attestation"]
+    overlay = ast.literal_eval(overlay_file.read_text().split("=", 1)[1].strip())
+    assert overlay["Negative particle radius [m]"] == 5.86e-06
+    parameter_values = apply_export_overlay("Chen2020", overlay)
+    assert float(parameter_values["Negative particle radius [m]"]) == 5.86e-06
+
+
 # --- Step 4: full export regression with the committed registry -------------
 
 def test_full_export_regression_approved_values_to_pybamm(tmp_path):

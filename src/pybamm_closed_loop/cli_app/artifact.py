@@ -796,6 +796,18 @@ def build_metadata(
     }
 
 
+def _unit_of_exported_value(item: dict[str, Any]) -> Any:
+    """Return the unit of the exported value, not the unit of its source."""
+    canonical_unit = item.get("canonical_unit")
+    if isinstance(canonical_unit, str) and canonical_unit and canonical_unit != NOT_RECORDED:
+        return canonical_unit
+    canonical = item["metadata"].get("canonical") or {}
+    recorded = canonical.get("unit") if isinstance(canonical, dict) else None
+    if isinstance(recorded, str) and recorded and recorded != NOT_RECORDED:
+        return recorded
+    return item["unit"]
+
+
 def write_artifact_payload(
     *,
     version: int,
@@ -835,7 +847,7 @@ def write_artifact_payload(
             "parameters": {
                 name: {
                     "value": item["value"],
-                    "unit": item["metadata"]["unit"],
+                    "unit": _unit_of_exported_value(item),
                     "pybamm_names": item["pybamm_names"],
                 }
                 for name, item in entries.items()
@@ -882,7 +894,7 @@ def write_artifact_payload(
         "parameters": {
             name: {
                 "value": item["value"],
-                "unit": item["metadata"]["unit"],
+                "unit": _unit_of_exported_value(item),
                 "pybamm_names": item["pybamm_names"],
                 **{
                     key: value for key, value in item["metadata"].items()
