@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import copy
 import json
+import math
 import re
 from pathlib import Path
 from typing import Any
@@ -167,8 +168,7 @@ def _associated_values(quote: str, canonical_id: str,
             values.append(value)
     if not values:
         return [], "quote has no number with a compatible unit near the quantity"
-    distinct = sorted(set(round(v, 12) for v in values))
-    if len(distinct) > 1:
+    if len(set(values)) > 1:
         return [], "quote has several values with a compatible unit; use a narrower quote"
     return values, None
 
@@ -289,12 +289,12 @@ def _quote_supports(payload: dict[str, Any], doc_text: str,
         candidate_value = float(payload.get("value"))
     except (TypeError, ValueError):
         return False, "candidate value is not numeric"
-    def _matches(candidate: float) -> bool:
-        return bool(values) and abs(values[0] - candidate) <= 1e-12 * max(1.0, abs(values[0]))
-
-    # Accept a value already in canonical units, or one stated in the quoted
-    # unit that converts to the canonical value. Never accept a different value.
-    if not (_matches(candidate_value) or _matches(candidate_value * candidate_factor)):
+    # Read the candidate in its own unit only. A value already expressed in
+    # canonical units is not silently accepted when the unit says otherwise.
+    candidate_in_own_unit = candidate_value * candidate_factor
+    if not values or not math.isclose(
+        candidate_in_own_unit, values[0], rel_tol=1e-9, abs_tol=0.0
+    ):
         return False, "value is not supported by the recorded quote"
     return True, "quote, value and unit are consistent"
 

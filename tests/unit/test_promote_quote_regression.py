@@ -21,7 +21,8 @@ ACCEPT = [
     ("neg_particle_radius", 5.86, "um", "The negative particle radius is 5.86 um.", "m"),
     ("cation_transference_number", 0.26, "dimensionless",
      "The cation transference number is 0.26 in this electrolyte.", "dimensionless"),
-    ("neg_electrode_porosity", 0.25, "%",
+    # The candidate value is read in its own unit: 25 % is 0.25 as a fraction.
+    ("neg_electrode_porosity", 25, "%",
      "The negative electrode porosity is 25 % in this cell.", "fraction"),
     ("neg_electrode_porosity", 0.25, "dimensionless",
      "The negative electrode porosity is 0.25.", "dimensionless"),
@@ -37,6 +38,10 @@ ACCEPT = [
 
 
 REFUSE = [
+    # A canonical-valued candidate is not silently accepted when its own unit
+    # says otherwise: 0.25 % is 0.0025 as a fraction, not 25 %.
+    ("neg_electrode_porosity", 0.25, "%",
+     "The negative electrode porosity is 25 % in this cell.", "fraction"),
     ("neg_particle_radius", 5.86, "mm", "The negative particle radius is 5.86 um.", "m"),
     ("pos_particle_radius", 5.86, "um", "The particle radius is 5.86 um", "m"),
     ("neg_particle_radius", 5.86, "um", "5.86 um and 9.50 um", "m"),
