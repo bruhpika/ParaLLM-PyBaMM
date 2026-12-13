@@ -10,6 +10,33 @@ documented with provenance.
 
 Work committed after the v0.2 beta release is recorded here.
 
+### D4 dataset candidate audit (documentation only, 2026-12-13)
+
+- Added `docs/D4_DATASET_CANDIDATE_TEC.md`: a **candidate, not selected**
+  licence-cleared LG M50 dataset (Brosa Planella, Sheikh & Widanage 2021,
+  *Electrochimica Acta* 388:138524; GitHub `v1.0` BSD-3-Clause, Zenodo v1.0
+  `10.5281/zenodo.4864437`) found in the D4 search. Read-only audit of all
+  sixteen 25 °C CSVs verified LG M50 identity, C/10–C/2–1C–2C discharges,
+  2.5–4.2 V, CC-CV charge (~1.67 A), 25 °C chamber, time-synchronised V/I/T
+  and measurement IDs 6310–6325, with per-file sha256 prefixes recorded.
+- Caveats stated with the candidate: cell temperature reaches 33.9 °C at 1C
+  and 57.7 °C at 2C (isothermal 25 °C fitting defensible only at C/10/C/2);
+  cell lot/generation equivalence to the Chen2020 set is unverified; no GITT
+  block exists for the `D_neg` gate. **No data was imported or fitted, and no
+  selection was made.** Linked from the docs nav, SCIENTIFIC_LIMITATIONS §2
+  and P5_DATA_ACQUISITION. The existing "no eligible dataset in-repo"
+  conclusion is unchanged.
+
+### Build metadata: pin PyBOP to the verified 26.10 stack (2026-12-13)
+
+- Limited the `ecosystem` extra to `pybop==26.10` (was `>=26.10,<27`): 26.12
+  replaced the dict-backed `Dataset.data` with a polars `LazyFrame`. The
+  touched read paths are version-safe, but the pinned stack is only verified
+  at 26.10. Replaced the deprecated license table/classifier with SPDX
+  `license = "MIT"`. Verified: warning-free sdist/wheel build, clean-venv
+  install, `parallm --help` / `--version`; core suite 855 passed, 8 skipped,
+  3 deselected, 1 xfailed; ruff clean.
+
 ### V2.5 formally closed — exit criterion NOT met (owner decision, 2026-12-13)
 
 - V2.5 (evidence layer) is **closed with its exit criterion unmet**. The frozen

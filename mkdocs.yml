@@ -30,6 +30,7 @@ nav:
       - Forward observables: FORWARD_OBSERVABLES.md
       - Diffusivity action decision: D_NEG_ACTION_DECISION.md
       - Data provenance: DATA_PROVENANCE.md
+      - D4 dataset candidate (TEC): D4_DATASET_CANDIDATE_TEC.md
       - v3 chemistry coverage: V3_CHEMISTRY_COVERAGE.md
   - Architecture:
       - Architecture: ARCHITECTURE.md

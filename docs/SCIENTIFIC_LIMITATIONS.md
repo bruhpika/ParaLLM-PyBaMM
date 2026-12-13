@@ -22,6 +22,11 @@ validation target (LG M50 BoL, 25 °C ± 1 K, CC-CV + galvanostatic discharge at
   is C/10 pseudo-OCV **charge** at ~32.3 °C with **license UNRESOLVED** —
   ineligible for calibration or validation claims.
 - Chen2020 original experimental traces are **UNRESOLVED / not present**.
+- A **licence-cleared candidate** exists outside the repo (Brosa Planella et
+  al. 2021, LG M50 at 25 °C, C/10–C/2–1C–2C, BSD-3-Clause) but is **not
+  selected**: cell temperature reaches 33.9 °C at 1C and 57.7 °C at 2C,
+  cell lot/generation equivalence to the Chen2020 set is unverified, and it
+  has no GITT block. See `docs/D4_DATASET_CANDIDATE_TEC.md`.
 Details and required protocol: `docs/P5_DATA_ACQUISITION.md`,
 `docs/EXPERIMENTAL_DATA_REQUIREMENTS.md`. Calibration data must never double as
 validation data.
