@@ -3,14 +3,13 @@ name = "parallm-pybamm"
 version = "0.2.0b1"
 description = "PARALLM: LLM-assisted, provenance-grounded parameterization for PyBaMM (research beta)"
 readme = "README.md"
-license = {file = "LICENSE"}
+license = "MIT"
 requires-python = ">=3.10,<3.16"
 authors = [{name = "Harshith Bhardwaz Kenkary", email = "harshithkenkary@gmail.com"}]
 keywords = ["battery", "pybamm", "parameterization", "provenance", "electrochemistry"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Science/Research",
-    "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
@@ -39,10 +38,14 @@ retrieval-dense = ["sentence-transformers>=3,<6"]
 # Ecosystem integration stack. Verified together on CPython 3.12.16 with
 # PyBaMM 26.8.0.0 (requirements/ecosystem-py312.lock). Bounds cap at majors
 # verified in that environment: pypdf 7.x and polars 2.x are NOT covered.
+# PyBOP is capped at 26.10 (not <27): 26.12 replaced the dict-backed
+# pybop.Dataset.data with a polars LazyFrame. A few read paths are compatible
+# with both (they use Dataset[...]), but the rest of the pinned stack has only
+# been verified against 26.10, so the upper bound is deliberate.
 # Deliberately not listed (transitive): cma (via pints), scikit-learn and
 # fastexcel (via PyProBE-Data). numpy/scipy/pandas come from dependencies.
 ecosystem = [
-    "pybop>=26.10,<27",
+    "pybop>=26.10,<=26.10",
     "pints>=0.6.1,<0.7",
     "SALib>=1.6,<2",
     "pypdf>=6.21,<7",

@@ -5,7 +5,7 @@
 | scope | Python | verified env | notes |
 |---|---|---|---|
 | Core (PyBaMM baseline, registry, offline/deterministic extraction) | **3.10–3.15** | CPython 3.14.8 (`.venv`) | `pyproject.toml`: `>=3.10,<3.16` |
-| Full ecosystem (PyBOP, PyProBE-Data, SALib, pypdf, polars) | **3.10–3.12** (practical) | **CPython 3.12.16** (`.venv-ecosystem312`) | `PyProBE-Data` requires `python_version < 3.13`; pypdf/polars capped below unverified majors |
+| Full ecosystem (PyBOP, PyProBE-Data, SALib, pypdf, polars) | **3.10–3.12** (practical) | **CPython 3.12.16** (`.venv-ecosystem312`) | `PyProBE-Data` requires `python_version < 3.13`; pypdf/polars capped below unverified majors, PyBOP pinned to 26.10 (26.12 changed `Dataset` internals) |
 
 ## Pinned / verified versions (ecosystem env, CPython 3.12.16)
 
