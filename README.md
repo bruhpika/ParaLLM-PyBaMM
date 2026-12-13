@@ -194,9 +194,10 @@ examples below.
 .venv/bin/python -m pytest -q -m "not benchmark and not characterization"
 ```
 
-Expected outputs and limitations: `docs/QUICKSTART.md`. **The full default suite
-measured 583 passed, 8 skipped on `main` (2026-11-24) in the core `.venv`
-(CPython 3.14.10).** Benchmark tests are opt-in via `-m benchmark`.
+Expected outputs and limitations: `docs/QUICKSTART.md`. **The core software
+scope measured 855 passed, 8 skipped, 3 deselected, 1 xfailed (2026-12-13) in
+the core `.venv` (CPython 3.14.10).** Benchmark tests are opt-in via
+`-m benchmark`.
 
 ## Results
 
@@ -233,9 +234,29 @@ The same source reports the **oracle-located LLM arm** (`retrieval_strict`,
 0.116 ± 0.011 (weak), false extraction 0.000 ± 0.000. **This 0.946 score must
 not be read as real-retrieval performance: the oracle-located arm used evidence
 windows centred on the answer**, so the answer was effectively present in the
-context. The LLM real-retrieval arm is implemented but has **not been run in
-any committed result**, so no LLM oracle-vs-real extraction comparison is
-claimed.
+context.
+
+**v3 real-retrieval LLM arm** (2026-11-28 run; same model, schema, scorer and
+29 eval items, 3 repeats; source `results/real_retrieval/eval/summary.md`,
+report `results/real_retrieval/REPORT.md`):
+
+| metric | real retrieval (BM25) | oracle-located (probe window; not an upper bound) |
+|---|---:|---:|
+| parameter identification | 0.758 ± 0.031 | 0.775 ± 0.020 |
+| value extraction | 0.573 ± 0.037 | 0.968 ± 0.001 |
+| provenance | 0.605 ± 0.012 | 0.935 ± 0.002 |
+| unit accuracy | 0.749 ± 0.058 | 0.797 ± 0.055 |
+| condition completeness | 0.231 ± 0.009 | 0.022 ± 0.015 |
+| qualifier classification | 0.738 ± 0.036 | 0.764 ± 0.034 |
+| abstention accuracy | 0.600 ± 0.000 | 1.000 ± 0.000 |
+| false extraction | 0.137 ± 0.016 | 0.000 ± 0.000 |
+
+The measured gap is large: gold-passage recall@8 was **0.448** on the eval split (16/29
+items had the gold passage absent from the top-8), and the report separates
+*retrieved-but-extracted-wrongly* failures from *gold-not-retrieved* failures.
+This is a **public** benchmark already used during development, with **one
+model** and 3 repeats — not a blind held-out estimate and not experimental
+validation.
 
 **Gold-passage recall@k (real BM25)** — sources
 `results/p5/benchmark_v3/retrieval_recall.md` and
@@ -297,6 +318,10 @@ positive beats baseline 15/18 and negative does not 18/18 — also **SYNTHETIC**
 - Experimental-condition extraction is weak (v3 retrieval condition completeness
   0.116 all / 0.035 eval, same source as the v3 table above); an eligible
   Chen2020-aligned 25 °C multi-rate validation dataset is unresolved.
+- The committed real-retrieval LLM run is materially weaker than the
+  oracle-located arm (value 0.573 vs 0.968; false extraction 0.137 vs 0.000).
+  It uses one model on the public v3 benchmark and is not a blind held-out
+  estimate; see `results/real_retrieval/REPORT.md`.
 - The rubric is hand-set (no learned weights). The 24 labels were reviewed by
   the project owner on 2026-11-20, so the 0.958 match is descriptive of this
   set, not a multi-reviewer agreement study; the set is small (24 cases,
@@ -304,12 +329,13 @@ positive beats baseline 15/18 and negative does not 18/18 — also **SYNTHETIC**
 
 ## AI assistance disclosure
 
-- **Benchmark LLM arms.** An OpenAI-compatible LLM was used for the
-  oracle-located extraction arms reported above (model recorded in
-  `results/p5/benchmark_v3/summary.md` as `mimo-v2.6-flash`). It proposed
-  evidence interpretations only; units, quotes, applicability checks and
-  export eligibility were decided by deterministic code. No LLM was used to
-  invent parameter values, sources or labels.
+- **Benchmark LLM arms.** An OpenAI-compatible LLM (`mimo-v2.6-flash`) was used
+  for the oracle-located and real-retrieval extraction arms reported above
+  (sources: `results/p5/benchmark_v3/summary.md`,
+  `results/real_retrieval/REPORT.md`). It proposed evidence interpretations
+  only; units, quotes, applicability checks and export eligibility were decided
+  by deterministic code. No LLM was used to invent parameter values, sources or
+  labels.
 - **This fix round.** The trust-layer, rubric and pipeline corrections and
   their documentation were implemented with the assistance of an OpenCode AI
   agent. No LLM output was accepted as scientific evidence without the

@@ -118,6 +118,30 @@ Limitations, all measured or by construction:
   numbers are a diagnostic for the evidence/association layer, not a
   capability claim.
 
+## 4d. Real-retrieval LLM run — measured gap, not a capability claim
+
+The real-retrieval LLM arm was run on the public v3 fixture on 2026-11-28
+(29 eval items, 3 repeats, `mimo-v2.6-flash`; committed under
+`results/real_retrieval/`). Against the oracle-located arm, value extraction
+falls **0.968 → 0.573**, provenance **0.935 → 0.605**, abstention **1.000 →
+0.600**, and false extraction rises **0.000 → 0.137**; condition completeness
+is 0.231 (real) vs 0.022 (oracle). Gold-passage recall@8 is **0.448**, so 16 of
+29 eval items never saw the gold passage. The report separates
+retrieved-but-extracted-wrongly failures from gold-not-retrieved failures.
+
+Caveats stated with the numbers:
+
+- The benchmark is **public** and was used during development; this is not a
+  blind held-out estimate.
+- **One model**, temperature 0, with observed run-to-run variance across
+  repeats.
+- The oracle arm is a **location oracle**, not a performance ceiling, and its
+  evidence volume is much smaller than the BM25 block; the two arms are not
+  interchangeable settings.
+- No prompt, scorer, retrieval setting or gold answer was changed for the run.
+- These are extraction results, not parameter identifiability or experimental
+  validation.
+
 ## 5. Scope, model, and parameter caveats
 
 - Target demonstrator: PyBaMM DFN, Chen2020 (LG M50 graphite/NMC), isothermal

@@ -85,5 +85,3 @@ graphite, with those conditions verbatim:
 The owner must decide which of these should remain `USE`/`FIX` for a
 graphite-only LFP target and which should become `REVIEW`. No change is made
 here.
-EOF
-echo done

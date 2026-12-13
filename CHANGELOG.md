@@ -10,6 +10,38 @@ documented with provenance.
 
 Work committed after the v0.2 beta release is recorded here.
 
+### Real-retrieval LLM run committed (2026-12-13)
+
+- Preserved the 2026-11-28 live run under `results/real_retrieval/`: 8 dev + 87
+  + 87 eval calls (`mimo-v2.6-flash`, 3 repeats per eval arm) comparing real
+  BM25 retrieval with the oracle-located probe window on the public 37-item v3
+  fixture. Raw model outputs, per-repeat reports, aggregates and the run report
+  (`REPORT.md`) are committed verbatim; no prompt, scorer, retrieval setting or
+  gold answer was changed.
+- Eval-split result (mean ± std, 29 items): value extraction **0.573 ± 0.037**
+  vs **0.968 ± 0.001** (oracle), provenance **0.605 ± 0.012** vs **0.935 ±
+  0.002**, false extraction **0.137 ± 0.016** vs **0.000**, abstention **0.600**
+  vs **1.000**; gold-passage recall@8 **0.448** (16/29 gold passages absent from
+  the top-8). Public benchmark, one model, not a blind held-out estimate; the
+  report separates gold-not-retrieved from retrieved-but-extracted-wrongly
+  failures.
+- Merged the `eval/real-retrieval` runner support (`--out-dir` artifact
+  confinement, live-metadata keyword-collision fix) into the trust-layer branch.
+- Updated README, `docs/BENCHMARK_RESULTS.md`, `docs/P5_RETRIEVAL_ABLATION.md`,
+  `docs/SCIENTIFIC_LIMITATIONS.md` (§4d) and `docs/ROADMAP_V0.2.md` with the
+  measured gap; refreshed stale test counts in README, QUICKSTART and
+  ARCHITECTURE, and removed stray heredoc markers from
+  `docs/STEP4_TRANSFER_REVIEW.md`.
+
+### Promotion value/unit fix (2026-12-13)
+
+- `promote` reads a candidate value in its own stated unit and converts once; a
+  canonical value paired with a non-canonical unit is refused (0.25 % is
+  0.0025, not 25 %). Quote values are deduplicated by exact value instead of
+  `round(value, 12)`, which collapsed small numbers such as 3.3e-14 to zero.
+- Regression fixtures updated and CLI-level regressions added; core suite
+  **855 passed, 8 skipped, 3 deselected, 1 xfailed**; ruff clean.
+
 ## [0.2.0b1] — 2026-11-27
 
 v0.2 "Parameter Assembly" beta. All content below was previously under

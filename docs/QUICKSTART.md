@@ -77,16 +77,17 @@ shows run-to-run variance; treat committed aggregates as the reference run.
 ## 4) Run the test suite
 
 ```bash
-.venv/bin/python -m pytest                  # core: 510 passed, 8 skipped
-.venv/bin/python -m pytest -q -m "not benchmark and not characterization" \
-                                            # 507 passed, 8 skipped, 3 deselected
+.venv/bin/python -m pytest -q -m "not benchmark and not characterization"
+# 855 passed, 8 skipped, 3 deselected, 1 xfailed (2026-12-13)
 .venv-ecosystem312/bin/python -m compileall -q src benchmarks scripts tests
 ```
 
-Scope: unit + integration + characterization. Measured on `main` (2026-11-23) —
-core env CPython 3.14.10 (PyBOP/PyProBE tests skip), ecosystem env CPython
-3.12.16 with PyBOP 26.10 + PyProBE-Data 2.6.1. The single warning in the core
-run is a PyBaMM `CasadiSolver` deprecation notice, not a failure.
+Scope: unit + integration; the three `characterization` gates are local
+numeric-baseline checks and are excluded by the command above (they remain in
+the bare `pytest` default run). Measured in the core env (CPython 3.14.10;
+PyBOP/PyProBE tests skip); the ecosystem env is CPython 3.12.16 with PyBOP
+26.10 + PyProBE-Data 2.6.1. The single warning in the core run is a PyBaMM
+`CasadiSolver` deprecation notice, not a failure.
 
 Scientific benchmarks live in `benchmarks/` (separate from `tests/`) and are not
 part of the default pytest run.

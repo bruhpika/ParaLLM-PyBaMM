@@ -133,18 +133,20 @@ Layering notes (verified):
 
 ### Test suite (safety net) — current numbers
 
-| environment | scope | result (2026-11-08) |
+| environment | scope | result |
 |---|---|---|
-| `.venv` (CPython 3.14.8) | unit + integration + characterization, **PyBOP/PyProBE-dependent tests skip** | **184 passed, 6 skipped** (~9 s) |
-| `.venv-ecosystem312` (CPython 3.12.16) | full suite incl. PyBOP fitting/identifiability and PyProBE dataset audit | **201 passed, 3 warnings** (~19 s) |
+| `.venv` (CPython 3.14.10), 2026-12-13 | unit + integration, **PyBOP/PyProBE-dependent tests skip**, benchmark/characterization excluded | **855 passed, 8 skipped, 3 deselected, 1 xfailed** |
+| `.venv` (CPython 3.14.8), v0.1.0-beta.1 `bec653d` | unit + integration + characterization | 184 passed, 6 skipped (historical) |
+| `.venv-ecosystem312` (CPython 3.12.16), v0.1.0-beta.1 `bec653d` | full suite incl. PyBOP fitting/identifiability and PyProBE dataset audit | 201 passed, 3 warnings (historical) |
 
-> **Release verification record.** The counts above were measured on the
+> **Release verification record.** The historical rows were measured on the
 > `v0.1.0-beta.1` release commit **`bec653d`** ("docs: set repository URLs to
 > bruhpika/ParaLLM") with `.venv-ecosystem312/bin/python -m pytest -q`. The
 > three warnings are PyBOP/optimiser notices, not failures. The earlier numbers
 > quoted in this file (84/96 passed) came from the mid-project audit sprint and
-> are **superseded** — the table above is the authoritative scope, and
-> `README.md` / `docs/QUICKSTART.md` quote the same record.
+> are **superseded**. The 2026-12-13 row is measured on the current trust-layer
+> branch with the command in `docs/QUICKSTART.md`; `README.md` and
+> `docs/QUICKSTART.md` quote the same current record.
 
 - `tests/unit/` + `tests/integration/` — software-correctness tests.
 - `tests/characterization/` — added by the audit sprint: short, fast pipeline
