@@ -10,6 +10,28 @@ documented with provenance.
 
 Work committed after the v0.2 beta release is recorded here.
 
+### Test hermeticity fix + release-checklist verification (2026-12-13)
+
+- Added `tests/conftest.py` with an autouse fixture that isolates `Path.home()`
+  and clears `PARALLM_CONFIG` for every test. The CLI resolves its user config
+  from `~/.config/parallm/config.toml`, so a developer-created config changed
+  which validation checks are available: `test_runner_validate_json_marks_
+  unavailable_checks` passed with no user config and failed once `parallm init`
+  had created one (the CLI behaviour is correct — the check legitimately runs
+  when a registry is configured — the test was not hermetic). With the fixture
+  the bare suite is fully green: **858 passed, 8 skipped, 1 xfailed** (867
+  items, CPython 3.14.10), scoped run unchanged at **855 passed, 8 skipped, 3
+  deselected, 1 xfailed**.
+- `docs/CLI_RELEASE_CHECKLIST.md` completed as a verification pass: every item
+  checked with recorded evidence (offline CLI smoke, import compatibility, ruff,
+  secret scan, both pytest scopes, assemble/export regressions, scientific-
+  honesty assertions, docs/packaging items). Left genuinely outstanding:
+  cross-platform smoke (macOS/Windows, owner) and the owner-gated release
+  actions (PyPI upload, tag/release, Zenodo deposit).
+- `CITATION.cff` `date-released` corrected from 2026-11-08 to the `0.2.0b1`
+  release date 2026-11-27. `docs/STEP4_TRANSFER_REVIEW.md` added to the MkDocs
+  nav. All three GitHub workflow files re-validated by YAML parse.
+
 ### D4 dataset candidate audit (documentation only, 2026-12-13)
 
 - Added `docs/D4_DATASET_CANDIDATE_TEC.md`: a **candidate, not selected**

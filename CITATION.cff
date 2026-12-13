@@ -3,7 +3,7 @@ message: "If you use this software, please cite it as below."
 title: "PARALLM: LLM-assisted, provenance-grounded parameterization for PyBaMM"
 type: software
 version: "0.2.0b1"
-date-released: "2026-11-08"
+date-released: "2026-11-27"
 license: MIT
 repository-code: "https://github.com/bruhpika/ParaLLM-PyBaMM"
 url: "https://github.com/bruhpika/ParaLLM-PyBaMM"
