@@ -1,0 +1,130 @@
+{
+  "dataset_id": "tec_lgm50_2021",
+  "status": "acquired_for_feasibility_only",
+  "description": "LG M50 25 degC validation discharges (C/10, C/2, 1C, 2C; 4 cells per rate) from Brosa Planella, Sheikh & Widanage (2021), Electrochimica Acta 388:138524.",
+  "source": {
+    "repository": "https://github.com/brosaplanella/TEC-reduced-model.git",
+    "pinned_commit": "978f8c38005892d98f1204b71422f6ff64c32acd",
+    "tag": "v1.0",
+    "doi": "10.5281/zenodo.4864437",
+    "paper_doi": "10.1016/j.electacta.2021.138524",
+    "license": "BSD-3-Clause (repository LICENSE, copyright 2020 Ferran Brosa Planella)"
+  },
+  "retrieved_on": "2026-12-13",
+  "archive": "data/experimental/tec_lgm50_2021/",
+  "files": [
+    {
+      "file": "Cell781_0p1C_25degC.csv",
+      "sha256": "8a55538774f4106b6f98cc49ebc10978d1bef247dc1e585a3c3ed2e8482595e2",
+      "bytes": 319362,
+      "c_rate": "C/10",
+      "temperature_K": 298.15
+    },
+    {
+      "file": "Cell782_0p1C_25degC.csv",
+      "sha256": "d70ad9b1f2b91197e016f448231bec7699c3223ce7316b1295308ccc92afebb2",
+      "bytes": 257412,
+      "c_rate": "C/10",
+      "temperature_K": 298.15
+    },
+    {
+      "file": "Cell783_0p1C_25degC.csv",
+      "sha256": "ec6ee88ea50e6a8df77d0eb8927f9054d0cf07655b2ab03b7892cfceba585656",
+      "bytes": 253748,
+      "c_rate": "C/10",
+      "temperature_K": 298.15
+    },
+    {
+      "file": "Cell784_0p1C_25degC.csv",
+      "sha256": "81d9ca8db66651c51107e6ed7bbb98386c390ea173f3d5d806e4c965c6e3c958",
+      "bytes": 253216,
+      "c_rate": "C/10",
+      "temperature_K": 298.15
+    },
+    {
+      "file": "Cell785_0p5C_25degC.csv",
+      "sha256": "9be11091243ab1585a1e337e4be8fbb831765db8247d5d21a196e821e164170c",
+      "bytes": 173151,
+      "c_rate": "C/2",
+      "temperature_K": 298.15
+    },
+    {
+      "file": "Cell786_0p5C_25degC.csv",
+      "sha256": "bc0aebe017a06458407a92e0284dbc9269cfe8313ac356af45c1385ca670d6f8",
+      "bytes": 147534,
+      "c_rate": "C/2",
+      "temperature_K": 298.15
+    },
+    {
+      "file": "Cell787_0p5C_25degC.csv",
+      "sha256": "4fd58337a6b8fc94cdc6d6c33f83cb28d8c720bab80c61bace592e126014980b",
+      "bytes": 147620,
+      "c_rate": "C/2",
+      "temperature_K": 298.15
+    },
+    {
+      "file": "Cell788_0p5C_25degC.csv",
+      "sha256": "43c68c66851189b7fe1bd2f731a40f0112f66ade386f46320dc27cc9f8cbb30e",
+      "bytes": 146893,
+      "c_rate": "C/2",
+      "temperature_K": 298.15
+    },
+    {
+      "file": "Cell789_1C_25degC.csv",
+      "sha256": "641c89e6a5221939cc20e194c1e8565a71c4e3fbc7a870f935f5b787db9c3713",
+      "bytes": 5758101,
+      "c_rate": "1C",
+      "temperature_K": 298.15
+    },
+    {
+      "file": "Cell790_1C_25degC.csv",
+      "sha256": "d50ad6da00d54d7aadf8e7c680f4885580e8bce263756fe8bfd4c0ec0720a4f5",
+      "bytes": 4928577,
+      "c_rate": "1C",
+      "temperature_K": 298.15
+    },
+    {
+      "file": "Cell791_1C_25degC.csv",
+      "sha256": "6823c6812b5d8afb76091a11f156613b0c7a619882d944dbec61768934386e7f",
+      "bytes": 4923055,
+      "c_rate": "1C",
+      "temperature_K": 298.15
+    },
+    {
+      "file": "Cell792_1C_25degC.csv",
+      "sha256": "52fa3f318ce2d96ed70468ace6c941f4b9a505c6615cbd4ebb6c36b78c9a3afa",
+      "bytes": 4928787,
+      "c_rate": "1C",
+      "temperature_K": 298.15
+    },
+    {
+      "file": "Cell793_2C_25degC.csv",
+      "sha256": "a08459e63be8fadf155f65c1f80de294989ade52e6b2a7076046159140dd445b",
+      "bytes": 5361309,
+      "c_rate": "2C",
+      "temperature_K": 298.15
+    },
+    {
+      "file": "Cell794_2C_25degC.csv",
+      "sha256": "beee0a5d6f2a96806eb52212f3a4e4061bcdfef9b39e22e26a4eab00ac1a77f0",
+      "bytes": 4559617,
+      "c_rate": "2C",
+      "temperature_K": 298.15
+    },
+    {
+      "file": "Cell795_2C_25degC.csv",
+      "sha256": "39cbc59e7b343050f0804fe1a3d45a1c47290b676eeb916ff98f8e87fe893ee7",
+      "bytes": 4556006,
+      "c_rate": "2C",
+      "temperature_K": 298.15
+    },
+    {
+      "file": "Cell796_2C_25degC.csv",
+      "sha256": "2ca02a7654dbb2692a8a1cf59051206c2fc7ef9c09f96c2abe17cc0cbb438cad",
+      "bytes": 1480069,
+      "c_rate": "2C",
+      "temperature_K": 298.15
+    }
+  ],
+  "provenance_note": "Raw CSVs are archived locally and gitignored; this manifest is the committed record. Selection, caveats and eligibility: docs/D4_DATASET_CANDIDATE_TEC.md and docs/DECISION_RECORD_2026-12-13.md. Not calibration or validation data: no fitting has been performed."
+}

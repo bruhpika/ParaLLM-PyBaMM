@@ -10,6 +10,41 @@ documented with provenance.
 
 Work committed after the v0.2 beta release is recorded here.
 
+### Delegated owner decisions taken and enacted (2026-12-13)
+
+All open owner decisions were researched and decided under the owner's
+delegation; the full options/evidence/rationale record is
+`docs/DECISION_RECORD_2026-12-13.md`.
+
+- **D-1 PyPI version: `0.2.0b2`, not `0.2.0`.** v0.2 scope is incomplete
+  (V2.5 criterion unmet, V2.6 not started), so a final would misrepresent
+  completeness. Upload/tag/Zenodo remain a single owner action (credentials).
+- **D-2 D4 dataset: acquired for feasibility only.** The Brosa Planella (2021)
+  LG M50 25 °C set (BSD-3-Clause) is archived locally via the new
+  `scripts/fetch_tec_dataset.py` (verify-then-archive against the pinned
+  `v1.0` commit `978f8c38…`, 16 files, sha256-pinned; raw CSVs gitignored under
+  `data/experimental/tec_lgm50_2021/`). Committed manifest:
+  `data/registry/dataset_tec_lgm50_2021.json`. Not calibration or validation
+  data; no fitting performed; the Chen2020 author-request path stays primary.
+- **D-3 V2.5 stays closed**; reopening is a new milestone. V2.6 hard-gated.
+- **D-4 graphite-SiOx → LFP transfer, rubric v6.** `neg_activation_energy`,
+  `neg_bruggeman_electrode`, `neg_particle_diffusivity`, `neg_reaction_rate`
+  escalate `USE`/`FIX` → `REVIEW` on the graphite-only LFP target (measured
+  properties of the SiOx-doped active material do not transfer). Kept:
+  `neg_electrode_ocp` + `neg_exchange_current_density` stay `USE` (the
+  installed Prada2013 set adopts exactly these Chen2020 LG M50 functions —
+  verified by introspection of PyBaMM 26.8.0.0), plus the zero-assumptions and
+  topology at `FIX`. LFP decision counts: FIX 14→12, USE 7→5, REVIEW 66→70;
+  LG M50 unchanged. Default rubric bumped `rubric-v5` → `rubric-v6`; v5 stays
+  reproducible. Tests: `tests/unit/test_siox_variant_transfer.py` (7 tests).
+- **D-5 `D_neg` stays `MEASURE`** until the four conditional-CALIBRATE gates
+  are recorded (the TEC dataset has no GITT block, so gate 1 stays open).
+- **D-6 `REJECTED` export override: none, ever.** Skip-with-reason is terminal;
+  recorded in `docs/JSON_EXPORT_TRUST_MODEL.md`.
+- Test fixtures no longer hardcode the rubric version (they derive it from the
+  CLI default): the export binding check correctly rejected gates stamped
+  `rubric-v5` against `rubric-v6` assemblies when the default was bumped.
+
 ### Test hermeticity fix + release-checklist verification (2026-12-13)
 
 - Added `tests/conftest.py` with an autouse fixture that isolates `Path.home()`

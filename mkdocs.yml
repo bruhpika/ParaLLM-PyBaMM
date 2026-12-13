@@ -26,6 +26,7 @@ nav:
   - Scientific scope:
       - Positioning: POSITIONING.md
       - Scientific limitations: SCIENTIFIC_LIMITATIONS.md
+      - Decision record (2026-12-13): DECISION_RECORD_2026-12-13.md
       - Scientific validation: SCIENTIFIC_VALIDATION.md
       - Forward observables: FORWARD_OBSERVABLES.md
       - Diffusivity action decision: D_NEG_ACTION_DECISION.md

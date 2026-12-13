@@ -9,7 +9,7 @@ import pytest
 from pybamm_closed_loop.assembly.dossier import check_traceability
 from pybamm_closed_loop.cli import load_target, main
 
-from tests._gate_helpers import binding_for_record
+from tests._gate_helpers import binding_for_record, default_rubric_version
 
 TARGET_YAML = """\
 target:
@@ -100,7 +100,7 @@ def test_assemble_writes_all_outputs(tmp_path):
     assert len(report["parameters"]) == 1
     assert report["traceability"][0]["level"] == "ok"
     manifest = json.loads((out / "manifest.json").read_text())
-    assert manifest["rubric_version"] == "rubric-v5"
+    assert manifest["rubric_version"] == default_rubric_version()
     assert manifest["registry"]["n_records"] == 1
     assert manifest["registry"]["sha256"]
     assert manifest["documents"]["quote_verification"]["n_verified"] == 1
@@ -121,7 +121,7 @@ def test_export_contains_only_approved_parameters(tmp_path):
                         "approved": True,
                         "approver": "owner",
                         "timestamp": "2026-11-28T00:00:00Z",
-                        "rubric_version": "rubric-v5",
+                        "rubric_version": default_rubric_version(),
                         "binding_sha256": binding_for_record(_record()),
                     },
                     {
@@ -130,7 +130,7 @@ def test_export_contains_only_approved_parameters(tmp_path):
                         "approved": True,
                         "approver": "owner",
                         "timestamp": "2026-11-28T00:00:00Z",
-                        "rubric_version": "rubric-v5",
+                        "rubric_version": default_rubric_version(),
                         "binding_sha256": "0" * 64,
                     },
                 ]

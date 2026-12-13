@@ -55,12 +55,16 @@ would make the negative diffusivity identifiable is specified in
 the `MEASURE` vs `CALIBRATE` action for that parameter is an open owner decision
 (`docs/D_NEG_ACTION_DECISION.md`).
 
-**Post-audit addition (2026-12-13, documentation only):** a licence-cleared
+**Post-audit addition (2026-12-13):** a licence-cleared
 candidate was identified outside the repository — Brosa Planella et al. (2021),
 LG M50 at 25 °C with C/10, C/2, 1C and 2C discharges, BSD-3-Clause on GitHub /
-Zenodo v1.0. It is **not selected** and no data was imported: cell temperature
-reaches 33.9 °C (1C) and 57.7 °C (2C), cell lot/generation equivalence to the
-Chen2020 set is unverified, and there is no GITT block. Full read-only audit,
-per-file hashes and the owner-decision checklist are in
-`docs/D4_DATASET_CANDIDATE_TEC.md`. The conclusion above (no dataset in the
-repository satisfies the target) is unchanged.
+Zenodo v1.0. Full read-only audit, per-file hashes and the compliance table are
+in `docs/D4_DATASET_CANDIDATE_TEC.md`. Per delegated decision D-2
+(`docs/DECISION_RECORD_2026-12-13.md`) the dataset was then **acquired for
+feasibility work only** (raw CSVs gitignored under
+`data/experimental/tec_lgm50_2021/`; verified manifest
+`data/registry/dataset_tec_lgm50_2021.json`; cell temperature reaches
+33.9 °C at 1C and 57.7 °C at 2C, lot/generation equivalence unverified, no GITT
+block). It is **not** selected as calibration or validation data and no fitting
+has been performed. The conclusion above (no dataset in the repository
+satisfies the target) is unchanged.

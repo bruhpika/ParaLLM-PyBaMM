@@ -34,6 +34,12 @@ data/literature_store/segments/chen2020_jes_167_080534.json
 data/literature_store/raw/chen2020_supplement_s1.txt
 data/literature_store/segments/chen2020_supplement_s1.json
 
+# Brosa Planella (2021) LG M50 raw CSVs: archived locally by
+# scripts/fetch_tec_dataset.py (BSD-3-Clause upstream, verified against the
+# pinned v1.0 commit). Raw third-party data is re-fetchable and never
+# committed; the verified manifest in data/registry/ is the committed record.
+data/experimental/tec_lgm50_2021/
+
 # Private v4 benchmark corpus + fixture (NOT published; see docs/ROADMAP_V0.2.md)
 data/private_v4/
 

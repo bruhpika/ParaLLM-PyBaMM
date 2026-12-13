@@ -169,6 +169,43 @@ def is_chemistry_specific(parameter: str) -> bool:
     return _normalise(parameter) in CHEMISTRY_SPECIFIC_PARAMETERS
 
 
+# Build-material variant properties (owner decision recorded 2026-12-13 in
+# docs/STEP4_TRANSFER_REVIEW.md). These are *measured* properties of the LG
+# M50 bi-component graphite-SiOx negative active material (10 wt% SiOx):
+# activation energy, electrode Bruggeman coefficient, particle diffusivity and
+# reaction rate. A silicon-oxide-doped graphite is a different active material
+# from plain graphite (different diffusivity, kinetics and microstructure), so
+# a value measured on the SiOx variant does not transfer to a graphite-only
+# target unless the target states the same variant.
+#
+# Deliberately NOT included:
+# - `neg_electrode_ocp` and `neg_exchange_current_density`: the installed
+#   Prada2013 target set itself adopts the Chen2020 LG M50 graphite functions
+#   for exactly these keys (verified by introspection of PyBaMM 26.8.0.0,
+#   2026-12-13), so USE is the target's own documented parameterisation.
+# - zero-assumptions and topology (`contact_resistance` 0 Ohm,
+#   `neg_entropic_change` 0 V.K-1, `negative_electrode_reaction_driven_lam_factor`
+#   0 m3.mol-1, `number_of_cells_connected_in_series_to_make_a_battery` 1,
+#   `number_of_electrodes_connected_in_parallel_to_make_a_cell` 1): these are
+#   modelling assumptions / build topology, not measurements of the SiOx
+#   material, and transfer as assumptions (labelled ASSUMED / FIX).
+BUILD_MATERIAL_VARIANT_PARAMETERS: frozenset[str] = frozenset({
+    "neg_activation_energy",
+    "neg_bruggeman_electrode",
+    "neg_particle_diffusivity",
+    "neg_reaction_rate",
+})
+
+# Free-text tokens that mark the SiOx-doped active-material variant.
+VARIANT_TOKENS: tuple[str, ...] = ("siox", "silicon", "si oxide", "si-oxide")
+
+
+def has_material_variant_token(text: str | None) -> bool:
+    """True when the text names the SiOx (silicon-oxide-doped) variant."""
+    blob = _normalise(text)
+    return any(token in blob for token in VARIANT_TOKENS)
+
+
 @dataclass(frozen=True)
 class CellFacts:
     """Facts recovered from a free-text condition blob."""

@@ -14,7 +14,9 @@ from pybamm_closed_loop.cli_app.artifact import normalise_validation_state
 
 from pybamm_closed_loop.assembly.gate import binding_sha256
 
-from tests._gate_helpers import binding_for_registry_id, decision_for_registry_id
+from tests._gate_helpers import (
+    binding_for_registry_id, decision_for_registry_id, default_rubric_version,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 REGISTRY = ROOT / "data" / "registry" / "registry.json"
@@ -43,7 +45,7 @@ def _init(tmp_path: Path) -> None:
 def _approval(name: str = "ambient_temperature", approved: bool = True) -> dict:
     return {"parameter": name, "decision": decision_for_registry_id(name), "approved": approved,
             "approver": "owner", "timestamp": "2026-11-28T00:00:00Z",
-            "rubric_version": "rubric-v5",
+            "rubric_version": default_rubric_version(),
             "binding_sha256": binding_for_registry_id(name)}
 
 

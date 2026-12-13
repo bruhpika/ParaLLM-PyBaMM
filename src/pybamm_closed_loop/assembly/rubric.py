@@ -429,6 +429,31 @@ class Rubric:
             target_families = {f.lower() for f in target.chemistry_families}
             if not families or not target_families or not (families & target_families):
                 return False
+        if _rubric_major(self.version) >= 6:
+            # rubric v6 (owner decision 2026-12-13, docs/STEP4_TRANSFER_REVIEW.md):
+            # a measured property of the SiOx-doped active material does not
+            # transfer to a target that does not state that variant. Stated
+            # mismatch only: an unstated variant is not evidence either way, so
+            # the general "unstated never counts" rule is unchanged for targets
+            # that mention nothing (they score via the family check above and
+            # the cell-product dimension).
+            from .lexicon import BUILD_MATERIAL_VARIANT_PARAMETERS, has_material_variant_token
+
+            if cand.canonical_id in BUILD_MATERIAL_VARIANT_PARAMETERS:
+                cand_text = " ".join(
+                    str(x) for x in (
+                        (cand.conditions.raw or {}).get("chemistry"),
+                        (cand.conditions.raw or {}).get("cell"),
+                        cand.conditions.cell_product,
+                    ) if x
+                )
+                target_text = " ".join((
+                    target.cell_product or "",
+                    " ".join(target.chemistry_families),
+                    target.notes or "",
+                ))
+                if has_material_variant_token(cand_text) and not has_material_variant_token(target_text):
+                    return False
         return True
 
     def _score_cell_product(

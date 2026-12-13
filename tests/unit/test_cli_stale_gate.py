@@ -8,7 +8,7 @@ from pathlib import Path
 from pybamm_closed_loop.cli import main
 from pybamm_closed_loop.assembly import Rubric, TargetSpecification, assemble
 
-from tests._gate_helpers import binding_for_record
+from tests._gate_helpers import binding_for_record, default_rubric_version
 
 ROOT = Path(__file__).resolve().parents[2]
 TARGET = ROOT / "configs/v2/target_lgm50.yaml"
@@ -43,14 +43,14 @@ def _gate(tmp_path, record):
         chemistry_families=("NMC", "graphite"), format="21700",
         temperature_k=298.15, soc="50%", parameter_set="Chen2020",
     )
-    report = assemble([record], target, Rubric("rubric-v5"))
+    report = assemble([record], target, Rubric(default_rubric_version()))
     decision = report.dossiers[0]["decision"]
     path = tmp_path / "gate.json"
     path.write_text(json.dumps({"approvals": [{
         "parameter": "neg_particle_radius",
         "decision": decision,
         "approved": True, "approver": "owner", "timestamp": "2026-11-28T00:00:00Z",
-        "rubric_version": "rubric-v5",
+        "rubric_version": default_rubric_version(),
         "binding_sha256": binding_for_record(record),
     }]}), encoding="utf-8")
     return path

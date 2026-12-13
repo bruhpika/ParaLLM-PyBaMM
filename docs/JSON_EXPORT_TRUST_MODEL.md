@@ -334,7 +334,7 @@ The manifest's `target_config.sha256` and `report.json` are **recorded for repro
 | Artifact provenance | `source` path string only | `artifact` block with attestation level, hashes, policy, generator |
 | Parameter metadata | `value`, `unit`, `pybamm_names` | + origin, source/quote/locator, traceability, validation, approval, calibration, conditions |
 | Missing values | `null` or absent | Explicit sentinel vocabulary |
-| `REJECTED` validation | Exported normally | Skipped by default with reason; override is an open decision |
+| `REJECTED` validation | Exported normally | Skipped by default with reason; **no override, ever** (decision recorded 2026-12-13, `docs/DECISION_RECORD_2026-12-13.md` D-6) |
 | Empty export | `complete: true`, indistinguishable | `INTENTIONALLY_EMPTY` / `EMPTY_AFTER_FILTERING` / `EMPTY_UNVERIFIED`; latter two fatal |
 | Re-export | Silently empties nested entries | Nested entries parsed; trust can only downgrade; v1 migrates lazily |
 | PyBaMM overlay | Bare `{name: value}` | Unchanged; metadata stays in JSON artifact |

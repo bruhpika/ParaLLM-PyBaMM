@@ -1,11 +1,14 @@
 # D4 dataset candidate — Brosa Planella et al. (2021) LG M50 validation data
 
-**Status: CANDIDATE, NOT SELECTED. No data imported into this repository; no
-calibration or validation performed.** This document records a licence-checked
-candidate found in the 2026-12-13 D4 search. It does not override the existing
-audits (`docs/EXPERIMENTAL_DATA_AUDIT.md`, `docs/P5_DATA_ACQUISITION.md`,
-`docs/REAL_DATA_FITTING_FEASIBILITY.md`) and does not satisfy the D4 gate on
-its own.
+**Status: ACQUIRED FOR FEASIBILITY ONLY (decision D-2, 2026-12-13). NOT
+selected as calibration or validation data.** The sixteen 25 °C CSVs are
+archived locally (gitignored) by `scripts/fetch_tec_dataset.py` against the
+pinned `v1.0` commit, with the verified manifest committed at
+`data/registry/dataset_tec_lgm50_2021.json`. Selection rationale:
+`docs/DECISION_RECORD_2026-12-13.md`. This document is the audit record; it
+does not override the existing audits (`docs/EXPERIMENTAL_DATA_AUDIT.md`,
+`docs/P5_DATA_ACQUISITION.md`, `docs/REAL_DATA_FITTING_FEASIBILITY.md`) and
+does not satisfy the D4 gate on its own.
 
 ## Why this candidate was investigated
 
@@ -102,23 +105,24 @@ Example hashes (full sha256 in the scratch audit):
    a-priori protocol and split, and the result would be a diagnostic on one
    cell family, not universal validation.
 
-## Recommendation / next steps (owner decision required)
+## Recommendation / next steps (decision taken 2026-12-13, D-2)
 
-- **Do not import or fit yet.** This is a strong, licence-cleared candidate —
-  materially better than the previously ineligible PyProBE sample — but the
-  high-rate thermal mismatch and cell-identity question need an explicit
-  scientific decision first.
-- If the owner approves: (1) download only the 25 °C C/2 files first, archive
-  with sha256 + manifest under `data/experimental/` (never overwrite raw),
-  (2) verify the article's cell/lot description, (3) pre-declare a
-  cell-level calibration/validation split and the isothermal C/2-only scope,
-  (4) then run a *feasibility* simulation comparison (no parameter fitting)
-  before any calibration claim.
+- **Done:** the 25 °C subset (all 16 files) was acquired for feasibility via
+  `scripts/fetch_tec_dataset.py` — verify-then-archive against the pinned
+  `v1.0` commit, raw CSVs gitignored, manifest committed. No parameter fitting
+  has been performed and none is authorised by this acquisition.
+- **Next scientific work (needs its own approval before fitting):** (1)
+  pre-declare a cell-level calibration/validation split (e.g. C/2 cells 785/786
+  vs 787/788), (2) pre-declare the isothermal C/10+C/2 scope (1C/2C excluded
+  from isothermal fitting; 33.9 °C / 57.7 °C cell temperature), (3) run a
+  *feasibility* simulation comparison before any calibration claim, (4) verify
+  the article's cell lot/generation description against the Chen2020 set.
 - Keep the Chen2020 author-request path open in parallel: it remains the only
-  direct match to the demonstrator parameter set.
-- Update `docs/EXPERIMENTAL_DATA_AUDIT.md` / `P5_DATA_ACQUISITION.md` if/when
-  the owner selects this candidate; until then those documents remain the
-  authoritative "no eligible dataset" record.
+  direct match to the demonstrator parameter set. The author request itself is
+  an owner correspondence action.
+- `docs/EXPERIMENTAL_DATA_AUDIT.md` / `P5_DATA_ACQUISITION.md` remain the
+  authoritative record that no dataset satisfies the validation target; nothing
+  in this acquisition changes that.
 
 ## Sources
 

@@ -62,8 +62,20 @@ def decision_for_registry_id(name: str, registry: Path = REGISTRY) -> str:
         temperature_k=298.15,
         soc="50%",
     )
-    report = assemble(records, target, Rubric("rubric-v5"))
+    report = assemble(records, target, Rubric(default_rubric_version()))
     decisions = {d["parameter"]: d["decision"] for d in report.dossiers}
     # Synthetic fixture parameters are not in the committed registry; the
     # trust tests that use them do not assert on the rubric decision.
     return decisions.get(name, "USE")
+
+
+def default_rubric_version() -> str:
+    """The rubric version the CLI uses when none is requested.
+
+    Fixtures that stamp approval gates must use this, not a literal: the
+    export binding check rejects a gate whose rubric version differs from the
+    assembly's (observed when the default was bumped to rubric-v6).
+    """
+    from pybamm_closed_loop.cli_app.config import CLIConfig
+
+    return CLIConfig().rubric_version
