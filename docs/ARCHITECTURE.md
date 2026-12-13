@@ -193,18 +193,19 @@ ownership for this sprint:
   deterministic paths require no key. See `docs/BENCHMARK_RESULTS.md` and
   `docs/SCIENTIFIC_LIMITATIONS.md` for disclosed results/limits.
 
-## v0.2 modules (in progress; `assembly/` landed, `closed_loop/` gated)
+## v0.2 modules (v0.2 beta shipped; `assembly/` landed, `closed_loop/` gated)
 
 The v0.2 "Parameter Assembly" layer fills the empty packages that P0–P5 left
-behind (`docs/ROADMAP_V0.2.md`; only `assembly/` has shipped so far):
+behind (`docs/ROADMAP_V0.2.md`; `assembly/` shipped in v0.2.0b1, the rest remain
+gated or thin façades):
 
 | module | responsibility / status |
 |---|---|
-| `assembly/` (**implemented** in v0.2: rubric v2, resolution, dossier, gate, report + `parallm assemble` CLI, observability join) | applicability rubric, conflict resolution, decision taxonomy, rule-firing transcript, per-parameter dossier, PyBaMM export |
-| `closed_loop/` (**gated; not started**) | parameter-targeted loop: diagnose → targeted evidence request → retrieve → extract → validate → approve → recalibrate → iteration log |
-| `diagnostics/` | residual/discrepancy attribution feeding the loop's evidence requests |
-| `specifications/` | target cell + protocol specification consumed by the rubric (chemistry, format, T, SOC window, rates) |
-| `parameter_registry/` | thin façade over `registry/` exposing the assembled, approved set with its audit trail |
+| `assembly/` (**implemented** in v0.2: rubric v5, resolution, dossier, gate, report + `parallm assemble` CLI, observability join) | applicability rubric, conflict resolution, decision taxonomy, rule-firing transcript, per-parameter dossier, PyBaMM export |
+| `closed_loop/` (**gated; not started** — hard-gated on the unmet V2.5 exit criterion) | parameter-targeted loop: diagnose → targeted evidence request → retrieve → extract → validate → approve → recalibrate → iteration log |
+| `diagnostics/` (**not started**; diagnostics live in `results/observables/` benchmark scripts) | residual/discrepancy attribution feeding the loop's evidence requests |
+| `specifications/` (**implemented** for v0.3 target specs: LFP/NMC811/Li-metal YAML) | target cell + protocol specification consumed by the rubric (chemistry, format, T, SOC window, rates) |
+| `parameter_registry/` (**façade only**; first-party candidate set is not exportable or approved) | thin façade over `registry/` exposing the assembled, approved set with its audit trail |
 
 Boundaries stay as above: only `pybamm_engine/` touches PyBaMM; the LLM remains
 outside every numeric decision path (decision D7).

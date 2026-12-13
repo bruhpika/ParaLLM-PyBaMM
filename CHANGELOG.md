@@ -10,6 +10,13 @@ documented with provenance.
 
 Work committed after the v0.2 beta release is recorded here.
 
+> **Archival note (2026-12-13).** Older entries below reference
+> `docs/HANDOFF.md` and `docs/REMAINING_TASKS.md`. Both were intentionally
+> removed from `docs/` in `5cb1091` ("docs: clean repository layout and refresh
+> README", 2026-11-24); untracked copies live under the gitignored
+> `local_archive/docs/`. Those changelog entries are kept as historical records
+> and are not dangling links to current documentation.
+
 ### Real-retrieval LLM run committed (2026-12-13)
 
 - Preserved the 2026-11-28 live run under `results/real_retrieval/`: 8 dev + 87
