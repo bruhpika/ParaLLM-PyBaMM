@@ -158,9 +158,11 @@ def _pv_with(values: dict[str, float]):
 
 
 def _dataset_arrays(ds) -> tuple[np.ndarray, np.ndarray]:
+    # Dataset[...] works on both PyBOP 26.10 (dict-backed) and 26.12
+    # (LazyFrame-backed, where Dataset.data no longer exists).
     return (
-        np.asarray(ds.data["Time [s]"], dtype=float),
-        np.asarray(ds.data["Voltage [V]"], dtype=float),
+        np.asarray(ds["Time [s]"], dtype=float),
+        np.asarray(ds["Voltage [V]"], dtype=float),
     )
 
 
