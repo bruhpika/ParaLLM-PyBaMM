@@ -427,7 +427,7 @@ reference for extraction quality; v4 answers a different question. The
 roadmap's V2.5 exit criterion (condition completeness ≥ 0.5, false extraction
 0.000) is **not met** at 0.310 / 0.044 (best arm / best arm; §7.6).
 
-### 7.3 Real BM25 retrieval arm (recall only)
+### 7.3 Real BM25 retrieval arm (recall and LLM arm)
 
 The oracle arms above locate evidence from the fixture's `probe`; they are
 location oracles (probe window; NOT performance upper bounds; §7.5).
@@ -440,14 +440,35 @@ recall@1 **0.300**, recall@3 **0.867**, recall@5 **0.900**, recall@10 **1.000**
 `data/private_v4/results/retrieval_recall_audit.json`; the public aggregate
 contains no fixture text.
 
-The LLM extraction arm `retrieval` is implemented in
-`benchmarks/v2/run_v4_evaluation.py` (and replayable via `--rescore`) but has
-**not been run for v4**: it requires a live model call and owner approval. No
-v4 oracle-vs-real LLM extraction numbers are claimed. (The **v3** real-retrieval
-LLM arm has since been run: value extraction 0.573 vs 0.968 oracle, false
-extraction 0.137 vs 0.000, recall@8 0.448; see
-`results/real_retrieval/REPORT.md`. That is a v3 result and does not transfer
-to v4.) Existing compact/expanded/v25
+The LLM extraction arm `retrieval` was run on **2026-12-13** under explicit
+owner approval, with the frozen protocol unchanged (same
+`mimo-v2.6-flash` extractor, prompt `v27`, 30 items, 3 repeats, k=8; the
+association numbers are an offline re-score of the same raw outputs).
+Public aggregates: `results/v2/v4_retrieval_v27_all/` (trace) and
+`results/v2/v4_retrieval_v27_all_assoc/` (association); per-item rows stay
+private under `data/private_v4/results_retrieval_v27_all{,_assoc}/`.
+
+| metric (mean ± pstdev, 3 repeats) | retrieval, trace | retrieval, association | oracle-located v27, association (frozen) |
+|---|---:|---:|---:|
+| condition_field_accuracy | 0.557 ± 0.010 | 0.481 ± 0.036 | 0.398 ± 0.016 |
+| invented_condition_rate | 0.344 ± 0.068 | 0.089 ± 0.042 | 0.067 ± 0.027 |
+| parameter_value_accuracy | 0.244 ± 0.016 | 0.244 ± 0.016 | 0.456 ± 0.057 |
+| quote_in_evidence_rate | 0.817 ± 0.036 | 0.817 ± 0.036 | 0.912 ± 0.050 |
+| abstention_rate | 0.011 ± 0.016 | 0.011 ± 0.016 | 0.167 ± 0.027 |
+
+Interpretation (measured, not tuned): real retrieval **raises** condition
+completeness above the oracle probe window — the BM25 block states more
+conditions than the small probe window (same direction as the v3 gap) — but
+value accuracy collapses to roughly half the oracle level, inventions remain
+above the oracle level even after association, and abstention is near zero
+(the extractor almost always emits candidates from the large block).
+Association cuts inventions (0.344 → 0.089) by dropping out-of-local-scope
+claims, at a completeness cost concentrated in chemistry (0.224 ± 0.039; the
+dominant drop rule). This measurement was recorded **after** the formal V2.5
+closure (2026-12-13) and does not reopen it: it independently confirms that
+the evidence/extraction layer — not the scorer — is the bottleneck. (The
+**v3** real-retrieval arm remains the public-benchmark counterpart: value
+0.573 vs 0.968, invented 0.137 vs 0.000; `results/real_retrieval/REPORT.md`.) Existing compact/expanded/v25
 results are labelled `oracle-located (upper bound)` in the committed
 `summary.md`/`summary.json`; that wording predates the clarification and should
 be read as `oracle-located (probe window; NOT a performance upper bound)`. New

@@ -10,6 +10,22 @@ documented with provenance.
 
 Work committed after the v0.2 beta release is recorded here.
 
+### Private v4 real-retrieval LLM arm run (owner-approved, 2026-12-13)
+
+- Ran the previously unrun `retrieval` arm of the private v4 benchmark under
+  the owner's explicit approval, with the frozen protocol unchanged
+  (`mimo-v2.6-flash`, prompt v27, 30 items, 3 repeats, BM25 k=8). Association
+  numbers are an offline re-score of the same raw outputs; per-item rows stay
+  private, public aggregates under `results/v2/v4_retrieval_v27_all{,_assoc}/`.
+- Result (mean ± pstdev): association condition **0.481 ± 0.036**, invented
+  **0.089 ± 0.042**, value accuracy **0.244 ± 0.016** vs frozen oracle-located
+  v27 association 0.398 / 0.067 / 0.456. Real retrieval raises completeness
+  above the probe window but roughly halves value accuracy; abstention is
+  near zero. Recorded post-closure; V2.5 stays closed (see
+  `docs/issues/V2.5_exit_criterion_not_met.md`).
+- Also added `CODE_OF_CONDUCT.md` (Contributor Covenant 2.1) and GitHub issue
+  templates.
+
 ### Coverage pass: measure, fill trust-path gaps, remove dead code (2026-12-13)
 
 - Measured statement coverage of the scoped suite: **83.7%** baseline. Added
