@@ -60,6 +60,12 @@ DEFAULT_WEIGHTS: dict[str, float] = {
 _NMC_COMPOSITION_RE = re.compile(r"nmc[^0-9]{0,3}(\d{3})")
 
 
+def _rubric_major(version: str) -> int:
+    """Numeric major version from strings like ``rubric-v4`` (0 if unparseable)."""
+    m = re.search(r"v(\d+)", str(version))
+    return int(m.group(1)) if m else 0
+
+
 def _electrolyte_tokens(text: str) -> set[str]:
     """Distinguishing tokens of an electrolyte description (salt, ratio, additive)."""
     t = ascii_fold(str(text)).lower()
@@ -152,6 +158,9 @@ class Rubric:
         rules: Sequence[Rule] | None = None,
     ) -> None:
         self.version = version
+        # rubric v4: cell/chemistry-specific values need a *stated* match to
+        # the target before a single candidate may be adopted as USE/FIX.
+        self.require_stated_transfer_match = _rubric_major(version) >= 4
         self.weights = dict(weights or DEFAULT_WEIGHTS)
         self.electrolyte_weights = dict(
             electrolyte_weights or ELECTROLYTE_WEIGHTS
@@ -224,10 +233,12 @@ class Rubric:
         fam = set(cand.conditions.chemistry_families)
         target_fam = set(target.chemistry_families)
         if not fam:
-            self._fire(outcome, "chemistry", 0.5, "chemistry not stated in the evidence conditions",
+            self._fire(outcome, "chemistry", 0.0,
+                       "chemistry not stated in the evidence conditions; "
+                       "no chemistry match credit without stated evidence",
                        {"candidate_families": []})
             outcome.warnings.append("chemistry unknown")
-            return 0.5
+            return 0.0
         if not (fam & target_fam):
             self._fire(
                 outcome,
@@ -284,10 +295,12 @@ class Rubric:
                        {"range_k": [lo, hi], "target_k": t_t, "distance_k": round(d, 3)})
             return score
         if t_c is None or t_t is None:
-            self._fire(outcome, "temperature", 0.5, "temperature not stated on one side",
+            self._fire(outcome, "temperature", 0.0,
+                       "temperature not stated on one side; no target-match credit "
+                       "without stated evidence",
                        {"candidate_k": t_c, "target_k": t_t})
             outcome.warnings.append("temperature unknown")
-            return 0.5
+            return 0.0
         d = abs(t_c - t_t)
         if d <= 2.0:
             score, reason = 1.0, "temperature within 2 K of the target"
@@ -338,9 +351,11 @@ class Rubric:
     def _score_soc(self, cand: CandidateValue, target: TargetSpecification, outcome: RubricOutcome) -> float:
         c, t = cand.conditions.soc, target.soc
         if not c or not t:
-            self._fire(outcome, "soc", 0.5, "SOC window not stated on one side",
+            self._fire(outcome, "soc", 0.0,
+                       "SOC window not stated on one side; no target-match credit "
+                       "without stated evidence",
                        {"candidate_soc": c, "target_soc": t})
-            return 0.5
+            return 0.0
         if str(c).strip() == str(t).strip():
             self._fire(outcome, "soc", 1.0, "SOC window matches the target", {"soc": c})
             return 1.0
@@ -351,9 +366,11 @@ class Rubric:
     def _score_format(self, cand: CandidateValue, target: TargetSpecification, outcome: RubricOutcome) -> float:
         c, t = cand.conditions.format, target.format
         if not c or not t:
-            self._fire(outcome, "format", 0.5, "format not stated on one side",
+            self._fire(outcome, "format", 0.0,
+                       "format not stated on one side; no target-match credit "
+                       "without stated evidence",
                        {"candidate_format": c, "target_format": t})
-            return 0.5
+            return 0.0
         if c == t:
             self._fire(outcome, "format", 1.0, "cell format matches the target", {"format": c})
             return 1.0
@@ -382,6 +399,37 @@ class Rubric:
         self._fire(outcome, "agreement", 0.35, "independent sources report differing values",
                    {"n_independent": len(others)})
         return 0.35
+
+    def stated_transfer_matches(
+        self, cand: CandidateValue, target: TargetSpecification
+    ) -> bool:
+        """True when a cell/chemistry-specific candidate has a stated match.
+
+        Unstated conditions never count: an absent cell product or chemistry
+        family is not evidence that the value transfers to the target.
+        """
+        from .lexicon import is_cell_specific, is_chemistry_specific, cell_tokens
+
+        specific = is_cell_specific(cand.canonical_id) or is_chemistry_specific(cand.canonical_id)
+        if not specific:
+            return True
+        if is_cell_specific(cand.canonical_id):
+            raw_cell = (cand.conditions.raw or {}).get("cell")
+            tokens = cell_tokens(raw_cell) or cell_tokens(cand.conditions.cell_product)
+            target_tokens = {tok.lower() for tok in cell_tokens(target.cell_product)}
+            if not tokens or not target_tokens:
+                return False
+            if not any(
+                tok.lower() in target_tokens or any(tok.lower() in tt for tt in target_tokens)
+                for tok in tokens
+            ):
+                return False
+        if is_chemistry_specific(cand.canonical_id):
+            families = {f.lower() for f in cand.conditions.chemistry_families}
+            target_families = {f.lower() for f in target.chemistry_families}
+            if not families or not target_families or not (families & target_families):
+                return False
+        return True
 
     def _score_cell_product(
         self, cand: CandidateValue, target: TargetSpecification, outcome: RubricOutcome
@@ -451,11 +499,12 @@ class Rubric:
         self._fire(
             outcome,
             "cell_product",
-            0.5,
-            "cell build could not be matched to the target",
+            0.0,
+            "cell build not stated on one side; no target-match credit "
+            "without stated evidence",
             {"candidate_cell": raw_cell or c, "target_cell": t},
         )
-        return 0.5
+        return 0.0
 
     def _score_electrolyte(
         self, cand: CandidateValue, target: TargetSpecification, outcome: RubricOutcome
@@ -464,9 +513,11 @@ class Rubric:
         c = (cand.conditions.raw or {}).get("electrolyte")
         t = (target.electrolyte or "").strip()
         if not c or not t:
-            self._fire(outcome, "electrolyte", 0.5, "electrolyte not stated on one side",
+            self._fire(outcome, "electrolyte", 0.0,
+                       "electrolyte not stated on one side; no target-match credit "
+                       "without stated evidence",
                        {"candidate": c, "target": t or None})
-            return 0.5
+            return 0.0
         cn = ascii_fold(str(c)).lower()
         tn = ascii_fold(t).lower()
         if cn == tn:

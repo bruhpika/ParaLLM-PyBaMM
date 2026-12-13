@@ -133,18 +133,20 @@ Layering notes (verified):
 
 ### Test suite (safety net) — current numbers
 
-| environment | scope | result (2026-11-08) |
+| environment | scope | result |
 |---|---|---|
-| `.venv` (CPython 3.14.8) | unit + integration + characterization, **PyBOP/PyProBE-dependent tests skip** | **184 passed, 6 skipped** (~9 s) |
-| `.venv-ecosystem312` (CPython 3.12.16) | full suite incl. PyBOP fitting/identifiability and PyProBE dataset audit | **201 passed, 3 warnings** (~19 s) |
+| `.venv` (CPython 3.14.10), 2026-12-13 | unit + integration, **PyBOP/PyProBE-dependent tests skip**, benchmark/characterization excluded | **855 passed, 8 skipped, 3 deselected, 1 xfailed** |
+| `.venv` (CPython 3.14.8), v0.1.0-beta.1 `bec653d` | unit + integration + characterization | 184 passed, 6 skipped (historical) |
+| `.venv-ecosystem312` (CPython 3.12.16), v0.1.0-beta.1 `bec653d` | full suite incl. PyBOP fitting/identifiability and PyProBE dataset audit | 201 passed, 3 warnings (historical) |
 
-> **Release verification record.** The counts above were measured on the
+> **Release verification record.** The historical rows were measured on the
 > `v0.1.0-beta.1` release commit **`bec653d`** ("docs: set repository URLs to
 > bruhpika/ParaLLM") with `.venv-ecosystem312/bin/python -m pytest -q`. The
 > three warnings are PyBOP/optimiser notices, not failures. The earlier numbers
 > quoted in this file (84/96 passed) came from the mid-project audit sprint and
-> are **superseded** — the table above is the authoritative scope, and
-> `README.md` / `docs/QUICKSTART.md` quote the same record.
+> are **superseded**. The 2026-12-13 row is measured on the current trust-layer
+> branch with the command in `docs/QUICKSTART.md`; `README.md` and
+> `docs/QUICKSTART.md` quote the same current record.
 
 - `tests/unit/` + `tests/integration/` — software-correctness tests.
 - `tests/characterization/` — added by the audit sprint: short, fast pipeline
@@ -191,18 +193,19 @@ ownership for this sprint:
   deterministic paths require no key. See `docs/BENCHMARK_RESULTS.md` and
   `docs/SCIENTIFIC_LIMITATIONS.md` for disclosed results/limits.
 
-## v0.2 modules (in progress; `assembly/` landed, `closed_loop/` gated)
+## v0.2 modules (v0.2 beta shipped; `assembly/` landed, `closed_loop/` gated)
 
 The v0.2 "Parameter Assembly" layer fills the empty packages that P0–P5 left
-behind (`docs/ROADMAP_V0.2.md`; only `assembly/` has shipped so far):
+behind (`docs/ROADMAP_V0.2.md`; `assembly/` shipped in v0.2.0b1, the rest remain
+gated or thin façades):
 
 | module | responsibility / status |
 |---|---|
-| `assembly/` (**implemented** in v0.2: rubric v2, resolution, dossier, gate, report + `parallm assemble` CLI, observability join) | applicability rubric, conflict resolution, decision taxonomy, rule-firing transcript, per-parameter dossier, PyBaMM export |
-| `closed_loop/` (**gated; not started**) | parameter-targeted loop: diagnose → targeted evidence request → retrieve → extract → validate → approve → recalibrate → iteration log |
-| `diagnostics/` | residual/discrepancy attribution feeding the loop's evidence requests |
-| `specifications/` | target cell + protocol specification consumed by the rubric (chemistry, format, T, SOC window, rates) |
-| `parameter_registry/` | thin façade over `registry/` exposing the assembled, approved set with its audit trail |
+| `assembly/` (**implemented** in v0.2: rubric v5, resolution, dossier, gate, report + `parallm assemble` CLI, observability join) | applicability rubric, conflict resolution, decision taxonomy, rule-firing transcript, per-parameter dossier, PyBaMM export |
+| `closed_loop/` (**gated; not started** — hard-gated on the unmet V2.5 exit criterion) | parameter-targeted loop: diagnose → targeted evidence request → retrieve → extract → validate → approve → recalibrate → iteration log |
+| `diagnostics/` (**not started**; diagnostics live in `results/observables/` benchmark scripts) | residual/discrepancy attribution feeding the loop's evidence requests |
+| `specifications/` (**implemented** for v0.3 target specs: LFP/NMC811/Li-metal YAML) | target cell + protocol specification consumed by the rubric (chemistry, format, T, SOC window, rates) |
+| `parameter_registry/` (**façade only**; first-party candidate set is not exportable or approved) | thin façade over `registry/` exposing the assembled, approved set with its audit trail |
 
 Boundaries stay as above: only `pybamm_engine/` touches PyBaMM; the LLM remains
 outside every numeric decision path (decision D7).

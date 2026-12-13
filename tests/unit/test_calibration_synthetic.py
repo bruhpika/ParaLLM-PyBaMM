@@ -54,7 +54,7 @@ def test_generation_is_deterministic_for_same_seed():
     # same seed -> identical noisy data
     ds1, _ = generate_dataset(spec, spec.conditions[0])
     assert np.array_equal(
-        np.asarray(ds1.data["Voltage [V]"]), np.asarray(ds2.data["Voltage [V]"])
+        np.asarray(ds1["Voltage [V]"]), np.asarray(ds2["Voltage [V]"])
     )
 
 
@@ -86,7 +86,7 @@ def test_explicit_generator_is_reproducible():
     ds2, meta2 = generate_dataset(spec, spec.conditions[0], rng=np.random.default_rng(42))
     assert meta1 == meta2
     assert np.array_equal(
-        np.asarray(ds1.data["Voltage [V]"]), np.asarray(ds2.data["Voltage [V]"])
+        np.asarray(ds1["Voltage [V]"]), np.asarray(ds2["Voltage [V]"])
     )
     np.random.seed(11)
     before = np.random.get_state()
@@ -110,10 +110,10 @@ def test_per_condition_noise_seeds_are_deterministic_and_independent():
     # same condition re-run reproduces identical noise
     ds3, _ = generate_dataset(spec, spec.conditions[0])
     assert np.array_equal(
-        np.asarray(ds1.data["Voltage [V]"]), np.asarray(ds3.data["Voltage [V]"])
+        np.asarray(ds1["Voltage [V]"]), np.asarray(ds3["Voltage [V]"])
     )
     # different conditions draw independent noise (compare the shared prefix)
-    n = min(ds1.data["Voltage [V]"].size, ds2.data["Voltage [V]"].size)
+    n = min(ds1["Voltage [V]"].size, ds2["Voltage [V]"].size)
     assert not np.array_equal(
-        np.asarray(ds1.data["Voltage [V]"])[:n], np.asarray(ds2.data["Voltage [V]"])[:n]
+        np.asarray(ds1["Voltage [V]"])[:n], np.asarray(ds2["Voltage [V]"])[:n]
     )

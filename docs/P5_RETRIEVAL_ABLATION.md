@@ -67,7 +67,7 @@ Held-out **eval split** (29 items), retrieval_strict: id 0.708±0.012, value
   all / 0.035 eval): many passages state parameter values without explicitly
   stating temperature + cell_config together, and rule 6 forbids inference.
 
-## Real BM25 retrieval (no LLM run)
+## Real BM25 retrieval and the real-retrieval LLM arm
 
 `benchmarks/v2/report_retrieval_recall.py --benchmark v3` measures gold-segment
 recall for the real-retrieval arm without any model call: recall@1 **0.189**,
@@ -80,9 +80,15 @@ The deterministic offline side-by-side (no API) is in
 identification **0.500 → 0.846**, value extraction **0.500 → 0.386**,
 provenance **1.000 → 0.773**, false extraction **0.000 → 0.195**, abstention
 **1.000 → 0.167**. This is the offline extractor, not the LLM; it shows that
-removing the oracle locator changes both recall and error modes. The LLM arm
-`retrieval_bm25_strict` is implemented but has not been run (live API approval
-required), so no LLM oracle-vs-real extraction numbers are claimed.
+removing the oracle locator changes both recall and error modes.
+
+The LLM arm `retrieval_bm25_strict` was run on 2026-11-28 (29 eval items, 3
+repeats, same model/schema/scorer as the oracle arm; committed under
+`results/real_retrieval/`). Eval-split means ± std: value extraction **0.573 ±
+0.037** (oracle 0.968 ± 0.001), provenance **0.605 ± 0.012** (0.935 ± 0.002),
+false extraction **0.137 ± 0.016** (0.000), abstention **0.600** (1.000), with
+gold-passage recall@8 = **0.448** (16/29 gold passages absent from the top-8).
+The run report and failure split are in `results/real_retrieval/REPORT.md`.
 
 ## Per-item consistency (oracle-located retrieval_strict, 3 repeats)
 

@@ -442,8 +442,12 @@ contains no fixture text.
 
 The LLM extraction arm `retrieval` is implemented in
 `benchmarks/v2/run_v4_evaluation.py` (and replayable via `--rescore`) but has
-**not been run**: it requires a live model call and owner approval. No
-oracle-vs-real LLM extraction numbers are claimed. Existing compact/expanded/v25
+**not been run for v4**: it requires a live model call and owner approval. No
+v4 oracle-vs-real LLM extraction numbers are claimed. (The **v3** real-retrieval
+LLM arm has since been run: value extraction 0.573 vs 0.968 oracle, false
+extraction 0.137 vs 0.000, recall@8 0.448; see
+`results/real_retrieval/REPORT.md`. That is a v3 result and does not transfer
+to v4.) Existing compact/expanded/v25
 results are labelled `oracle-located (upper bound)` in the committed
 `summary.md`/`summary.json`; that wording predates the clarification and should
 be read as `oracle-located (probe window; NOT a performance upper bound)`. New

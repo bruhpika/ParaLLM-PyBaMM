@@ -1,0 +1,288 @@
+{
+  "aggregate": {
+    "all": {
+      "abstention_accuracy": {
+        "mean": 0.6,
+        "n": 3,
+        "std": 0.0
+      },
+      "condition_completeness": {
+        "mean": 0.23115421455938698,
+        "n": 3,
+        "std": 0.009365996677480172
+      },
+      "false_extraction_rate": {
+        "mean": 0.13709312988645925,
+        "n": 3,
+        "std": 0.01593436699090383
+      },
+      "parameter_identification_accuracy": {
+        "mean": 0.7583333333333333,
+        "n": 3,
+        "std": 0.031180478223116207
+      },
+      "provenance_accuracy": {
+        "mean": 0.6048132183908046,
+        "n": 3,
+        "std": 0.011512646920099808
+      },
+      "qualifier_classification_accuracy": {
+        "mean": 0.7375957854406131,
+        "n": 3,
+        "std": 0.035575040179891354
+      },
+      "unit_accuracy": {
+        "mean": 0.7494731800766283,
+        "n": 3,
+        "std": 0.05831756356558267
+      },
+      "value_extraction_accuracy": {
+        "mean": 0.5728687739463602,
+        "n": 3,
+        "std": 0.03677601193143607
+      }
+    },
+    "eval": {
+      "abstention_accuracy": {
+        "mean": 0.6,
+        "n": 3,
+        "std": 0.0
+      },
+      "condition_completeness": {
+        "mean": 0.23115421455938698,
+        "n": 3,
+        "std": 0.009365996677480172
+      },
+      "false_extraction_rate": {
+        "mean": 0.13709312988645925,
+        "n": 3,
+        "std": 0.01593436699090383
+      },
+      "parameter_identification_accuracy": {
+        "mean": 0.7583333333333333,
+        "n": 3,
+        "std": 0.031180478223116207
+      },
+      "provenance_accuracy": {
+        "mean": 0.6048132183908046,
+        "n": 3,
+        "std": 0.011512646920099808
+      },
+      "qualifier_classification_accuracy": {
+        "mean": 0.7375957854406131,
+        "n": 3,
+        "std": 0.035575040179891354
+      },
+      "unit_accuracy": {
+        "mean": 0.7494731800766283,
+        "n": 3,
+        "std": 0.05831756356558267
+      },
+      "value_extraction_accuracy": {
+        "mean": 0.5728687739463602,
+        "n": 3,
+        "std": 0.03677601193143607
+      }
+    },
+    "provenance": {
+      "conditions_ok_rate": 0.3584730139822456,
+      "document_match_rate": 0.5999706930618187,
+      "locator_visible_rate": 0.3388269661646672,
+      "page_ok_rate": 0.10433553608062245,
+      "paraphrase_warning_rate": 0.15594505421783564,
+      "quote_present_rate": 1.0,
+      "quote_verbatim_rate": 0.4440256388439831,
+      "splice_rate": 0.0
+    },
+    "tier:cross-document": {
+      "abstention_accuracy": {
+        "mean": 1.0,
+        "n": 3,
+        "std": 0.0
+      },
+      "condition_completeness": {
+        "mean": 0.2222222222222222,
+        "n": 3,
+        "std": 0.31426968052735443
+      },
+      "false_extraction_rate": {
+        "mean": 0.0,
+        "n": 3,
+        "std": 0.0
+      },
+      "parameter_identification_accuracy": {
+        "mean": 0.6,
+        "n": 3,
+        "std": 0.0
+      },
+      "provenance_accuracy": {
+        "mean": 0.6666666666666666,
+        "n": 3,
+        "std": 0.0
+      },
+      "qualifier_classification_accuracy": {
+        "mean": 0.6666666666666666,
+        "n": 3,
+        "std": 0.0
+      },
+      "unit_accuracy": {
+        "mean": 0.7777777777777778,
+        "n": 3,
+        "std": 0.3142696805273545
+      },
+      "value_extraction_accuracy": {
+        "mean": 0.0,
+        "n": 3,
+        "std": 0.0
+      }
+    },
+    "tier:other-cell-family": {
+      "abstention_accuracy": {
+        "mean": 0.5,
+        "n": 3,
+        "std": 0.0
+      },
+      "condition_completeness": {
+        "mean": 0.2689075630252101,
+        "n": 3,
+        "std": 0.045570249642996934
+      },
+      "false_extraction_rate": {
+        "mean": 0.1886754701880752,
+        "n": 3,
+        "std": 0.020322327577954644
+      },
+      "parameter_identification_accuracy": {
+        "mean": 0.8115942028985508,
+        "n": 3,
+        "std": 0.07389883353033021
+      },
+      "provenance_accuracy": {
+        "mean": 0.4086523498288204,
+        "n": 3,
+        "std": 0.03992317026439242
+      },
+      "qualifier_classification_accuracy": {
+        "mean": 0.6676003734827264,
+        "n": 3,
+        "std": 0.07890789392641119
+      },
+      "unit_accuracy": {
+        "mean": 0.662776221599751,
+        "n": 3,
+        "std": 0.04356242369011267
+      },
+      "value_extraction_accuracy": {
+        "mean": 0.5045129162776222,
+        "n": 3,
+        "std": 0.05474916508508193
+      }
+    },
+    "tier:same-doc-heldout": {
+      "abstention_accuracy": {
+        "mean": null,
+        "n": 0,
+        "std": null
+      },
+      "condition_completeness": {
+        "mean": 0.15833333333333333,
+        "n": 3,
+        "std": 0.06561673228343176
+      },
+      "false_extraction_rate": {
+        "mean": 0.0,
+        "n": 3,
+        "std": 0.0
+      },
+      "parameter_identification_accuracy": {
+        "mean": 0.7222222222222222,
+        "n": 3,
+        "std": 0.07856742013183865
+      },
+      "provenance_accuracy": {
+        "mean": 1.0,
+        "n": 3,
+        "std": 0.0
+      },
+      "qualifier_classification_accuracy": {
+        "mean": 0.9333333333333332,
+        "n": 3,
+        "std": 0.09428090415820632
+      },
+      "unit_accuracy": {
+        "mean": 0.9333333333333332,
+        "n": 3,
+        "std": 0.09428090415820632
+      },
+      "value_extraction_accuracy": {
+        "mean": 0.9333333333333332,
+        "n": 3,
+        "std": 0.09428090415820632
+      }
+    }
+  },
+  "condition": "retrieval_bm25_strict",
+  "repeats": 3,
+  "run_metadata": [
+    {
+      "base_url": "https://token-plan-sgp.xiaomimimo.com/v1",
+      "condition": "retrieval_bm25_strict",
+      "date": "2026-11-28",
+      "endpoint_host": "https://token-plan-sgp.xiaomimimo.com/v1",
+      "evidence_mode": "compact",
+      "evidence_source": "retrieval",
+      "git_commit": "a2ce30a4aa371922417acdcb4f8f17d74de40c19",
+      "items_file": "data/eval/extraction_benchmark_v3.jsonl",
+      "live": true,
+      "model": "mimo-v2.6-flash",
+      "n_items": 29,
+      "provider": "llm:openai-compatible:mimo-v2.6-flash",
+      "raw_outputs": "results/real_retrieval/eval/raw_outputs_retrieval_bm25_strict_r0.jsonl",
+      "repeat": 0,
+      "retrieval_k": 8,
+      "split": "eval",
+      "temperature": 0,
+      "timestamp": "2026-11-28T12:03:22.619779+00:00"
+    },
+    {
+      "base_url": "https://token-plan-sgp.xiaomimimo.com/v1",
+      "condition": "retrieval_bm25_strict",
+      "date": "2026-11-28",
+      "endpoint_host": "https://token-plan-sgp.xiaomimimo.com/v1",
+      "evidence_mode": "compact",
+      "evidence_source": "retrieval",
+      "git_commit": "a2ce30a4aa371922417acdcb4f8f17d74de40c19",
+      "items_file": "data/eval/extraction_benchmark_v3.jsonl",
+      "live": true,
+      "model": "mimo-v2.6-flash",
+      "n_items": 29,
+      "provider": "llm:openai-compatible:mimo-v2.6-flash",
+      "raw_outputs": "results/real_retrieval/eval/raw_outputs_retrieval_bm25_strict_r1.jsonl",
+      "repeat": 1,
+      "retrieval_k": 8,
+      "split": "eval",
+      "temperature": 0,
+      "timestamp": "2026-11-28T12:45:34.681210+00:00"
+    },
+    {
+      "base_url": "https://token-plan-sgp.xiaomimimo.com/v1",
+      "condition": "retrieval_bm25_strict",
+      "date": "2026-11-28",
+      "endpoint_host": "https://token-plan-sgp.xiaomimimo.com/v1",
+      "evidence_mode": "compact",
+      "evidence_source": "retrieval",
+      "git_commit": "2619687c0757e786436533995e3a07e50472e802",
+      "items_file": "data/eval/extraction_benchmark_v3.jsonl",
+      "live": true,
+      "model": "mimo-v2.6-flash",
+      "n_items": 29,
+      "provider": "llm:openai-compatible:mimo-v2.6-flash",
+      "raw_outputs": "results/real_retrieval/eval/raw_outputs_retrieval_bm25_strict_r2.jsonl",
+      "repeat": 2,
+      "retrieval_k": 8,
+      "split": "eval",
+      "temperature": 0,
+      "timestamp": "2026-11-28T13:18:22.258622+00:00"
+    }
+  ]
+}

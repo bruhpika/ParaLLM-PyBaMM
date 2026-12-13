@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 import platform
 from datetime import datetime, timezone
 from pathlib import Path
@@ -41,10 +42,16 @@ from ..render import kv, notice, section, table
 
 EXPORT_HELP = """Export only human-approved parameters.
 
-Sources: an assembly report directory (uses its gate-attested
-pybamm_export.json), an approved-export JSON file, or a registry JSON with an
-explicit --gate. Direct JSON inputs are reported as UNVERIFIED: approval is
-never inferred from a file name, values or user-supplied claims.
+Sources: an assembly report directory or an approved-export JSON file.
+A raw registry is refused: it has no assembled decisions, so a gate cannot be
+verified against a decision, rubric version, value and binding hash. Direct
+JSON inputs are reported as UNVERIFIED: approval is never inferred from a file
+name, values or user-supplied claims.
+
+For assembly folders, every approval is re-verified against the assembled
+decision and the exported value, not just file hashes. This catches stale or
+mistaken gate/registry/export files. It cannot catch someone who can rewrite
+every file including the manifest; that would need a signature over the chain.
 """
 
 
@@ -106,6 +113,48 @@ def _gate_records(path: Path | None) -> dict[str, dict[str, Any]]:
     return {record.parameter: record.to_dict() for record in gate.records}
 
 
+def _refuse_already_converted_value(
+    name: str, value: Any, input_unit: Any, metadata: dict[str, Any]
+) -> None:
+    """Refuse an old artifact whose converted value carries the original unit.
+
+    A v1/v2 artifact written by the old exporter has the converted value beside
+    the source unit, while its metadata still records the original and the
+    canonical value/unit.  Converting that value again would silently change
+    the science, so the file is rejected instead.
+    """
+    if not isinstance(input_unit, str) or not input_unit or input_unit == NOT_RECORDED:
+        return
+    canonical = metadata.get("canonical") or {}
+    if not isinstance(canonical, dict):
+        return
+    canonical_value = canonical.get("value")
+    canonical_unit = canonical.get("unit")
+    if not isinstance(canonical_value, (int, float)) or isinstance(canonical_value, bool):
+        return
+    if not isinstance(canonical_unit, str) or not canonical_unit:
+        return
+    if not math.isclose(float(value), float(canonical_value), rel_tol=1e-9, abs_tol=0.0):
+        return
+    from ...registry.units import to_canonical
+
+    try:
+        actual_unit, factor = to_canonical(input_unit)
+    except KeyError:
+        return
+    if actual_unit == canonical_unit and factor == 1:
+        return
+    raise ExportError(
+        "Export artifact pairs an already converted value with its original unit.",
+        why=(f"{name}: value {value!r} is already in canonical unit {canonical_unit!r}, "
+             f"but the value is labelled {input_unit!r}."),
+        action=(
+            "Regenerate the artifact with the current exporter; "
+            "do not convert an already converted value again."
+        ),
+    )
+
+
 def _dossier_metadata(src: Path) -> tuple[dict[str, dict[str, Any]], dict[str, str]]:
     report_file = src / "report.json"
     if not src.is_dir() or not report_file.is_file():
@@ -131,7 +180,10 @@ def export(
         None, "--from", help="Assembly report directory, export JSON, or registry JSON."
     ),
     output: Path = typer.Option(..., "--output", help="Destination file."),
-    gate: Path | None = typer.Option(None, "--gate", help="Approval gate JSON (required for registry sources)."),
+    gate: Path | None = typer.Option(
+        None, "--gate",
+        help="Legacy option; gates are verified from the assembly manifest, not a CLI override.",
+    ),
     registry: Path | None = typer.Option(
         None, "--registry", help="Registry JSON supplying scientific metadata and PyBaMM names."
     ),
@@ -162,17 +214,13 @@ def export(
     data: ArtifactData = read_artifact(export_file)
     explicit_gate = gate.expanduser().resolve() if gate is not None else None
     explicit_registry = registry.expanduser().resolve() if registry is not None else None
-    if data.source_kind == "registry" and explicit_gate is None and _resolve_gate_path(state, None) is None:
-        raise InputError(
-            "A registry export requires an approval gate.",
-            why="Registry records are not approved values.",
-            action="Pass --gate with human approvals, or export an assembly report directory.",
-        )
+    # Raw registry sources are refused inside establish_attestation(): without
+    # assembled decisions there is no decision/rubric/binding to verify against
+    # any gate.  Direct JSON and v2 export artifacts remain UNVERIFIED.
 
     attestation = establish_attestation(
         src=src, export_file=export_file, data=data,
-        claim=data.attestation_claim, explicit_gate=explicit_gate,
-        explicit_registry=explicit_registry,
+        claim=data.attestation_claim, explicit_registry=explicit_registry,
     )
     attestation.require_verified()
 
@@ -272,9 +320,60 @@ def export(
         if metadata["calibration"]["status"] == "LITERATURE FIT REPORTED":
             limitations.append(f"{name}: origin records a literature fit; no recorded calibration report")
         names = entry.data.get("pybamm_names") or (registry_by_id.get(name) or {}).get("pybamm_names") or []
+        # The value comes ONLY from the input artifact. For an assembly folder
+        # that is the approved, already-converted export; the registry may
+        # supply names and descriptive metadata, never a value.
+        approved_value = entry.value
+        value = approved_value
+        canonical_unit = metadata["canonical"].get("unit")
+        unit = metadata["unit"]
+        dossier = dossier_by_id.get(name) or {}
+        selected = dossier.get("selected") or {}
+        if dossier:
+            # An approved dossier is authoritative for the selected value and
+            # its unit. Never take these from the registry's main record.
+            approved_canonical = selected.get("canonical_value")
+            approved_unit = selected.get("canonical_unit")
+            if isinstance(approved_canonical, (int, float)) and not isinstance(approved_canonical, bool):
+                if isinstance(value, (int, float)) and float(value) != float(approved_canonical):
+                    raise ExportError(
+                        f"Approved value for {name!r} does not match the assembled dossier.",
+                        why=(f"artifact has {value!r}, approved dossier has {approved_canonical!r}"),
+                        action="Re-run `parallm assemble` and approve the current decision; nothing was written.",
+                    )
+            if approved_unit and approved_unit != NOT_RECORDED:
+                canonical_unit = approved_unit
+                unit = approved_unit
+        elif isinstance(value, (int, float)) and not isinstance(value, bool):
+            # Direct input: convert only from a unit the input itself states.
+            input_unit = entry.data.get("unit", NOT_RECORDED)
+            _refuse_already_converted_value(name, value, input_unit, metadata)
+            from ...registry.units import to_canonical
+            if input_unit and input_unit != NOT_RECORDED:
+                try:
+                    canonical_unit, factor = to_canonical(str(input_unit))
+                    value = float(value) * factor
+                except KeyError as exc:
+                    raise ExportError(
+                        f"Cannot convert {name!r}: unit is not recognised.",
+                        why=str(exc), action="State a unit known to the unit table.",
+                    ) from exc
+            elif unit and unit != NOT_RECORDED:
+                # Unit is descriptive metadata, not a value: the registry may
+                # supply it when the input states none.
+                from ...registry.units import to_canonical
+                try:
+                    canonical_unit, _ = to_canonical(str(unit))
+                except KeyError:
+                    canonical_unit = None
+            else:
+                canonical_unit = None
+        if isinstance(canonical_unit, str) and canonical_unit != NOT_RECORDED:
+            unit = canonical_unit
         entries[name] = {
-            "value": entry.value,
-            "unit": metadata["unit"],
+            "value": value,
+            "unit": unit,
+            "canonical_unit": canonical_unit,
             "pybamm_names": list(names),
             "metadata": metadata,
         }
@@ -290,6 +389,8 @@ def export(
                 why=f"No readable registry was found at {registry_path or '<not configured>'}.",
                 action="Pass --registry PATH, or re-run `parallm assemble` so its manifest records an existing registry.",
             )
+        from ...registry.units import pybamm_unit_suffix, to_canonical
+
         installed = set(installed_parameter_names(parameter_set))
         mapped: dict[str, Any] = {}
         for name, item in entries.items():
@@ -302,7 +403,42 @@ def export(
                 skipped.append({"parameter": name, "reason": "PYBAMM_NAME_NOT_INSTALLED",
                                 "detail": f"{names[0]!r} not in installed {parameter_set}; skipped"})
                 continue
-            mapped[names[0]] = item["value"]
+            value = item["value"]
+            if isinstance(value, (int, float)) and not isinstance(value, bool):
+                # The canonical unit must match the unit in the PyBaMM name.
+                canonical_unit = item.get("canonical_unit") or item["metadata"]["canonical"].get("unit")
+                expected_suffix = pybamm_unit_suffix(names[0])
+                if not isinstance(canonical_unit, str) or not canonical_unit.strip():
+                    skipped.append({
+                        "parameter": name, "reason": "CANONICAL_UNIT_MISSING",
+                        "detail": "no canonical unit recorded for a numeric value; not exported",
+                    })
+                    continue
+                try:
+                    actual, _ = to_canonical(canonical_unit)
+                except KeyError as exc:
+                    skipped.append({
+                        "parameter": name, "reason": "UNIT_UNKNOWN",
+                        "detail": str(exc),
+                    })
+                    continue
+                if not expected_suffix:
+                    # A PyBaMM name without a bracketed unit is dimensionless.
+                    if actual not in ("dimensionless", "fraction"):
+                        skipped.append({
+                            "parameter": name, "reason": "UNIT_MISMATCH",
+                            "detail": (f"{names[0]!r} is dimensionless but the canonical "
+                                       f"unit is {canonical_unit} ({actual})"),
+                        })
+                        continue
+                elif to_canonical(expected_suffix)[0] != actual:
+                    skipped.append({
+                        "parameter": name, "reason": "UNIT_MISMATCH",
+                        "detail": (f"canonical {canonical_unit} ({actual}) does not match "
+                                   f"{names[0]} ({expected_suffix})"),
+                    })
+                    continue
+            mapped[names[0]] = value
         # Entries stay keyed by canonical id; only the overlay uses PyBaMM names.
         exported_pybamm = mapped
 

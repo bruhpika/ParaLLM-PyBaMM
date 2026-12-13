@@ -30,11 +30,14 @@ def test_observable_arrays_package_as_pybop_datasets():
             "Z_im [Ohm]": eis.z_im_Ohm,
         }
     )
-    assert set(eis_dataset.data) == {"Frequency [Hz]", "Z_re [Ohm]", "Z_im [Ohm]"}
+    assert all(
+        len(np.asarray(eis_dataset[column])) == len(eis.frequencies_Hz)
+        for column in ("Frequency [Hz]", "Z_re [Ohm]", "Z_im [Ohm]")
+    )
 
     ocv = compute_ocv_vs_soc(pv, np.array([0.0, 0.5, 1.0]))
     ocv_dataset = pybop.Dataset({"SOC": ocv.soc, "Voltage [V]": ocv.ocv_V})
-    assert np.asarray(ocv_dataset.data["Voltage [V]"]).shape == (3,)
+    assert np.asarray(ocv_dataset["Voltage [V]"]).shape == (3,)
 
     # Provenance: model-generated only, with pinned versions recorded.
     assert eis.metadata["synthetic_only"] is True

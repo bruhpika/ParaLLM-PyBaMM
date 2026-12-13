@@ -12,6 +12,7 @@ approval gate disposes.
 from __future__ import annotations
 
 import copy
+import re
 from dataclasses import dataclass, field
 from typing import Any, Iterable, Mapping
 
@@ -127,6 +128,66 @@ def candidates_from_record(record: Mapping[str, Any]) -> list[CandidateValue]:
     return out
 
 
+def export_value_for_dossier(
+    dossier: Mapping[str, Any], pybamm_name: str | None = None
+) -> tuple[Any, str | None]:
+    """Resolve the numeric value to export from an assembled dossier.
+
+    PyBaMM parameter names carry their unit in brackets; a numeric export must
+    therefore use the dossier's canonical (SI) value, never the raw literature
+    printing. If the canonical unit is missing, non-numeric, or does not match
+    the unit in the PyBaMM name, the parameter is refused with a reason rather
+    than falling back to the raw value. Function-valued parameters are left to
+    the caller unchanged (their behaviour is not altered here).
+    """
+    from ..registry.units import pybamm_unit_suffix, to_canonical
+
+    selected = dossier.get("selected") or {}
+    raw = selected.get("value")
+    canonical = selected.get("canonical_value")
+    # Function-valued parameters carry a function name (or a "<function ...>"
+    # repr) instead of a number. Keep their previous behaviour: export the
+    # recorded string unchanged, with no unit conversion.
+    if isinstance(raw, str) and not re.fullmatch(
+        r"[-+]?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?", raw.strip()
+    ):
+        return raw, None
+    canonical_unit = selected.get("canonical_unit")
+    if not isinstance(canonical, (int, float)) or isinstance(canonical, bool):
+        # A record without canonical fields is converted here from its raw
+        # value and unit. This is deterministic conversion, never a fallback
+        # to the raw printing.
+        raw_unit = selected.get("unit")
+        if isinstance(raw, (int, float)) and not isinstance(raw, bool) and raw_unit:
+            try:
+                canonical_unit, factor = to_canonical(str(raw_unit))
+                canonical = float(raw) * factor
+            except KeyError as exc:
+                return None, f"unit cannot be converted: {exc}"
+        else:
+            return None, "no numeric canonical value to export"
+    if not isinstance(canonical_unit, str) or not canonical_unit.strip():
+        return None, "canonical unit is not stated"
+    if pybamm_name is not None:
+        suffix = pybamm_unit_suffix(pybamm_name)
+        if not suffix:
+            return None, "PyBaMM name has no unit suffix for a numeric value"
+        try:
+            expected, _ = to_canonical(suffix)
+        except KeyError:
+            return None, f"unit in PyBaMM name {suffix!r} is unknown"
+        try:
+            actual, _ = to_canonical(canonical_unit)
+        except KeyError:
+            return None, f"canonical unit {canonical_unit!r} is unknown"
+        if actual != expected:
+            return None, (
+                f"unit mismatch: dossier has {canonical_unit} ({actual}), "
+                f"PyBaMM name requires {suffix} ({expected})"
+            )
+    return canonical, None
+
+
 @dataclass
 class AssemblyReport:
     """Set-level result of an assembly run."""
@@ -183,22 +244,70 @@ class AssemblyReport:
         return to_markdown(self.dossiers, title=f"PARALLM parameter assembly — {self.target.target_id}")
 
     # -- export ----------------------------------------------------------
-    def pybamm_export(self, gate: ApprovalGate | None = None) -> dict[str, Any]:
+    def pybamm_export(
+        self, gate: ApprovalGate | None = None, with_reasons: bool = False
+    ) -> dict[str, Any] | dict[str, dict[str, str]]:
         """Approved parameters as a PyBaMM-style {name: value} mapping.
 
         Only parameters with a recorded human approval are exported; the
-        approval record is the audit trail (rule 10).
+        approval record is the audit trail (rule 10). With no gate, nothing is
+        exported. Each approval must match the dossier's parameter, decision,
+        rubric version and deterministic value/unit/source hash; any mismatch
+        blocks that parameter.
+
+        When ``with_reasons=True``, returns ``{"parameters": ..., "blocked":
+        {parameter: reason}}`` so callers can report why a value was withheld.
         """
+        from .gate import binding_sha256
+
         out: dict[str, Any] = {}
+        blocked: dict[str, str] = {}
         for d in self.dossiers:
-            if gate is not None and not gate.is_approved(d["parameter"]):
+            parameter = d["parameter"]
+            if gate is None:
+                blocked[parameter] = f"{parameter}: no approval gate provided"
+                continue
+            record = gate.record_for(parameter)
+            if record is None or not record.approved:
+                blocked[parameter] = (
+                    f"{parameter}: no approved gate record for this parameter"
+                )
+                continue
+            reasons: list[str] = []
+            if record.decision != d["decision"]:
+                reasons.append(
+                    f"decision mismatch: approved {record.decision!r}, "
+                    f"assembly produced {d['decision']!r}"
+                )
+            if record.rubric_version != d["rubric_version"]:
+                reasons.append(
+                    f"rubric mismatch: approved {record.rubric_version!r}, "
+                    f"assembly produced {d['rubric_version']!r}"
+                )
+            expected = binding_sha256(d)
+            if record.binding_sha256 != expected:
+                reasons.append(
+                    f"binding mismatch: approved {record.binding_sha256}, "
+                    f"assembly produced {expected}"
+                )
+            if reasons:
+                blocked[parameter] = f"{parameter}: " + "; ".join(reasons)
                 continue
             if d["decision"] not in (Decision.USE.value, Decision.FIX.value):
+                blocked[parameter] = (
+                    f"{parameter}: decision {d['decision']} is not exportable"
+                )
                 continue
-            value = (d.get("selected") or {}).get("value")
+            value, reason = export_value_for_dossier(d)
+            if reason is not None:
+                blocked[parameter] = f"{parameter}: {reason}"
+                continue
             if value is None:
+                blocked[parameter] = f"{parameter}: no selected value to export"
                 continue
-            out[d["parameter"]] = value
+            out[parameter] = value
+        if with_reasons:
+            return {"parameters": out, "blocked": blocked}
         return out
 
 
@@ -322,6 +431,14 @@ def assemble(
         resolution = resolve_parameter(canonical_id, candidates, target, rubric)
         report.resolutions.append(resolution)
         assess = (observability or {}).get(canonical_id)
+        if (
+            assess is not None
+            and assess.parameter_set is not None
+            and target.parameter_set
+            and assess.parameter_set != target.parameter_set
+        ):
+            # A result recorded for one cell cannot be applied to another.
+            assess = None
         d = dossier(
             resolution,
             identifiability=assess.to_dossier_field() if assess else None,

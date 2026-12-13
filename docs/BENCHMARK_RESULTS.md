@@ -90,7 +90,7 @@ Calibration and validation data must remain disjoint.
   Consistently weak: E12-j0-pos-eis, P5-L3/L4/L6 table/scale parsing,
   V5-reaction-rates, E4-supp-sep-porosity.
 
-### Real BM25 retrieval (recall only; no LLM run yet)
+### Real BM25 retrieval and the real-retrieval LLM arm
 
 BM25 over the full document store, with the query built only from item facets
 (v3) or parameter name/unit (v4), finds the gold segment at:
@@ -107,10 +107,33 @@ post-retrieval evaluation label, never in the query or evidence selection.
 A deterministic offline side-by-side (no API, `results/p5/benchmark_v3/summary.md`)
 shows the cost of losing the oracle locator: parameter identification
 0.500 → 0.846, value extraction 0.500 → 0.386, provenance 1.000 → 0.773,
-false extraction 0.000 → 0.195, abstention 1.000 → 0.167 (oracle → real). The
-real-retrieval **LLM** arm (`retrieval_bm25_strict` / v4 `retrieval`) is
-implemented but has not been run; it requires a live model call and owner
-approval. These are not retrieval-quality claims about the LLM arm.
+false extraction 0.000 → 0.195, abstention 1.000 → 0.167 (oracle → real).
+
+The **real-retrieval LLM arm** was run on **2026-11-28** (29 eval items, 3
+repeats; same `mimo-v2.6-flash` model, schema, scorer and retrieval setting as
+the oracle arm; 182 calls total including dev). Artifacts are committed under
+`results/real_retrieval/`; the run report is
+`results/real_retrieval/REPORT.md`:
+
+| metric (eval split, mean ± std) | real retrieval (BM25) | oracle-located |
+|---|---:|---:|
+| parameter identification | 0.758 ± 0.031 | 0.775 ± 0.020 |
+| value extraction | 0.573 ± 0.037 | 0.968 ± 0.001 |
+| provenance | 0.605 ± 0.012 | 0.935 ± 0.002 |
+| unit accuracy | 0.749 ± 0.058 | 0.797 ± 0.055 |
+| condition completeness | 0.231 ± 0.009 | 0.022 ± 0.015 |
+| qualifier classification | 0.738 ± 0.036 | 0.764 ± 0.034 |
+| abstention accuracy | 0.600 ± 0.000 | 1.000 ± 0.000 |
+| false extraction rate | 0.137 ± 0.016 | 0.000 ± 0.000 |
+
+Gold-passage recall@8 was **0.448** on the eval split: 16 of 29 items had the
+gold passage absent from the top-8. The report separates
+*retrieved-but-extracted-wrongly* failures from *gold-not-retrieved* failures
+and lists five representative cases. The gap is large and reported as-is; it
+is a **public** benchmark already used during development, with **one model**
+and 3 repeats, so it is not a blind held-out estimate. The oracle arm is a
+location oracle, not a performance ceiling; its lower condition completeness
+reflects value-focused windows, not a retrieval advantage.
 
 ## 3. Real experimental validation — **not claimed**
 
