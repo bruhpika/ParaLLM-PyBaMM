@@ -86,3 +86,26 @@ no API key.
   `docs/DATA_PROVENANCE.md`); P4/P5 supplement-derived benchmark fixtures and
   results are in-repo, but re-ingesting the raw supplement requires obtaining
   it separately.
+
+## Dependency licences (audit, 2026-12-13)
+
+Metadata audit (`License-Expression` / `License` / trove classifiers) of both
+environments: core `.venv` (77 packages) and `.venv-ecosystem312` (120
+packages). **Verdict: no GPL/AGPL anywhere; distributing this project under
+MIT imposes no source-disclosure obligation.** 67/77 core and 106/120
+ecosystem packages are permissive (MIT/BSD/Apache/ISC/PSF). The exceptions,
+all compatible with unmodified library use:
+
+| Package | Licence (metadata) | Role / obligation |
+|---|---|---|
+| `pybamm` 26.8.0.0 | BSD | Core dependency; notice retention only |
+| `casadi` 3.7.2 | LGPL-3.0-or-later | Transitive solver library via `pybammsolvers`; used unmodified as a library — no obligation on this project's source |
+| `certifi`, `pathspec` | MPL-2.0 | File-level weak copyleft; no files modified |
+| `matplotlib` | PSF | Permissive-equivalent |
+| `pybop` 26.10, `PyProBE-Data` 2.6.1, `pints` 0.6.1, `SALib`, `polars` | BSD-3 / BSD / MIT | Ecosystem extras; permissive |
+
+Remaining "UNKNOWN" rows in the raw metadata are classifier gaps, not
+unlicensed code — spot-checked labels are MIT/Apache/BSD (e.g. `tzdata`
+Apache-2.0, `pints` BSD-3). Re-run the audit after any dependency change;
+the pinned lockfiles (`requirements/core.lock`,
+`requirements/ecosystem-py312.lock`) are the audited sets.

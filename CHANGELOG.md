@@ -10,6 +10,23 @@ documented with provenance.
 
 Work committed after the v0.2 beta release is recorded here.
 
+### Multi-chemistry assembly evidence + dependency licence audit (2026-12-13)
+
+- Ran the committed registry through the rubric (v6, `--p2-results
+  results/p2`) for the two v3 targets that had no assembly evidence and
+  recorded decision counts in `docs/V3_CHEMISTRY_COVERAGE.md`: NMC811/ORegan2022
+  FIX 19 / REVIEW 52 / USE 25 (SiOx-variant measurements kept — the target
+  states the variant; no CALIBRATE because the P2 observability join is
+  Chen2020-specific); Li-metal/Xu2019 FIX 15 / REJECT 41 / REVIEW 33 / USE 7
+  (graphite negative-electrode parameters correctly blocked on chemistry;
+  `neg_bruggeman_electrode` REVIEW via unstated-chemistry escalation, recorded
+  as observed). No value, threshold or rubric rule changed.
+- Dependency licence audit of both environments (core 77 packages, ecosystem
+  120): **no GPL/AGPL anywhere**; exceptions are `casadi` LGPL-3.0-or-later
+  (transitive solver library, unmodified) and MPL-2.0 `certifi`/`pathspec`
+  (file-level). MIT distribution is licence-clean. Recorded in
+  `docs/INSTALLATION.md`.
+
 ### Delegated owner decisions taken and enacted (2026-12-13)
 
 All open owner decisions were researched and decided under the owner's

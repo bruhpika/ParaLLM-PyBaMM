@@ -139,6 +139,43 @@ target spec and is excluded from catalog loading.
   (`Sulzer2019`) sets are installed but the engine's model family is still
   pinned to `lithium_ion`, so they are not addressable in v3.
 
+## Assembly evidence (2026-12-13)
+
+Decision counts from the committed registry under rubric v6 (the CLI default
+since 2026-12-13), generated with `--p2-results results/p2` exactly as in
+`docs/STEP4_TRANSFER_REVIEW.md`. This closes the earlier "specs only" gap for
+the two targets that had no assembly evidence.
+
+| Target | Parameter set | CALIBRATE | FIX | REJECT | REVIEW | USE |
+|---|---|---:|---:|---:|---:|---:|
+| `lgm50_chen2020_dfn` (v0.2 demonstrator) | `Chen2020` | 6 | 18 | 0 | 52 | 20 |
+| `lfp_graphite_prada2013` | `Prada2013` | 0 | 12 | 9 | 70 | 5 |
+| `nmc811_lgm50_oregan2022` | `ORegan2022` | 0 | 19 | 0 | 52 | 25 |
+| `limetal_nmc_xu2019` | `Xu2019` | 0 | 15 | 41 | 33 | 7 |
+
+Findings, recorded as observed (not tuned):
+
+- **NMC811** behaves like the LG M50 demonstrator shifted by the observability
+  join: the six `CALIBRATE` parameters are Chen2020-specific (the P2 artifacts
+  describe the Chen2020 model), so here they fall back to `USE`/`FIX` by method
+  class (FIX 19 = 18 + 1, USE 25 = 20 + 5). The target states the graphite-SiOx
+  variant, so the rubric-v6 build-material rule does not demote the four
+  variant measurements (`neg_activation_energy` USE, `neg_particle_diffusivity`
+  FIX, `neg_bruggeman_electrode` FIX, `neg_reaction_rate` USE), and
+  `current_function` stays `USE` (cell product `LG M50` matches).
+- **Li-metal** rejects 41 parameters: every graphite negative-electrode
+  parameter is blocked by the chemistry dimension (target families are
+  `[NMC, Li-metal]`), which is the correct applicability behaviour. The seven
+  `USE` values are exactly the positive-electrode measurements plus the three
+  electrolyte-family functions. One nuance: `neg_bruggeman_electrode` is
+  `REVIEW`, not `REJECT` — its candidate (the Chen2020-default `0` assumption)
+  states no blocking chemistry, so applicability cannot block it; the rubric
+  escalates instead. REVIEW is the conservative outcome for an unstated-
+  chemistry assumption.
+- These counts are **applicability evidence only**: no parameter was fitted,
+  no set was validated experimentally, and a low `REVIEW` count would not mean
+  a chemistry is "solved" — most registry values remain single-source.
+
 ## Reproduce
 
 ```bash
