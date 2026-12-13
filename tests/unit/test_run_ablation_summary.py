@@ -134,8 +134,6 @@ def test_live_metadata_has_no_duplicate_keyword_collision(monkeypatch, tmp_path)
     monkeypatch.chdir(ablation.REPO_ROOT)
     # Avoid a network client by making the runner's factory return a fake that
     # abstains on every item; only the metadata assembly path is exercised.
-    from pybamm_closed_loop.eval.benchmark_p5 import RobustLLMClient
-
     class _FakeClient:
         name = "fake:test"
 
