@@ -77,8 +77,11 @@ quotes, applicability and export eligibility.
 4. **Observability-based CALIBRATE / FIX / MEASURE (V2.3)** — per-parameter
    identifiability from the recorded P2 sensitivity/FIM/Sobol artifacts is
    joined into the dossier and a fit/fix/measure action matrix. Deliberately
-   mismatched **synthetic** end-to-end validation (V2.4) tests the workflow;
-   the closed loop (V2.6) is gated on V2.1–V2.4 and has not started.
+   mismatched **synthetic** end-to-end validation (V2.4) tests the workflow.
+   The V2.5 evidence layer is implemented but its exit criterion was **not
+   met** and it was **formally closed (2026-12-13)** at 0.398 / 0.067 against
+   ≥ 0.5 / 0.000 (never relaxed); the closed loop (V2.6) remains **hard-gated**
+   on that unmet criterion and has not started.
 
 An optimization result is never treated as proof of identifiability, and
 synthetic recovery is never treated as experimental validation.
@@ -317,7 +320,10 @@ positive beats baseline 15/18 and negative does not 18/18 — also **SYNTHETIC**
   explicitly `not_assessed`, never silently fitted.
 - Experimental-condition extraction is weak (v3 retrieval condition completeness
   0.116 all / 0.035 eval, same source as the v3 table above); an eligible
-  Chen2020-aligned 25 °C multi-rate validation dataset is unresolved.
+  Chen2020-aligned 25 °C multi-rate validation dataset is unresolved. The V2.5
+  condition-extraction milestone was **formally closed (2026-12-13) with its
+  exit criterion unmet** (private v4: 0.398 / 0.067 against ≥ 0.5 / 0.000,
+  criterion never relaxed), and V2.6 stays hard-gated on that unmet criterion.
 - The committed real-retrieval LLM run is materially weaker than the
   oracle-located arm (value 0.573 vs 0.968; false extraction 0.137 vs 0.000).
   It uses one model on the public v3 benchmark and is not a blind held-out

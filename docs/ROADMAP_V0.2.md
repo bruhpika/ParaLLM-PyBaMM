@@ -1,11 +1,11 @@
 # PARALLM v0.2 Roadmap — "Parameter Assembly" (proposal, 2026-11-08)
 
-Status: **in execution.** V2.5 (evidence layer + verification pass +
-`not_stated` discipline) and V2.1 (applicability rubric v2 + expert-agreement
-case set) are implemented; see §2.9 for measured status. This document defines
-the intent, scope, exit criteria and risks; the milestone plan follows the
-repository's incremental rule (work one milestone at a time, only after
-explicit assignment).
+Status: **in execution; V2.5 formally closed (2026-12-13, exit criterion NOT
+met).** V2.5 (evidence layer + verification pass + `not_stated` discipline) and
+V2.1 (applicability rubric v2 + expert-agreement case set) are implemented;
+see §2.9 for measured status. This document defines the intent, scope, exit
+criteria and risks; the milestone plan follows the repository's incremental rule
+(work one milestone at a time, only after explicit assignment).
 
 Audience: **battery researchers already using PyBaMM/PyBOP** (the group that
 actually has the parameter problem today).
@@ -133,7 +133,7 @@ the axis on which we differ from the closest neighbour (see
 
 | item | status | evidence |
 |---|---|---|
-| **V2.5** evidence layer (condition-aware window + document-level setup + table-aware chunking + top-k multi-window + verification pass + `not_stated` discipline + protocol context-scorer fix) | **implemented and measured; roadmap exit criterion (≥0.5 completeness, false extraction 0.000) NOT met (final frozen v27 arm 0.398 / 0.067; earlier best 0.310 / 0.058)** | `literature/evidence.py`, `eval/benchmark_v4.py`; deterministic coverage on v3: temperature availability **0.108 → 0.838**, SOC **0.108 → 0.757**, chemistry **0.243 → 0.838**, method **0.649 → 1.000**. Private v4 (30 items, categories A–E, 3 CC BY papers, fixture not published), 3 repeats/arm, canonical run re-scored offline: condition-field accuracy **0.144 ± 0.016 (compact) → 0.294 ± 0.018 (expanded) → 0.310 ± 0.022 (v25)** [raw, pre-discipline: 0.165 / 0.300 / 0.320], value found 0.389 → 0.389 → 0.583. Scorer fix (2026-11-19): abstaining contexts no longer count as protocol claims (they were 94 of 110 invented claims) — invented rate now **0.067 → 0.200 → 0.058** (superseding 0.411 → 0.500 → 0.439) and the protocol field rises 0.607/0.619/0.743; the discipline pass still removes **none** of the residual (cue-anchored) inventions. The **association discipline** (2026-11-22, `eval/association.py`, opt-in `--discipline association`) fixes exactly that: value-local scope checks (table row + caption/column-header, or quote sentence + one adjacent condition sentence; document fallback only for temperature/cell/chemistry/format from explicitly global statements) cut the invented rate **0.108 → 0.044** on all 30 items (dev 0.096 → 0.022, test 0.120 → 0.067, rules frozen on dev, test evaluated once) with condition-field accuracy flat (0.249 → 0.254) and method accuracy up (0.51 → 0.58); `trace` stays default and reproduces the canonical numbers exactly. All v4 evidence modes are **oracle-located (probe window; NOT performance upper bounds)** (probe-based, not retrieval); real full-store BM25 recall is recall@1 0.300 / @3 0.867 / @5 0.900 / @10 1.000 (`results/v2/v4/retrieval_recall.md`), with the v4 LLM retrieval arm implemented but not run. The v3 real-retrieval LLM arm was run on 2026-11-28: value extraction 0.573 vs 0.968 oracle, false extraction 0.137 vs 0.000, recall@8 0.448 (`results/real_retrieval/REPORT.md`). Design + results: `docs/V2_PRIVATE_V4_BENCHMARK.md` |
+| **V2.5** evidence layer (condition-aware window + document-level setup + table-aware chunking + top-k multi-window + verification pass + `not_stated` discipline + protocol context-scorer fix) | **implemented and measured; roadmap exit criterion (≥0.5 completeness, false extraction 0.000) NOT met — FORMALLY CLOSED 2026-12-13 (owner decision) at the frozen v27 arm 0.398 / 0.067; the criterion was never relaxed** | `literature/evidence.py`, `eval/benchmark_v4.py`; deterministic coverage on v3: temperature availability **0.108 → 0.838**, SOC **0.108 → 0.757**, chemistry **0.243 → 0.838**, method **0.649 → 1.000**. Private v4 (30 items, categories A–E, 3 CC BY papers, fixture not published), 3 repeats/arm, canonical run re-scored offline: condition-field accuracy **0.144 ± 0.016 (compact) → 0.294 ± 0.018 (expanded) → 0.310 ± 0.022 (v25)** [raw, pre-discipline: 0.165 / 0.300 / 0.320], value found 0.389 → 0.389 → 0.583. Scorer fix (2026-11-19): abstaining contexts no longer count as protocol claims (they were 94 of 110 invented claims) — invented rate now **0.067 → 0.200 → 0.058** (superseding 0.411 → 0.500 → 0.439) and the protocol field rises 0.607/0.619/0.743; the discipline pass still removes **none** of the residual (cue-anchored) inventions. The **association discipline** (2026-11-22, `eval/association.py`, opt-in `--discipline association`) fixes exactly that: value-local scope checks (table row + caption/column-header, or quote sentence + one adjacent condition sentence; document fallback only for temperature/cell/chemistry/format from explicitly global statements) cut the invented rate **0.108 → 0.044** on all 30 items (dev 0.096 → 0.022, test 0.120 → 0.067, rules frozen on dev, test evaluated once) with condition-field accuracy flat (0.249 → 0.254) and method accuracy up (0.51 → 0.58); `trace` stays default and reproduces the canonical numbers exactly. All v4 evidence modes are **oracle-located (probe window; NOT performance upper bounds)** (probe-based, not retrieval); real full-store BM25 recall is recall@1 0.300 / @3 0.867 / @5 0.900 / @10 1.000 (`results/v2/v4/retrieval_recall.md`), with the v4 LLM retrieval arm implemented but not run. The v3 real-retrieval LLM arm was run on 2026-11-28: value extraction 0.573 vs 0.968 oracle, false extraction 0.137 vs 0.000, recall@8 0.448 (`results/real_retrieval/REPORT.md`). Design + results: `docs/V2_PRIVATE_V4_BENCHMARK.md` |
 | **V2.1** applicability & conflict engine (rubric v2: `cell_product` + `electrolyte` dimensions) | **implemented; expert-agreement benchmark run against owner-reviewed labels (2026-11-20); exit criterion met** | `assembly/` package (rubric, resolution, dossier, gate); over the real 96-record registry: 96 dossiers, 7 same-source conflicts all resolved to the source's operative value with the alternative preserved, 0 spurious escalations. Expert-agreement case set built (24 private cases, §3.1): decision agreement **0.958** (≥80% threshold met), 1 mismatch (`APP-AMB-exchange-current-density`, ambiguous class 1/2). Labels are **owner-reviewed** (`reviewed_by`/`reviewed_on` recorded; 24 reviewed, 0 drafted). Aggregates: `results/v2/applicability/` |
 | **V2.2** dossier | **implemented (CLI + manifest + traceability check); traceability acceptance MET (96/96, 2026-11-22)** | `parallm assemble` (`cli.py`): 9-field dossiers → JSON + Markdown + approved-only PyBaMM export + reproducibility manifest; deterministic quote verification (**53/53 recorded quotes verify** against the archive); `check_traceability` flags values carried without a quote and without an explicit status flag — the 17 `LITERATURE_DERIVED` flags were closed on 2026-11-22 by backfilling verbatim quotes from the article PDF (`scripts/backfill_chen2020_quotes.py`, revision-logged, values untouched; article PDF sha256 owner-confirmed, licence verified CC BY-NC-ND 4.0 in the PDF text) |
 | **V2.3** identifiability | **implemented; acceptance met** (P2 finding reproduced in the report) | `assembly/observability.py`: recorded P2 artifacts → per-parameter observability + fit/fix/measure action matrix + decision upgrades (CALIBRATE/MEASURE); 7/96 parameters assessed (6 CALIBRATE, 1 MEASURE/FIX), 89 explicitly `not_assessed` |
@@ -143,8 +143,11 @@ the axis on which we differ from the closest neighbour (see
 
 Note the sequencing consequence: V2.1's rubric consumes the evidence produced by
 V2.5, so V2.1 is evaluated with the expanded evidence mode. V2.1 is now closed
-(owner-reviewed labels, 2026-11-20); V2.5 remains open until its exit criterion
-is met (completeness ≥0.5 on v4, false extraction 0.000).
+(owner-reviewed labels, 2026-11-20). V2.5 is **formally closed with its exit
+criterion unmet** (owner decision, 2026-12-13): the frozen v27 arm is
+0.398 / 0.067 against the criterion (completeness ≥0.5 on v4, false extraction
+0.000), which was never relaxed. Closure does **not** unblock V2.6 (§4.2):
+reopening V2.5 requires a new milestone and explicit owner assignment.
 
 ## 3. Workstreams, exit criteria, dependencies
 
@@ -236,21 +239,26 @@ decisions as the dossier (V2.2), then make them scientifically meaningful
 (identifiability V2.3, synthetic validation V2.4), and only then close the loop
 (V2.6).
 
-### 4.2 The closed loop is gated on V2.1–V2.4 (hard gate)
+### 4.2 The closed loop is gated on V2.1–V2.5 (hard gate)
 
 **V2.6 may not start** until V2.1, V2.2, V2.3 and V2.4 have all met their exit
-criteria, the synthetic validation is stable across repeats, and the dossier
-has been reviewed by the scientific decision-maker on a real parameter set.
+criteria, the synthetic validation is stable across repeats, the dossier
+has been reviewed by the scientific decision-maker on a real parameter set,
+**and the V2.5 evidence-layer exit criterion has been met** (owner decision
+2026-11-22: held until the V2.5 exit criterion closes).
 
-**Gate status (2026-11-22):** V2.1 ✅ (agreement 0.958 against
+**Gate status (2026-12-13):** V2.1 ✅ (agreement 0.958 against
 **owner-reviewed** labels, 2026-11-20), V2.3 ✅ (P2 finding reproduced in the
 report) and V2.4 ✅ (prediction reproduced on **5/5 seeds** — repeat stability
 confirmed). V2.2 ✅ (traceability **96/96** after the 2026-11-22 verbatim-quote
 backfill from the owner-supplied article PDF). All four gate milestones now
-meet their exit criteria; **V2.6 is held by owner decision (2026-11-22)**
-until the V2.5 exit criterion closes (≥0.5 completeness / 0.000 invented;
-current best 0.310 / 0.044). No V2.6
-implementation starts before that.
+meet their exit criteria. The V2.5 gate condition is **not satisfied**: V2.5
+was formally closed on 2026-12-13 with its exit criterion unmet (frozen v27
+arm 0.398 / 0.067 against ≥0.5 / 0.000; owner decision 2026-11-27 to stop
+after v27). **V2.6 therefore remains hard-gated and not started** — closing
+V2.5 unmet does not unlock it. No V2.6 implementation starts unless the owner
+either reopens V2.5 (as a new milestone) or formally redefines the gate with a
+documented scientific rationale.
 
 Rationale: an automated loop that repeatedly retrieves evidence and recalibrates
 an incorrect parameter is not a scientific instrument — it is an automated way of
@@ -271,7 +279,7 @@ prevent.
 | D6 | **Human gate mandatory** | Rule 10; assembly is decision support, never autonomous writes | never (unless the owner changes the project rules) |
 | D7 | **LLM stays out of the numeric decision path** | Matches the project's identity and its closest-neighbour differentiation | never |
 | D8 | **The per-parameter dossier is the central artifact** (9 mandatory fields, §2.1) | A researcher must be able to defend every number in the resulting PyBaMM parameter set from the dossier alone; the report/CLI is a rendering of the dossier, not the product | never |
-| D9 | **V2.6 is hard-gated on V2.1–V2.4** (§4.2) | An automated retrieval/recalibration loop over an unreliable decision layer automates incorrect results | when V2.1–V2.4 exit criteria are met and the synthetic validation is stable |
+| D9 | **V2.6 is hard-gated on V2.1–V2.5** (§4.2) | An automated retrieval/recalibration loop over an unreliable decision layer automates incorrect results | when V2.1–V2.5 exit criteria are met and the synthetic validation is stable (V2.5 closed 2026-12-13 **unmet**, so the gate stays shut) |
 | D10 | **Expert agreement is a headline metric**, not a footnote | The assembly layer's value is measured by agreement with expert judgement, always reported with the status of the label set (drafted vs owner-reviewed) | when the label set is revised (current set owner-reviewed 2026-11-20) |
 
 ## 6. Explicitly out of scope for v0.2
@@ -282,7 +290,7 @@ prevent.
 - Claims of independent experimental validation (D4).
 - Marketing language ("digital twin", "validated parameterization") before D4 is
   satisfied.
-- Starting the closed loop before V2.1–V2.4 are reliable (D9).
+- Starting the closed loop before V2.1–V2.5 are reliable (D9).
 
 ## 7. TODO (carried into the queue, not v0.2 scope)
 

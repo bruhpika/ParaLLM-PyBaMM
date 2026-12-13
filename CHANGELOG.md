@@ -10,6 +10,27 @@ documented with provenance.
 
 Work committed after the v0.2 beta release is recorded here.
 
+### V2.5 formally closed — exit criterion NOT met (owner decision, 2026-12-13)
+
+- V2.5 (evidence layer) is **closed with its exit criterion unmet**. The frozen
+  v27 arm stands as the final measurement: condition completeness (association)
+  **0.398 ± 0.020** against ≥ 0.5, false extraction **0.067 ± 0.033** against
+  0.000 (private v4, 30 items, 3 repeats, `mimo-v2.6-flash`). The criterion was
+  **never relaxed**; no further test-half run was performed and no post-hoc
+  threshold change was made (owner decision 2026-11-27 to stop after v27;
+  formal closure recorded 2026-12-13).
+- **V2.6 (closed loop) remains hard-gated and not started**: closing V2.5 with
+  the criterion unmet does not unlock the automated loop. Reopening V2.5 is a
+  new milestone requiring explicit owner assignment; the tracked candidate
+  work package (evidence flags + multi-stage source-tracked extraction +
+  deterministic verifier) and the open owner decisions (SI re-extraction for
+  the 7 unreachable temperatures; cell-header windowing) are recorded in
+  `docs/issues/V2.5_exit_criterion_not_met.md`.
+- Roadmap, execution plan and the tracking issue updated accordingly. The
+  2026-11-28 real-retrieval run (value 0.573 vs 0.968 oracle; false extraction
+  0.137) independently reinforces the evidence-layer finding and is cited in
+  the issue note.
+
 > **Archival note (2026-12-13).** Older entries below reference
 > `docs/HANDOFF.md` and `docs/REMAINING_TASKS.md`. Both were intentionally
 > removed from `docs/` in `5cb1091` ("docs: clean repository layout and refresh

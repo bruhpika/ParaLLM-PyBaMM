@@ -25,7 +25,7 @@ Status legend: `[ ]` open · `[~]` in progress · `[x]` done
 
 ---
 
-## V2.5 — Evidence engineering (P8′)  *[five slices landed; exit criterion not yet met]*
+## V2.5 — Evidence engineering (P8′)  *[five slices landed; exit criterion NOT met; FORMALLY CLOSED 2026-12-13]*
 
 **Landed:** condition-aware evidence window (±900 chars around the probe, plus
 nearby condition-bearing sentences) and **document-level experimental-setup
@@ -140,15 +140,16 @@ Transport errors excluded: oracle compact 0, oracle expanded 0, oracle v25 6 (fr
   check also rejects some correct claims. Disclosed as `raw_*` metrics rather
   than hidden.
 
-**Still to do in V2.5:** the roadmap exit criterion (condition completeness
-≥ 0.5 on the private v4, false extraction 0.000) is **not met** — current
-best arm 0.310 / 0.044 (v25, association). The association-level mechanism
-against the residual invented claims is landed and measured; the remaining
-gap is chemistry (0.143 → 0.09), the `v25` cell-identity regression
-(0.360 → 0.186, mechanism locked by test — LLM-side effect measurable only on
-a live re-run), and a live extractor re-run to see whether the model itself
-can be made to abstain rather than relying on the post-hoc discipline. Full
-design: `docs/V2_PRIVATE_V4_BENCHMARK.md`.
+**V2.5 outcome (superseded note retained for history):** the roadmap exit
+criterion (condition completeness ≥ 0.5 on the private v4, false extraction
+0.000) is **not met** — at the time of writing this note the best arm was
+0.310 / 0.044 (v25, association). The association-level mechanism against the
+residual invented claims landed and was measured; the final frozen v27 arm is
+**0.398 / 0.067** (see the milestone status below). Full design:
+`docs/V2_PRIVATE_V4_BENCHMARK.md`. **V2.5 is formally closed (owner decision,
+2026-12-13) with the criterion unmet**; there is no remaining "to do" inside
+this milestone — a future attempt is a new milestone (see
+`docs/issues/V2.5_exit_criterion_not_met.md`).
 
 **Phase 1 prompt arm (v26) measured on dev 2026-11-26 — criterion not met.** The
 canonical v25 raw outputs show 5 of 6 category-E items returning `[]` even
@@ -373,19 +374,22 @@ identifiability); the positive fit covers only the scalar-declarable
 observable pair (function-valued kinetics remain CALIBRATE in the matrix but
 are out of this run's fitting scope).
 
-## V2.6 — Closed-loop refinement (P7) — **gated on V2.1–V2.4**  *[gate not yet open]*
+## V2.6 — Closed-loop refinement (P7) — **gated on V2.1–V2.5**  *[gate NOT open]*
 
 Parameter-targeted loop: flagged field → targeted evidence request → retrieval
 → extraction → validation → approval → recalibrate → iteration log.
 **Gate:** may not start until V2.1–V2.4 exit criteria are met, the synthetic
-validation is stable across repeats, and the dossier has been reviewed by the
-scientific decision-maker on a real parameter set.
+validation is stable across repeats, the dossier has been reviewed by the
+scientific decision-maker on a real parameter set, **and the V2.5
+evidence-layer exit criterion is met** (owner decision 2026-11-22).
 
-**Gate status (2026-11-22):** V2.1 ✅ (owner-reviewed labels, 2026-11-20) ·
+**Gate status (2026-12-13):** V2.1 ✅ (owner-reviewed labels, 2026-11-20) ·
 V2.3 ✅ · V2.4 ✅ (prediction reproduced on **5/5 seeds**, repeat stability
-confirmed) · V2.2 ⏳ 17 traceability flags (backfill quotes or correct
-statuses). The remaining pending item is an owner decision, blocked on the
-Chen2020 article PDF; no engineering work can close it.
+confirmed) · V2.2 ✅ (traceability 96/96 after the 2026-11-22 verbatim-quote
+backfill) · V2.5 ❌ **closed 2026-12-13 with the exit criterion unmet** —
+this gate condition is not satisfied and cannot be satisfied without either
+reopening V2.5 (new milestone) or a formally redefined gate. No engineering
+work can close it.
 
 ## V2.7 — Product & community  *[CI + packaging scaffolding landed; publish pending owner]*
 
@@ -415,20 +419,21 @@ V2.5 ──► V2.1 ──► V2.2 ──► V2.3 ──► V2.4 ──► V2.6 
 conditions, so the evidence layer must supply those conditions before the
 decision logic is built on top of them.
 
-**V2.6 is hard-gated** on V2.1–V2.4 (§4.2 of the roadmap): an automated
+**V2.6 is hard-gated** on V2.1–V2.5 (§4.2 of the roadmap): an automated
 retrieval/recalibration loop over an unreliable decision layer is an automated
 way of producing incorrect results.
 
-**Milestone status (2026-11-26):** V2.1 ✅ implemented (agreement 0.958 vs
+**Milestone status (2026-12-13):** V2.1 ✅ implemented (agreement 0.958 vs
 owner-reviewed labels) · V2.2 ✅ acceptance met (traceability 96/96 after the
 verbatim-quote backfill) · V2.3 ✅ acceptance met · V2.4 ✅ acceptance met ·
-V2.5 ⏳ exit criterion **still not met** (owner decision 2026-11-27: stop
-after v27; keep it as the final measurement): best frozen measurement v27
-association **0.398 / 0.067** (MiMo V2.6 Flash, all 30 items, 3 repeats) vs
-≥0.5 / 0.000; this is a large gain over the old v25 association 0.254 / 0.044
-and chemistry rose 0.143 → 0.455, but both gates remain open. Cell is capped
-by evidence reachability (0.333). · V2.6 gated · V2.7 CI/packaging landed;
-publish pending.
+V2.5 ❌ **formally closed 2026-12-13 with the exit criterion NOT met** (owner
+decision 2026-11-27: stop after v27; keep it as the final measurement; formal
+closure recorded 2026-12-13): frozen measurement v27 association **0.398 /
+0.067** (MiMo V2.6 Flash, all 30 items, 3 repeats) vs ≥0.5 / 0.000; this was a
+large gain over the old v25 association 0.254 / 0.044 and chemistry rose
+0.143 → 0.455, but both gates stayed open. Cell is capped by evidence
+reachability (0.333). · V2.6 **hard-gated and not started** — a closed-unmet
+V2.5 does not unlock it · V2.7 CI/packaging landed; publish pending.
 
 **TODO carried (not v0.2 scope):** experimental dataset acquisition +
 licensing (still blocked, D4); PyPI publish (pending owner credentials/version);

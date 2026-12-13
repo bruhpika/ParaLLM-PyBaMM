@@ -142,6 +142,26 @@ Caveats stated with the numbers:
 - These are extraction results, not parameter identifiability or experimental
   validation.
 
+## 4e. V2.5 formally closed with the exit criterion unmet (owner decision)
+
+The V2.5 condition-extraction milestone is **closed, not passed**. The frozen
+v27 arm (private v4, 30 items, 3 repeats) measured condition completeness
+(association) **0.398 ± 0.020** against the ≥ 0.5 gate and false extraction
+**0.067 ± 0.033** against 0.000. The criterion was never relaxed, no further
+test-half run was performed, and no post-hoc threshold change was made.
+Consequences and caveats:
+
+- V2.6 (closed loop) remains **hard-gated and not started**; a closed-unmet
+  V2.5 does not unlock it. This is deliberate: an automated loop over an
+  unreliable condition layer would amplify errors.
+- Root causes are recorded in `docs/issues/V2.5_exit_criterion_not_met.md`:
+  extraction (not evidence) dominates the gap, an evidence-reachability
+  ceiling caps the cell field at 0.333, and 3 repeats cannot demonstrate a
+  0.000 false-extraction rate even in principle.
+- Reopening V2.5 is a new milestone with explicit owner assignment and a
+  pre-declared split and repeat count; the measured real-retrieval gap in §4d
+  is the independent reason to treat the evidence layer as the bottleneck.
+
 ## 5. Scope, model, and parameter caveats
 
 - Target demonstrator: PyBaMM DFN, Chen2020 (LG M50 graphite/NMC), isothermal
@@ -160,7 +180,7 @@ No autonomous parameter invention, no fine-tuned electrochemistry LLM, no
 claims of universal identifiability, no independent experimental validation,
 and no real-data calibration in P5. P6–P8 (closed loop, fine-tuning, further
 validation) are not started.
-## 13. Committed artefacts still tied to older rubric versions
+## 7. Committed artefacts still tied to older rubric versions
 
 These files are historical and were **not** regenerated during the v4/v5 fix
 rounds. Their numbers must not be read as evidence for the current rubric.
