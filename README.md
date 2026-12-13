@@ -198,7 +198,7 @@ examples below.
 ```
 
 Expected outputs and limitations: `docs/QUICKSTART.md`. **The core software
-scope measured 855 passed, 8 skipped, 3 deselected, 1 xfailed (2026-12-13) in
+scope measured 926 passed, 8 skipped, 3 deselected, 1 xfailed (2026-12-13) in
 the core `.venv` (CPython 3.14.10).** Benchmark tests are opt-in via
 `-m benchmark`.
 

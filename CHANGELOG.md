@@ -10,6 +10,28 @@ documented with provenance.
 
 Work committed after the v0.2 beta release is recorded here.
 
+### Coverage pass: measure, fill trust-path gaps, remove dead code (2026-12-13)
+
+- Measured statement coverage of the scoped suite: **83.7%** baseline. Added
+  64 tests targeting the riskiest gaps — `registry/model.py` and
+  `registry/mapping.py` schema/mapping refusal branches (now 100%), `cli.py`
+  exception-to-exit-code paths (76% → 96%), `literature/evidence.py` table
+  detection/header context (76% → 89%), `promote` unit/verdict branches
+  (80% → 84%). Scoped suite now **926 passed, 8 skipped, 3 deselected, 1
+  xfailed**; bare suite **929 passed, 8 skipped, 1 xfailed**; coverage
+  **85.2%**. Baseline and the environment-gated modules recorded in
+  `docs/ARCHITECTURE.md`; CI now reports coverage (report-only, no gate).
+- Removed dead code found by the pass: `registry/model.py::_schema_ok` had no
+  callers (`validate_extraction_schema` does its own checks).
+- Findings pinned as tests, not silently changed: the signal-2 preceding-
+  header walk in `detect_table_blocks` is dead (two-line numeric tables are
+  never detected even with a header) — recorded as a known limitation in
+  `tests/unit/test_evidence_tables.py`; the `len(values) > 1` guards in
+  `promote._quote_supports` are defence-in-depth behind
+  `_associated_values`' deduplication contract.
+- Verified the PyBOP-gated modules in the ecosystem env (not untested):
+  `fitting.py` 85%, `synthetic.py` 90%, `identifiability.py` 95%.
+
 ### Multi-chemistry assembly evidence + dependency licence audit (2026-12-13)
 
 - Ran the committed registry through the rubric (v6, `--p2-results

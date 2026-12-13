@@ -78,7 +78,7 @@ shows run-to-run variance; treat committed aggregates as the reference run.
 
 ```bash
 .venv/bin/python -m pytest -q -m "not benchmark and not characterization"
-# 855 passed, 8 skipped, 3 deselected, 1 xfailed (2026-12-13)
+# 926 passed, 8 skipped, 3 deselected, 1 xfailed (2026-12-13)
 .venv-ecosystem312/bin/python -m compileall -q src benchmarks scripts tests
 ```
 

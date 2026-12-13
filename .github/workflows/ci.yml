@@ -29,6 +29,7 @@ jobs:
       - name: Test (unit + integration; pybop-gated + characterization gates excluded)
         run: >-
           python -m pytest -q -m "not benchmark and not characterization"
+          --cov=pybamm_closed_loop --cov-report=term
           --junitxml="$RUNNER_TEMP/junit.xml"
       - name: Surface pytest failures as check annotations
         if: failure()

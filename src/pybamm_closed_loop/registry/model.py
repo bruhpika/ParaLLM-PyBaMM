@@ -131,34 +131,6 @@ def candidate_sha256(payload: Any) -> str:
     return sha256_text(json.dumps(payload, sort_keys=True, default=str))
 
 
-def _schema_ok(obj: Any, spec: dict[str, type | tuple]) -> bool:
-    """Minimal hand-rolled validator for JSON-able structured output."""
-    if not isinstance(obj, dict):
-        return False
-    for key, types in spec.items():
-        if key not in obj:
-            if isinstance(types, tuple) and type(None) in types:
-                continue
-            return False
-        if obj[key] is None:
-            if isinstance(types, tuple) and type(None) in types:
-                continue
-            return False
-        if not isinstance(obj[key], types):
-            if isinstance(obj[key], str) and types is float:
-                try:
-                    float(obj[key])
-                except ValueError:
-                    return False
-                continue
-            return False
-    # Extra keys are currently accepted; the computed flag was always
-    # discarded (``True or extra``), so the dead variable was removed.
-    # Rejecting unknown keys would be a behavioral change - flagged for
-    # scientific review instead.
-    return True
-
-
 _EXTRACTION_SPEC: dict[str, Any] = {
     "parameter_name": str,
     "value": float,

@@ -61,3 +61,86 @@ def test_accepted_quotes(name, value, unit, quote, expected):
 def test_refused_quotes(name, value, unit, quote, expected):
     ok, why = _check(name, value, unit, quote, expected)
     assert not ok, f"unexpectedly accepted: {quote}"
+
+
+# --- refusal branches added with the 2026-12-13 coverage pass ---------------
+
+def test_unknown_unit_refused():
+    ok, why = _check("neg_particle_radius", 5.86, "furlongs",
+                     "The negative particle radius is 5.86 um.", "m")
+    assert not ok
+    assert "unknown or incompatible unit" in why
+
+
+def test_expected_unit_mismatch_refused():
+    # Candidate states kelvin (a known unit, canonical "K"); the parameter
+    # expects a length. The unit check fires before any value association.
+    ok, why = _check("neg_particle_radius", 298.15, "K",
+                     "The negative particle radius is 5.86 um.", "m")
+    assert not ok
+    assert "unit mismatch" in why
+
+
+def test_non_numeric_candidate_value_refused():
+    ok, why = _check("neg_particle_radius", "abc", "um",
+                     "The negative particle radius is 5.86 um.", "m")
+    assert not ok
+    assert why == "candidate value is not numeric"
+
+
+def test_dimensionless_duplicate_value_accepted():
+    # _number_pairs deduplicates identical pairs, so the same dimensionless
+    # number stated twice associates to a single value and is unambiguous.
+    # (The len(values) > 1 guards in _quote_supports are defence-in-depth
+    # behind _associated_values' contract and are not reachable via quotes.)
+    ok, why = _check(
+        "cation_transference_number", 0.26, "dimensionless",
+        "The cation transference number is 0.26 and again 0.26.", "dimensionless")
+    assert ok, why
+
+
+def test_duplicate_value_with_unit_refused():
+    ok, why = _check(
+        "neg_particle_radius", 5.86, "um",
+        "The negative particle radius is 5.86 um, again 5.86 um.", "m")
+    assert not ok
+    assert "several values with a compatible unit" in why
+
+
+def test_table_quote_without_header_refused():
+    # A table-looking quote (multi-space separated numerics) whose table has
+    # no detectable header/caption context cannot support a value claim.
+    doc = "Some intro text here.\n5.86  5.90\nmore text follows.\n"
+    payload = {"parameter_name": "neg_particle_radius", "value": 5.86,
+               "unit": "um",
+               "source": {"quote": "5.86  5.90", "document_id": "synthetic"}}
+    ok, why = _quote_supports(payload, doc, "m")
+    assert not ok
+    assert "table quote cannot be checked" in why
+
+
+def test_verified_pybamm_names_branches():
+    from pybamm_closed_loop.cli_app.commands.promote import _verified_pybamm_names
+
+    names, why = _verified_pybamm_names("x", {}, {"A [m]"})
+    assert names == [] and "not in the explicit PyBaMM mapping" in why
+
+    names, why = _verified_pybamm_names("x", {"x": ["A [m]"]}, {"B [m]"})
+    assert names == [] and "no mapped PyBaMM name" in why
+
+    names, why = _verified_pybamm_names("x", {"x": ["A [m]", "B [m]"]}, {"B [m]"})
+    assert names == ["B [m]"] and why == ""
+
+
+def test_expected_canonical_unit_branches():
+    from pybamm_closed_loop.cli_app.commands.promote import _expected_canonical_unit
+
+    # PyBaMM name suffix wins.
+    assert _expected_canonical_unit(
+        {"parameter_name": "anything"}, ["Negative particle radius [m]"]) == "m"
+    # Plausibility-range fallback by parameter name.
+    assert _expected_canonical_unit(
+        {"parameter_name": "particle radius"}, []) == "m"
+    # No signal -> None (no unit expectation imposed).
+    assert _expected_canonical_unit(
+        {"parameter_name": "zzqq unknown thing"}, []) is None

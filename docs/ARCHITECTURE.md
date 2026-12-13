@@ -135,7 +135,7 @@ Layering notes (verified):
 
 | environment | scope | result |
 |---|---|---|
-| `.venv` (CPython 3.14.10), 2026-12-13 | unit + integration, **PyBOP/PyProBE-dependent tests skip**, benchmark/characterization excluded | **855 passed, 8 skipped, 3 deselected, 1 xfailed** |
+| `.venv` (CPython 3.14.10), 2026-12-13 | unit + integration, **PyBOP/PyProBE-dependent tests skip**, benchmark/characterization excluded | **926 passed, 8 skipped, 3 deselected, 1 xfailed** |
 | `.venv` (CPython 3.14.8), v0.1.0-beta.1 `bec653d` | unit + integration + characterization | 184 passed, 6 skipped (historical) |
 | `.venv-ecosystem312` (CPython 3.12.16), v0.1.0-beta.1 `bec653d` | full suite incl. PyBOP fitting/identifiability and PyProBE dataset audit | 201 passed, 3 warnings (historical) |
 
@@ -147,6 +147,18 @@ Layering notes (verified):
 > are **superseded**. The 2026-12-13 row is measured on the current trust-layer
 > branch with the command in `docs/QUICKSTART.md`; `README.md` and
 > `docs/QUICKSTART.md` quote the same current record.
+
+> **Coverage baseline (2026-12-13, core env).** Scoped run with
+> `--cov=pybamm_closed_loop`: **85.2%** of statements (1292/8708 missed).
+> Report-only in CI (no fail-under gate). The largest remaining gaps are
+> environment-gated or script-driven, not untested library paths:
+> `calibration/*` and `datasets/pyprobe_link.py` measure 0% in the core env
+> because PyBOP/PyProBE are absent there — in `.venv-ecosystem312` they measure
+> 85–95% (`fitting.py` 85%, `synthetic.py` 90%, `identifiability.py` 95%).
+> `reporting/figures.py` (23%) is exercised by plotting scripts, not unit
+> tests. Trust-path modules after the 2026-12-13 gap-filling pass:
+> `registry/model.py` and `registry/mapping.py` 100%, `cli.py` 96%,
+> `literature/evidence.py` 89%, `cli_app/commands/promote.py` 84%.
 
 - `tests/unit/` + `tests/integration/` — software-correctness tests.
 - `tests/characterization/` — added by the audit sprint: short, fast pipeline
