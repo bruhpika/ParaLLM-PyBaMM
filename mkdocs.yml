@@ -23,9 +23,11 @@ nav:
       - Installation: INSTALLATION.md
       - CLI guide: CLI.md
       - Examples: examples.md
+      - Documentation maintenance: DOCUMENTATION_MAINTENANCE.md
   - Scientific scope:
       - Positioning: POSITIONING.md
       - Scientific limitations: SCIENTIFIC_LIMITATIONS.md
+      - V2.5 closure record: issues/V2.5_exit_criterion_not_met.md
       - Decision record (2026-12-13): DECISION_RECORD_2026-12-13.md
       - Scientific validation: SCIENTIFIC_VALIDATION.md
       - Forward observables: FORWARD_OBSERVABLES.md

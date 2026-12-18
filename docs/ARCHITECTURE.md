@@ -135,7 +135,7 @@ Layering notes (verified):
 
 | environment | scope | result |
 |---|---|---|
-| `.venv` (CPython 3.14.10), 2026-12-13 | unit + integration, **PyBOP/PyProBE-dependent tests skip**, benchmark/characterization excluded | **926 passed, 8 skipped, 3 deselected, 1 xfailed** |
+| `.venv` (fresh CPython 3.12.3 env), 2026-12-17 | unit + integration, **PyBOP/PyProBE-dependent tests skip**, benchmark/characterization excluded | **900 passed, 25 skipped, 3 deselected, 1 xfailed** |
 | `.venv` (CPython 3.14.8), v0.1.0-beta.1 `bec653d` | unit + integration + characterization | 184 passed, 6 skipped (historical) |
 | `.venv-ecosystem312` (CPython 3.12.16), v0.1.0-beta.1 `bec653d` | full suite incl. PyBOP fitting/identifiability and PyProBE dataset audit | 201 passed, 3 warnings (historical) |
 

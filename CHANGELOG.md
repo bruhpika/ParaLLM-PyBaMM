@@ -10,6 +10,18 @@ documented with provenance.
 
 Work committed after the v0.2 beta release is recorded here.
 
+### Documentation and artifact provenance refresh (2026-12-17)
+
+- Added a navigation entry for the V2.5 closed-unmet record and a documentation
+  maintenance checklist for version, rubric, benchmark, test-count, and artifact
+  provenance updates.
+- Added `results/README.md` to distinguish scientific snapshots, synthetic
+  studies, private-v4 aggregates, and operational deployment records, with
+  source scripts/configs and current regeneration guidance.
+- Corrected current setup and suite-count references to use the actual repository
+  lockfile paths and measured core-environment scope. Historical test counts remain
+  labeled by their original date and environment.
+
 ### Private v4 real-retrieval LLM arm run (owner-approved, 2026-12-13)
 
 - Ran the previously unrun `retrieval` arm of the private v4 benchmark under

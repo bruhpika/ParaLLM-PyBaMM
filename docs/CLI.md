@@ -79,7 +79,7 @@ Default: `~/.config/parallm/config.toml`. Credentials are never stored.
 ```toml
 schema_version = 1
 workspace = "/home/user/battery-research"
-rubric_version = "rubric-v2"
+rubric_version = "rubric-v6"
 default_export_format = "json"
 
 [paths]

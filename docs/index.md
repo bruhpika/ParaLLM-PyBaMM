@@ -36,4 +36,8 @@ and proposes; it never decides values.
     optimization is not parameter identifiability. See
     [Scientific limitations](SCIENTIFIC_LIMITATIONS.md).
 
+V2.5 is formally closed with the exit criterion unmet; V2.6 remains
+hard-gated and has not started. See the
+[V2.5 closure record](issues/V2.5_exit_criterion_not_met.md).
+
 <div class="pl-next">next: parallm doctor</div>

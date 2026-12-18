@@ -1,0 +1,55 @@
+# Committed Results Index
+
+This directory contains reproducible scientific outputs, benchmark snapshots,
+documentation summaries, and a small number of operational/deployment records.
+Treat committed arrays and reports as evidence only with the accompanying config,
+script, environment, provenance, and scientific limitations.
+
+## Current entry points
+
+| Area | Config / script | Output | Status |
+|---|---|---|---|
+| P0 DFN baseline | `configs/baseline_dfn.yaml` + `scripts/run_baseline.py` | `results/baseline/` | Deterministic software baseline |
+| P2 synthetic recovery | `configs/p2/` + `benchmarks/parameter_recovery/run_recovery_benchmark.py` | `results/p2/recovery_*` | Synthetic only |
+| P2 identifiability | `configs/p2/identifiability.yaml` + `benchmarks/identifiability/run_identifiability.py` | `results/p2/identifiability_*` | Synthetic/local diagnostics |
+| Forward observables | `configs/v03/observable_identifiability.yaml` + `benchmarks/observables/` | `results/observables/` | Synthetic only |
+| P3 offline extraction | `benchmarks/p3/run_extraction_benchmark.py --provider offline` | `results/p3/` | Deterministic reference run |
+| P5 public v3 benchmark | `benchmarks/p5/run_ablation.py` + `compute_consistency.py` | `results/p5/benchmark_v3/` | Public fixture; not held out |
+| Real BM25 retrieval | `benchmarks/v2/prepare_live_retrieval.py` and public v3/v4 runners | `results/real_retrieval/` | One model; not experimental validation |
+| V2 applicability | `configs/v2/rubric_v2.yaml` + assembly benchmark scripts | `results/v2/applicability*` | Rubric-v2 historical labels |
+| V2 private v4 | `benchmarks/v2/run_v4_evaluation.py` and private fixture tooling | `results/v2/v4*` | Frozen/private aggregate artifacts |
+| V2 synthetic mismatch | `benchmarks/v2/run_synthetic_validation.py` | `results/v2/synthetic_validation*` | Synthetic only |
+| V3 chemistry coverage | `configs/v3/` + `parallm assemble` | `docs/V3_CHEMISTRY_COVERAGE.md` and assembly artifacts | Multi-chemistry coverage diagnostic |
+| V03 first-party candidate | `scripts/v03/build_param_set.py` | `results/v03/param_set/` | Candidate only; not approved/exportable |
+
+## Provenance rules
+
+- A JSON/Markdown pair is not sufficient without the source config/script and the
+  environment used to generate it. Read the adjacent `run_manifest.json`,
+  `summary.md`, or report metadata first.
+- Preserve historical labels. Older applicability results may be rubric-v2, while
+  current CLI assembly uses rubric-v6. Do not mix those counts or present older
+  expert-agreement values as validation of the current rubric.
+- Synthetic parameter recovery and forward-observable studies do not establish
+  real-cell identifiability or experimental validity.
+- Private-v4 per-item fixture data and rows are not committed. Only aggregate
+  public summaries may be cited outside the project.
+- Missing Chen2020 text/PDF data must produce an explicit abstention or failure.
+  Do not replace it with inferred values or a weakened benchmark.
+
+## Operational records
+
+`results/deployment_cleanup_manifest.json` records GitHub Pages deployment cleanup.
+It is a deployment audit artifact, not scientific evidence. The live documentation
+source is `docs/` and the build configuration is `mkdocs.yml`.
+
+## Rebuild checklist
+
+1. Start from a clean, declared environment: core or ecosystem as required.
+2. Use the source config and script listed above.
+3. Preserve raw inputs and do not overwrite immutable source documents.
+4. Record PyBaMM/package versions, solver settings, seeds, and relevant timestamps.
+5. Run the focused software tests that cover changed code, then the relevant strict
+   MkDocs build for documentation changes.
+6. Update this index and the scientific disclosure page when an artifact's status,
+   rubric, split, or regeneration path changes.

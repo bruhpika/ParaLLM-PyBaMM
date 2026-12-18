@@ -19,6 +19,8 @@
 `pyproject.toml` and `CITATION.cff`); three ungated v0.3 milestones
 (first-party parameter-set candidate, multi-chemistry target specs, forward
 observables) are integrated. **No experimental validation is claimed.**
+The current assembly default is **rubric-v6**; older rubric-v2/v4/v5 results
+remain historical and are not evidence for the current transfer rules.
 Automated assembly from papers remains incomplete: the pipeline is proven end
 to end only on a **synthetic fixture** (extract → validate → review → promote →
 assemble → approve → export → load in PyBaMM). On real papers the offline
@@ -198,8 +200,8 @@ examples below.
 ```
 
 Expected outputs and limitations: `docs/QUICKSTART.md`. **The core software
-scope measured 926 passed, 8 skipped, 3 deselected, 1 xfailed (2026-12-13) in
-the core `.venv` (CPython 3.14.10).** Benchmark tests are opt-in via
+scope measured 900 passed, 25 skipped, 3 deselected, 1 xfailed (2026-12-17) in
+a freshly created core `.venv` (CPython 3.12.3).** Benchmark tests are opt-in via
 `-m benchmark`.
 
 ## Results
@@ -315,6 +317,8 @@ positive beats baseline 15/18 and negative does not 18/18 — also **SYNTHETIC**
   aggregates are public.
 - The v4 scorer (protocol-context fix) and the fixture's chemistry gold labels
   were **revised after the first results were seen** — v4 was not pre-registered.
+- V2.5 is **closed with the exit criterion unmet**; V2.6 remains hard-gated.
+  See `docs/issues/V2.5_exit_criterion_not_met.md`.
 - Observability covers **only the protocols recorded in `results/p2/`**
   (0.5C/1C/2C discharge; 1C and 0.5C+1C+2C synthetic fits). Other parameters are
   explicitly `not_assessed`, never silently fitted.

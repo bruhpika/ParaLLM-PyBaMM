@@ -23,16 +23,16 @@ welcome, but scientific and provenance rules are **non-negotiable**.
 
 ```bash
 # Core (PyBaMM-only, CPython 3.10–3.15)
-python3 -m venv .venv && .venv/bin/pip install -r requirements.lock && .venv/bin/pip install -e ".[dev]"
+python3 -m venv .venv && .venv/bin/pip install -r requirements/core.lock && .venv/bin/pip install -e ".[dev]"
 # Full ecosystem (PyBOP/PyProBE/SALib/pypdf/polars) — verified on CPython 3.12.16
-python3.12 -m venv .venv-ecosystem312 && .venv-ecosystem312/bin/pip install -r requirements-integration.lock && .venv-ecosystem312/bin/pip install -e ".[dev,ecosystem]"
+python3.12 -m venv .venv-ecosystem312 && .venv-ecosystem312/bin/pip install -r requirements/ecosystem-py312.lock && .venv-ecosystem312/bin/pip install -e ".[dev,ecosystem]"
 ```
 
 ## Tests and quality
 
 ```bash
 .venv/bin/python -m pytest                       # core (ecosystem tests skip)
-.venv-ecosystem312/bin/python -m pytest          # full suite (201 passed in the release env)
+.venv-ecosystem312/bin/python -m pytest          # full suite; record the measured scope and environment
 .venv-ecosystem312/bin/python -m compileall -q src benchmarks scripts tests
 ```
 

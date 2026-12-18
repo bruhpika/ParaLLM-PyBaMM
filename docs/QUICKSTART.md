@@ -78,14 +78,14 @@ shows run-to-run variance; treat committed aggregates as the reference run.
 
 ```bash
 .venv/bin/python -m pytest -q -m "not benchmark and not characterization"
-# 926 passed, 8 skipped, 3 deselected, 1 xfailed (2026-12-13)
+# 900 passed, 25 skipped, 3 deselected, 1 xfailed (2026-12-17)
 .venv-ecosystem312/bin/python -m compileall -q src benchmarks scripts tests
 ```
 
 Scope: unit + integration; the three `characterization` gates are local
 numeric-baseline checks and are excluded by the command above (they remain in
-the bare `pytest` default run). Measured in the core env (CPython 3.14.10;
-PyBOP/PyProBE tests skip); the ecosystem env is CPython 3.12.16 with PyBOP
+the bare `pytest` default run). Measured in the freshly created core env
+(CPython 3.12.3; PyBOP/PyProBE tests skip); the ecosystem env is CPython 3.12.16 with PyBOP
 26.10 + PyProBE-Data 2.6.1. The single warning in the core run is a PyBaMM
 `CasadiSolver` deprecation notice, not a failure.
 
@@ -108,3 +108,4 @@ part of the default pytest run.
   validation data is unresolved; the real-data experiment is designed, not run.
 - Full disclosure: `docs/SCIENTIFIC_LIMITATIONS.md`. Data/licenses:
   `docs/DATA_PROVENANCE.md`.
+- Committed scientific and operational artifacts are indexed in `results/README.md`.

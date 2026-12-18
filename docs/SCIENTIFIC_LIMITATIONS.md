@@ -1,4 +1,4 @@
-# Scientific Limitations & Responsible Disclosure (v0.1.0-beta.1)
+# Scientific Limitations & Responsible Disclosure
 
 This document states what PARALLM demonstrates and, critically, what it does
 **not** establish. Read before citing or operationalizing results.
