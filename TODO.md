@@ -2,7 +2,7 @@
 
 ## Queue
 
-- [ ] Add docstrings to `supplement_text_path`, `supplement_text_available`, and `article_text_path` in `literature/availability.py` to match the existing documented availability helpers.
+- [x] Add docstrings to `supplement_text_path`, `supplement_text_available`, and `article_text_path` in `literature/availability.py` to match the existing documented availability helpers.
   - edit: src/pybamm_closed_loop/literature/availability.py -> supplement_text_path, supplement_text_available, article_text_path
   - read: src/pybamm_closed_loop/literature/availability.py -> article_text_available
   - read: src/pybamm_closed_loop/literature/availability.py -> article_source_text_available
