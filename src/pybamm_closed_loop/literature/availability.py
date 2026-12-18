@@ -34,14 +34,17 @@ ARTICLE_MISSING_REASON = (
 
 
 def supplement_text_path(store_root: str | Path) -> Path:
+    """Raw-text path for the supplement inside the local literature store."""
     return Path(store_root) / "raw" / SUPPLEMENT_RAW_FILENAME
 
 
 def supplement_text_available(store_root: str | Path) -> bool:
+    """True when the supplement raw text exists in the local literature store."""
     return supplement_text_path(store_root).is_file()
 
 
 def article_text_path(store_root: str | Path) -> Path:
+    """Raw-text path for the article inside the local literature store."""
     return Path(store_root) / "raw" / ARTICLE_RAW_FILENAME
 
 
