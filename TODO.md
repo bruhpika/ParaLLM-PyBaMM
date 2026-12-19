@@ -8,7 +8,7 @@
   - read: src/pybamm_closed_loop/literature/availability.py -> article_source_text_available
   - change: Add one-line docstrings matching the documented helpers: path = store_root/"raw"/filename; available = path.is_file().
   - verify: python -m pytest -q tests/unit/test_literature_availability.py
-- [ ] Add a docstring to `LiveRunPolicy.ensure_allowed` in `eval/run_guard.py` describing the `--live` guard behavior.
+- [x] Add a docstring to `LiveRunPolicy.ensure_allowed` in `eval/run_guard.py` describing the `--live` guard behavior.
   - edit: src/pybamm_closed_loop/eval/run_guard.py -> LiveRunPolicy.ensure_allowed
   - read: src/pybamm_closed_loop/eval/run_guard.py -> LiveRunPolicy
   - read: src/pybamm_closed_loop/eval/run_guard.py -> LiveRunDisabled

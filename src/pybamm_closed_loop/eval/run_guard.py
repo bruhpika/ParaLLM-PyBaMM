@@ -30,6 +30,12 @@ class LiveRunPolicy:
     overwrite: bool
 
     def ensure_allowed(self) -> None:
+        """Require ``--live`` before any live model call is made.
+
+        Raises ``LiveRunDisabled`` (a ``SystemExit`` subclass, so the runner
+        exits cleanly with status 1) when the policy is not live; otherwise
+        returns ``None`` and the live call may proceed.
+        """
         if not self.live:
             raise LiveRunDisabled(
                 "Live model calls require --live. Use --rescore/--replay (no "
