@@ -113,10 +113,12 @@ def load_json(path: Path, *, description: str = "input") -> Any:
 
 
 def sha256(path: Path) -> str:
+    """Return the SHA-256 hex digest of a file's bytes."""
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def tool_version() -> str:
+    """Report the installed package version, falling back to __version__."""
     try:
         return metadata.version("parallm-pybamm")
     except metadata.PackageNotFoundError:
