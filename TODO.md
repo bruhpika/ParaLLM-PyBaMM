@@ -14,7 +14,7 @@
   - read: src/pybamm_closed_loop/eval/run_guard.py -> LiveRunDisabled
   - change: Add a docstring stating that live model calls require --live and otherwise raise LiveRunDisabled.
   - verify: python -m pytest -q tests/unit/test_live_run_guard.py
-- [ ] Add docstrings to `sha256` and `tool_version` in `cli_app/inputs.py` so the public CLI helper functions are documented.
+- [x] Add docstrings to `sha256` and `tool_version` in `cli_app/inputs.py` so the public CLI helper functions are documented.
   - edit: src/pybamm_closed_loop/cli_app/inputs.py -> sha256, tool_version
   - read: src/pybamm_closed_loop/cli_app/inputs.py -> load_json
   - change: Document sha256's file SHA-256 hex digest and tool_version's installed-package version with __version__ fallback.
