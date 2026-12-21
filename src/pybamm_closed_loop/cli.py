@@ -12,6 +12,7 @@ import traceback
 from typing import Sequence
 
 import click
+from rich.console import Console
 
 from .cli_app import render
 from .cli_app.app import app
@@ -41,7 +42,8 @@ else:
     _ABORT_ERRORS += (_TyperAbort,)
 
 
-def _error_console(debug: bool):
+def _error_console(debug: bool) -> Console:
+    """Build the stderr console for CLI errors; color is enabled only in debug mode."""
     return render.make_console(stderr=True, no_color=not debug)
 
 

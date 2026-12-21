@@ -31,6 +31,7 @@ class RetrievalFacets:
     techniques: list[str] = field(default_factory=list)
 
     def query_text(self) -> str:
+        """Assemble a search query string from all populated facets."""
         parts: list[str] = []
         parts.extend(self.parameter_names)
         parts.extend(self.synonyms)
@@ -54,6 +55,7 @@ class RetrievedSegment:
 
     @classmethod
     def from_segment(cls, seg: Segment, score: float) -> "RetrievedSegment":
+        """Convert a scored ``Segment`` into a retrieved segment."""
         return cls(
             segment_id=seg.segment_id,
             document_id=seg.document_id,
@@ -99,6 +101,7 @@ def build_rag_context(
     index: BM25Index,
     k: int = 8,
 ) -> RAGContext:
+    """Run top-k BM25 retrieval and return a RAGContext for the facets."""
     hits = index.search(facets.query_text(), k=k)
     segments = [RetrievedSegment.from_segment(seg, score) for seg, score in hits]
     return RAGContext(

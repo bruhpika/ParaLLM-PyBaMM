@@ -59,6 +59,7 @@ class ObservabilityAssessment:
     note: str = ""
 
     def to_dossier_field(self) -> dict[str, Any]:
+        """Map the assessment to the dossier's identifiability field."""
         return {
             "status": self.status,
             "action": self.action,
@@ -72,6 +73,7 @@ class ObservabilityAssessment:
 
 
 def not_assessed(canonical_id: str, pybamm_names: Iterable[str] = ()) -> ObservabilityAssessment:
+    """Explicit not_assessed assessment for a parameter without recorded artifacts."""
     return ObservabilityAssessment(
         canonical_id=canonical_id,
         pybamm_names=tuple(pybamm_names),

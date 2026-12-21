@@ -21,7 +21,7 @@ def _package_versions() -> dict[str, str]:
     return versions
 
 
-def parameter_snapshot(parameter_values) -> dict[str, Any]:
+def parameter_snapshot(parameter_values: Any) -> dict[str, Any]:
     """JSON-safe snapshot of a PyBaMM ParameterValues object.
 
     Callables are recorded by name only - the snapshot documents what was used,
@@ -44,9 +44,9 @@ def parameter_snapshot(parameter_values) -> dict[str, Any]:
 def build_manifest(
     config: BaselineRunConfig,
     *,
-    parameter_values,
-    model,
-    solution,
+    parameter_values: Any,
+    model: Any,
+    solution: Any,
     extraction_availability: dict[str, Any],
     parameter_set_metadata: dict[str, Any],
 ) -> dict[str, Any]:

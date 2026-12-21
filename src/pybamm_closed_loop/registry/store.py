@@ -68,9 +68,11 @@ class RegistryStore:
         return sorted(self._records)
 
     def get(self, canonical_id: str) -> ParameterRecord:
+        """Return the record for a canonical parameter id."""
         return self._records[canonical_id]
 
     def all_records(self) -> list[ParameterRecord]:
+        """Return all records sorted by canonical id."""
         return [self._records[k] for k in sorted(self._records)]
 
     def conflicts(self) -> dict[str, list[ValueEntry]]:
@@ -85,6 +87,7 @@ class RegistryStore:
 
     # -- mutation (versioned) -----------------------------------------
     def upsert(self, record: ParameterRecord, actor: str, note: str) -> None:
+        """Insert or replace a record, log the revision and persist the registry."""
         prev = self._records.get(record.canonical_id)
         if prev is not None:
             self._append_revision(previous=prev.to_dict(), actor=actor, note=note)
@@ -108,6 +111,7 @@ class RegistryStore:
             fh.write(json.dumps(entry, sort_keys=True) + "\n")
 
     def log_rejected(self, candidate: ValueCandidate, reason: str) -> None:
+        """Append a rejected candidate and its reason to the rejected log."""
         entry = {
             "ts": datetime.now(timezone.utc).isoformat(),
             "reason": reason,

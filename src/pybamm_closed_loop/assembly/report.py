@@ -199,6 +199,7 @@ class AssemblyReport:
 
     # -- summary ---------------------------------------------------------
     def summary(self) -> dict[str, Any]:
+        """Aggregate decision, conflict and alternative counts across dossiers."""
         counts: dict[str, int] = {}
         for d in self.dossiers:
             counts[d["decision"]] = counts.get(d["decision"], 0) + 1
@@ -235,12 +236,14 @@ class AssemblyReport:
         return counts
 
     def to_dict(self) -> dict[str, Any]:
+        """Serialize the report (summary + dossiers) to a JSON-safe dict."""
         return {
             "summary": self.summary(),
             "parameters": self.dossiers,
         }
 
     def to_markdown(self) -> str:
+        """Render the dossiers as a Markdown assembly report."""
         return to_markdown(self.dossiers, title=f"PARALLM parameter assembly — {self.target.target_id}")
 
     # -- export ----------------------------------------------------------

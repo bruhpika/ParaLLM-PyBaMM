@@ -9,7 +9,6 @@ sha256, so reruns are offline and deterministic once the cache exists.
 
 from __future__ import annotations
 
-import hashlib
 import json
 from pathlib import Path
 from typing import Any, Iterable, Mapping, Sequence
@@ -219,6 +218,3 @@ def document_sha256(root: str | Path, document_id: str) -> str | None:
             return str(record.get("content_sha256") or "") or None
     return None
 
-
-def cache_key(parts: Sequence[str]) -> str:
-    return hashlib.sha256("|".join(parts).encode()).hexdigest()

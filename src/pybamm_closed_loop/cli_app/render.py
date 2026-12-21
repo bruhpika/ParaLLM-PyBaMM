@@ -107,6 +107,7 @@ def header(console: Console, context: str = "", version: str = "") -> None:
 
 
 def section(console: Console, title: str) -> None:
+    """Print an upper-cased styled section heading followed by a rule."""
     console.print(Text(title.upper(), style="app.accent"))
     console.print(Rule(style="app.line", characters="-"))
 
@@ -228,10 +229,12 @@ def error_panel(console: Console, error: CliError, *, debug_exc: BaseException |
 
 
 def success(console: Console, message: str) -> None:
+    """Print a success-styled status message to the console."""
     console.print(Text(message, style="app.success"))
 
 
 def muted(console: Console, message: str) -> None:
+    """Print a muted secondary status message to the console."""
     console.print(Text(message, style="app.muted"))
 
 

@@ -70,6 +70,7 @@ _TOKEN_RE = re.compile(r"[a-z0-9]+")
 
 
 def tokenize(text: str) -> list[str]:
+    """Lowercase the text and extract alphanumeric tokens."""
     return _TOKEN_RE.findall(text.lower())
 
 
@@ -155,4 +156,5 @@ class BM25Index:
 
 
 def build_index(store: DocumentStore) -> BM25Index:
+    """Build a BM25Index over all segments in the document store."""
     return BM25Index(store.segments())

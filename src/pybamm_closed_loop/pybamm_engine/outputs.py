@@ -11,6 +11,7 @@ Rules enforced here:
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from typing import Any
 
 import numpy as np
 
@@ -54,7 +55,7 @@ def _is_particle_variable(name: str) -> bool:
     return any(marker in name for marker in _PARTICLE_VARIABLE_MARKERS)
 
 
-def extract_series(solution, names: list[str]) -> tuple[dict[str, np.ndarray], list[str]]:
+def extract_series(solution: Any, names: list[str]) -> tuple[dict[str, np.ndarray], list[str]]:
     """Extract 1D time series; return (found, missing)."""
     found: dict[str, np.ndarray] = {}
     missing: list[str] = []
@@ -88,7 +89,7 @@ def _profile_time_indices(solution, fractions: list[float]) -> list[tuple[float,
 
 
 def extract_profile(
-    solution, name: str, fractions: list[float]
+    solution: Any, name: str, fractions: list[float]
 ) -> ProfileResult | None:
     """Extract one spatial profile at the requested time fractions.
 
@@ -141,7 +142,7 @@ def extract_profile(
     )
 
 
-def extract_all(solution, series_names: list[str], profile_names: list[str],
+def extract_all(solution: Any, series_names: list[str], profile_names: list[str],
                 fractions: list[float]) -> ExtractionResult:
     """Extract all requested series and profiles, reporting anything unavailable."""
     result = ExtractionResult()

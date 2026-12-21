@@ -24,57 +24,57 @@
   - read: src/pybamm_closed_loop/cli_app/paths.py -> input_path
   - change: Document configured_path's configured attribute or fallback lookup and report_path's assembly-directory default plus input_path validation.
   - verify: python -m pytest -q tests/unit/test_cli_core.py
-- [ ] Add docstrings to `CliError.__init__` and `CliError.to_dict` in `cli_app/errors.py` for the structured CLI error API.
+- [x] Add docstrings to `CliError.__init__` and `CliError.to_dict` in `cli_app/errors.py` for the structured CLI error API.
   - edit: src/pybamm_closed_loop/cli_app/errors.py -> CliError.__init__, CliError.to_dict
   - read: src/pybamm_closed_loop/cli_app/errors.py -> CliError
   - change: Document the structured fields (what, why, action, details, code) and the JSON-safe mapping returned by to_dict.
   - verify: python -m pytest -q tests/unit/test_cli_main_paths.py
-- [ ] Add docstrings to `section`, `success`, and `muted` in `cli_app/render.py` to document the Rich rendering helpers.
+- [x] Add docstrings to `section`, `success`, and `muted` in `cli_app/render.py` to document the Rich rendering helpers.
   - edit: src/pybamm_closed_loop/cli_app/render.py -> section, success, muted
   - read: src/pybamm_closed_loop/cli_app/render.py -> header
   - change: Add one-line docstrings describing the styled section heading and status messages rendered to the console.
   - verify: python -m pytest -q tests/unit/test_cli_rendering.py
-- [ ] Add docstrings to `RetrievalFacets.query_text`, `RetrievedSegment.from_segment`, and `build_rag_context` in `literature/retrieval.py`.
+- [x] Add docstrings to `RetrievalFacets.query_text`, `RetrievedSegment.from_segment`, and `build_rag_context` in `literature/retrieval.py`.
   - edit: src/pybamm_closed_loop/literature/retrieval.py -> RetrievalFacets.query_text, RetrievedSegment.from_segment, build_rag_context
   - read: src/pybamm_closed_loop/literature/retrieval.py -> RAGContext
   - change: Document query-string assembly from facets, conversion of a scored Segment, and top-k BM25 retrieval into a RAGContext.
   - verify: python -m pytest -q tests/unit/test_literature_ingest.py
-- [ ] Add docstrings to `tokenize` and `build_index` in `literature/index.py` to clarify lexical indexing behavior.
+- [x] Add docstrings to `tokenize` and `build_index` in `literature/index.py` to clarify lexical indexing behavior.
   - edit: src/pybamm_closed_loop/literature/index.py -> tokenize, build_index
   - read: src/pybamm_closed_loop/literature/index.py -> expand_query
   - change: Document lowercase token extraction and construction of a BM25Index over the document-store segments.
   - verify: python -m pytest -q tests/unit/test_lexical_retrieval.py
-- [ ] Add docstrings to `RegistryStore.get`, `RegistryStore.all_records`, `RegistryStore.upsert`, and `RegistryStore.log_rejected` in `registry/store.py`.
+- [x] Add docstrings to `RegistryStore.get`, `RegistryStore.all_records`, `RegistryStore.upsert`, and `RegistryStore.log_rejected` in `registry/store.py`.
   - edit: src/pybamm_closed_loop/registry/store.py -> RegistryStore.get, RegistryStore.all_records, RegistryStore.upsert, RegistryStore.log_rejected
   - read: src/pybamm_closed_loop/registry/store.py -> RegistryStore
   - change: Document record lookup and sorted listing, upsert revision logging and persistence, and append-only rejected-candidate logging.
   - verify: python -m pytest -q tests/unit/test_registry_model.py
-- [ ] Add docstrings to `AssemblyReport.summary`, `AssemblyReport.to_dict`, and `AssemblyReport.to_markdown` in `assembly/report.py`.
+- [x] Add docstrings to `AssemblyReport.summary`, `AssemblyReport.to_dict`, and `AssemblyReport.to_markdown` in `assembly/report.py`.
   - edit: src/pybamm_closed_loop/assembly/report.py -> AssemblyReport.summary, AssemblyReport.to_dict, AssemblyReport.to_markdown
   - read: src/pybamm_closed_loop/assembly/report.py -> AssemblyReport.action_matrix
   - change: Document aggregate decision and conflict counts, JSON serialization, and Markdown rendering of the dossiers.
   - verify: python -m pytest -q tests/unit/test_assembly_v2.py
-- [ ] Add docstrings to `ObservabilityAssessment.to_dossier_field` and `not_assessed` in `assembly/observability.py` describing observability output fields.
+- [x] Add docstrings to `ObservabilityAssessment.to_dossier_field` and `not_assessed` in `assembly/observability.py` describing observability output fields.
   - edit: src/pybamm_closed_loop/assembly/observability.py -> ObservabilityAssessment.to_dossier_field, not_assessed
   - read: src/pybamm_closed_loop/assembly/observability.py -> ObservabilityAssessment
   - change: Document the identifiability dossier-field mapping and the explicit not_assessed assessment for parameters without recorded artifacts.
   - verify: python -m pytest -q tests/unit/test_observability.py
-- [ ] Add missing `Any` type annotations for `parameter_values`, `model`, and `solution` in `parameter_snapshot` and `build_manifest` in `reporting/manifest.py`.
+- [x] Add missing `Any` type annotations for `parameter_values`, `model`, and `solution` in `parameter_snapshot` and `build_manifest` in `reporting/manifest.py`.
   - edit: src/pybamm_closed_loop/reporting/manifest.py -> parameter_snapshot, build_manifest
   - read: src/pybamm_closed_loop/reporting/manifest.py -> _package_versions
   - change: Annotate parameter_values as Any in parameter_snapshot and keyword-only parameter_values, model, and solution as Any in build_manifest.
   - verify: python -m pytest -q tests/integration/test_baseline_simulation.py
-- [ ] Add missing `Any` type annotation for the `solution` argument in `extract_series`, `extract_profile`, and `extract_all` in `pybamm_engine/outputs.py`.
+- [x] Add missing `Any` type annotation for the `solution` argument in `extract_series`, `extract_profile`, and `extract_all` in `pybamm_engine/outputs.py`.
   - edit: src/pybamm_closed_loop/pybamm_engine/outputs.py -> extract_series, extract_profile, extract_all
   - read: src/pybamm_closed_loop/pybamm_engine/outputs.py -> ExtractionResult
   - change: Import Any, add solution: Any to all three signatures, and preserve return types and behavior.
   - verify: python -m pytest -q tests/unit/test_outputs.py
-- [ ] Add a `Console` return type annotation and docstring to `_error_console` in `cli.py` for the CLI error-console helper.
+- [x] Add a `Console` return type annotation and docstring to `_error_console` in `cli.py` for the CLI error-console helper.
   - edit: src/pybamm_closed_loop/cli.py -> _error_console
   - read: src/pybamm_closed_loop/cli.py -> main
   - change: Import Console from rich.console, annotate _error_console(debug: bool) -> Console, and document the stderr error console and color behavior.
   - verify: python -m pytest -q tests/unit/test_cli_main_paths.py
-- [ ] Remove the unused dead `cache_key` function from `literature/dense.py` after confirming no in-repo references remain.
+- [x] Remove the unused dead `cache_key` function from `literature/dense.py` after confirming no in-repo references remain.
   - edit: src/pybamm_closed_loop/literature/dense.py -> cache_key
   - read: src/pybamm_closed_loop/literature/dense.py -> document_sha256
   - change: Delete cache_key and the now-unused import hashlib; whole-repo grep found no caller, doc, or test references (only the definition, this TODO entry, and a gitignored build/lib copy).

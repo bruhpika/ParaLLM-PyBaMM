@@ -18,6 +18,7 @@ class CliError(Exception):
         details: list[str] | None = None,
         code: str | None = None,
     ) -> None:
+        """Store the structured fields: what failed, why, the action, details and code."""
         super().__init__(what)
         self.what = what
         self.why = why
@@ -27,6 +28,7 @@ class CliError(Exception):
             self.code = code
 
     def to_dict(self) -> dict[str, object]:
+        """Return a JSON-safe mapping of the structured error fields."""
         return {
             "code": self.code,
             "what": self.what,
