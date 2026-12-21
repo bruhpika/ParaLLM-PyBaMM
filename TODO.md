@@ -19,7 +19,7 @@
   - read: src/pybamm_closed_loop/cli_app/inputs.py -> load_json
   - change: Document sha256's file SHA-256 hex digest and tool_version's installed-package version with __version__ fallback.
   - verify: python -m pytest -q tests/unit/test_export_trust_hardening.py
-- [ ] Add docstrings to `configured_path` and `report_path` in `cli_app/paths.py` describing config fallback and validation behavior.
+- [x] Add docstrings to `configured_path` and `report_path` in `cli_app/paths.py` describing config fallback and validation behavior.
   - edit: src/pybamm_closed_loop/cli_app/paths.py -> configured_path, report_path
   - read: src/pybamm_closed_loop/cli_app/paths.py -> input_path
   - change: Document configured_path's configured attribute or fallback lookup and report_path's assembly-directory default plus input_path validation.

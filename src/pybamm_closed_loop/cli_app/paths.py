@@ -9,6 +9,14 @@ from .errors import InputError
 
 
 def configured_path(state: State, attribute: str, *, fallback: Path | None = None) -> Path | None:
+    """Look up a path attribute in the loaded config, else return the caller's fallback.
+
+    When a config is loaded, the named ``paths`` attribute is resolved against
+    the workspace directory (absolute paths are kept as-is; a missing or unset
+    attribute resolves to ``None``). If the config is absent or yields
+    ``None``, ``fallback`` is returned verbatim and may itself be ``None``.
+    No filesystem existence check is performed here.
+    """
     config = state.config
     if config is not None:
         path = config.resolve(getattr(config.paths, attribute, None))
@@ -45,5 +53,14 @@ def input_path(
 
 
 def report_path(state: State, explicit: Path | None) -> Path:
+    """Resolve and validate the assembly report directory.
+
+    Uses :func:`input_path`: the explicit option wins, otherwise
+    ``report_dir`` is looked up via :func:`configured_path`, otherwise the
+    fallback is ``<workspace>/reports/assembly`` when a config with a
+    workspace exists, else ``<cwd>/reports/assembly``. The returned path must
+    already exist as a directory; :func:`input_path` raises ``InputError``
+    when it is missing or is not a directory.
+    """
     fallback = state.workspace() / "reports" / "assembly" if state.config and state.config.workspace else Path.cwd() / "reports" / "assembly"
     return input_path(state, explicit, "report_dir", fallback=fallback, what="assembly report", expect="directory")
