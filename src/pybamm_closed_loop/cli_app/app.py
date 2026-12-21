@@ -112,7 +112,7 @@ def root(
 
 
 from .commands import (  # noqa: E402
-    assemble, calibration, core, export, promote, resolve, science,
+    assemble, calibration, core, export, loop, promote, resolve, science,
 )
 
 app.command("assemble")(assemble.assemble_command)
@@ -127,5 +127,6 @@ app.add_typer(science.evidence_app, name="evidence")
 app.command("doctor")(core.doctor)
 app.command("init")(core.init)
 app.command("status")(core.status)
+app.command("loop")(loop.loop_command)
 app.command("simulate")(core.simulate)
 app.add_typer(core.project_app, name="project")

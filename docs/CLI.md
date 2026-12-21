@@ -105,6 +105,7 @@ configuration instead of failing before it can help.
 | `parallm project list` | List projects in the active workspace. |
 | `parallm project inspect NAME` | Show project paths and file counts. |
 | `parallm simulate --config YAML --out DIR [--overwrite]` | Run a pinned PyBaMM baseline through `pybamm_engine`. |
+| `parallm loop --assembly PATH --registry JSON --documents DIR --out DIR [--parameter ID]... [--execute-synthetic-recalibration --synthetic-approve]` | Bounded closed-loop refinement: diagnose dossiers, collect evidence, log iterations; recalibration is SYNTHETIC/demo-only and requires explicit synthetic approval labelling. No registry writes. |
 
 ### Scientific workflows
 

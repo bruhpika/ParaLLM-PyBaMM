@@ -374,7 +374,7 @@ identifiability); the positive fit covers only the scalar-declarable
 observable pair (function-valued kinetics remain CALIBRATE in the matrix but
 are out of this run's fitting scope).
 
-## V2.6 — Closed-loop refinement (P7) — **gated on V2.1–V2.5**  *[gate NOT open]*
+## V2.6 — Closed-loop refinement (P7) — **gate override recorded (owner, 2026-12-21)**
 
 Parameter-targeted loop: flagged field → targeted evidence request → retrieval
 → extraction → validation → approval → recalibrate → iteration log.
@@ -388,8 +388,21 @@ V2.3 ✅ · V2.4 ✅ (prediction reproduced on **5/5 seeds**, repeat stability
 confirmed) · V2.2 ✅ (traceability 96/96 after the 2026-11-22 verbatim-quote
 backfill) · V2.5 ❌ **closed 2026-12-13 with the exit criterion unmet** —
 this gate condition is not satisfied and cannot be satisfied without either
-reopening V2.5 (new milestone) or a formally redefined gate. No engineering
-work can close it.
+reopening V2.5 (new milestone) or a formally redefined gate.
+
+**Owner override (2026-12-21):** the project owner explicitly instructed
+implementing V2.6 despite the unmet V2.5 gate. V2.5 remains closed-unmet and
+its frozen measurements/thresholds are unchanged. V2.6 implementation delivered
+under this override is bounded/auditable and must not be presented as evidence
+that V2.5 passed.
+
+**Delivered (2026-12-21, bounded demo):** `src/pybamm_closed_loop/closed_loop/`
+(diagnosis, evidence request, deterministic retrieval/extraction/validation,
+explicit approval gate, controlled recalibration via calibration adapter,
+hash-chained replayable iteration log) + `parallm loop` CLI. Auditable
+SYNTHETIC demo over 5 parameters with replayable log:
+`results/v2/closed_loop_demo/` (2 synthetic recalibrations executed with
+SYNTHETIC-labelled approvals; no registry writes).
 
 ## V2.7 — Product & community  *[CI + packaging scaffolding landed; publish pending owner]*
 

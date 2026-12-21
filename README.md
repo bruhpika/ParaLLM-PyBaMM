@@ -82,8 +82,11 @@ quotes, applicability and export eligibility.
    mismatched **synthetic** end-to-end validation (V2.4) tests the workflow.
    The V2.5 evidence layer is implemented but its exit criterion was **not
    met** and it was **formally closed (2026-12-13)** at 0.398 / 0.067 against
-   ≥ 0.5 / 0.000 (never relaxed); the closed loop (V2.6) remains **hard-gated**
-   on that unmet criterion and has not started.
+   ≥ 0.5 / 0.000 (never relaxed). V2.6 was hard-gated on that unmet criterion;
+   under an explicit owner override recorded 2026-12-21, a bounded V2.6
+   closed-loop demo exists (`results/v2/closed_loop_demo/`, SYNTHETIC-labelled
+   recalibration approvals, replayable log) — this does **not** mean V2.5
+   passed.
 
 An optimization result is never treated as proof of identifiability, and
 synthetic recovery is never treated as experimental validation.

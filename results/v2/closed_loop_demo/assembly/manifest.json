@@ -1,0 +1,101 @@
+{
+  "command": "parallm assemble",
+  "documents": {
+    "n_documents": 3,
+    "path": "data/raw_documents",
+    "quote_verification": {
+      "n_checked": 53,
+      "n_failed": 0,
+      "n_no_text": 0,
+      "n_quotes": 53,
+      "n_verified": 53,
+      "no_text_state": "source text not present locally"
+    }
+  },
+  "gate": {
+    "n_approved": 0,
+    "path": null,
+    "sha256": null
+  },
+  "generated": "2026-12-21T02:02:28.379609+00:00",
+  "n_exported": 0,
+  "note": "Every dossier field traces to a verified quote or carries an explicit status flag (see report.json 'traceability'). The PyBaMM export contains only human-approved parameters (decision D6); with no gate file it is empty by design.",
+  "observability": {
+    "accuracy_critical": [],
+    "action_matrix": {
+      "CALIBRATE": 6,
+      "FIX": 1,
+      "MEASURE": 0,
+      "not_assessed": 89
+    },
+    "assessed_parameters": [
+      "electrolyte_diffusivity",
+      "neg_electrode_active_material_volume_fraction",
+      "neg_exchange_current_density",
+      "neg_particle_diffusivity",
+      "pos_electrode_active_material_volume_fraction",
+      "pos_exchange_current_density",
+      "pos_particle_diffusivity"
+    ],
+    "p2_results": "results/p2",
+    "thresholds": {
+      "bootstrap_rel_std_observability": 0.05,
+      "sensitivity_observability": 0.05
+    }
+  },
+  "outputs": [
+    "report.json",
+    "report.md",
+    "pybamm_export.json",
+    "blocked.json",
+    "gate.pending.json",
+    "manifest.json"
+  ],
+  "outputs_sha256": {
+    "pybamm_export.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+  },
+  "registry": {
+    "n_records": 96,
+    "path": "/home/bruhpika/Projects/Parameters/data/registry/registry.json",
+    "sha256": "b0d06f0c9fb665b9a9c9a9355ad89ae76fd6829f8e9d0b0ca79cd060ca249ec6"
+  },
+  "resolutions": {
+    "decisions": [],
+    "n_resolved": 0,
+    "path": null,
+    "sha256": null
+  },
+  "rubric_version": "rubric-v6",
+  "target": {
+    "cell_product": "LG M50",
+    "chemistry_families": [
+      "NMC",
+      "graphite"
+    ],
+    "electrolyte": "1 mol dm-3 LiPF6 in EC:EMC (3:7 V/V), 1 wt% VC",
+    "format": "21700",
+    "model": "DFN",
+    "model_options": {},
+    "nmc_composition": null,
+    "notes": "Commercial LG M50 (5 A.h) graphite-SiOx / NMC811 cell, isothermal 298.15 K reference. The SOC field records the state at which the reference parameterisation was validated (50 %); parameters measured at other SOC states are scored lower in the SOC dimension but are not blocked. The electrolyte field is the Chen2020 formulation (1 M LiPF6 in EC:EMC 3:7 with 1 wt% VC); electrolyte-family parameters weight that match.\n",
+    "parameter_set": "Chen2020",
+    "soc": "50%",
+    "target_id": "lgm50_chen2020_dfn",
+    "temperature_k": 298.15,
+    "temperature_range_k": null,
+    "verification": {}
+  },
+  "target_config": {
+    "path": "/home/bruhpika/Projects/Parameters/configs/v2/target_lgm50.yaml",
+    "sha256": "382f2f04c632db395026821e069f895c437869ab7f28a403787655357c164d64"
+  },
+  "tool": {
+    "parallm_pybamm": "0.2.0b1",
+    "python": "3.14.10"
+  },
+  "traceability": {
+    "fail": 0,
+    "ok": 96,
+    "warn": 0
+  }
+}

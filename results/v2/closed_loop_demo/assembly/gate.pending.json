@@ -1,0 +1,389 @@
+{
+  "approvals": [
+    {
+      "approved": false,
+      "approver": "NOT_RECORDED",
+      "binding_sha256": "fe4101ec7250d11184eb89234a3e2b0526c6af63bf81e9f478bdf3ea5e404f68",
+      "decision": "FIX",
+      "note": "",
+      "parameter": "ambient_temperature",
+      "rubric_version": "rubric-v6",
+      "timestamp": "NOT_RECORDED"
+    },
+    {
+      "approved": false,
+      "approver": "NOT_RECORDED",
+      "binding_sha256": "be648bdcc4174ca9d8cbe06d4990c3b0cfb84c7b0baaa1dddb2fc018a289e534",
+      "decision": "USE",
+      "note": "",
+      "parameter": "cation_transference_number",
+      "rubric_version": "rubric-v6",
+      "timestamp": "NOT_RECORDED"
+    },
+    {
+      "approved": false,
+      "approver": "NOT_RECORDED",
+      "binding_sha256": "85fb95b8a97bebd8d5beb4a315187ac4c16b6d020ee35d4ee592785490c6c25a",
+      "decision": "USE",
+      "note": "",
+      "parameter": "cell_electrode_height",
+      "rubric_version": "rubric-v6",
+      "timestamp": "NOT_RECORDED"
+    },
+    {
+      "approved": false,
+      "approver": "NOT_RECORDED",
+      "binding_sha256": "2f84b9a03f5afa68dc285a191ba91805781ba4221988b93facea0acf13acca10",
+      "decision": "USE",
+      "note": "",
+      "parameter": "cell_electrode_width",
+      "rubric_version": "rubric-v6",
+      "timestamp": "NOT_RECORDED"
+    },
+    {
+      "approved": false,
+      "approver": "NOT_RECORDED",
+      "binding_sha256": "68c6fdb4d43ca89c7a8a8b54ccd80be67241b114bda8d4908c937d8886d13794",
+      "decision": "FIX",
+      "note": "",
+      "parameter": "contact_resistance",
+      "rubric_version": "rubric-v6",
+      "timestamp": "NOT_RECORDED"
+    },
+    {
+      "approved": false,
+      "approver": "NOT_RECORDED",
+      "binding_sha256": "88054d810ca184e3ffed1f50ccf0b1b00dda23c088a9c58e2c494d62d374ad01",
+      "decision": "USE",
+      "note": "",
+      "parameter": "current_function",
+      "rubric_version": "rubric-v6",
+      "timestamp": "NOT_RECORDED"
+    },
+    {
+      "approved": false,
+      "approver": "NOT_RECORDED",
+      "binding_sha256": "d4d1e2f9129abe7f92ce7d04695ea7e60f5e89c2d9fcc54f7baf4ef76532706d",
+      "decision": "USE",
+      "note": "",
+      "parameter": "electrolyte_conductivity",
+      "rubric_version": "rubric-v6",
+      "timestamp": "NOT_RECORDED"
+    },
+    {
+      "approved": false,
+      "approver": "NOT_RECORDED",
+      "binding_sha256": "308f60a2f7f80bc8f34e4ac7196f092f95e9541c6332a8074c29e077bb04f01d",
+      "decision": "FIX",
+      "note": "",
+      "parameter": "initial_temperature",
+      "rubric_version": "rubric-v6",
+      "timestamp": "NOT_RECORDED"
+    },
+    {
+      "approved": false,
+      "approver": "NOT_RECORDED",
+      "binding_sha256": "00231b4089957fae170fcc474ffb59fe5934ae112d4031d0a4315effcd8f5468",
+      "decision": "USE",
+      "note": "",
+      "parameter": "neg_activation_energy",
+      "rubric_version": "rubric-v6",
+      "timestamp": "NOT_RECORDED"
+    },
+    {
+      "approved": false,
+      "approver": "NOT_RECORDED",
+      "binding_sha256": "3d678927184c5f656b3d71e1e52324a9f1f9c846fb1b652457ad732f1a3a02dc",
+      "decision": "FIX",
+      "note": "",
+      "parameter": "neg_bruggeman_electrode",
+      "rubric_version": "rubric-v6",
+      "timestamp": "NOT_RECORDED"
+    },
+    {
+      "approved": false,
+      "approver": "NOT_RECORDED",
+      "binding_sha256": "095e25c177e2aa0d1fc1049fa7ffedf4c17a75e01dd51d13b8fb050bd0289fd0",
+      "decision": "FIX",
+      "note": "",
+      "parameter": "neg_bruggeman_electrolyte",
+      "rubric_version": "rubric-v6",
+      "timestamp": "NOT_RECORDED"
+    },
+    {
+      "approved": false,
+      "approver": "NOT_RECORDED",
+      "binding_sha256": "731ba9e08c399e93497fa010502b3110d7ea03a2fc64b51d62fca10e979121d8",
+      "decision": "USE",
+      "note": "",
+      "parameter": "neg_current_collector_thickness",
+      "rubric_version": "rubric-v6",
+      "timestamp": "NOT_RECORDED"
+    },
+    {
+      "approved": false,
+      "approver": "NOT_RECORDED",
+      "binding_sha256": "20584e6189d085320d318f533c0b42b3a02c6d67e6a4d3e238f40e3727af661b",
+      "decision": "USE",
+      "note": "",
+      "parameter": "neg_electrode_conductivity",
+      "rubric_version": "rubric-v6",
+      "timestamp": "NOT_RECORDED"
+    },
+    {
+      "approved": false,
+      "approver": "NOT_RECORDED",
+      "binding_sha256": "61cbc933c994b29406b68a2b4be6804e6eeec1392ef49ba4d040b6ba5727a98c",
+      "decision": "USE",
+      "note": "",
+      "parameter": "neg_electrode_ocp",
+      "rubric_version": "rubric-v6",
+      "timestamp": "NOT_RECORDED"
+    },
+    {
+      "approved": false,
+      "approver": "NOT_RECORDED",
+      "binding_sha256": "c3dd5431b04829044f3b36aabfc40d8bc4ae807709534094d2fa2a5189552690",
+      "decision": "USE",
+      "note": "",
+      "parameter": "neg_electrode_porosity",
+      "rubric_version": "rubric-v6",
+      "timestamp": "NOT_RECORDED"
+    },
+    {
+      "approved": false,
+      "approver": "NOT_RECORDED",
+      "binding_sha256": "3029ec8524bc6cfed807620535f988ab7ba99880fe08900d13eb21a11416a952",
+      "decision": "USE",
+      "note": "",
+      "parameter": "neg_electrode_thickness",
+      "rubric_version": "rubric-v6",
+      "timestamp": "NOT_RECORDED"
+    },
+    {
+      "approved": false,
+      "approver": "NOT_RECORDED",
+      "binding_sha256": "b6c9a4e9d2a60e667fce23044276ad619ad9f324de23501ce2d1ac27e0d048cf",
+      "decision": "FIX",
+      "note": "",
+      "parameter": "neg_entropic_change",
+      "rubric_version": "rubric-v6",
+      "timestamp": "NOT_RECORDED"
+    },
+    {
+      "approved": false,
+      "approver": "NOT_RECORDED",
+      "binding_sha256": "9f423650c3cba47202841154fb13bfddfa1c17dd315797d2a8b0ebdce61817ee",
+      "decision": "FIX",
+      "note": "",
+      "parameter": "neg_particle_diffusivity",
+      "rubric_version": "rubric-v6",
+      "timestamp": "NOT_RECORDED"
+    },
+    {
+      "approved": false,
+      "approver": "NOT_RECORDED",
+      "binding_sha256": "e3fef984b75556085f27e0430a9183a36f5f91ec762befe8cfd09bb3a8fbd4a2",
+      "decision": "USE",
+      "note": "",
+      "parameter": "neg_reaction_rate",
+      "rubric_version": "rubric-v6",
+      "timestamp": "NOT_RECORDED"
+    },
+    {
+      "approved": false,
+      "approver": "NOT_RECORDED",
+      "binding_sha256": "91219215bad46fe853abf77177c140ddeaa8894487021c0f7fbe589cc4ea37ca",
+      "decision": "FIX",
+      "note": "",
+      "parameter": "negative_electrode_reaction_driven_lam_factor",
+      "rubric_version": "rubric-v6",
+      "timestamp": "NOT_RECORDED"
+    },
+    {
+      "approved": false,
+      "approver": "NOT_RECORDED",
+      "binding_sha256": "e362736b459e41bbadb8ec773cc26f66e9664ddaa7764e72ec2f6b4f3ff914fc",
+      "decision": "FIX",
+      "note": "",
+      "parameter": "number_of_cells_connected_in_series_to_make_a_battery",
+      "rubric_version": "rubric-v6",
+      "timestamp": "NOT_RECORDED"
+    },
+    {
+      "approved": false,
+      "approver": "NOT_RECORDED",
+      "binding_sha256": "0323e3f664a927d5c0225a391a168270ea54952ba072ef37be8a7500c650d39c",
+      "decision": "FIX",
+      "note": "",
+      "parameter": "number_of_electrodes_connected_in_parallel_to_make_a_cell",
+      "rubric_version": "rubric-v6",
+      "timestamp": "NOT_RECORDED"
+    },
+    {
+      "approved": false,
+      "approver": "NOT_RECORDED",
+      "binding_sha256": "feb68f270bf5ecd922bed5a365c4f852ec4f81a21f5adfb990a830e10a7f2bf8",
+      "decision": "USE",
+      "note": "",
+      "parameter": "pos_activation_energy",
+      "rubric_version": "rubric-v6",
+      "timestamp": "NOT_RECORDED"
+    },
+    {
+      "approved": false,
+      "approver": "NOT_RECORDED",
+      "binding_sha256": "b9aebb798c60f87a9c2afa09b827fd67143a860f3e70ba18b8b55c540495b03f",
+      "decision": "FIX",
+      "note": "",
+      "parameter": "pos_bruggeman_electrode",
+      "rubric_version": "rubric-v6",
+      "timestamp": "NOT_RECORDED"
+    },
+    {
+      "approved": false,
+      "approver": "NOT_RECORDED",
+      "binding_sha256": "4a3914862f8a133b4df4c073ba9a3b769c1cd48d219a3ce01fd3ce8bc2ec7fc4",
+      "decision": "FIX",
+      "note": "",
+      "parameter": "pos_bruggeman_electrolyte",
+      "rubric_version": "rubric-v6",
+      "timestamp": "NOT_RECORDED"
+    },
+    {
+      "approved": false,
+      "approver": "NOT_RECORDED",
+      "binding_sha256": "466b1563e48999dda0ebe9476556eeea12af42f974f3eb20bc0ebc779d76edca",
+      "decision": "USE",
+      "note": "",
+      "parameter": "pos_current_collector_thickness",
+      "rubric_version": "rubric-v6",
+      "timestamp": "NOT_RECORDED"
+    },
+    {
+      "approved": false,
+      "approver": "NOT_RECORDED",
+      "binding_sha256": "73c01af688e794a39a2196ca05d1f7fb6e1d470160404be63602d5976528e54e",
+      "decision": "USE",
+      "note": "",
+      "parameter": "pos_electrode_conductivity",
+      "rubric_version": "rubric-v6",
+      "timestamp": "NOT_RECORDED"
+    },
+    {
+      "approved": false,
+      "approver": "NOT_RECORDED",
+      "binding_sha256": "c08e78bd59764740c5b1bf40072391ba97c88e7bfb73052e4da0e57260a68f87",
+      "decision": "USE",
+      "note": "",
+      "parameter": "pos_electrode_ocp",
+      "rubric_version": "rubric-v6",
+      "timestamp": "NOT_RECORDED"
+    },
+    {
+      "approved": false,
+      "approver": "NOT_RECORDED",
+      "binding_sha256": "d8114842c31de77544f06e55d437df4874e0f82f5c3c7c2ad62062b5c8674ec0",
+      "decision": "USE",
+      "note": "",
+      "parameter": "pos_electrode_porosity",
+      "rubric_version": "rubric-v6",
+      "timestamp": "NOT_RECORDED"
+    },
+    {
+      "approved": false,
+      "approver": "NOT_RECORDED",
+      "binding_sha256": "c23fe6f5eecb7004b219499158b4f83f211f6486cc2aa3736ac7de375a9a59b0",
+      "decision": "USE",
+      "note": "",
+      "parameter": "pos_electrode_thickness",
+      "rubric_version": "rubric-v6",
+      "timestamp": "NOT_RECORDED"
+    },
+    {
+      "approved": false,
+      "approver": "NOT_RECORDED",
+      "binding_sha256": "f711d16971f3ab82e514285c27aba6ddec4e66de45de7ef731c5a929b0423d9a",
+      "decision": "FIX",
+      "note": "",
+      "parameter": "pos_entropic_change",
+      "rubric_version": "rubric-v6",
+      "timestamp": "NOT_RECORDED"
+    },
+    {
+      "approved": false,
+      "approver": "NOT_RECORDED",
+      "binding_sha256": "77ead966f2150dccfb9abf034dc8c5ca1851e3eebe17cdc84ed8328ede675291",
+      "decision": "FIX",
+      "note": "",
+      "parameter": "pos_max_concentration",
+      "rubric_version": "rubric-v6",
+      "timestamp": "NOT_RECORDED"
+    },
+    {
+      "approved": false,
+      "approver": "NOT_RECORDED",
+      "binding_sha256": "31f20f8159593b36a09cb40481c692ef3995fda07bd3a107aeba42813ef20089",
+      "decision": "USE",
+      "note": "",
+      "parameter": "pos_reaction_rate",
+      "rubric_version": "rubric-v6",
+      "timestamp": "NOT_RECORDED"
+    },
+    {
+      "approved": false,
+      "approver": "NOT_RECORDED",
+      "binding_sha256": "45b2273e67892df5f0fe653cfaaadf82be4973cf3f605dc92ef631c29b22259b",
+      "decision": "FIX",
+      "note": "",
+      "parameter": "positive_electrode_reaction_driven_lam_factor",
+      "rubric_version": "rubric-v6",
+      "timestamp": "NOT_RECORDED"
+    },
+    {
+      "approved": false,
+      "approver": "NOT_RECORDED",
+      "binding_sha256": "6efb3aee8ea752d0f4ee1a0309f72c3b4b50e6a0f0b2882537be0f3133fc4296",
+      "decision": "FIX",
+      "note": "",
+      "parameter": "reference_temperature",
+      "rubric_version": "rubric-v6",
+      "timestamp": "NOT_RECORDED"
+    },
+    {
+      "approved": false,
+      "approver": "NOT_RECORDED",
+      "binding_sha256": "9513cce5f288debfc8d027724d041543d86fb0e2c9bd132f278db250d3c60d25",
+      "decision": "FIX",
+      "note": "",
+      "parameter": "sep_bruggeman_electrolyte",
+      "rubric_version": "rubric-v6",
+      "timestamp": "NOT_RECORDED"
+    },
+    {
+      "approved": false,
+      "approver": "NOT_RECORDED",
+      "binding_sha256": "c90ae3ca9f23a8c7f931c39e2cc7a95addb76980a9fa947355a8521f902314b4",
+      "decision": "USE",
+      "note": "",
+      "parameter": "separator_thickness",
+      "rubric_version": "rubric-v6",
+      "timestamp": "NOT_RECORDED"
+    },
+    {
+      "approved": false,
+      "approver": "NOT_RECORDED",
+      "binding_sha256": "17861a4b3996eb82cde661b71e00b9dceb2442dca9211555a08f1eedb0c76b6e",
+      "decision": "FIX",
+      "note": "",
+      "parameter": "thermodynamic_factor",
+      "rubric_version": "rubric-v6",
+      "timestamp": "NOT_RECORDED"
+    }
+  ],
+  "gate_version": 1,
+  "generated": "2026-12-21T02:02:28.379609+00:00",
+  "note": "SYNTHETIC PENDING GATE - no human has approved anything. Copy this file, set approved=true, approver, timestamp and a review reason for only the decisions you accept, then re-run `parallm assemble --gate <edited-file> --out <new-dir>`. Unedited, this file exports nothing.",
+  "rubric_version": "rubric-v6",
+  "target": "lgm50_chen2020_dfn"
+}

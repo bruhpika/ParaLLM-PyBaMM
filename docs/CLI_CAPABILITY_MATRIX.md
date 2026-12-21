@@ -38,6 +38,6 @@ handlers.
 |---|---|
 | Real-data calibration / fitting | `docs/REAL_DATA_FITTING_FEASIBILITY.md:3` explicitly recommends against it. |
 | DOI / URL / online document acquisition | Only local text/PDF ingestion exists; `scripts/fetch_chen2020.py` requires an owner-supplied hash-verified PDF. |
-| Closed-loop orchestration | `closed_loop/__init__.py` empty; `docs/ARCHITECTURE.md` marks it not started. |
+| Closed-loop orchestration (bounded) | `closed_loop/` implements diagnosis/evidence requests/reviewed recalibration requests/hash-chained log; `parallm loop` runs a bounded SYNTHETIC demo. No registry writes; V2.5 remains closed-unmet (owner override recorded). |
 | Automatic registry writes from extraction | Scientific rule 10; proposals require deterministic validation and explicit human approval. |
 | Fine-tuning / online LLM for basic commands | Explicitly out of scope; help, version and doctor are fully offline. |

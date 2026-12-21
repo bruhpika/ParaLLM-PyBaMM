@@ -180,7 +180,7 @@ wherever the number appears.
 | **V2.2** | **Dossier & assembly report** | The per-parameter dossier (9 mandatory fields, §2.1) as the central artifact; set-level summary; JSON + Markdown + PyBaMM export | Reproducible report for the LG M50 target; **every field traceable to a verified quote or an explicit `assumed` flag**; every dossier contains all 9 fields | V2.1 |
 | **V2.3** | **Identifiability assessment (observability join)** | Attach FIM/Sobol/profile-likelihood results per parameter; produce the fit/fix/measure action matrix | Dossier states per-parameter identifiability and action; reproduces the P2 finding (negative diffusivity unobservable ≤2C) | V2.2 + P2 artifacts |
 | **V2.4** | **Synthetic end-to-end validation** | Protocol-faithful synthetic experiment with deliberate model/parameter mismatch: assemble → calibrate on one rate → validate on held-out rates; **negative control** (fit an unobservable parameter → validation degrades) | Held-out-rate error vs baseline reported; negative control reproduces as predicted. Labelled **synthetic**, never experimental | V2.2, V2.3, engine + calibration |
-| **V2.6** | **Closed-loop refinement (P7)** | Parameter-targeted loop: dossier flags a field → targeted evidence request → retrieval → extraction → validation → approval → recalibrate → iteration log | Auditable end-to-end demo over ≥5 parameters, with a replayable iteration log | V2.2, V2.5 — **gated, see §4.2** |
+| **V2.6** | **Closed-loop refinement (P7)** | Parameter-targeted loop: dossier flags a field → targeted evidence request → retrieval → extraction → validation → approval → recalibrate → iteration log | Auditable end-to-end demo over ≥5 parameters, with a replayable iteration log | V2.2, V2.5 — **gate override recorded 2026-12-21 (owner instruction); V2.5 remains closed-unmet, see §4.2** |
 | **V2.7** | **Productisation & community** | PyPI publish (`parallm-pybamm`), CI matrix (3.10–3.12), docs site, examples gallery, positioning doc, **applicability mini-benchmark (v4a)** | `pip install parallm-pybamm` works; CI green on the matrix; v4a published | all above (continuous) |
 
 Effort guidance (for the owner, one working week ≈ 1 unit): V2.1 ≈ 2 units,
@@ -255,10 +255,15 @@ backfill from the owner-supplied article PDF). All four gate milestones now
 meet their exit criteria. The V2.5 gate condition is **not satisfied**: V2.5
 was formally closed on 2026-12-13 with its exit criterion unmet (frozen v27
 arm 0.398 / 0.067 against ≥0.5 / 0.000; owner decision 2026-11-27 to stop
-after v27). **V2.6 therefore remains hard-gated and not started** — closing
-V2.5 unmet does not unlock it. No V2.6 implementation starts unless the owner
-either reopens V2.5 (as a new milestone) or formally redefines the gate with a
-documented scientific rationale.
+after v27).
+
+**Owner override recorded (2026-12-21):** the project owner explicitly
+instructed implementing V2.6 despite the unmet V2.5 gate ("v2.5 is hard u go
+with v2.6 in pahse c..." / 2026-12-21). This override is documented here; it
+does **not** reopen V2.5, does **not** change V2.5 thresholds/frozen results,
+and does **not** present V2.5 as met. V2.6 work delivered under this override
+is a bounded, auditable demo and must be interpreted with the V2.5 evidence
+limitation still open.
 
 Rationale: an automated loop that repeatedly retrieves evidence and recalibrates
 an incorrect parameter is not a scientific instrument — it is an automated way of

@@ -10,6 +10,19 @@ documented with provenance.
 
 Work committed after the v0.2 beta release is recorded here.
 
+### V2.6 closed-loop bounded demo under owner override (2026-12-21)
+
+- Implemented `pybamm_closed_loop.closed_loop` (diagnosis, targeted evidence
+  requests, deterministic retrieval/extraction/validation, explicit approval-gated
+  recalibration requests, hash-chained replayable iteration log) and `parallm loop`.
+- Added an auditable **SYNTHETIC** demo over 5 parameters with replayable log:
+  `results/v2/closed_loop_demo/` (2 synthetic recalibrations executed via the
+  calibration adapter; approvals labelled `SYNTHETIC_DEMO_APPROVER`, not real
+  scientific approval; no registry writes).
+- Recorded owner gate override (2026-12-21): V2.6 work proceeded despite V2.5
+  being formally closed-unmet (frozen v27 0.398 / 0.067 vs >= 0.5 / 0.000). V2.5
+  status/thresholds/frozen results are unchanged.
+
 ### Documentation and artifact provenance refresh (2026-12-17)
 
 - Added a navigation entry for the V2.5 closed-unmet record and a documentation
