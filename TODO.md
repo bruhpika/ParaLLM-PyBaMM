@@ -24,58 +24,55 @@
   - read: src/pybamm_closed_loop/cli_app/paths.py -> input_path
   - change: Document configured_path's configured attribute or fallback lookup and report_path's assembly-directory default plus input_path validation.
   - verify: python -m pytest -q tests/unit/test_cli_core.py
-- [ ] Add docstrings to `CliError.__init__` and `CliError.to_dict` in `cli_app/errors.py` for the structured CLI error API.
+- [ ] Remove the 5 empty, unreferenced placeholder subpackages (`utils`, `parameter_registry`, `extraction`, `diagnostics`, `closed_loop`) from `src/pybamm_closed_loop/`.
+  - edit: src/pybamm_closed_loop/utils/__init__.py, src/pybamm_closed_loop/parameter_registry/__init__.py, src/pybamm_closed_loop/extraction/__init__.py, src/pybamm_closed_loop/diagnostics/__init__.py, src/pybamm_closed_loop/closed_loop/__init__.py
+  - read: src/pybamm_closed_loop/__init__.py
+  - change: Delete the 5 empty 0-line subpackage directories after confirming zero references in `src/` and `tests/`. Do not touch any populated subpackage.
+  - verify: python -m pytest -q -m "not benchmark and not characterization"
+- [ ] Batch-complete the remaining small docstring, type-annotation, and dead-code cleanup across `cli_app/`, `literature/`, `registry/`, `assembly/`, `reporting/`, `pybamm_engine/`, and `cli.py`.
   - edit: src/pybamm_closed_loop/cli_app/errors.py -> CliError.__init__, CliError.to_dict
-  - read: src/pybamm_closed_loop/cli_app/errors.py -> CliError
-  - change: Document the structured fields (what, why, action, details, code) and the JSON-safe mapping returned by to_dict.
-  - verify: python -m pytest -q tests/unit/test_cli_main_paths.py
-- [ ] Add docstrings to `section`, `success`, and `muted` in `cli_app/render.py` to document the Rich rendering helpers.
   - edit: src/pybamm_closed_loop/cli_app/render.py -> section, success, muted
-  - read: src/pybamm_closed_loop/cli_app/render.py -> header
-  - change: Add one-line docstrings describing the styled section heading and status messages rendered to the console.
-  - verify: python -m pytest -q tests/unit/test_cli_rendering.py
-- [ ] Add docstrings to `RetrievalFacets.query_text`, `RetrievedSegment.from_segment`, and `build_rag_context` in `literature/retrieval.py`.
   - edit: src/pybamm_closed_loop/literature/retrieval.py -> RetrievalFacets.query_text, RetrievedSegment.from_segment, build_rag_context
-  - read: src/pybamm_closed_loop/literature/retrieval.py -> RAGContext
-  - change: Document query-string assembly from facets, conversion of a scored Segment, and top-k BM25 retrieval into a RAGContext.
-  - verify: python -m pytest -q tests/unit/test_literature_ingest.py
-- [ ] Add docstrings to `tokenize` and `build_index` in `literature/index.py` to clarify lexical indexing behavior.
   - edit: src/pybamm_closed_loop/literature/index.py -> tokenize, build_index
-  - read: src/pybamm_closed_loop/literature/index.py -> expand_query
-  - change: Document lowercase token extraction and construction of a BM25Index over the document-store segments.
-  - verify: python -m pytest -q tests/unit/test_lexical_retrieval.py
-- [ ] Add docstrings to `RegistryStore.get`, `RegistryStore.all_records`, `RegistryStore.upsert`, and `RegistryStore.log_rejected` in `registry/store.py`.
   - edit: src/pybamm_closed_loop/registry/store.py -> RegistryStore.get, RegistryStore.all_records, RegistryStore.upsert, RegistryStore.log_rejected
-  - read: src/pybamm_closed_loop/registry/store.py -> RegistryStore
-  - change: Document record lookup and sorted listing, upsert revision logging and persistence, and append-only rejected-candidate logging.
-  - verify: python -m pytest -q tests/unit/test_registry_model.py
-- [ ] Add docstrings to `AssemblyReport.summary`, `AssemblyReport.to_dict`, and `AssemblyReport.to_markdown` in `assembly/report.py`.
   - edit: src/pybamm_closed_loop/assembly/report.py -> AssemblyReport.summary, AssemblyReport.to_dict, AssemblyReport.to_markdown
-  - read: src/pybamm_closed_loop/assembly/report.py -> AssemblyReport.action_matrix
-  - change: Document aggregate decision and conflict counts, JSON serialization, and Markdown rendering of the dossiers.
-  - verify: python -m pytest -q tests/unit/test_assembly_v2.py
-- [ ] Add docstrings to `ObservabilityAssessment.to_dossier_field` and `not_assessed` in `assembly/observability.py` describing observability output fields.
   - edit: src/pybamm_closed_loop/assembly/observability.py -> ObservabilityAssessment.to_dossier_field, not_assessed
-  - read: src/pybamm_closed_loop/assembly/observability.py -> ObservabilityAssessment
-  - change: Document the identifiability dossier-field mapping and the explicit not_assessed assessment for parameters without recorded artifacts.
-  - verify: python -m pytest -q tests/unit/test_observability.py
-- [ ] Add missing `Any` type annotations for `parameter_values`, `model`, and `solution` in `parameter_snapshot` and `build_manifest` in `reporting/manifest.py`.
   - edit: src/pybamm_closed_loop/reporting/manifest.py -> parameter_snapshot, build_manifest
-  - read: src/pybamm_closed_loop/reporting/manifest.py -> _package_versions
-  - change: Annotate parameter_values as Any in parameter_snapshot and keyword-only parameter_values, model, and solution as Any in build_manifest.
-  - verify: python -m pytest -q tests/integration/test_baseline_simulation.py
-- [ ] Add missing `Any` type annotation for the `solution` argument in `extract_series`, `extract_profile`, and `extract_all` in `pybamm_engine/outputs.py`.
   - edit: src/pybamm_closed_loop/pybamm_engine/outputs.py -> extract_series, extract_profile, extract_all
-  - read: src/pybamm_closed_loop/pybamm_engine/outputs.py -> ExtractionResult
-  - change: Import Any, add solution: Any to all three signatures, and preserve return types and behavior.
-  - verify: python -m pytest -q tests/unit/test_outputs.py
-- [ ] Add a `Console` return type annotation and docstring to `_error_console` in `cli.py` for the CLI error-console helper.
   - edit: src/pybamm_closed_loop/cli.py -> _error_console
-  - read: src/pybamm_closed_loop/cli.py -> main
-  - change: Import Console from rich.console, annotate _error_console(debug: bool) -> Console, and document the stderr error console and color behavior.
-  - verify: python -m pytest -q tests/unit/test_cli_main_paths.py
-- [ ] Remove the unused dead `cache_key` function from `literature/dense.py` after confirming no in-repo references remain.
   - edit: src/pybamm_closed_loop/literature/dense.py -> cache_key
-  - read: src/pybamm_closed_loop/literature/dense.py -> document_sha256
-  - change: Delete cache_key and the now-unused import hashlib; whole-repo grep found no caller, doc, or test references (only the definition, this TODO entry, and a gitignored build/lib copy).
-  - verify: python -m pytest -q tests/unit/test_dense_retrieval.py
+  - change: Add the missing docstrings and `Any`/`Console` annotations listed above (no behavior changes), and remove the unused `cache_key` function plus now-unused `import hashlib` from `literature/dense.py` after confirming no in-repo callers exist.
+  - verify: python -m pytest -q tests/unit/test_cli_main_paths.py tests/unit/test_cli_rendering.py tests/unit/test_literature_ingest.py tests/unit/test_lexical_retrieval.py tests/unit/test_registry_model.py tests/unit/test_assembly_v2.py tests/unit/test_observability.py tests/unit/test_outputs.py tests/unit/test_dense_retrieval.py tests/integration/test_baseline_simulation.py
+- [ ] Add a `git_provenance` helper to `eval/run_guard.py` (preserving `git_commit` behavior) to capture commit SHA, branch name, and dirty-tree status for reproducible eval runs.
+  - edit: src/pybamm_closed_loop/eval/run_guard.py -> git_provenance
+  - edit: tests/unit/test_live_run_guard.py
+  - read: src/pybamm_closed_loop/eval/run_guard.py -> git_commit
+  - change: Keep `git_commit()` unchanged for backwards compatibility. Add `git_provenance(repo_root: Path | None = None) -> dict[str, str | bool | None]` returning `commit`, `branch`, and `dirty` (handling non-git directories and subprocess errors cleanly by returning `None` fields), and add unit tests using a temporary git repo (`tmp_path`) plus a non-git directory.
+  - verify: python -m pytest -q tests/unit/test_live_run_guard.py tests/unit/test_run_ablation_summary.py
+- [ ] Extract table-block detection and header-context helpers from `literature/evidence.py` into a focused `literature/tables.py` module with backwards-compatible re-exports.
+  - edit: src/pybamm_closed_loop/literature/tables.py
+  - edit: src/pybamm_closed_loop/literature/evidence.py -> TableBlock, detect_table_blocks, _make_block, table_window, table_header_context, _line_index_at_offset
+  - read: tests/unit/test_evidence_tables.py
+  - change: Move the table helpers listed above into `literature/tables.py` with no logic changes, and re-export them from `literature/evidence.py` so every existing import path stays identical.
+  - verify: python -m pytest -q tests/unit/test_evidence_tables.py tests/unit/test_evidence_v2.py tests/unit/test_not_stated_discipline.py
+- [ ] Extract attestation verification logic from `cli_app/artifact.py` into `cli_app/attestation.py` with backwards-compatible re-exports.
+  - edit: src/pybamm_closed_loop/cli_app/attestation.py
+  - edit: src/pybamm_closed_loop/cli_app/artifact.py -> Attestation, _resolve_path, _parse_gate_file, _gate_approval, _dossiers_from_assembly, _verify_exported_bindings, _verify_manifest, derived_content_digest, _reverify_claim, establish_attestation
+  - read: tests/unit/test_export_trust_hardening.py
+  - change: Move the attestation data model and verification helpers listed above into `cli_app/attestation.py` with zero behavior change, and re-export them from `cli_app/artifact.py` so all callers and tests keep working unchanged.
+  - verify: python -m pytest -q tests/unit/test_export_trust_hardening.py tests/unit/test_cli_core.py tests/unit/test_cli_main_paths.py
+- [ ] Add edge-case unit tests locking down current `validation/checks.py` behavior (including Unicode scientific notation rejection, missing conditions, unit suffixes, and qualifier checks).
+  - edit: tests/unit/test_validation_checks_edge_cases.py
+  - read: src/pybamm_closed_loop/validation/checks.py -> check_value_unit, check_conditions, check_definition, check_qualifier, _strip_unit_suffix
+  - change: Add deterministic unit tests for edge cases including Unicode scientific notation (`3.42·10−6` rejected as non-numeric per `results/real_retrieval/REPORT.md`), empty/missing conditions, unit-suffix stripping, and qualifier checks. Do NOT change validation rules or thresholds in `validation/checks.py`.
+  - verify: python -m pytest -q tests/unit/test_validation_checks_edge_cases.py tests/unit/test_validation_review.py
+- [ ] Add edge-case unit tests for `assembly/gate.py` covering malformed timestamps, missing approver fields, tampered binding digests, and invalid gate payloads.
+  - edit: tests/unit/test_gate_edge_cases.py
+  - read: src/pybamm_closed_loop/assembly/gate.py -> binding_sha256, _valid_iso_datetime, validate_approver_and_timestamp, validate_gate_records, verify_gate_bindings
+  - change: Add deterministic unit tests asserting `GateValidationError` or failed verification on malformed ISO timestamps, empty/missing approver or timestamp fields, duplicate/extra records, and tampered dossier binding digests. Do NOT modify gate rules or approval semantics.
+  - verify: python -m pytest -q tests/unit/test_gate_edge_cases.py tests/unit/test_approval_binding.py tests/unit/test_gate_approver_timestamp.py
+- [ ] Audit `src/pybamm_closed_loop/cli_app/` with `ruff check --select B` (bugbear) and fix any genuine bugs or unsafe idioms without changing CLI behavior or `pyproject.toml`.
+  - edit: src/pybamm_closed_loop/cli_app/
+  - read: tests/unit/test_cli_core.py
+  - change: Run `ruff check --select B src/pybamm_closed_loop/cli_app/` and apply minimal, behavior-preserving fixes for real findings (e.g. `raise ... from err`, mutable defaults, shadowed loop vars). Do NOT modify `pyproject.toml` or `.github/`. If zero findings exist, report that in `REPORT.md` without unnecessary churn.
+  - verify: python -m ruff check src/ benchmarks/ tests/ && python -m pytest -q tests/unit/test_cli_core.py tests/unit/test_cli_main_paths.py tests/unit/test_cli_rendering.py tests/unit/test_export_trust_hardening.py
