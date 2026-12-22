@@ -24,12 +24,12 @@
   - read: src/pybamm_closed_loop/cli_app/paths.py -> input_path
   - change: Document configured_path's configured attribute or fallback lookup and report_path's assembly-directory default plus input_path validation.
   - verify: python -m pytest -q tests/unit/test_cli_core.py
-- [ ] Remove 5 empty placeholder subpackages and dead `cache_key` helper (zero references already verified).
+- [x] Remove 5 empty placeholder subpackages and dead `cache_key` helper (zero references already verified).
   - edit: src/pybamm_closed_loop/utils/__init__.py, src/pybamm_closed_loop/parameter_registry/__init__.py, src/pybamm_closed_loop/extraction/__init__.py, src/pybamm_closed_loop/diagnostics/__init__.py, src/pybamm_closed_loop/closed_loop/__init__.py
   - edit: src/pybamm_closed_loop/literature/dense.py (L12 `import hashlib`, L223-224 `cache_key`)
   - change: Delete the 5 empty subpackage directories (already grepped: 0 refs in src/, tests/, benchmarks/, scripts/, docs/, pyproject.toml). In `dense.py`, delete `import hashlib` (L12) and `def cache_key` (L223-224) — no other lines need reading. Do NOT rescan the repo.
   - verify: python -m pytest -q tests/unit/test_dense_retrieval.py tests/unit/test_cli_core.py
-- [ ] Add `git_provenance()` to `eval/run_guard.py` (keep `git_commit()` unchanged) and unit-test it.
+- [x] Add `git_provenance()` to `eval/run_guard.py` (keep `git_commit()` unchanged) and unit-test it.
   - edit: src/pybamm_closed_loop/eval/run_guard.py (read/edit L124-139 only)
   - edit: tests/unit/test_live_run_guard.py (append tests; read L1-30 for imports)
   - change: Keep `git_commit()` untouched. Add `git_provenance(repo_root: Path | None = None) -> dict[str, str | bool | None]` returning `{"commit": str | None, "branch": str | None, "dirty": bool | None}` using `subprocess.run` with `timeout=10` and `(OSError, subprocess.SubprocessError)` fallback returning all-`None` values (branch via `git rev-parse --abbrev-ref HEAD`, dirty via `bool(git status --porcelain)`). Add 2 unit tests: temp git repo via `tmp_path` (clean then dirty) and non-git `tmp_path` returning all `None`.
@@ -44,7 +44,7 @@
   - read: src/pybamm_closed_loop/assembly/gate.py (L79-175 `_valid_iso_datetime`, `validate_approver_and_timestamp`, `validate_gate_records`; L316-360 `verify_gate_bindings` only)
   - change: Write concise deterministic tests covering: (1) date-only string `"2026-12-01"` rejected by `_valid_iso_datetime`, `"2026-12-01T12:00:00Z"` accepted; (2) `PLACEHOLDER_APPROVER` (`"NOT_RECORDED"`) and blank approver rejected when `approved=True`; (3) `validate_gate_records` raising `GateValidationError` for non-dict payload, non-list `approvals`, short/missing `binding_sha256`, `decision="REJECT"` with `approved=True`, and duplicate parameter ids; (4) `verify_gate_bindings` populating `reasons` when record is missing, unapproved, or has a tampered `binding_sha256`.
   - verify: python -m pytest -q tests/unit/test_gate_edge_cases.py tests/unit/test_approval_binding.py tests/unit/test_gate_approver_timestamp.py
-- [ ] Fix the 3 pre-verified `ruff` `B007` unused loop variables in `cli_app/commands/`.
+- [x] Fix the 3 pre-verified `ruff` `B007` unused loop variables in `cli_app/commands/`.
   - edit: src/pybamm_closed_loop/cli_app/commands/promote.py (L164 only: `start, end` -> `_start, _end`)
   - edit: src/pybamm_closed_loop/cli_app/commands/science.py (L250 only: `document_id` -> `_document_id`)
   - change: Read only ~5 lines around each location, prefix those 3 unused loop variables with `_`. Do NOT touch `B008` (idiomatic Typer defaults), `B905`, or `pyproject.toml`.

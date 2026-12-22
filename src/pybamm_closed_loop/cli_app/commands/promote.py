@@ -161,7 +161,7 @@ def _associated_values(quote: str, canonical_id: str,
 
     pairs = _number_pairs(quote)
     values: list[float] = []
-    for value, unit, start, end in pairs:
+    for value, unit, _start, _end in pairs:
         if expected_unit == "dimensionless" and unit is None:
             values.append(value)
         elif unit == expected_unit:
