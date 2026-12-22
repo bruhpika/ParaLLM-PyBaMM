@@ -24,55 +24,38 @@
   - read: src/pybamm_closed_loop/cli_app/paths.py -> input_path
   - change: Document configured_path's configured attribute or fallback lookup and report_path's assembly-directory default plus input_path validation.
   - verify: python -m pytest -q tests/unit/test_cli_core.py
-- [ ] Remove the 5 empty, unreferenced placeholder subpackages (`utils`, `parameter_registry`, `extraction`, `diagnostics`, `closed_loop`) from `src/pybamm_closed_loop/`.
+- [ ] Remove 5 empty placeholder subpackages and dead `cache_key` helper (zero references already verified).
   - edit: src/pybamm_closed_loop/utils/__init__.py, src/pybamm_closed_loop/parameter_registry/__init__.py, src/pybamm_closed_loop/extraction/__init__.py, src/pybamm_closed_loop/diagnostics/__init__.py, src/pybamm_closed_loop/closed_loop/__init__.py
-  - read: src/pybamm_closed_loop/__init__.py
-  - change: Delete the 5 empty 0-line subpackage directories after confirming zero references in `src/` and `tests/`. Do not touch any populated subpackage.
-  - verify: python -m pytest -q -m "not benchmark and not characterization"
-- [ ] Batch-complete the remaining small docstring, type-annotation, and dead-code cleanup across `cli_app/`, `literature/`, `registry/`, `assembly/`, `reporting/`, `pybamm_engine/`, and `cli.py`.
-  - edit: src/pybamm_closed_loop/cli_app/errors.py -> CliError.__init__, CliError.to_dict
-  - edit: src/pybamm_closed_loop/cli_app/render.py -> section, success, muted
-  - edit: src/pybamm_closed_loop/literature/retrieval.py -> RetrievalFacets.query_text, RetrievedSegment.from_segment, build_rag_context
-  - edit: src/pybamm_closed_loop/literature/index.py -> tokenize, build_index
-  - edit: src/pybamm_closed_loop/registry/store.py -> RegistryStore.get, RegistryStore.all_records, RegistryStore.upsert, RegistryStore.log_rejected
-  - edit: src/pybamm_closed_loop/assembly/report.py -> AssemblyReport.summary, AssemblyReport.to_dict, AssemblyReport.to_markdown
-  - edit: src/pybamm_closed_loop/assembly/observability.py -> ObservabilityAssessment.to_dossier_field, not_assessed
-  - edit: src/pybamm_closed_loop/reporting/manifest.py -> parameter_snapshot, build_manifest
-  - edit: src/pybamm_closed_loop/pybamm_engine/outputs.py -> extract_series, extract_profile, extract_all
-  - edit: src/pybamm_closed_loop/cli.py -> _error_console
-  - edit: src/pybamm_closed_loop/literature/dense.py -> cache_key
-  - change: Add the missing docstrings and `Any`/`Console` annotations listed above (no behavior changes), and remove the unused `cache_key` function plus now-unused `import hashlib` from `literature/dense.py` after confirming no in-repo callers exist.
-  - verify: python -m pytest -q tests/unit/test_cli_main_paths.py tests/unit/test_cli_rendering.py tests/unit/test_literature_ingest.py tests/unit/test_lexical_retrieval.py tests/unit/test_registry_model.py tests/unit/test_assembly_v2.py tests/unit/test_observability.py tests/unit/test_outputs.py tests/unit/test_dense_retrieval.py tests/integration/test_baseline_simulation.py
-- [ ] Add a `git_provenance` helper to `eval/run_guard.py` (preserving `git_commit` behavior) to capture commit SHA, branch name, and dirty-tree status for reproducible eval runs.
-  - edit: src/pybamm_closed_loop/eval/run_guard.py -> git_provenance
-  - edit: tests/unit/test_live_run_guard.py
-  - read: src/pybamm_closed_loop/eval/run_guard.py -> git_commit
-  - change: Keep `git_commit()` unchanged for backwards compatibility. Add `git_provenance(repo_root: Path | None = None) -> dict[str, str | bool | None]` returning `commit`, `branch`, and `dirty` (handling non-git directories and subprocess errors cleanly by returning `None` fields), and add unit tests using a temporary git repo (`tmp_path`) plus a non-git directory.
+  - edit: src/pybamm_closed_loop/literature/dense.py (L12 `import hashlib`, L223-224 `cache_key`)
+  - change: Delete the 5 empty subpackage directories (already grepped: 0 refs in src/, tests/, benchmarks/, scripts/, docs/, pyproject.toml). In `dense.py`, delete `import hashlib` (L12) and `def cache_key` (L223-224) — no other lines need reading. Do NOT rescan the repo.
+  - verify: python -m pytest -q tests/unit/test_dense_retrieval.py tests/unit/test_cli_core.py
+- [ ] Add `git_provenance()` to `eval/run_guard.py` (keep `git_commit()` unchanged) and unit-test it.
+  - edit: src/pybamm_closed_loop/eval/run_guard.py (read/edit L124-139 only)
+  - edit: tests/unit/test_live_run_guard.py (append tests; read L1-30 for imports)
+  - change: Keep `git_commit()` untouched. Add `git_provenance(repo_root: Path | None = None) -> dict[str, str | bool | None]` returning `{"commit": str | None, "branch": str | None, "dirty": bool | None}` using `subprocess.run` with `timeout=10` and `(OSError, subprocess.SubprocessError)` fallback returning all-`None` values (branch via `git rev-parse --abbrev-ref HEAD`, dirty via `bool(git status --porcelain)`). Add 2 unit tests: temp git repo via `tmp_path` (clean then dirty) and non-git `tmp_path` returning all `None`.
   - verify: python -m pytest -q tests/unit/test_live_run_guard.py tests/unit/test_run_ablation_summary.py
-- [ ] Extract table-block detection and header-context helpers from `literature/evidence.py` into a focused `literature/tables.py` module with backwards-compatible re-exports.
-  - edit: src/pybamm_closed_loop/literature/tables.py
-  - edit: src/pybamm_closed_loop/literature/evidence.py -> TableBlock, detect_table_blocks, _make_block, table_window, table_header_context, _line_index_at_offset
-  - read: tests/unit/test_evidence_tables.py
-  - change: Move the table helpers listed above into `literature/tables.py` with no logic changes, and re-export them from `literature/evidence.py` so every existing import path stays identical.
-  - verify: python -m pytest -q tests/unit/test_evidence_tables.py tests/unit/test_evidence_v2.py tests/unit/test_not_stated_discipline.py
-- [ ] Extract attestation verification logic from `cli_app/artifact.py` into `cli_app/attestation.py` with backwards-compatible re-exports.
-  - edit: src/pybamm_closed_loop/cli_app/attestation.py
-  - edit: src/pybamm_closed_loop/cli_app/artifact.py -> Attestation, _resolve_path, _parse_gate_file, _gate_approval, _dossiers_from_assembly, _verify_exported_bindings, _verify_manifest, derived_content_digest, _reverify_claim, establish_attestation
-  - read: tests/unit/test_export_trust_hardening.py
-  - change: Move the attestation data model and verification helpers listed above into `cli_app/attestation.py` with zero behavior change, and re-export them from `cli_app/artifact.py` so all callers and tests keep working unchanged.
-  - verify: python -m pytest -q tests/unit/test_export_trust_hardening.py tests/unit/test_cli_core.py tests/unit/test_cli_main_paths.py
-- [ ] Add edge-case unit tests locking down current `validation/checks.py` behavior (including Unicode scientific notation rejection, missing conditions, unit suffixes, and qualifier checks).
-  - edit: tests/unit/test_validation_checks_edge_cases.py
-  - read: src/pybamm_closed_loop/validation/checks.py -> check_value_unit, check_conditions, check_definition, check_qualifier, _strip_unit_suffix
-  - change: Add deterministic unit tests for edge cases including Unicode scientific notation (`3.42·10−6` rejected as non-numeric per `results/real_retrieval/REPORT.md`), empty/missing conditions, unit-suffix stripping, and qualifier checks. Do NOT change validation rules or thresholds in `validation/checks.py`.
+- [ ] Add edge-case unit tests for `validation/checks.py` (do NOT edit `validation/checks.py`).
+  - edit: tests/unit/test_validation_checks_edge_cases.py (new file)
+  - read: src/pybamm_closed_loop/validation/checks.py (L48-51 `_strip_unit_suffix`, L138-150 `check_value_unit`, L195-228 `check_conditions`/`check_definition`, L256-272 `check_qualifier` only)
+  - change: Write concise deterministic tests covering: (1) `_strip_unit_suffix` with `[m]`, trailing whitespace, and no suffix; (2) `check_value_unit` rejecting Unicode scientific notation `"3.42·10−6"` with `ValueError` (known gap from `results/real_retrieval/REPORT.md`), empty unit defaulting to `"dimensionless"`, and unknown unit raising `KeyError`; (3) `check_conditions` returning `"warn"` when temperature or `cell_config` is missing/`"UNRESOLVED"` and `"fail"` when temperature is outside `273.15..333.15 K`; (4) `check_definition` `"ok"` vs `"warn"`; (5) `check_qualifier` for `"measured"`, `"calculated"`, `"assumed"`, `"fitted"`, and unknown.
   - verify: python -m pytest -q tests/unit/test_validation_checks_edge_cases.py tests/unit/test_validation_review.py
-- [ ] Add edge-case unit tests for `assembly/gate.py` covering malformed timestamps, missing approver fields, tampered binding digests, and invalid gate payloads.
-  - edit: tests/unit/test_gate_edge_cases.py
-  - read: src/pybamm_closed_loop/assembly/gate.py -> binding_sha256, _valid_iso_datetime, validate_approver_and_timestamp, validate_gate_records, verify_gate_bindings
-  - change: Add deterministic unit tests asserting `GateValidationError` or failed verification on malformed ISO timestamps, empty/missing approver or timestamp fields, duplicate/extra records, and tampered dossier binding digests. Do NOT modify gate rules or approval semantics.
+- [ ] Add edge-case unit tests for `assembly/gate.py` (do NOT edit `assembly/gate.py`).
+  - edit: tests/unit/test_gate_edge_cases.py (new file)
+  - read: src/pybamm_closed_loop/assembly/gate.py (L79-175 `_valid_iso_datetime`, `validate_approver_and_timestamp`, `validate_gate_records`; L316-360 `verify_gate_bindings` only)
+  - change: Write concise deterministic tests covering: (1) date-only string `"2026-12-01"` rejected by `_valid_iso_datetime`, `"2026-12-01T12:00:00Z"` accepted; (2) `PLACEHOLDER_APPROVER` (`"NOT_RECORDED"`) and blank approver rejected when `approved=True`; (3) `validate_gate_records` raising `GateValidationError` for non-dict payload, non-list `approvals`, short/missing `binding_sha256`, `decision="REJECT"` with `approved=True`, and duplicate parameter ids; (4) `verify_gate_bindings` populating `reasons` when record is missing, unapproved, or has a tampered `binding_sha256`.
   - verify: python -m pytest -q tests/unit/test_gate_edge_cases.py tests/unit/test_approval_binding.py tests/unit/test_gate_approver_timestamp.py
-- [ ] Audit `src/pybamm_closed_loop/cli_app/` with `ruff check --select B` (bugbear) and fix any genuine bugs or unsafe idioms without changing CLI behavior or `pyproject.toml`.
-  - edit: src/pybamm_closed_loop/cli_app/
-  - read: tests/unit/test_cli_core.py
-  - change: Run `ruff check --select B src/pybamm_closed_loop/cli_app/` and apply minimal, behavior-preserving fixes for real findings (e.g. `raise ... from err`, mutable defaults, shadowed loop vars). Do NOT modify `pyproject.toml` or `.github/`. If zero findings exist, report that in `REPORT.md` without unnecessary churn.
-  - verify: python -m ruff check src/ benchmarks/ tests/ && python -m pytest -q tests/unit/test_cli_core.py tests/unit/test_cli_main_paths.py tests/unit/test_cli_rendering.py tests/unit/test_export_trust_hardening.py
+- [ ] Fix the 3 pre-verified `ruff` `B007` unused loop variables in `cli_app/commands/`.
+  - edit: src/pybamm_closed_loop/cli_app/commands/promote.py (L164 only: `start, end` -> `_start, _end`)
+  - edit: src/pybamm_closed_loop/cli_app/commands/science.py (L250 only: `document_id` -> `_document_id`)
+  - change: Read only ~5 lines around each location, prefix those 3 unused loop variables with `_`. Do NOT touch `B008` (idiomatic Typer defaults), `B905`, or `pyproject.toml`.
+  - verify: python -m ruff check --select B007 src/pybamm_closed_loop/cli_app/ && python -m pytest -q tests/unit/test_promote_safety.py tests/unit/test_cli_science.py
+- [ ] Extract table helpers from `literature/evidence.py` into `literature/tables.py` with re-exports (no logic changes).
+  - edit: src/pybamm_closed_loop/literature/tables.py (new file)
+  - edit: src/pybamm_closed_loop/literature/evidence.py (read L40-43, L483-512, L515-650, L701-755 only)
+  - change: Move `_CELL_PRODUCT_RE` (L40-43), `_TABLE_CAPTION_RE` (L483), `_NUMERIC_RE` (L484), `_FOOTNOTE_RE` (L485), `TableBlock` (L488-512), `detect_table_blocks` (L515-600), `_make_block` (L603-633), `table_window` (L636-650), `table_header_context` (L701-746), and `_line_index_at_offset` (L749-755) into `literature/tables.py` (imports needed: `re`, `dataclass`, `field`, `Any`, `from ..registry.textnorm import ascii_fold`). Re-export all moved symbols from `literature/evidence.py` (note: `_NUMERIC_RE` is used by `_split_sentences` at L377 and `_CELL_PRODUCT_RE` by `cell_patterns_extended` at L48). `tables.py` must NOT import from `evidence.py`.
+  - verify: python -m pytest -q tests/unit/test_evidence_tables.py tests/unit/test_evidence_v2.py tests/unit/test_not_stated_discipline.py
+- [ ] Extract attestation logic from `cli_app/artifact.py` into `cli_app/attestation.py` with re-exports (no logic changes, circular-import-free).
+  - edit: src/pybamm_closed_loop/cli_app/attestation.py (new file)
+  - edit: src/pybamm_closed_loop/cli_app/artifact.py (read L22-55, L86-153, L294-662 only)
+  - change: Pre-verified dependency split: attestation functions use `ArtifactData`, `ArtifactEntry`, and constants `SCHEMA_V2`, `ATTESTED`, `ATTESTED_EMPTY`, `UNVERIFIED`, `UNKNOWN_ATTESTATION`; the rest of `artifact.py` uses `Attestation` and `derived_content_digest`. Move `SCHEMA_V2`, `ATTESTED`, `ATTESTED_EMPTY`, `UNVERIFIED`, `UNKNOWN_ATTESTATION`, `NOT_RECORDED`, `Attestation` (L86-125), `ArtifactEntry` (L128-141), `ArtifactData` (L144-153), and functions `_resolve_path` through `establish_attestation` (L294-662) into `cli_app/attestation.py` so `attestation.py` imports NOTHING from `artifact.py`. Re-export every moved symbol from `artifact.py` so all existing imports keep working unchanged.
+  - verify: python -m pytest -q tests/unit/test_export_trust_hardening.py tests/unit/test_cli_core.py tests/unit/test_cli_main_paths.py
