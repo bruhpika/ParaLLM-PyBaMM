@@ -33,7 +33,6 @@ truth_scale_factors:
   Maximum concentration in positive electrode [mol.m-3]: 0.95
   Initial concentration in positive electrode [mol.m-3]: 1.05
   Positive particle diffusivity [m2.s-1]: 1.10
-  Negative particle diffusivity [m2.s-1]: 1.50
 stage_b:
   name: thermodynamic_low_rate
   steps: ["Discharge at C/20 for 14400 s"]
@@ -58,7 +57,7 @@ stage_c:
   scale_bounds: [0.1, 10.0]
   multi_start:
     - [1.0]
-  max_nfev: 15
+  max_nfev: 60
 stage_d:
   held_out:
     - name: "1C"
@@ -108,12 +107,20 @@ def test_staged_fit_end_to_end(tmp_path: Path) -> None:
     }
     assert report["stage_b"]["fit"]["final_cost"] >= 0.0
 
-    # Stage C: positive + negative diffusivity scale fits reported
+    # Stage C: positive + negative diffusivity scale fits reported, using the
+    # thermo-insensitive rest-relaxation observable
+    assert "rest-relaxation" in report["stage_c"]["observable"]
+    assert report["stage_c"]["n_feature_points"] > 0
     for key in ("positive_fit", "negative_control_fit"):
         fit = report["stage_c"][key]
         assert fit["truth_scale"] > 0.0
         assert fit["estimate_scale"] > 0.0
         assert fit["success"] is True
+        # multi-start spread reported so an unpinned parameter is visible (rule 7)
+        assert fit["multi_start_spread_ratio"] is not None
+        assert fit["multi_start_spread_ratio"] >= 1.0
+    # D_neg is not offset in truth (fix-insensitive-params design) -> nominal 1.0
+    assert report["stage_c"]["negative_control_fit"]["truth_scale"] == 1.0
 
     # Stage D: three arms + verdicts, all finite RMSE
     arms = report["stage_d"]["arms"]

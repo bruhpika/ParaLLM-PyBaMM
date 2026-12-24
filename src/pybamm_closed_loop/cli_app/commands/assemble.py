@@ -52,6 +52,12 @@ def assemble_command(
     p2_results: Path = typer.Option(
         Path("results/p2"), "--p2-results", help="Recorded identifiability artifacts."
     ),
+    sensitivity_report: Path | None = typer.Option(
+        None,
+        "--sensitivity-report",
+        help="±5% OAT sensitivity screen report.json (fills observability for "
+             "parameters the P2 artifacts never assessed; P2 keeps precedence).",
+    ),
     accuracy_critical: list[str] = typer.Option(
         [], "--accuracy-critical", help="Canonical ids whose accuracy is critical."
     ),
@@ -69,6 +75,8 @@ def assemble_command(
         BOOTSTRAP_REL_STD_OBSERVABILITY,
         SENSITIVITY_OBSERVABILITY_THRESHOLD,
         load_observability,
+        load_observability_from_screen,
+        merge_observability,
     )
     from ...assembly.report import verify_record_quotes
 
@@ -97,6 +105,14 @@ def assemble_command(
     observability = load_observability(
         p2_results.expanduser().resolve(), records, set(accuracy_critical or ())
     )
+    sensitivity_path: Path | None = None
+    if sensitivity_report is not None:
+        sensitivity_path = sensitivity_report.expanduser().resolve()
+        screen_observability = load_observability_from_screen(
+            sensitivity_path, records, set(accuracy_critical or ())
+        )
+        # P2 artifacts keep precedence; the wider screen fills the gaps.
+        observability = merge_observability(observability, screen_observability)
     report = assemble(records, target_spec, rubric, observability=observability)
 
     resolution_info: dict[str, Any] = {"path": None, "sha256": None, "n_resolved": 0}
@@ -215,6 +231,7 @@ def assemble_command(
         "resolutions": {**resolution_info, "decisions": resolution_summary},
         "observability": {
             "p2_results": str(p2_results),
+            "sensitivity_report": str(sensitivity_path) if sensitivity_path else None,
             "assessed_parameters": sorted(observability),
             "accuracy_critical": sorted(accuracy_critical or ()),
             "thresholds": {

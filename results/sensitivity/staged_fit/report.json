@@ -89,7 +89,6 @@
     "truth_scale_factors": {
       "Initial concentration in positive electrode [mol.m-3]": 1.05,
       "Maximum concentration in positive electrode [mol.m-3]": 0.95,
-      "Negative particle diffusivity [m2.s-1]": 1.5,
       "Positive particle diffusivity [m2.s-1]": 1.1
     }
   },
@@ -105,7 +104,7 @@
   },
   "label": "SYNTHETIC \u2014 model-generated data with declared noise and seed; not experimental validation (scientific rules 7 and 8)",
   "run_id": "staged_fit",
-  "runtime_s": 76.03014508499928,
+  "runtime_s": 65.06591982000009,
   "scientific_note": "Staged synthetic recovery validates the workflow under the assumptions of the generating model. It is NOT experimental validation and does NOT prove parameter identifiability (scientific rules 7 and 8). Geometry is fixed, not fitted; no registry record or dossier decision is changed (rule 10).",
   "stage_a": {
     "fixed_geometry": [
@@ -266,16 +265,16 @@
   "stage_b": {
     "all_start_estimates": [
       {
-        "Initial concentration in positive electrode [mol.m-3]": 19214.643632346644,
-        "Maximum concentration in positive electrode [mol.m-3]": 63045.26086848009
+        "Initial concentration in positive electrode [mol.m-3]": 19078.764254078946,
+        "Maximum concentration in positive electrode [mol.m-3]": 62705.3927642656
       },
       {
-        "Initial concentration in positive electrode [mol.m-3]": 17947.391285709975,
-        "Maximum concentration in positive electrode [mol.m-3]": 60106.74543881299
+        "Initial concentration in positive electrode [mol.m-3]": 17940.002780685452,
+        "Maximum concentration in positive electrode [mol.m-3]": 60085.82105350348
       },
       {
-        "Initial concentration in positive electrode [mol.m-3]": 17923.835106480477,
-        "Maximum concentration in positive electrode [mol.m-3]": 60068.88874216127
+        "Initial concentration in positive electrode [mol.m-3]": 17931.847265869965,
+        "Maximum concentration in positive electrode [mol.m-3]": 60077.892004269146
       }
     ],
     "build_info": {
@@ -298,16 +297,15 @@
       "true_values": {
         "Initial concentration in positive electrode [mol.m-3]": 17889.9,
         "Maximum concentration in positive electrode [mol.m-3]": 59948.799999999996,
-        "Negative particle diffusivity [m2.s-1]": 4.95e-14,
         "Positive particle diffusivity [m2.s-1]": 4.4000000000000005e-15
       },
       "voltage_clean_range_V": [
-        3.615107881293195,
+        3.6150820832594537,
         4.104089734888924
       ]
     },
     "fit": {
-      "final_cost": 0.0005151067222599631,
+      "final_cost": 0.0005148125793213788,
       "fit_spec": {
         "cost": "SumSquaredError",
         "description": "stage B thermodynamic fit at C/20 (SYNTHETIC)",
@@ -322,14 +320,14 @@
         "sigma": null
       },
       "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
-      "n_evaluations": 13,
+      "n_evaluations": 12,
       "parameters": [
         {
           "bounds": [
             44172.799999999996,
             82035.2
           ],
-          "estimate": 60106.74543881299,
+          "estimate": 60085.82105350348,
           "initial_value": 58055.68,
           "name": "Maximum concentration in positive electrode [mol.m-3]"
         },
@@ -338,36 +336,36 @@
             11926.599999999999,
             22149.4
           ],
-          "estimate": 17947.391285709975,
+          "estimate": 17940.002780685452,
           "initial_value": 16526.86,
           "name": "Initial concentration in positive electrode [mol.m-3]"
         }
       ],
       "recovery": {
         "Initial concentration in positive electrode [mol.m-3]": {
-          "abs_error": 57.491285709973454,
-          "estimate": 17947.391285709975,
-          "rel_error_pct": 0.3213616940842232,
+          "abs_error": 50.10278068545085,
+          "estimate": 17940.002780685452,
+          "rel_error_pct": 0.2800618264241323,
           "truth": 17889.9
         },
         "Maximum concentration in positive electrode [mol.m-3]": {
-          "abs_error": 157.94543881299614,
-          "estimate": 60106.74543881299,
-          "rel_error_pct": 0.263467223385616,
+          "abs_error": 137.02105350348575,
+          "estimate": 60085.82105350348,
+          "rel_error_pct": 0.22856346332784933,
           "truth": 59948.799999999996
         }
       },
-      "runtime_s": 0.864727455999855,
+      "runtime_s": 0.8616144699999495,
       "status": 0,
       "success": true
     },
     "fitted_values": {
-      "Initial concentration in positive electrode [mol.m-3]": 17947.391285709975,
-      "Maximum concentration in positive electrode [mol.m-3]": 60106.74543881299
+      "Initial concentration in positive electrode [mol.m-3]": 17940.002780685452,
+      "Maximum concentration in positive electrode [mol.m-3]": 60085.82105350348
     },
     "multi_start_runs": [
       {
-        "final_cost": 0.0045892028488038125,
+        "final_cost": 0.00390667323144392,
         "fit_spec": {
           "cost": "SumSquaredError",
           "description": "stage B thermodynamic fit at C/20 (SYNTHETIC)",
@@ -382,14 +380,14 @@
           "sigma": null
         },
         "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
-        "n_evaluations": 6,
+        "n_evaluations": 8,
         "parameters": [
           {
             "bounds": [
               44172.799999999996,
               82035.2
             ],
-            "estimate": 63045.26086848009,
+            "estimate": 62705.3927642656,
             "initial_value": 63104.0,
             "name": "Maximum concentration in positive electrode [mol.m-3]"
           },
@@ -398,31 +396,31 @@
               11926.599999999999,
               22149.4
             ],
-            "estimate": 19214.643632346644,
+            "estimate": 19078.764254078946,
             "initial_value": 17038.0,
             "name": "Initial concentration in positive electrode [mol.m-3]"
           }
         ],
         "recovery": {
           "Initial concentration in positive electrode [mol.m-3]": {
-            "abs_error": 1324.7436323466427,
-            "estimate": 19214.643632346644,
-            "rel_error_pct": 7.404980644646658,
+            "abs_error": 1188.8642540789442,
+            "estimate": 19078.764254078946,
+            "rel_error_pct": 6.64544941044357,
             "truth": 17889.9
           },
           "Maximum concentration in positive electrode [mol.m-3]": {
-            "abs_error": 3096.4608684800914,
-            "estimate": 63045.26086848009,
-            "rel_error_pct": 5.165175730757065,
+            "abs_error": 2756.5927642656025,
+            "estimate": 62705.3927642656,
+            "rel_error_pct": 4.598245109602866,
             "truth": 59948.799999999996
           }
         },
-        "runtime_s": 0.4274840799998856,
+        "runtime_s": 0.6110244520004926,
         "status": 0,
         "success": true
       },
       {
-        "final_cost": 0.0005151067222599631,
+        "final_cost": 0.0005148125793213788,
         "fit_spec": {
           "cost": "SumSquaredError",
           "description": "stage B thermodynamic fit at C/20 (SYNTHETIC)",
@@ -437,14 +435,14 @@
           "sigma": null
         },
         "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
-        "n_evaluations": 13,
+        "n_evaluations": 12,
         "parameters": [
           {
             "bounds": [
               44172.799999999996,
               82035.2
             ],
-            "estimate": 60106.74543881299,
+            "estimate": 60085.82105350348,
             "initial_value": 58055.68,
             "name": "Maximum concentration in positive electrode [mol.m-3]"
           },
@@ -453,31 +451,31 @@
               11926.599999999999,
               22149.4
             ],
-            "estimate": 17947.391285709975,
+            "estimate": 17940.002780685452,
             "initial_value": 16526.86,
             "name": "Initial concentration in positive electrode [mol.m-3]"
           }
         ],
         "recovery": {
           "Initial concentration in positive electrode [mol.m-3]": {
-            "abs_error": 57.491285709973454,
-            "estimate": 17947.391285709975,
-            "rel_error_pct": 0.3213616940842232,
+            "abs_error": 50.10278068545085,
+            "estimate": 17940.002780685452,
+            "rel_error_pct": 0.2800618264241323,
             "truth": 17889.9
           },
           "Maximum concentration in positive electrode [mol.m-3]": {
-            "abs_error": 157.94543881299614,
-            "estimate": 60106.74543881299,
-            "rel_error_pct": 0.263467223385616,
+            "abs_error": 137.02105350348575,
+            "estimate": 60085.82105350348,
+            "rel_error_pct": 0.22856346332784933,
             "truth": 59948.799999999996
           }
         },
-        "runtime_s": 0.864727455999855,
+        "runtime_s": 0.8616144699999495,
         "status": 0,
         "success": true
       },
       {
-        "final_cost": 0.0005182910144050634,
+        "final_cost": 0.0005157114249408481,
         "fit_spec": {
           "cost": "SumSquaredError",
           "description": "stage B thermodynamic fit at C/20 (SYNTHETIC)",
@@ -499,7 +497,7 @@
               44172.799999999996,
               82035.2
             ],
-            "estimate": 60068.88874216127,
+            "estimate": 60077.892004269146,
             "initial_value": 66259.2,
             "name": "Maximum concentration in positive electrode [mol.m-3]"
           },
@@ -508,26 +506,26 @@
               11926.599999999999,
               22149.4
             ],
-            "estimate": 17923.835106480477,
+            "estimate": 17931.847265869965,
             "initial_value": 18571.420000000002,
             "name": "Initial concentration in positive electrode [mol.m-3]"
           }
         ],
         "recovery": {
           "Initial concentration in positive electrode [mol.m-3]": {
-            "abs_error": 33.93510648047595,
-            "estimate": 17923.835106480477,
-            "rel_error_pct": 0.1896886314651057,
+            "abs_error": 41.9472658699633,
+            "estimate": 17931.847265869965,
+            "rel_error_pct": 0.23447456872292913,
             "truth": 17889.9
           },
           "Maximum concentration in positive electrode [mol.m-3]": {
-            "abs_error": 120.08874216127151,
-            "estimate": 60068.88874216127,
-            "rel_error_pct": 0.20031884234758915,
+            "abs_error": 129.0920042691505,
+            "estimate": 60077.892004269146,
+            "rel_error_pct": 0.2153370947694541,
             "truth": 59948.799999999996
           }
         },
-        "runtime_s": 0.9704020590006621,
+        "runtime_s": 0.9737965419999455,
         "status": 0,
         "success": true
       }
@@ -535,13 +533,13 @@
     "name": "thermodynamic_low_rate",
     "recovery": {
       "Initial concentration in positive electrode [mol.m-3]": {
-        "estimate": 17947.391285709975,
-        "rel_error_pct": 0.3213616940842232,
+        "estimate": 17940.002780685452,
+        "rel_error_pct": 0.2800618264241323,
         "truth": 17889.9
       },
       "Maximum concentration in positive electrode [mol.m-3]": {
-        "estimate": 60106.74543881299,
-        "rel_error_pct": 0.263467223385616,
+        "estimate": 60085.82105350348,
+        "rel_error_pct": 0.22856346332784933,
         "truth": 59948.799999999996
       }
     },
@@ -550,39 +548,42 @@
     ]
   },
   "stage_c": {
-    "n_samples": 60,
+    "n_feature_points": 35,
     "negative_control_fit": {
       "all_start_estimates": [
-        0.6131786720693388,
-        0.6217942707094228,
-        0.6399854606447475
+        1.0000000101733737,
+        0.9375133180337024,
+        0.9134285239017225
       ],
-      "chi_square": 60.961876454171346,
-      "estimate_scale": 0.6131786720693388,
+      "chi_square": 44.01701471917867,
+      "estimate_scale": 0.9134285239017225,
       "message": "`xtol` termination condition is satisfied.",
-      "nfev": 15,
+      "multi_start_spread_ratio": 1.0947764209309558,
+      "nfev": 16,
       "parameter": "Negative particle diffusivity [m2.s-1]",
-      "rel_error_pct": 59.12142186204407,
+      "rel_error_pct": 8.657147609827753,
       "start_scales": [
         1.0,
         0.5,
         2.0
       ],
       "success": true,
-      "truth_scale": 1.5
+      "truth_scale": 1.0
     },
+    "observable": "rest-relaxation voltage features (per-rest V relative to its first sample; the OCV/thermo level cancels, isolating diffusion)",
     "positive_fit": {
       "all_start_estimates": [
-        0.924255478526578,
-        0.9235715969451644,
-        0.9241747019201948
+        0.993675722688922,
+        0.9910402863103631,
+        0.9940302104657524
       ],
-      "chi_square": 62.486878144340395,
-      "estimate_scale": 0.924255478526578,
+      "chi_square": 44.093279983752794,
+      "estimate_scale": 0.9940302104657524,
       "message": "`ftol` termination condition is satisfied.",
-      "nfev": 12,
+      "multi_start_spread_ratio": 1.0030169552102879,
+      "nfev": 14,
       "parameter": "Positive particle diffusivity [m2.s-1]",
-      "rel_error_pct": 15.97677467940201,
+      "rel_error_pct": 9.633617230386157,
       "start_scales": [
         1.0,
         0.5,
@@ -600,41 +601,41 @@
       "rest_duration_s": 180.0
     },
     "thermodynamics_fixed_at": {
-      "Initial concentration in positive electrode [mol.m-3]": 17947.391285709975,
-      "Maximum concentration in positive electrode [mol.m-3]": 60106.74543881299
+      "Initial concentration in positive electrode [mol.m-3]": 17940.002780685452,
+      "Maximum concentration in positive electrode [mol.m-3]": 60085.82105350348
     },
     "truth_scales": {
-      "Negative particle diffusivity [m2.s-1]": 1.5,
+      "Negative particle diffusivity [m2.s-1]": 1.0,
       "Positive particle diffusivity [m2.s-1]": 1.1
     }
   },
   "stage_d": {
     "arms": {
       "baseline": {
-        "mean_rmse_V": 0.04383385405351029,
+        "mean_rmse_V": 0.04376255844671004,
         "n_fitted_parameters": 0,
         "rmse_V": {
-          "0.5C": 0.04403062474380719,
-          "1C": 0.04407040604546164,
-          "2C": 0.043400531371262055
+          "0.5C": 0.043874763512220624,
+          "1C": 0.04376087091565226,
+          "2C": 0.04365204091225722
         }
       },
       "staged": {
-        "mean_rmse_V": 0.0064769880586599835,
+        "mean_rmse_V": 0.004248307541119178,
         "n_fitted_parameters": 3,
         "rmse_V": {
-          "0.5C": 0.004013259210619776,
-          "1C": 0.005777311976035497,
-          "2C": 0.009640392989324679
+          "0.5C": 0.0028814259134209742,
+          "1C": 0.0038153080603335865,
+          "2C": 0.0060481886496029725
         }
       },
       "staged_plus_unobservable": {
-        "mean_rmse_V": 0.006288478956686063,
+        "mean_rmse_V": 0.004203410459218828,
         "n_fitted_parameters": 4,
         "rmse_V": {
-          "0.5C": 0.0038356386484420368,
-          "1C": 0.0052343352233628505,
-          "2C": 0.0097954629982533
+          "0.5C": 0.002856822932069811,
+          "1C": 0.003728147614266293,
+          "2C": 0.0060252608313203825
         }
       }
     },
@@ -646,15 +647,14 @@
       "sensitive_improves_held_out": true,
       "sensitive_improves_observed": true,
       "unobservable_adds_nothing": true,
-      "unobservable_delta_V": -0.00018850910197392053,
+      "unobservable_delta_V": -4.489708190034969e-05,
       "unobservable_delta_below_noise": true,
-      "unobservable_delta_rel_pct": -2.9104438709266502
+      "unobservable_delta_rel_pct": -1.0568227809731958
     }
   },
   "truth_values_absolute": {
     "Initial concentration in positive electrode [mol.m-3]": 17889.9,
     "Maximum concentration in positive electrode [mol.m-3]": 59948.799999999996,
-    "Negative particle diffusivity [m2.s-1]": 4.95e-14,
     "Positive particle diffusivity [m2.s-1]": 4.4000000000000005e-15
   }
 }

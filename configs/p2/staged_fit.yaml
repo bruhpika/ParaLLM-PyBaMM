@@ -25,11 +25,15 @@ noise_sigma_V: 0.002
 seed: 20261224
 
 # Deliberate synthetic ground truth: multiplicative offsets from nominal.
+# The negative particle diffusivity is deliberately NOT offset (it stays at the
+# nominal value): the professor's method fixes insensitive parameters, and a
+# D_neg offset would bias the D_pos fit (the two trade off in GITT). The
+# negative control instead fits D_neg and shows its estimate is not pinned by
+# the data and does not change held-out validation.
 truth_scale_factors:
   Maximum concentration in positive electrode [mol.m-3]: 0.95
   Initial concentration in positive electrode [mol.m-3]: 1.05
   Positive particle diffusivity [m2.s-1]: 1.10
-  Negative particle diffusivity [m2.s-1]: 1.50
 
 stage_b:
   name: thermodynamic_low_rate

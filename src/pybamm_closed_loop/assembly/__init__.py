@@ -19,6 +19,8 @@ from .gate import ApprovalGate, ApprovalRecord, GateValidationError, validate_ga
 from .observability import (
     ObservabilityAssessment,
     load_observability,
+    load_observability_from_screen,
+    merge_observability,
     not_assessed,
 )
 from .report import (
@@ -62,6 +64,8 @@ __all__ = [
     "dossier",
     "infer_method_class",
     "load_observability",
+    "load_observability_from_screen",
+    "merge_observability",
     "not_assessed",
     "resolve_parameter",
     "to_markdown",

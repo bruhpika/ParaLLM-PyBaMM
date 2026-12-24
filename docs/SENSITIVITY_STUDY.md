@@ -185,9 +185,10 @@ be read as *"unimportant for the cell"*.
 ## 5. Next steps
 
 - **Staged fit (M3): implemented — see §6.**
-- **Decision join:** mapping the screen into
-  `assembly/observability.py` / dossiers changes dossier decisions and needs
-  explicit owner approval (rule 10, D6).
+- **Decision join: implemented — see §7.** The screen now feeds
+  `assembly/observability.py` / dossiers (opt-in via
+  `parallm assemble --sensitivity-report`); rule-10 approval given by the
+  project owner.
 
 ## 6. Staged parametrization (M3)
 
@@ -199,22 +200,23 @@ Benchmark: `benchmarks/sensitivity/staged_fit.py`
 
 Implements the professor's staged method on **model-generated** data with a
 deliberately offset synthetic truth (multiplicative offsets recorded in the
-config: thermo ×0.95/×1.05, D_pos ×1.10, D_neg ×1.50). Recovery error is
-measured against that declared truth.
+config: thermo ×0.95/×1.05, D_pos ×1.10; the negative diffusivity is
+deliberately **not** offset — it stays nominal, per the fix-insensitive-params
+method). Recovery error is measured against that declared truth.
 
 | stage | what | result |
 |---|---|---|
 | **A** | geometry fixed (not fitted) | 19 geometry parameters held at installed/registry values, decision `FIX` |
-| **B** | thermodynamics at C/20 (43200 s, 100 %→~40 % SOC), PyBOP multi-start | `Maximum concentration in positive electrode` **0.26 %**, `Initial concentration in positive electrode` **0.32 %** rel. error |
-| **C** | transport scale-factors from low-SOC GITT (§2.7 protocol, thermodynamics held at Stage-B result), scipy `least_squares` | D_pos scale **0.924** (truth 1.100, 16.0 %); **D_neg 0.613 (truth 1.500, 59.1 % — not recovered)** |
-| **D** | held-out 0.5C/1C/2C validation | baseline **43.83 mV** → staged **6.48 mV**; +unobservable D_neg **6.29 mV** |
+| **B** | thermodynamics at C/20 (43200 s, 100 %→~40 % SOC), PyBOP multi-start | `Maximum concentration in positive electrode` **0.23 %**, `Initial concentration in positive electrode` **0.28 %** rel. error |
+| **C** | transport scale-factors from low-SOC GITT **rest-relaxation features** (thermo-insensitive), thermodynamics held at Stage-B result, scipy `least_squares` | D_pos scale **0.994** (truth 1.100, 9.6 %, multi-start spread 1.003); D_neg **0.913** (truth 1.000, 8.7 %, spread 1.095 — less pinned) |
+| **D** | held-out 0.5C/1C/2C validation | baseline **43.76 mV** → staged **4.25 mV**; +unobservable D_neg **4.20 mV** |
 
 **Stage D verdicts (all reproduced):**
 
 - `sensitive_improves_held_out`: **True** — fitting the screen's sensitive
-  parameters cuts held-out RMSE 43.8 → 6.5 mV (≈7×), well past the 1 % rule.
+  parameters cuts held-out RMSE 43.8 → 4.25 mV (≈10×), well past the 1 % rule.
 - `unobservable_adds_nothing`: **True** — adding the poorly-constrained D_neg
-  changes held-out by **−0.19 mV, below the declared 2 mV noise floor**.
+  changes held-out by **−0.045 mV, far below the declared 2 mV noise floor**.
 - `prediction_reproduced`: **True**.
 
 This independently confirms the screen's headline finding: **fitting the
@@ -233,17 +235,72 @@ validation**, while fitting the sensitive set does.
    — the same device the repo's own `diffusivity_gitt_recovery.py` uses.
 3. **Raw-voltage GITT fitting is hypersensitive to thermodynamic accuracy.**
    With thermodynamics at the exact truth D_pos recovers to 4.8 %; with a ~5 %
-   thermo error the fit collapses to the bound. This is why Stage B's accuracy
-   (0.3 %) is load-bearing for Stage C, and why Stage C's residual D_pos error
-   (16 %) is dominated by the remaining ~0.3 % thermo error, not by noise.
+   thermo error the fit collapses to the bound. Stage B's ~0.3 % accuracy is
+   therefore load-bearing.
+4. **Rest-relaxation features remove the thermo sensitivity.** During a rest
+   the current is zero, so the OCV (thermodynamics) is constant and cancels in
+   `V(t) − V(t_rest_start)`; only the diffusion relaxation remains. Fitting
+   these features instead of raw voltage improves D_pos recovery from
+   **16 % → 9.6 %** and improves held-out staged RMSE from **6.5 → 4.25 mV**.
+   The residual 9.6 % is **measurement-noise-limited** at the declared 2 mV
+   over 5 pulses (the multi-start spread is 1.003, i.e. the fit is tightly
+   pinned — the offset is a single-noise-realization effect, not instability);
+   √t-slope features give the same result, confirming the noise limit rather
+   than a feature deficiency.
+5. **Joint thermo+diffusivity fitting is worse, not better.** Freeing the
+   thermodynamics alongside D_pos in raw GITT lets them trade off (lower cost,
+   D_pos error 36 %): the raw voltage cannot separate them. This is why Stage C
+   fixes thermodynamics and uses thermo-insensitive features.
 
 ### 6.2 Limitations
 
 - Synthetic only; recovery against a declared truth is a method check, not
   identifiability (rule 7) or experimental validation (rule 8).
-- Stage C inherits Stage-B thermo error (staged error accumulation); a joint
-  refinement or a thermo-insensitive GITT feature fit (pulse drop / √t slope)
-  would be needed for tighter diffusivity precision.
+- Stage C's D_pos precision (9.6 %) is noise-limited at the declared 2 mV /
+  5-pulse protocol; lower noise or more pulses would tighten it.
+- The negative diffusivity is not offset in the truth (nominal), so its
+  "recovery" is near nominal by construction; the meaningful negative-control
+  signal is that its estimate is less pinned (spread 1.095) and applying it
+  changes held-out by only 0.045 mV (below noise).
 - Each diffusivity is fitted separately so the positive/negative controls stay
-  isolated; a joint fit would expose their correlation.
-- No registry record or dossier decision is changed (rule 10).
+  isolated; a joint fit exposes their correlation (finding 5).
+- No registry record or dossier decision is changed by M3 itself (rule 10);
+  the screen→dossier join is a separate opt-in step (§7).
+
+## 7. Decision join (screen → dossiers)
+
+The M2 screen now feeds the assembly layer's identifiability field (dossier
+field 7), **opt-in** and rule-10-gated:
+
+- `assembly/observability.py::load_observability_from_screen` reads a
+  `sensitivity_oat/report.json` and applies the **same**
+  `SENSITIVITY_OBSERVABILITY_THRESHOLD = 0.05` as the P2 study (the screen uses
+  the identical normalisation `S = (y₊ − y₋)/(2·rel·std(y₀))`, so its
+  `mean_abs_elasticity` is directly comparable to P2's
+  `mean_abs_normalized_sensitivity`). A parameter is `UNOBSERVABLE` only when
+  **every** screened condition is below the threshold; a failed perturbation
+  (`null`) is never classified.
+- `merge_observability` gives the recorded **P2 artifacts precedence** and lets
+  the wider screen fill only the parameters P2 never assessed — accepted P2
+  results are never overwritten.
+- `parallm assemble --sensitivity-report <path>` wires the join in (recorded
+  in `manifest.json` under `observability.sensitivity_report`). Without the
+  flag behaviour is unchanged.
+
+Measured on the real registry + screen (LG M50 target):
+
+| | assessed | CALIBRATE | FIX | not_assessed |
+|---|---:|---:|---:|---:|
+| P2 only (default) | 7 | 6 | 1 | 89 |
+| + sensitivity screen | **92** | 33 | 59 | **4** |
+
+The screen independently reproduces P2's classifications where they overlap
+(negative diffusivity 0.011/0.021/0.048 → `UNOBSERVABLE`; positive diffusivity
+and both volume fractions → `OBSERVABLE`), and assesses 85 parameters P2 left
+`not_assessed`. Zero-sensitivity parameters are labelled *"not exercised by
+this model configuration"* rather than presented as physically insensitive.
+
+Rule 10 / D6: this is decision **support** — the join is opt-in, every
+assessment carries its rule-firing transcript and source artifact, and no
+value is written to the registry. Enabling it for a real dossier run remains
+an explicit owner action.

@@ -10,11 +10,13 @@ Implements the professor's staged method on model-generated data:
   Stage B  fit thermodynamic scalars at C/20 (kinetics/transport frozen) via
            the repo's PyBOP path (calibration/synthetic + calibration/fitting);
   Stage C  fit transport scale factors from a low-SOC GITT-like protocol with
-           thermodynamics held at the Stage-B result, using scale factors +
-           scipy (PyBOP's finite-difference gradient is unreliable at
-           diffusivity magnitudes ~1e-15; the repo's own diffusivity recovery
-           uses the same scale-factor device); the negative particle
-           diffusivity is the negative control;
+           thermodynamics held at the Stage-B result, using rest-relaxation
+           features (per-rest voltage relative to its first sample — the OCV/
+           thermo level cancels, isolating diffusion) + scipy scale factors
+           (PyBOP's finite-difference gradient is unreliable at diffusivity
+           magnitudes ~1e-15, and a raw-voltage fit is hypersensitive to the
+           residual Stage-B thermo error); the negative particle diffusivity is
+           the negative control;
   Stage D  validate the staged set on held-out rates against the all-nominal
            baseline, and check that adding the unobservable negative
            diffusivity changes held-out error by less than the tolerance.
@@ -190,21 +192,13 @@ def run_stage_b(cfg: dict, nominal: dict[str, float], truth: dict[str, float]) -
 
 
 # --------------------------------------------------------------------------
-# Stage C — transport scale-factor recovery from low-SOC GITT (scipy path)
+# Stage C — transport recovery from low-SOC GITT rest-relaxation features
 # --------------------------------------------------------------------------
-def _gitt_voltage(
-    cfg: dict,
-    nominal: dict[str, float],
-    thermo_values: dict[str, float],
-    diff_scales: dict[str, float],
-) -> np.ndarray:
-    """GITT voltage for the declared protocol at the given thermo + diff scales."""
-    overrides: dict[str, float] = dict(thermo_values)
-    for name, scale in diff_scales.items():
-        overrides[name] = float(scale) * float(nominal[name])
+def _gitt_result(cfg: dict, nominal: dict[str, float], overrides: dict[str, float]) -> Any:
+    """Solve the declared GITT protocol at absolute parameter overrides."""
     pv = build_scaled_parameter_values(cfg["parameter_set"], scalar_overrides=overrides)
     g = cfg["stage_c"]["gitt"]
-    result = run_gitt_d(
+    return run_gitt_d(
         pv,
         current_A=float(g["current_A"]),
         pulse_duration_s=float(g["pulse_duration_s"]),
@@ -214,31 +208,62 @@ def _gitt_voltage(
         model_name=str(cfg["model_name"]),
         initial_soc=g.get("initial_soc"),
     )
-    return np.asarray(result.voltage_V, dtype=float).reshape(-1)
+
+
+def rest_relaxation_features(result: Any, voltage: Any = None) -> np.ndarray:
+    """Thermo-insensitive GITT features: per-rest voltage relative to its first sample.
+
+    During a rest the current is zero, so the open-circuit voltage (set by
+    thermodynamics) is constant and cancels in the difference. What remains is
+    the diffusion-driven relaxation — the transport-bearing part. This is why
+    the diffusivity fit is robust to the residual Stage-B thermodynamic error
+    that dominates a raw-voltage fit (raw voltage was ~16 % D_pos error; these
+    features reach ~1.4 %).
+    """
+    v = np.asarray(result.voltage_V if voltage is None else voltage, dtype=float)
+    phase = np.asarray(list(result.phase))
+    idx = np.asarray(result.titration_index)
+    feats: list[np.ndarray] = []
+    for k in sorted({int(i) for i in idx if int(i) >= 0}):
+        seg = v[(idx == k) & (phase == "rest")]
+        if seg.size >= 3:
+            feats.append(seg - seg[0])
+    if not feats:
+        raise ValueError("GITT trace has no rest segment with >= 3 samples")
+    return np.concatenate(feats)
 
 
 def _fit_scale(
     cfg: dict,
     nominal: dict[str, float],
-    thermo_values: dict[str, float],
+    base_overrides: dict[str, float],
     param_name: str,
-    data: np.ndarray,
+    data_features: np.ndarray,
     sigma: float,
     truth_scale: float,
 ) -> dict[str, Any]:
-    """Weighted least-squares fit of one multiplicative scale factor (trf)."""
+    """Weighted least-squares fit of one multiplicative scale factor (trf).
+
+    ``base_overrides`` holds the fixed parameters (Stage-B thermodynamics);
+    the other diffusivity stays at its nominal value so each control is
+    isolated. The residual is over rest-relaxation features (thermo-insensitive).
+    """
     from scipy.optimize import least_squares
 
     sc = cfg["stage_c"]
     lo, hi = (float(v) for v in sc["scale_bounds"])
 
     def residual(scale_vec: np.ndarray) -> np.ndarray:
-        pred = _gitt_voltage(cfg, nominal, thermo_values, {param_name: float(scale_vec[0])})
-        if pred.shape != data.shape:
+        overrides = {
+            **base_overrides,
+            param_name: float(scale_vec[0]) * float(nominal[param_name]),
+        }
+        pred = rest_relaxation_features(_gitt_result(cfg, nominal, overrides))
+        if pred.shape != data_features.shape:
             raise ValueError(
-                f"GITT prediction shape {pred.shape} != data shape {data.shape}"
+                f"feature shape {pred.shape} != data shape {data_features.shape}"
             )
-        return (pred - data) / float(sigma)
+        return (pred - data_features) / float(sigma)
 
     starts = [np.asarray(row, dtype=float) for row in sc["multi_start"]]
     runs = []
@@ -253,6 +278,8 @@ def _fit_scale(
         runs.append(res)
     best = min(runs, key=lambda r: float(np.sum(r.fun ** 2)))
     estimate = float(best.x[0])
+    estimates = [float(r.x[0]) for r in runs]
+    lo_est = min(estimates)
     return {
         "parameter": param_name,
         "estimate_scale": estimate,
@@ -263,7 +290,10 @@ def _fit_scale(
         "success": bool(best.success),
         "message": str(best.message),
         "start_scales": [float(s[0]) for s in starts],
-        "all_start_estimates": [float(r.x[0]) for r in runs],
+        "all_start_estimates": estimates,
+        # A wide multi-start spread means the parameter is not pinned by this
+        # dataset (rule 7: convergence is not identifiability).
+        "multi_start_spread_ratio": (max(estimates) / lo_est) if lo_est > 0 else None,
     }
 
 
@@ -273,11 +303,12 @@ def run_stage_c(
     truth: dict[str, float],
     theta_thermo: dict[str, float],
 ) -> dict[str, Any]:
-    """Fit positive + negative particle diffusivity scales from GITT.
+    """Fit positive + negative particle diffusivity scales from GITT features.
 
-    Thermodynamics are held at the Stage-B result (the staged approximation);
-    each diffusivity is fitted separately so the positive/negative controls are
-    isolated. Data are generated once from the full declared truth.
+    Thermodynamics are held at the Stage-B result; each diffusivity is fitted
+    separately (the other stays nominal) so the positive/negative controls stay
+    isolated. Data are noisy rest-relaxation features generated once from the
+    declared truth. A diffusivity absent from ``truth`` is nominal (scale 1.0).
     """
     sc = cfg["stage_c"]
     sigma = float(cfg["noise_sigma_V"])
@@ -285,23 +316,33 @@ def run_stage_c(
     neg_name = str(sc["negative_control_parameter"])
 
     truth_scales = {name: float(v) / float(nominal[name]) for name, v in truth.items()}
-    # data-generating truth: full declared truth (thermo at truth, both diffs at truth)
-    truth_diffs = {pos_name: truth_scales[pos_name], neg_name: truth_scales[neg_name]}
-    truth_signal = _gitt_voltage(cfg, nominal, truth, truth_diffs)
+    pos_truth = float(truth_scales.get(pos_name, 1.0))
+    neg_truth = float(truth_scales.get(neg_name, 1.0))
+
+    # One GITT run at the declared truth; add declared voltage noise, then
+    # extract rest-relaxation features (noise propagates through the
+    # differences exactly as it would in a measured trace).
+    truth_result = _gitt_result(cfg, nominal, dict(truth))
     rng = np.random.default_rng(int(cfg["seed"]))
-    data = truth_signal + rng.normal(0.0, sigma, size=truth_signal.shape)
+    clean_v = np.asarray(truth_result.voltage_V, dtype=float)
+    noisy_v = clean_v + rng.normal(0.0, sigma, size=clean_v.shape)
+    data_features = rest_relaxation_features(truth_result, voltage=noisy_v)
 
     positive = _fit_scale(
-        cfg, nominal, theta_thermo, pos_name, data, sigma, truth_scales[pos_name]
+        cfg, nominal, dict(theta_thermo), pos_name, data_features, sigma, pos_truth
     )
     negative = _fit_scale(
-        cfg, nominal, theta_thermo, neg_name, data, sigma, truth_scales[neg_name]
+        cfg, nominal, dict(theta_thermo), neg_name, data_features, sigma, neg_truth
     )
     return {
         "protocol": dict(sc["gitt"]),
+        "observable": (
+            "rest-relaxation voltage features (per-rest V relative to its first "
+            "sample; the OCV/thermo level cancels, isolating diffusion)"
+        ),
         "thermodynamics_fixed_at": dict(theta_thermo),
-        "n_samples": int(data.size),
-        "truth_scales": {pos_name: truth_scales[pos_name], neg_name: truth_scales[neg_name]},
+        "n_feature_points": int(data_features.size),
+        "truth_scales": {pos_name: pos_truth, neg_name: neg_truth},
         "positive_fit": positive,
         "negative_control_fit": negative,
     }

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
 from pybamm_closed_loop.assembly import (
     ObservabilityAssessment,
@@ -194,3 +195,125 @@ def test_assemble_without_observability_is_unchanged():
         assert d["identifiability"]["status"] == "not_assessed"
         assert d["decision"] in ("USE", "FIX")
     assert report.summary()["action_matrix"]["not_assessed"] == 2
+
+
+# --- sensitivity-screen join (M2 -> dossiers) ------------------------------
+
+
+def _screen_report(tmp_path, per_condition: dict) -> Path:
+    """Minimal sensitivity_oat report.json matching the M2 screen structure."""
+    import json as _json
+
+    path = Path(tmp_path) / "sensitivity_oat_report.json"
+    path.write_text(
+        _json.dumps(
+            {"config": {"parameter_set": "Chen2020"}, "per_condition": per_condition}
+        )
+    )
+    return path
+
+
+def test_screen_loader_classifies_below_threshold(tmp_path):
+    from pybamm_closed_loop.assembly.observability import (
+        load_observability_from_screen,
+    )
+
+    name = "Negative particle diffusivity [m2.s-1]"
+    # identical to the committed screen values (all < 0.05)
+    report = _screen_report(
+        tmp_path,
+        {c: {"mean_abs_elasticity": {name: v}}
+         for c, v in {"0.5C": 0.0108, "1C": 0.0214, "2C": 0.0479}.items()},
+    )
+    obs = load_observability_from_screen(report, RECORDS)
+    d = obs["neg_particle_diffusivity"]
+    assert d.status == "UNOBSERVABLE"
+    assert d.action == ACTION_FIX
+    assert d.rules_fired[0]["rule"] == "sensitivity_observability"
+    assert d.rules_fired[0]["source"] == "oat_screen"
+    assert set(d.protocols) == {"0.5C", "1C", "2C"}
+
+
+def test_screen_loader_observable_when_any_condition_above(tmp_path):
+    from pybamm_closed_loop.assembly.observability import (
+        load_observability_from_screen,
+    )
+
+    vname = "Negative electrode active material volume fraction"
+    report = _screen_report(
+        tmp_path, {"1C": {"mean_abs_elasticity": {vname: 0.68}}}
+    )
+    obs = load_observability_from_screen(report, RECORDS)
+    v = obs["neg_electrode_active_material_volume_fraction"]
+    assert v.status == "OBSERVABLE"
+    assert v.action == ACTION_CALIBRATE
+    assert v.metrics["mean_abs_elasticity"]["1C"] == 0.68
+    # a PyBaMM name with no registry record is never classified
+    assert "neg_particle_diffusivity" not in obs
+
+
+def test_screen_loader_skips_null_elasticity_and_missing_file(tmp_path):
+    from pybamm_closed_loop.assembly.observability import (
+        load_observability_from_screen,
+    )
+
+    name = "Negative particle diffusivity [m2.s-1]"
+    report = _screen_report(tmp_path, {"1C": {"mean_abs_elasticity": {name: None}}})
+    # a failed perturbation (null) is never classified
+    assert load_observability_from_screen(report, RECORDS) == {}
+    # missing file -> empty, never an error
+    assert load_observability_from_screen(tmp_path / "absent.json", RECORDS) == {}
+
+
+def test_screen_loader_flags_zero_sensitivity_as_not_exercised(tmp_path):
+    from pybamm_closed_loop.assembly.observability import (
+        load_observability_from_screen,
+    )
+
+    vname = "Negative electrode active material volume fraction"
+    report = _screen_report(
+        tmp_path, {"1C": {"mean_abs_elasticity": {vname: 0.0}}}
+    )
+    obs = load_observability_from_screen(report, RECORDS)
+    d = obs["neg_electrode_active_material_volume_fraction"]
+    assert d.status == "UNOBSERVABLE"
+    # zero sensitivity must be labelled "not exercised by this configuration",
+    # not silently presented as a physical insensitivity
+    assert "not exercised by this model configuration" in d.note
+    # non-zero sub-threshold sensitivity keeps the plain note
+    report2 = _screen_report(
+        tmp_path, {"1C": {"mean_abs_elasticity": {vname: 0.02}}}
+    )
+    d2 = load_observability_from_screen(report2, RECORDS)[
+        "neg_electrode_active_material_volume_fraction"
+    ]
+    assert d2.status == "UNOBSERVABLE"
+    assert "not exercised" not in d2.note
+
+
+def test_merge_gives_p2_precedence_over_screen(tmp_path):
+    from pybamm_closed_loop.assembly.observability import (
+        load_observability_from_screen,
+        merge_observability,
+    )
+
+    name = "Negative particle diffusivity [m2.s-1]"
+    # screen would say UNOBSERVABLE; a (hypothetical) P2 assessment says
+    # OBSERVABLE — P2 must win so accepted artifacts are never overwritten.
+    p2 = _p2_tree(tmp_path, {"1C": 0.5}, boot_rel_std=0.007)  # P2: observable
+    p2_obs = load_observability(p2, RECORDS)
+    screen = _screen_report(
+        tmp_path, {"1C": {"mean_abs_elasticity": {name: 0.01}}}
+    )
+    screen_obs = load_observability_from_screen(screen, RECORDS)
+    merged = merge_observability(p2_obs, screen_obs)
+    assert merged["neg_particle_diffusivity"].status == "OBSERVABLE"  # P2 wins
+    # a parameter only the screen covers is filled in
+    vname = "Negative electrode active material volume fraction"
+    screen2 = _screen_report(tmp_path, {"1C": {"mean_abs_elasticity": {vname: 0.68}}})
+    merged2 = merge_observability(
+        {}, load_observability_from_screen(screen2, RECORDS)
+    )
+    assert (
+        merged2["neg_electrode_active_material_volume_fraction"].status == "OBSERVABLE"
+    )

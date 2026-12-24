@@ -9,33 +9,33 @@
 ## Stage B — thermodynamics at C/20
 
 - fit: Maximum concentration in positive electrode [mol.m-3], Initial concentration in positive electrode [mol.m-3]
-- final cost 5.1511e-04, success True, evaluations 13
+- final cost 5.1481e-04, success True, evaluations 12
 
 | parameter | truth | estimate | rel err |
 |---|---:|---:|---:|
-| Maximum concentration in positive electrode [mol.m-3] | 5.995e+04 | 6.011e+04 | 0.26 % |
-| Initial concentration in positive electrode [mol.m-3] | 1.789e+04 | 1.795e+04 | 0.32 % |
+| Maximum concentration in positive electrode [mol.m-3] | 5.995e+04 | 6.009e+04 | 0.23 % |
+| Initial concentration in positive electrode [mol.m-3] | 1.789e+04 | 1.794e+04 | 0.28 % |
 
 ## Stage C — transport from low-SOC GITT
 
-- thermodynamics held at Stage-B result: {'Maximum concentration in positive electrode [mol.m-3]': 60106.74543881299, 'Initial concentration in positive electrode [mol.m-3]': 17947.391285709975}
+- thermodynamics held at Stage-B result: {'Maximum concentration in positive electrode [mol.m-3]': 60085.82105350348, 'Initial concentration in positive electrode [mol.m-3]': 17940.002780685452}
 - protocol: {'current_A': 1.0, 'pulse_duration_s': 120.0, 'rest_duration_s': 180.0, 'n_pulses': 5, 'period_s': 30.0, 'initial_soc': 0.2}
 
 | arm | truth scale | estimate scale | rel err | converged |
 |---|---:|---:|---:|---|
-| positive (D_pos) | 1.100 | 0.924 | 16.0 % | True |
-| negative control (D_neg) | 1.500 | 0.613 | 59.1 % | True |
+| positive (D_pos) | 1.100 | 0.994 | 9.6 % | True |
+| negative control (D_neg) | 1.000 | 0.913 | 8.7 % | True |
 
 ## Stage D — held-out validation (0.5C / 1C / 2C)
 
 | arm | mean RMSE [mV] |
 |---|---:|
-| baseline | 43.834 |
-| staged | 6.477 |
-| staged_plus_unobservable | 6.288 |
+| baseline | 43.763 |
+| staged | 4.248 |
+| staged_plus_unobservable | 4.203 |
 
 - sensitive params improve held-out: **True**
-- adding unobservable D_neg changes held-out by -0.1885 mV (-2.910 %) -> adds nothing: **True**
+- adding unobservable D_neg changes held-out by -0.0449 mV (-1.057 %) -> adds nothing: **True**
 - prediction reproduced: **True**
 
 ## Limits

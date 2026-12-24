@@ -98,6 +98,21 @@ def _load_json(path: Path) -> dict[str, Any] | None:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def _record_index(
+    records: Iterable[Mapping[str, Any]],
+) -> tuple[dict[str, str], dict[str, list[str]]]:
+    """Map PyBaMM name -> canonical id and canonical id -> PyBaMM names."""
+    by_pybamm_name: dict[str, str] = {}
+    names_by_id: dict[str, list[str]] = {}
+    for rec in records:
+        cid = str(rec.get("canonical_id", ""))
+        names_by_id.setdefault(cid, [])
+        for pn in rec.get("pybamm_names") or []:
+            by_pybamm_name[str(pn)] = cid
+            names_by_id[cid].append(str(pn))
+    return by_pybamm_name, names_by_id
+
+
 def load_observability(
     p2_dir: Path,
     records: Iterable[Mapping[str, Any]],
@@ -111,14 +126,7 @@ def load_observability(
     canonical-id mapping.
     """
     p2_dir = Path(p2_dir)
-    by_pybamm_name: dict[str, str] = {}
-    names_by_id: dict[str, list[str]] = {}
-    for rec in records:
-        cid = str(rec.get("canonical_id", ""))
-        names_by_id.setdefault(cid, [])
-        for pn in rec.get("pybamm_names") or []:
-            by_pybamm_name[str(pn)] = cid
-            names_by_id[cid].append(str(pn))
+    by_pybamm_name, names_by_id = _record_index(records)
 
     out: dict[str, ObservabilityAssessment] = {}
 
@@ -256,3 +264,115 @@ def load_observability(
                 ),
             )
     return out
+
+
+def load_observability_from_screen(
+    screen_report: Path,
+    records: Iterable[Mapping[str, Any]],
+    accuracy_critical: Collection[str] = (),
+) -> dict[str, ObservabilityAssessment]:
+    """Build assessments from the ±5% OAT sensitivity screen (M2 artifact).
+
+    Reads a ``sensitivity_oat/report.json`` (see
+    ``benchmarks/sensitivity/oat_screen.py``) and applies the **same**
+    ``SENSITIVITY_OBSERVABILITY_THRESHOLD`` as the P2 sensitivity study: the
+    screen uses the identical normalisation
+    ``S = (y₊ − y₋) / (2·rel·std(y₀))``, so its per-condition
+    ``mean_abs_elasticity`` is directly comparable to P2's
+    ``mean_abs_normalized_sensitivity``.
+
+    A parameter is ``UNOBSERVABLE`` only when **every** screened condition
+    falls below the threshold (matching the P2 rule). Parameters the screen
+    did not cover, or whose perturbation failed (``null`` elasticity), are
+    absent so callers keep them ``not_assessed`` — never silently classified.
+    """
+    path = Path(screen_report)
+    if not path.is_file():
+        return {}
+    report = json.loads(path.read_text(encoding="utf-8"))
+    per_condition = report.get("per_condition") or {}
+    if not per_condition:
+        return {}
+    recorded_set = (report.get("config") or {}).get("parameter_set")
+    protocols = tuple(sorted(per_condition))
+    src = str(path)
+    by_pybamm_name, names_by_id = _record_index(records)
+
+    sens: dict[str, dict[str, float]] = {}
+    for cond in protocols:
+        block = per_condition[cond].get("mean_abs_elasticity") or {}
+        for name, value in block.items():
+            if value is None:
+                continue  # failed perturbation: never classified from a null
+            sens.setdefault(str(name), {})[str(cond)] = float(value)
+
+    out: dict[str, ObservabilityAssessment] = {}
+    for name, by_cond in sens.items():
+        cid = by_pybamm_name.get(name)
+        if cid is None:
+            continue
+        unobs = [
+            c for c, s in by_cond.items()
+            if s < SENSITIVITY_OBSERVABILITY_THRESHOLD
+        ]
+        status = (
+            STATUS_UNOBSERVABLE if len(unobs) == len(by_cond) else STATUS_OBSERVABLE
+        )
+        rules = (
+            {
+                "rule": "sensitivity_observability",
+                "threshold": SENSITIVITY_OBSERVABILITY_THRESHOLD,
+                "inputs": {"mean_abs_elasticity": by_cond},
+                "source": "oat_screen",
+                "fired": (
+                    "all screened conditions below threshold -> unobservable"
+                    if status == STATUS_UNOBSERVABLE
+                    else "at least one screened condition above threshold -> observable"
+                ),
+            },
+        )
+        note = ""
+        if status == STATUS_UNOBSERVABLE:
+            note = (
+                "unobservable from the ±5% OAT screen under "
+                + "/".join(protocols)
+                + "; a literature value must be held, not fitted"
+            )
+            if all(s == 0.0 for s in by_cond.values()):
+                # Distinguish "not exercised by this model configuration"
+                # (e.g. SEI/thermal params under the default isothermal DFN)
+                # from "weakly sensitive but non-zero".
+                note += (
+                    " (zero sensitivity: parameter is not exercised by this "
+                    "model configuration, so this is not a physical "
+                    "insensitivity claim)"
+                )
+        out[cid] = ObservabilityAssessment(
+            canonical_id=cid,
+            pybamm_names=tuple(names_by_id.get(cid, (name,))),
+            status=status,
+            action=_action_for(status, cid in accuracy_critical),
+            protocols=protocols,
+            parameter_set=recorded_set,
+            metrics={"mean_abs_elasticity": by_cond},
+            rules_fired=rules,
+            sources=(src,),
+            note=note,
+        )
+    return out
+
+
+def merge_observability(
+    *sources: Mapping[str, ObservabilityAssessment],
+) -> dict[str, ObservabilityAssessment]:
+    """Merge assessment dicts; earlier sources win on a canonical-id conflict.
+
+    Lets the recorded P2 artifacts keep precedence while the wider ±5% screen
+    fills in parameters P2 never assessed. Conflicts are never silently
+    overwritten by a later source.
+    """
+    merged: dict[str, ObservabilityAssessment] = {}
+    for source in sources:
+        for cid, assess in source.items():
+            merged.setdefault(cid, assess)
+    return merged
