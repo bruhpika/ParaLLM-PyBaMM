@@ -52,6 +52,13 @@ simulated at θᵢ(1±0.05), one parameter at a time:
 # Re-run over an existing report
 .venv/bin/python benchmarks/sensitivity/oat_screen.py \
     --config configs/p2/sensitivity_oat.yaml --out results/sensitivity --force
+
+# Staged parametrization (M3; needs PyBOP -> ecosystem env)
+.venv-ecosystem312/bin/python benchmarks/sensitivity/staged_fit.py \
+    --config configs/p2/staged_fit.yaml --out results/sensitivity
+
+# M3 integration test (ecosystem-gated; skipped without PyBOP)
+.venv-ecosystem312/bin/python -m pytest -q tests/integration/test_staged_fit.py
 ```
 
 Artifacts: `results/sensitivity/sensitivity_oat/`
@@ -175,12 +182,68 @@ be read as *"unimportant for the cell"*.
    discharge windows; other protocols can change which parameters become
    separable.
 
-## 5. Next steps (not done here)
+## 5. Next steps
 
-- **Staged fit (M3):** geometry fixed from registry values (Stage A);
-  thermodynamic-sensitive parameters at low rate (Stage B); kinetic/transport
-  via pulse/GITT excitation (Stage C, reusing `observables.run_gitt_d`);
-  held-out-rate synthetic validation (Stage D).
+- **Staged fit (M3): implemented — see §6.**
 - **Decision join:** mapping the screen into
   `assembly/observability.py` / dossiers changes dossier decisions and needs
   explicit owner approval (rule 10, D6).
+
+## 6. Staged parametrization (M3)
+
+Benchmark: `benchmarks/sensitivity/staged_fit.py`
+(config `configs/p2/staged_fit.yaml`; artifacts
+`results/sensitivity/staged_fit/{report.json,summary.md}`; test
+`tests/integration/test_staged_fit.py`, ecosystem-gated — run under
+`.venv-ecosystem312` because Stage B uses PyBOP).
+
+Implements the professor's staged method on **model-generated** data with a
+deliberately offset synthetic truth (multiplicative offsets recorded in the
+config: thermo ×0.95/×1.05, D_pos ×1.10, D_neg ×1.50). Recovery error is
+measured against that declared truth.
+
+| stage | what | result |
+|---|---|---|
+| **A** | geometry fixed (not fitted) | 19 geometry parameters held at installed/registry values, decision `FIX` |
+| **B** | thermodynamics at C/20 (43200 s, 100 %→~40 % SOC), PyBOP multi-start | `Maximum concentration in positive electrode` **0.26 %**, `Initial concentration in positive electrode` **0.32 %** rel. error |
+| **C** | transport scale-factors from low-SOC GITT (§2.7 protocol, thermodynamics held at Stage-B result), scipy `least_squares` | D_pos scale **0.924** (truth 1.100, 16.0 %); **D_neg 0.613 (truth 1.500, 59.1 % — not recovered)** |
+| **D** | held-out 0.5C/1C/2C validation | baseline **43.83 mV** → staged **6.48 mV**; +unobservable D_neg **6.29 mV** |
+
+**Stage D verdicts (all reproduced):**
+
+- `sensitive_improves_held_out`: **True** — fitting the screen's sensitive
+  parameters cuts held-out RMSE 43.8 → 6.5 mV (≈7×), well past the 1 % rule.
+- `unobservable_adds_nothing`: **True** — adding the poorly-constrained D_neg
+  changes held-out by **−0.19 mV, below the declared 2 mV noise floor**.
+- `prediction_reproduced`: **True**.
+
+This independently confirms the screen's headline finding: **fitting the
+unobservable negative particle diffusivity does not improve held-out
+validation**, while fitting the sensitive set does.
+
+### 6.1 Engineering findings (reproducible)
+
+1. **Multi-start is required for Stage B.** A single nominal start stalls in a
+   shallow region (4–6 % error); three declared starts reach 0.04–0.32 % with a
+   ~10× lower cost. All starts are recorded in the report.
+2. **PyBOP's finite-difference gradient is unreliable at diffusivity
+   magnitudes (~1e-15).** Fitting the raw diffusivity through
+   `calibration/fitting.py` collapsed to the lower bound. Stage C therefore fits
+   **multiplicative scale factors** (order-1) with `scipy.optimize.least_squares`
+   — the same device the repo's own `diffusivity_gitt_recovery.py` uses.
+3. **Raw-voltage GITT fitting is hypersensitive to thermodynamic accuracy.**
+   With thermodynamics at the exact truth D_pos recovers to 4.8 %; with a ~5 %
+   thermo error the fit collapses to the bound. This is why Stage B's accuracy
+   (0.3 %) is load-bearing for Stage C, and why Stage C's residual D_pos error
+   (16 %) is dominated by the remaining ~0.3 % thermo error, not by noise.
+
+### 6.2 Limitations
+
+- Synthetic only; recovery against a declared truth is a method check, not
+  identifiability (rule 7) or experimental validation (rule 8).
+- Stage C inherits Stage-B thermo error (staged error accumulation); a joint
+  refinement or a thermo-insensitive GITT feature fit (pulse drop / √t slope)
+  would be needed for tighter diffusivity precision.
+- Each diffusivity is fitted separately so the positive/negative controls stay
+  isolated; a joint fit would expose their correlation.
+- No registry record or dossier decision is changed (rule 10).

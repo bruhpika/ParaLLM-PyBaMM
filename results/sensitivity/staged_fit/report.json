@@ -1,0 +1,660 @@
+{
+  "config": {
+    "model_name": "DFN",
+    "noise_sigma_V": 0.002,
+    "parameter_set": "Chen2020",
+    "run_id": "staged_fit",
+    "seed": 20261224,
+    "stage_b": {
+      "bounds_scale": [
+        0.7,
+        1.3
+      ],
+      "fit_parameters": [
+        "Maximum concentration in positive electrode [mol.m-3]",
+        "Initial concentration in positive electrode [mol.m-3]"
+      ],
+      "maxiter": 60,
+      "multi_start": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          0.92,
+          0.97
+        ],
+        [
+          1.05,
+          1.09
+        ]
+      ],
+      "name": "thermodynamic_low_rate",
+      "steps": [
+        "Discharge at C/20 for 43200 s"
+      ]
+    },
+    "stage_c": {
+      "gitt": {
+        "current_A": 1.0,
+        "initial_soc": 0.2,
+        "n_pulses": 5,
+        "period_s": 30.0,
+        "pulse_duration_s": 120.0,
+        "rest_duration_s": 180.0
+      },
+      "max_nfev": 100,
+      "multi_start": [
+        [
+          1.0
+        ],
+        [
+          0.5
+        ],
+        [
+          2.0
+        ]
+      ],
+      "name": "gitt_transport",
+      "negative_control_parameter": "Negative particle diffusivity [m2.s-1]",
+      "positive_parameter": "Positive particle diffusivity [m2.s-1]",
+      "scale_bounds": [
+        0.1,
+        10.0
+      ]
+    },
+    "stage_d": {
+      "held_out": [
+        {
+          "name": "0.5C",
+          "steps": [
+            "Discharge at 0.5C for 1200 s"
+          ]
+        },
+        {
+          "name": "1C",
+          "steps": [
+            "Discharge at 1C for 600 s"
+          ]
+        },
+        {
+          "name": "2C",
+          "steps": [
+            "Discharge at 2C for 300 s"
+          ]
+        }
+      ],
+      "tolerance": 0.99
+    },
+    "truth_scale_factors": {
+      "Initial concentration in positive electrode [mol.m-3]": 1.05,
+      "Maximum concentration in positive electrode [mol.m-3]": 0.95,
+      "Negative particle diffusivity [m2.s-1]": 1.5,
+      "Positive particle diffusivity [m2.s-1]": 1.1
+    }
+  },
+  "environment": {
+    "packages": {
+      "numpy": "2.5.4",
+      "pybamm": "26.8.0.0",
+      "pybop": "26.10",
+      "scipy": "1.18.1"
+    },
+    "pybamm_version": "26.8.0.0",
+    "python": "3.12.16"
+  },
+  "label": "SYNTHETIC \u2014 model-generated data with declared noise and seed; not experimental validation (scientific rules 7 and 8)",
+  "run_id": "staged_fit",
+  "runtime_s": 76.03014508499928,
+  "scientific_note": "Staged synthetic recovery validates the workflow under the assumptions of the generating model. It is NOT experimental validation and does NOT prove parameter identifiability (scientific rules 7 and 8). Geometry is fixed, not fitted; no registry record or dossier decision is changed (rule 10).",
+  "stage_a": {
+    "fixed_geometry": [
+      {
+        "canonical_id": "cell_thermal_expansion_coefficient",
+        "decision": "FIX",
+        "note": "geometry fixed from the installed/registry value, not fitted",
+        "pybamm_name": "Cell thermal expansion coefficient [m.K-1]",
+        "status": "UNRESOLVED",
+        "value": 1.1e-06
+      },
+      {
+        "canonical_id": "cell_volume",
+        "decision": "FIX",
+        "note": "geometry fixed from the installed/registry value, not fitted",
+        "pybamm_name": "Cell volume [m3]",
+        "status": "UNRESOLVED",
+        "value": 2.42e-05
+      },
+      {
+        "canonical_id": "cell_electrode_height",
+        "decision": "FIX",
+        "note": "geometry fixed from the installed/registry value, not fitted",
+        "pybamm_name": "Electrode height [m]",
+        "status": "LITERATURE_DERIVED",
+        "value": 0.065
+      },
+      {
+        "canonical_id": "cell_electrode_width",
+        "decision": "FIX",
+        "note": "geometry fixed from the installed/registry value, not fitted",
+        "pybamm_name": "Electrode width [m]",
+        "status": "LITERATURE_DERIVED",
+        "value": 1.58
+      },
+      {
+        "canonical_id": "initial_sei_thickness",
+        "decision": "FIX",
+        "note": "geometry fixed from the installed/registry value, not fitted",
+        "pybamm_name": "Initial SEI thickness [m]",
+        "status": "UNRESOLVED",
+        "value": 5e-09
+      },
+      {
+        "canonical_id": "neg_current_collector_thickness",
+        "decision": "FIX",
+        "note": "geometry fixed from the installed/registry value, not fitted",
+        "pybamm_name": "Negative current collector thickness [m]",
+        "status": "LITERATURE_DERIVED",
+        "value": 1.2e-05
+      },
+      {
+        "canonical_id": "neg_electrode_active_material_volume_fraction",
+        "decision": "FIX",
+        "note": "geometry fixed from the installed/registry value, not fitted",
+        "pybamm_name": "Negative electrode active material volume fraction",
+        "status": "LITERATURE_DERIVED",
+        "value": 0.75
+      },
+      {
+        "canonical_id": "neg_electrode_porosity",
+        "decision": "FIX",
+        "note": "geometry fixed from the installed/registry value, not fitted",
+        "pybamm_name": "Negative electrode porosity",
+        "status": "LITERATURE_DERIVED",
+        "value": 0.25
+      },
+      {
+        "canonical_id": "neg_electrode_thickness",
+        "decision": "FIX",
+        "note": "geometry fixed from the installed/registry value, not fitted",
+        "pybamm_name": "Negative electrode thickness [m]",
+        "status": "LITERATURE_DERIVED",
+        "value": 8.52e-05
+      },
+      {
+        "canonical_id": "neg_particle_radius",
+        "decision": "FIX",
+        "note": "geometry fixed from the installed/registry value, not fitted",
+        "pybamm_name": "Negative particle radius [m]",
+        "status": "LITERATURE_DERIVED",
+        "value": 5.86e-06
+      },
+      {
+        "canonical_id": "number_of_cells_connected_in_series_to_make_a_battery",
+        "decision": "FIX",
+        "note": "geometry fixed from the installed/registry value, not fitted",
+        "pybamm_name": "Number of cells connected in series to make a battery",
+        "status": "ASSUMED",
+        "value": 1.0
+      },
+      {
+        "canonical_id": "number_of_electrodes_connected_in_parallel_to_make_a_cell",
+        "decision": "FIX",
+        "note": "geometry fixed from the installed/registry value, not fitted",
+        "pybamm_name": "Number of electrodes connected in parallel to make a cell",
+        "status": "ASSUMED",
+        "value": 1.0
+      },
+      {
+        "canonical_id": "pos_current_collector_thickness",
+        "decision": "FIX",
+        "note": "geometry fixed from the installed/registry value, not fitted",
+        "pybamm_name": "Positive current collector thickness [m]",
+        "status": "LITERATURE_DERIVED",
+        "value": 1.6e-05
+      },
+      {
+        "canonical_id": "pos_electrode_active_material_volume_fraction",
+        "decision": "FIX",
+        "note": "geometry fixed from the installed/registry value, not fitted",
+        "pybamm_name": "Positive electrode active material volume fraction",
+        "status": "LITERATURE_DERIVED",
+        "value": 0.665
+      },
+      {
+        "canonical_id": "pos_electrode_porosity",
+        "decision": "FIX",
+        "note": "geometry fixed from the installed/registry value, not fitted",
+        "pybamm_name": "Positive electrode porosity",
+        "status": "LITERATURE_DERIVED",
+        "value": 0.335
+      },
+      {
+        "canonical_id": "pos_electrode_thickness",
+        "decision": "FIX",
+        "note": "geometry fixed from the installed/registry value, not fitted",
+        "pybamm_name": "Positive electrode thickness [m]",
+        "status": "LITERATURE_DERIVED",
+        "value": 7.56e-05
+      },
+      {
+        "canonical_id": "pos_particle_radius",
+        "decision": "FIX",
+        "note": "geometry fixed from the installed/registry value, not fitted",
+        "pybamm_name": "Positive particle radius [m]",
+        "status": "LITERATURE_DERIVED",
+        "value": 5.22e-06
+      },
+      {
+        "canonical_id": "separator_porosity",
+        "decision": "FIX",
+        "note": "geometry fixed from the installed/registry value, not fitted",
+        "pybamm_name": "Separator porosity",
+        "status": "LITERATURE_DERIVED",
+        "value": 0.47
+      },
+      {
+        "canonical_id": "separator_thickness",
+        "decision": "FIX",
+        "note": "geometry fixed from the installed/registry value, not fitted",
+        "pybamm_name": "Separator thickness [m]",
+        "status": "LITERATURE_DERIVED",
+        "value": 1.2e-05
+      }
+    ]
+  },
+  "stage_b": {
+    "all_start_estimates": [
+      {
+        "Initial concentration in positive electrode [mol.m-3]": 19214.643632346644,
+        "Maximum concentration in positive electrode [mol.m-3]": 63045.26086848009
+      },
+      {
+        "Initial concentration in positive electrode [mol.m-3]": 17947.391285709975,
+        "Maximum concentration in positive electrode [mol.m-3]": 60106.74543881299
+      },
+      {
+        "Initial concentration in positive electrode [mol.m-3]": 17923.835106480477,
+        "Maximum concentration in positive electrode [mol.m-3]": 60068.88874216127
+      }
+    ],
+    "build_info": {
+      "conditions": [
+        "thermodynamic_low_rate"
+      ],
+      "kind": "Problem"
+    },
+    "data_meta": {
+      "condition": "thermodynamic_low_rate",
+      "n_points": 118,
+      "noise_seed": 1560779591,
+      "noise_sigma_V": 0.002,
+      "rng_seed_used": 1560779591,
+      "seed": 20261224,
+      "steps": [
+        "Discharge at C/20 for 43200 s"
+      ],
+      "t_end_s": 43200.0,
+      "true_values": {
+        "Initial concentration in positive electrode [mol.m-3]": 17889.9,
+        "Maximum concentration in positive electrode [mol.m-3]": 59948.799999999996,
+        "Negative particle diffusivity [m2.s-1]": 4.95e-14,
+        "Positive particle diffusivity [m2.s-1]": 4.4000000000000005e-15
+      },
+      "voltage_clean_range_V": [
+        3.615107881293195,
+        4.104089734888924
+      ]
+    },
+    "fit": {
+      "final_cost": 0.0005151067222599631,
+      "fit_spec": {
+        "cost": "SumSquaredError",
+        "description": "stage B thermodynamic fit at C/20 (SYNTHETIC)",
+        "fixed_values": {},
+        "model_name": "DFN",
+        "optimizer": {
+          "jac": true,
+          "maxiter": 60,
+          "method": "L-BFGS-B"
+        },
+        "parameter_set": "Chen2020",
+        "sigma": null
+      },
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "n_evaluations": 13,
+      "parameters": [
+        {
+          "bounds": [
+            44172.799999999996,
+            82035.2
+          ],
+          "estimate": 60106.74543881299,
+          "initial_value": 58055.68,
+          "name": "Maximum concentration in positive electrode [mol.m-3]"
+        },
+        {
+          "bounds": [
+            11926.599999999999,
+            22149.4
+          ],
+          "estimate": 17947.391285709975,
+          "initial_value": 16526.86,
+          "name": "Initial concentration in positive electrode [mol.m-3]"
+        }
+      ],
+      "recovery": {
+        "Initial concentration in positive electrode [mol.m-3]": {
+          "abs_error": 57.491285709973454,
+          "estimate": 17947.391285709975,
+          "rel_error_pct": 0.3213616940842232,
+          "truth": 17889.9
+        },
+        "Maximum concentration in positive electrode [mol.m-3]": {
+          "abs_error": 157.94543881299614,
+          "estimate": 60106.74543881299,
+          "rel_error_pct": 0.263467223385616,
+          "truth": 59948.799999999996
+        }
+      },
+      "runtime_s": 0.864727455999855,
+      "status": 0,
+      "success": true
+    },
+    "fitted_values": {
+      "Initial concentration in positive electrode [mol.m-3]": 17947.391285709975,
+      "Maximum concentration in positive electrode [mol.m-3]": 60106.74543881299
+    },
+    "multi_start_runs": [
+      {
+        "final_cost": 0.0045892028488038125,
+        "fit_spec": {
+          "cost": "SumSquaredError",
+          "description": "stage B thermodynamic fit at C/20 (SYNTHETIC)",
+          "fixed_values": {},
+          "model_name": "DFN",
+          "optimizer": {
+            "jac": true,
+            "maxiter": 60,
+            "method": "L-BFGS-B"
+          },
+          "parameter_set": "Chen2020",
+          "sigma": null
+        },
+        "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+        "n_evaluations": 6,
+        "parameters": [
+          {
+            "bounds": [
+              44172.799999999996,
+              82035.2
+            ],
+            "estimate": 63045.26086848009,
+            "initial_value": 63104.0,
+            "name": "Maximum concentration in positive electrode [mol.m-3]"
+          },
+          {
+            "bounds": [
+              11926.599999999999,
+              22149.4
+            ],
+            "estimate": 19214.643632346644,
+            "initial_value": 17038.0,
+            "name": "Initial concentration in positive electrode [mol.m-3]"
+          }
+        ],
+        "recovery": {
+          "Initial concentration in positive electrode [mol.m-3]": {
+            "abs_error": 1324.7436323466427,
+            "estimate": 19214.643632346644,
+            "rel_error_pct": 7.404980644646658,
+            "truth": 17889.9
+          },
+          "Maximum concentration in positive electrode [mol.m-3]": {
+            "abs_error": 3096.4608684800914,
+            "estimate": 63045.26086848009,
+            "rel_error_pct": 5.165175730757065,
+            "truth": 59948.799999999996
+          }
+        },
+        "runtime_s": 0.4274840799998856,
+        "status": 0,
+        "success": true
+      },
+      {
+        "final_cost": 0.0005151067222599631,
+        "fit_spec": {
+          "cost": "SumSquaredError",
+          "description": "stage B thermodynamic fit at C/20 (SYNTHETIC)",
+          "fixed_values": {},
+          "model_name": "DFN",
+          "optimizer": {
+            "jac": true,
+            "maxiter": 60,
+            "method": "L-BFGS-B"
+          },
+          "parameter_set": "Chen2020",
+          "sigma": null
+        },
+        "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+        "n_evaluations": 13,
+        "parameters": [
+          {
+            "bounds": [
+              44172.799999999996,
+              82035.2
+            ],
+            "estimate": 60106.74543881299,
+            "initial_value": 58055.68,
+            "name": "Maximum concentration in positive electrode [mol.m-3]"
+          },
+          {
+            "bounds": [
+              11926.599999999999,
+              22149.4
+            ],
+            "estimate": 17947.391285709975,
+            "initial_value": 16526.86,
+            "name": "Initial concentration in positive electrode [mol.m-3]"
+          }
+        ],
+        "recovery": {
+          "Initial concentration in positive electrode [mol.m-3]": {
+            "abs_error": 57.491285709973454,
+            "estimate": 17947.391285709975,
+            "rel_error_pct": 0.3213616940842232,
+            "truth": 17889.9
+          },
+          "Maximum concentration in positive electrode [mol.m-3]": {
+            "abs_error": 157.94543881299614,
+            "estimate": 60106.74543881299,
+            "rel_error_pct": 0.263467223385616,
+            "truth": 59948.799999999996
+          }
+        },
+        "runtime_s": 0.864727455999855,
+        "status": 0,
+        "success": true
+      },
+      {
+        "final_cost": 0.0005182910144050634,
+        "fit_spec": {
+          "cost": "SumSquaredError",
+          "description": "stage B thermodynamic fit at C/20 (SYNTHETIC)",
+          "fixed_values": {},
+          "model_name": "DFN",
+          "optimizer": {
+            "jac": true,
+            "maxiter": 60,
+            "method": "L-BFGS-B"
+          },
+          "parameter_set": "Chen2020",
+          "sigma": null
+        },
+        "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+        "n_evaluations": 14,
+        "parameters": [
+          {
+            "bounds": [
+              44172.799999999996,
+              82035.2
+            ],
+            "estimate": 60068.88874216127,
+            "initial_value": 66259.2,
+            "name": "Maximum concentration in positive electrode [mol.m-3]"
+          },
+          {
+            "bounds": [
+              11926.599999999999,
+              22149.4
+            ],
+            "estimate": 17923.835106480477,
+            "initial_value": 18571.420000000002,
+            "name": "Initial concentration in positive electrode [mol.m-3]"
+          }
+        ],
+        "recovery": {
+          "Initial concentration in positive electrode [mol.m-3]": {
+            "abs_error": 33.93510648047595,
+            "estimate": 17923.835106480477,
+            "rel_error_pct": 0.1896886314651057,
+            "truth": 17889.9
+          },
+          "Maximum concentration in positive electrode [mol.m-3]": {
+            "abs_error": 120.08874216127151,
+            "estimate": 60068.88874216127,
+            "rel_error_pct": 0.20031884234758915,
+            "truth": 59948.799999999996
+          }
+        },
+        "runtime_s": 0.9704020590006621,
+        "status": 0,
+        "success": true
+      }
+    ],
+    "name": "thermodynamic_low_rate",
+    "recovery": {
+      "Initial concentration in positive electrode [mol.m-3]": {
+        "estimate": 17947.391285709975,
+        "rel_error_pct": 0.3213616940842232,
+        "truth": 17889.9
+      },
+      "Maximum concentration in positive electrode [mol.m-3]": {
+        "estimate": 60106.74543881299,
+        "rel_error_pct": 0.263467223385616,
+        "truth": 59948.799999999996
+      }
+    },
+    "steps": [
+      "Discharge at C/20 for 43200 s"
+    ]
+  },
+  "stage_c": {
+    "n_samples": 60,
+    "negative_control_fit": {
+      "all_start_estimates": [
+        0.6131786720693388,
+        0.6217942707094228,
+        0.6399854606447475
+      ],
+      "chi_square": 60.961876454171346,
+      "estimate_scale": 0.6131786720693388,
+      "message": "`xtol` termination condition is satisfied.",
+      "nfev": 15,
+      "parameter": "Negative particle diffusivity [m2.s-1]",
+      "rel_error_pct": 59.12142186204407,
+      "start_scales": [
+        1.0,
+        0.5,
+        2.0
+      ],
+      "success": true,
+      "truth_scale": 1.5
+    },
+    "positive_fit": {
+      "all_start_estimates": [
+        0.924255478526578,
+        0.9235715969451644,
+        0.9241747019201948
+      ],
+      "chi_square": 62.486878144340395,
+      "estimate_scale": 0.924255478526578,
+      "message": "`ftol` termination condition is satisfied.",
+      "nfev": 12,
+      "parameter": "Positive particle diffusivity [m2.s-1]",
+      "rel_error_pct": 15.97677467940201,
+      "start_scales": [
+        1.0,
+        0.5,
+        2.0
+      ],
+      "success": true,
+      "truth_scale": 1.1
+    },
+    "protocol": {
+      "current_A": 1.0,
+      "initial_soc": 0.2,
+      "n_pulses": 5,
+      "period_s": 30.0,
+      "pulse_duration_s": 120.0,
+      "rest_duration_s": 180.0
+    },
+    "thermodynamics_fixed_at": {
+      "Initial concentration in positive electrode [mol.m-3]": 17947.391285709975,
+      "Maximum concentration in positive electrode [mol.m-3]": 60106.74543881299
+    },
+    "truth_scales": {
+      "Negative particle diffusivity [m2.s-1]": 1.5,
+      "Positive particle diffusivity [m2.s-1]": 1.1
+    }
+  },
+  "stage_d": {
+    "arms": {
+      "baseline": {
+        "mean_rmse_V": 0.04383385405351029,
+        "n_fitted_parameters": 0,
+        "rmse_V": {
+          "0.5C": 0.04403062474380719,
+          "1C": 0.04407040604546164,
+          "2C": 0.043400531371262055
+        }
+      },
+      "staged": {
+        "mean_rmse_V": 0.0064769880586599835,
+        "n_fitted_parameters": 3,
+        "rmse_V": {
+          "0.5C": 0.004013259210619776,
+          "1C": 0.005777311976035497,
+          "2C": 0.009640392989324679
+        }
+      },
+      "staged_plus_unobservable": {
+        "mean_rmse_V": 0.006288478956686063,
+        "n_fitted_parameters": 4,
+        "rmse_V": {
+          "0.5C": 0.0038356386484420368,
+          "1C": 0.0052343352233628505,
+          "2C": 0.0097954629982533
+        }
+      }
+    },
+    "noise_sigma_V": 0.002,
+    "scientific_note": "Held-out RMSE is measured against synthetic (noisy) held-out data. The improve / adds-nothing verdicts are method checks against the declared noise floor, not experimental validation (rule 8).",
+    "tolerance": 0.99,
+    "verdicts": {
+      "prediction_reproduced": true,
+      "sensitive_improves_held_out": true,
+      "sensitive_improves_observed": true,
+      "unobservable_adds_nothing": true,
+      "unobservable_delta_V": -0.00018850910197392053,
+      "unobservable_delta_below_noise": true,
+      "unobservable_delta_rel_pct": -2.9104438709266502
+    }
+  },
+  "truth_values_absolute": {
+    "Initial concentration in positive electrode [mol.m-3]": 17889.9,
+    "Maximum concentration in positive electrode [mol.m-3]": 59948.799999999996,
+    "Negative particle diffusivity [m2.s-1]": 4.95e-14,
+    "Positive particle diffusivity [m2.s-1]": 4.4000000000000005e-15
+  }
+}

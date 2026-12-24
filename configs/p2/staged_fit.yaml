@@ -1,0 +1,78 @@
+# Synthetic staged parametrization (M3) — SYNTHETIC only, never experimental.
+#
+# Implements the professor's staged method on model-generated data:
+#   Stage A  fix geometry at registry/nominal values (not fitted);
+#   Stage B  fit thermodynamic scalars at low rate (C/20), where kinetics and
+#            transport do not confound;
+#   Stage C  fit transport (positive particle diffusivity) from a low-SOC
+#            GITT-like pulse protocol, with thermodynamics held at the
+#            Stage-B result; negative particle diffusivity is the negative
+#            control (the screen reports it unobservable from voltage <=2C);
+#   Stage D  validate the staged set on held-out rates (0.5C/1C/2C) against
+#            the all-nominal baseline, and check that adding the unobservable
+#            negative diffusivity changes nothing.
+#
+# Rules 7/8 apply throughout: recovery is a method check, not identifiability
+# proof and not experimental validation. Truth offsets below are deliberate
+# study devices (multiplicative on the nominal Chen2020 values), not claims
+# about a real cell.
+#
+# Stage B needs PyBOP -> run with .venv-ecosystem312/bin/python.
+run_id: staged_fit
+parameter_set: Chen2020
+model_name: DFN
+noise_sigma_V: 0.002
+seed: 20261224
+
+# Deliberate synthetic ground truth: multiplicative offsets from nominal.
+truth_scale_factors:
+  Maximum concentration in positive electrode [mol.m-3]: 0.95
+  Initial concentration in positive electrode [mol.m-3]: 1.05
+  Positive particle diffusivity [m2.s-1]: 1.10
+  Negative particle diffusivity [m2.s-1]: 1.50
+
+stage_b:
+  name: thermodynamic_low_rate
+  # Deeper low-rate window (100 % -> ~40 % SOC) traverses more OCP curvature;
+  # multi-start is required (a single nominal start stalls in a shallow region).
+  steps: ["Discharge at C/20 for 43200 s"]
+  # fit the two most voltage-sensitive thermodynamic scalars from the screen
+  fit_parameters:
+    - Maximum concentration in positive electrode [mol.m-3]
+    - Initial concentration in positive electrode [mol.m-3]
+  bounds_scale: [0.7, 1.3]   # fit bounds as a multiple of the nominal value
+  # declared multi-start (scale factors on the nominal values); best final cost
+  # is reported, all starts are recorded.
+  multi_start:
+    - [1.0, 1.0]
+    - [0.92, 0.97]
+    - [1.05, 1.09]
+  maxiter: 60
+
+stage_c:
+  name: gitt_transport
+  # Low-SOC GITT (the corrected 2026-11-27 protocol: away from the flat
+  # full-charge graphite OCP; validated against the 3.0 V cutoff).
+  gitt:
+    current_A: 1.0            # 0.2C on the installed 5 Ah Chen2020 cell
+    pulse_duration_s: 120.0
+    rest_duration_s: 180.0
+    n_pulses: 5
+    period_s: 30.0
+    initial_soc: 0.20
+  positive_parameter: Positive particle diffusivity [m2.s-1]
+  negative_control_parameter: Negative particle diffusivity [m2.s-1]
+  scale_bounds: [0.1, 10.0]
+  multi_start: [[1.0], [0.5], [2.0]]
+  max_nfev: 100
+
+stage_d:
+  held_out:
+    - name: "0.5C"
+      steps: ["Discharge at 0.5C for 1200 s"]
+    - name: "1C"
+      steps: ["Discharge at 1C for 600 s"]
+    - name: "2C"
+      steps: ["Discharge at 2C for 300 s"]
+  # relative tolerance for the improve / no-change verdicts (1 %)
+  tolerance: 0.99
