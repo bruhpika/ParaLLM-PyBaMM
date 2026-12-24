@@ -58,6 +58,13 @@ def assemble_command(
         help="±5% OAT sensitivity screen report.json (fills observability for "
              "parameters the P2 artifacts never assessed; P2 keeps precedence).",
     ),
+    fix_overrides: list[str] = typer.Option(
+        [],
+        "--fix-overrides",
+        help="Canonical ids forced to FIX despite observability (directly "
+             "measurable geometry / operating conditions). Recorded as a "
+             "fix_override rule; never writes a value.",
+    ),
     accuracy_critical: list[str] = typer.Option(
         [], "--accuracy-critical", help="Canonical ids whose accuracy is critical."
     ),
@@ -74,6 +81,7 @@ def assemble_command(
     from ...assembly.observability import (
         BOOTSTRAP_REL_STD_OBSERVABILITY,
         SENSITIVITY_OBSERVABILITY_THRESHOLD,
+        apply_fix_overrides,
         load_observability,
         load_observability_from_screen,
         merge_observability,
@@ -113,6 +121,8 @@ def assemble_command(
         )
         # P2 artifacts keep precedence; the wider screen fills the gaps.
         observability = merge_observability(observability, screen_observability)
+    if fix_overrides:
+        observability = apply_fix_overrides(observability, set(fix_overrides))
     report = assemble(records, target_spec, rubric, observability=observability)
 
     resolution_info: dict[str, Any] = {"path": None, "sha256": None, "n_resolved": 0}
@@ -232,6 +242,7 @@ def assemble_command(
         "observability": {
             "p2_results": str(p2_results),
             "sensitivity_report": str(sensitivity_path) if sensitivity_path else None,
+            "fix_overrides": sorted(fix_overrides or ()),
             "assessed_parameters": sorted(observability),
             "accuracy_critical": sorted(accuracy_critical or ()),
             "thresholds": {

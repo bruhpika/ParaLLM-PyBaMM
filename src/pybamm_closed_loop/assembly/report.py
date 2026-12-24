@@ -22,6 +22,7 @@ from .observability import (
     ACTION_CALIBRATE,
     ACTION_FIX,
     ACTION_MEASURE,
+    STATUS_OBSERVABLE,
     ObservabilityAssessment,
 )
 from .resolve import Resolution, resolve_parameter
@@ -405,6 +406,14 @@ def _apply_observability_upgrade(
             "not identifiable under the stated protocol: specify the experiment "
             "that would identify it (MEASURE) before relying on the value's "
             "accuracy"
+        )
+    elif assess.status == STATUS_OBSERVABLE:
+        # Observable but held at FIX: directly measurable geometry or an
+        # operating condition (fix_override), not an unobservability claim.
+        d["recommendation"]["next_step"] = (
+            "fix at the measured value and do not fit: directly measurable "
+            "(geometry) or an operating condition, even though it is "
+            "voltage-observable (see the fix_override rule)"
         )
     else:
         d["recommendation"]["next_step"] = (

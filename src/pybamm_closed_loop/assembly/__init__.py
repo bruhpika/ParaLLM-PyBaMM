@@ -18,6 +18,7 @@ from .dossier import check_traceability, dossier, to_markdown
 from .gate import ApprovalGate, ApprovalRecord, GateValidationError, validate_gate_records
 from .observability import (
     ObservabilityAssessment,
+    apply_fix_overrides,
     load_observability,
     load_observability_from_screen,
     merge_observability,
@@ -63,6 +64,7 @@ __all__ = [
     "check_traceability",
     "dossier",
     "infer_method_class",
+    "apply_fix_overrides",
     "load_observability",
     "load_observability_from_screen",
     "merge_observability",

@@ -317,3 +317,73 @@ def test_merge_gives_p2_precedence_over_screen(tmp_path):
     assert (
         merged2["neg_electrode_active_material_volume_fraction"].status == "OBSERVABLE"
     )
+
+
+# --- fix overrides (measurable geometry / operating conditions) ------------
+
+
+def _obs(canonical_id: str, action: str, status: str = "OBSERVABLE"):
+    return ObservabilityAssessment(
+        canonical_id=canonical_id,
+        pybamm_names=(f"{canonical_id} [x]",),
+        status=status,
+        action=action,
+        protocols=("1C",),
+        rules_fired=({"rule": "sensitivity_observability"},),
+        note="",
+    )
+
+
+def test_apply_fix_overrides_forces_fix_and_records_rule():
+    from pybamm_closed_loop.assembly.observability import apply_fix_overrides
+
+    obs = {
+        "geometry_param": _obs("geometry_param", ACTION_CALIBRATE),
+        "fit_param": _obs("fit_param", ACTION_CALIBRATE),
+    }
+    out = apply_fix_overrides(obs, {"geometry_param"})
+    # overridden to FIX with an auditable rule
+    g = out["geometry_param"]
+    assert g.action == ACTION_FIX
+    assert g.status == "OBSERVABLE"  # observability fact preserved
+    assert any(r["rule"] == "fix_override" for r in g.rules_fired)
+    assert "overridden to FIX" in g.note
+    # untouched parameter keeps its CALIBRATE action
+    assert out["fit_param"].action == ACTION_CALIBRATE
+    # input not mutated
+    assert obs["geometry_param"].action == ACTION_CALIBRATE
+
+
+def test_apply_fix_overrides_empty_and_unknown_ids_are_noops():
+    from pybamm_closed_loop.assembly.observability import apply_fix_overrides
+
+    obs = {"p": _obs("p", ACTION_CALIBRATE)}
+    assert apply_fix_overrides(obs, set()) == obs
+    # an id that is not assessed is simply absent, never invented
+    assert "ghost" not in apply_fix_overrides(obs, {"ghost"})
+
+
+def test_observable_but_fixed_uses_measurable_next_step():
+    """Observable-but-FIX (fix_override) must not claim 'unobservable'."""
+    from pybamm_closed_loop.assembly import Rubric, assemble
+
+    # rubric base decision is USE/FIX; observability forces FIX while status
+    # stays OBSERVABLE -> the next_step must describe measuring, not unobservability
+    obs = {
+        "neg_electrode_active_material_volume_fraction": ObservabilityAssessment(
+            canonical_id="neg_electrode_active_material_volume_fraction",
+            pybamm_names=("Negative electrode active material volume fraction",),
+            status="OBSERVABLE",
+            action=ACTION_FIX,
+            protocols=("1C",),
+            rules_fired=({"rule": "fix_override"},),
+            note="measurable geometry",
+        )
+    }
+    report = assemble(RECORDS, TARGET, Rubric("rubric-v2"), observability=obs)
+    d = {x["parameter"]: x for x in report.dossiers}[
+        "neg_electrode_active_material_volume_fraction"
+    ]
+    assert d["decision"] == "FIX"
+    assert "measured value" in d["recommendation"]["next_step"]
+    assert "unobservable" not in d["recommendation"]["next_step"]

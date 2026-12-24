@@ -292,7 +292,8 @@ Measured on the real registry + screen (LG M50 target):
 | | assessed | CALIBRATE | FIX | not_assessed |
 |---|---:|---:|---:|---:|
 | P2 only (default) | 7 | 6 | 1 | 89 |
-| + sensitivity screen | **92** | 33 | 59 | **4** |
+| + sensitivity screen | 92 | 33 | 59 | 4 |
+| + fix overrides (geometry/operating) | 92 | **19** | **73** | 4 |
 
 The screen independently reproduces P2's classifications where they overlap
 (negative diffusivity 0.011/0.021/0.048 → `UNOBSERVABLE`; positive diffusivity
@@ -300,7 +301,35 @@ and both volume fractions → `OBSERVABLE`), and assesses 85 parameters P2 left
 `not_assessed`. Zero-sensitivity parameters are labelled *"not exercised by
 this model configuration"* rather than presented as physically insensitive.
 
+###7.1 Fix overrides — observable ≠ should-fit
+
+`apply_fix_overrides` (CLI `--fix-overrides <canonical-id>`, repeatable)
+forces listed parameters to `FIX` **regardless of observability**: directly
+measurable **geometry** and **operating conditions** are held at their measured
+values rather than estimated from voltage, even though the screen shows them to
+be voltage-observable. This encodes the professor's staged method (fix geometry
+first) and COBRAPRO (fix A/l/eps/R/brugg from measurement). The override is
+recorded as a `fix_override` rule in each dossier's transcript and in the
+manifest — it never writes a value (rule 10).
+
+For this run20 ids were overridden (14 were `CALIBRATE`,6 already `FIX`),
+moving the matrix from33/59 to **19 CALIBRATE /73 FIX**. The resulting fit list
+contains **no geometry and no ambient temperature** — only thermodynamic,
+kinetic and transport parameters, which is the method's intent. The dossier
+`next_step` for an observable-but-fixed parameter says *"fix at the measured
+value and do not fit"* rather than the unobservability text (honest labelling).
+
+**Final fit list (19 CALIBRATE):** `pos/neg_electrode_ocp`,
+`pos/neg_max_concentration`, `pos/neg_initial_concentration`,
+`nominal_cell_capacity`, `initial_electrolyte_concentration`,
+`neg/pos_bruggeman_electrolyte`, `cation_transference_number`,
+`thermodynamic_factor`, `electrolyte_conductivity`, `electrolyte_diffusivity`,
+`pos_electrode_conductivity`, `pos_particle_diffusivity`,
+`neg/pos_exchange_current_density`. (5 of these carry `decision=REVIEW` and
+still need human resolution;4 parameters — activation energies and reaction
+rates — are outside the screen's scalar inventory and stay `not_assessed`.)
+
 Rule 10 / D6: this is decision **support** — the join is opt-in, every
 assessment carries its rule-firing transcript and source artifact, and no
 value is written to the registry. Enabling it for a real dossier run remains
-an explicit owner action.
+an explicit owner action; the exported PyBaMM set still requires gate approval.

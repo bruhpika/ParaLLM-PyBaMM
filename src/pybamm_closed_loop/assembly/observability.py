@@ -27,7 +27,7 @@ A successful fit never proves identifiability (scientific rule 7).
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Collection, Iterable, Mapping
 
@@ -376,3 +376,49 @@ def merge_observability(
         for cid, assess in source.items():
             merged.setdefault(cid, assess)
     return merged
+
+
+FIX_OVERRIDE_REASON = (
+    "directly measurable (geometry) or an operating condition: fix at the "
+    "measured value and do not fit, even though it is voltage-observable "
+    "(professor's staged method; COBRAPRO fixes A/l/eps/R/brugg from measurement)"
+)
+
+
+def apply_fix_overrides(
+    assessments: Mapping[str, ObservabilityAssessment],
+    fix_overrides: Collection[str],
+    reason: str = FIX_OVERRIDE_REASON,
+) -> dict[str, ObservabilityAssessment]:
+    """Force listed canonical_ids to FIX regardless of observability.
+
+    Observable does **not** mean "prefer fitting over measuring": directly
+    measurable geometry and operating conditions are fixed at their measured
+    values rather than estimated from voltage, even when the sensitivity screen
+    shows them to be observable. The override is recorded in each affected
+    assessment's rule transcript (rule ``fix_override``) so the decision stays
+    auditable; it never writes a value (rule 10).
+
+    Parameters absent from ``assessments`` (not assessed) are left untouched.
+    """
+    if not fix_overrides:
+        return dict(assessments)
+    wanted = {str(x) for x in fix_overrides}
+    out: dict[str, ObservabilityAssessment] = {}
+    for cid, assess in assessments.items():
+        if cid in wanted and assess.action != ACTION_FIX:
+            rule = {
+                "rule": "fix_override",
+                "inputs": {"reason": reason, "prior_action": assess.action},
+                "fired": f"override to FIX: {reason}",
+            }
+            note = f"{assess.note}; overridden to FIX ({reason})".lstrip("; ")
+            out[cid] = replace(
+                assess,
+                action=ACTION_FIX,
+                rules_fired=tuple(assess.rules_fired) + (rule,),
+                note=note,
+            )
+        else:
+            out[cid] = assess
+    return out

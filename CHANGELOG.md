@@ -37,12 +37,18 @@ Work committed after the v0.2 beta release is recorded here.
   `assembly/observability.py::load_observability_from_screen` +
   `merge_observability`, wired via `parallm assemble --sensitivity-report`.
   P2 artifacts keep precedence; the wider screen fills only uncovered
-  parameters (7 → 92 assessed; 33 CALIBRATE / 59 FIX / 4 not_assessed).
-  No registry value is written — decision support only.
+  parameters (7 → 92 assessed). **Fix overrides** (`apply_fix_overrides`,
+  CLI `--fix-overrides`) force directly-measurable geometry and operating
+  conditions to `FIX` even when voltage-observable (observable ≠ should-fit;
+  professor's staged method / COBRAPRO), recorded as a `fix_override` rule —
+  for the LG M50 target this moves the matrix to 19 CALIBRATE / 73 FIX /
+  4 not_assessed, with no geometry or ambient temperature in the fit list.
+  No registry value is written — decision support only; export still needs
+  gate approval.
 - Docs: `docs/SENSITIVITY_STUDY.md` (screen, staged fit, join, engineering
   findings, limitations) with a navigation entry; tests
   `tests/unit/test_sensitivity.py`, `tests/integration/test_sensitivity_screen.py`,
-  `tests/integration/test_staged_fit.py` (ecosystem-gated), and 5 added
+  `tests/integration/test_staged_fit.py` (ecosystem-gated), and 8 added
   observability-join tests.
 
 ### V2.6 closed-loop bounded demo under owner override (2026-12-21)
