@@ -247,7 +247,7 @@ def extract(
                     parameter_units[str(record["canonical_id"])] = unit
     batches = []
     n_evidence = 0
-    for document_id in ingested_ids:
+    for _document_id in ingested_ids:
         facets = RetrievalFacets(parameter_names=names,
                                  parameter_units=parameter_units)
         context = build_rag_context(facets, index, k=k)

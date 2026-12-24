@@ -217,4 +217,3 @@ def document_sha256(root: str | Path, document_id: str) -> str | None:
         if record.get("document_id") == document_id:
             return str(record.get("content_sha256") or "") or None
     return None
-

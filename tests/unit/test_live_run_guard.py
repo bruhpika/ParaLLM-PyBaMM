@@ -22,6 +22,7 @@ from pybamm_closed_loop.eval.run_guard import (  # noqa: E402
     client_for_live_run,
     find_raw,
     git_commit,
+    git_provenance,
 )
 from pybamm_closed_loop.literature.availability import article_source_text_available  # noqa: E402
 from pybamm_closed_loop.literature.extraction import (  # noqa: E402
@@ -232,3 +233,34 @@ def test_p3_replay_rescores_cached_raw_without_api_key(monkeypatch, tmp_path):
     assert replayed["metrics"] == frozen["metrics"]
     assert replayed["run_metadata"]["replay"] is True
     assert os.environ.get("PYCL_LLM_API_KEY") is None
+
+
+def test_git_provenance_temp_repo_clean_and_dirty(tmp_path):
+    """git_provenance reports commit, branch, and dirty state accurately."""
+    import subprocess
+
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    subprocess.run(["git", "init", "-b", "main"], cwd=repo, check=True, capture_output=True)
+    subprocess.run(["git", "config", "user.email", "test@example.com"], cwd=repo, check=True, capture_output=True)
+    subprocess.run(["git", "config", "user.name", "Test User"], cwd=repo, check=True, capture_output=True)
+    sample = repo / "sample.txt"
+    sample.write_text("clean\n")
+    subprocess.run(["git", "add", "sample.txt"], cwd=repo, check=True, capture_output=True)
+    subprocess.run(["git", "commit", "-m", "initial"], cwd=repo, check=True, capture_output=True)
+
+    clean = git_provenance(repo)
+    assert isinstance(clean["commit"], str) and len(clean["commit"]) == 40
+    assert clean["branch"] == "main"
+    assert clean["dirty"] is False
+
+    sample.write_text("dirty\n")
+    dirty = git_provenance(repo)
+    assert dirty["commit"] == clean["commit"]
+    assert dirty["branch"] == "main"
+    assert dirty["dirty"] is True
+
+
+def test_git_provenance_non_git_dir_returns_none(tmp_path):
+    """Outside a git checkout, git_provenance returns None for all fields."""
+    assert git_provenance(tmp_path) == {"commit": None, "branch": None, "dirty": None}
