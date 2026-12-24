@@ -10,6 +10,41 @@ documented with provenance.
 
 Work committed after the v0.2 beta release is recorded here.
 
+### Parameter sensitivity screen, staged parametrization and decision join (2026-12-24)
+
+- **±5% OAT sensitivity screen** of the full installed `Chen2020` inventory
+  (93 keys → 86 numeric scalars + 6 function-valued) across 0.5C/1C/2C
+  (`benchmarks/sensitivity/oat_screen.py`, `configs/p2/sensitivity_oat.yaml`,
+  `src/pybamm_closed_loop/calibration/sensitivity.py`,
+  `pybamm_engine/sensitivity_runs.py`). Duplicate-baseline noise floor is
+  exactly 0 (deterministic IDAKLU); pivoted-QR gives rank 33/92 (59 redundant),
+  35 parameters sensitive and 57 zero-in-configuration (labelled "not exercised
+  by this model configuration"). Independently reproduces the committed P2
+  verdicts (negative diffusivity unobservable at ≤2C, positive diffusivity and
+  volume fractions observable). Artifacts: `results/sensitivity/sensitivity_oat/`.
+- **Synthetic staged parametrization** (M3, `benchmarks/sensitivity/staged_fit.py`)
+  implementing the professor's staged method on model-generated data: Stage A
+  fixes 19 geometry parameters; Stage B fits thermodynamics at C/20 with
+  multi-start (0.23 % / 0.28 % recovery — a single start stalls at 4–6 %);
+  Stage C fits transport scale-factors from low-SOC GITT **rest-relaxation
+  features** (thermo-insensitive; D_pos 9.6 %, noise-limited at the declared
+  2 mV; PyBOP's FD gradient is unreliable at diffusivity ~1e-15 so scipy scale
+  factors are used); Stage D validates on held-out 0.5C/1C/2C — baseline
+  43.8 mV → staged 4.25 mV, and adding the unobservable negative diffusivity
+  changes held-out by 0.045 mV (< noise), so it adds nothing.
+  Artifacts: `results/sensitivity/staged_fit/`.
+- **Decision join (screen → dossiers), opt-in** under rule 10:
+  `assembly/observability.py::load_observability_from_screen` +
+  `merge_observability`, wired via `parallm assemble --sensitivity-report`.
+  P2 artifacts keep precedence; the wider screen fills only uncovered
+  parameters (7 → 92 assessed; 33 CALIBRATE / 59 FIX / 4 not_assessed).
+  No registry value is written — decision support only.
+- Docs: `docs/SENSITIVITY_STUDY.md` (screen, staged fit, join, engineering
+  findings, limitations) with a navigation entry; tests
+  `tests/unit/test_sensitivity.py`, `tests/integration/test_sensitivity_screen.py`,
+  `tests/integration/test_staged_fit.py` (ecosystem-gated), and 5 added
+  observability-join tests.
+
 ### V2.6 closed-loop bounded demo under owner override (2026-12-21)
 
 - Implemented `pybamm_closed_loop.closed_loop` (diagnosis, targeted evidence
