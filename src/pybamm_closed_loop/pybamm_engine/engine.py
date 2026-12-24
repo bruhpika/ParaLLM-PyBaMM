@@ -137,6 +137,54 @@ def installed_scalar_values(parameter_set: str = "Chen2020") -> dict[str, Any]:
     }
 
 
+def installed_value_kinds(parameter_set: str = "Chen2020") -> dict[str, str]:
+    """Classify every key of an installed parameter set.
+
+    Returns ``{name: kind}`` with kind in ``{"scalar", "function", "other"}``.
+    Used by the sensitivity inventory to separate perturbable scalars from
+    function-valued parameters (which are scaled by output, not value).
+    """
+    import pybamm
+
+    if parameter_set not in pybamm.parameter_sets:
+        raise UnknownParameterSetError(
+            f"parameter set '{parameter_set}' not in installed pybamm; "
+            f"available: {list(pybamm.parameter_sets)}"
+        )
+    values = pybamm.ParameterValues(parameter_set)
+    kinds: dict[str, str] = {}
+    for name in values.keys():
+        value = values[name]
+        if isinstance(value, (int, float)) and not isinstance(value, bool):
+            kinds[name] = "scalar"
+        elif callable(value):
+            kinds[name] = "function"
+        else:
+            kinds[name] = "other"
+    return kinds
+
+
+def installed_function_names(parameter_set: str = "Chen2020") -> dict[str, str]:
+    """Map each function-valued key of an installed set to its function name.
+
+    Used by the sensitivity inventory to label function-valued parameters in
+    reports without fabricating a value.
+    """
+    import pybamm
+
+    if parameter_set not in pybamm.parameter_sets:
+        raise UnknownParameterSetError(
+            f"parameter set '{parameter_set}' not in installed pybamm; "
+            f"available: {list(pybamm.parameter_sets)}"
+        )
+    values = pybamm.ParameterValues(parameter_set)
+    return {
+        name: str(getattr(value, "__name__", name))
+        for name, value in values.items()
+        if callable(value)
+    }
+
+
 def verify_parameter_names(
     names: Iterable[str], parameter_set: str = "Chen2020"
 ) -> dict[str, Any]:

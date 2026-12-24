@@ -1,0 +1,224 @@
+# +/-5% one-at-a-time (OAT) parameter sensitivity screen (sensitivity, M2).
+#
+# Question: which Chen2020 parameters move the DFN terminal voltage by more
+# than the numerical noise floor at the configured use conditions?
+#
+# Screening only - no parameter estimation, no persistent parameter change.
+# Every parameter name below is generated from pybamm.ParameterValues("Chen2020")
+# and re-verified against the installed set at run time; drift fails loudly.
+# Function-valued keys are perturbed by scaling their output in memory
+# (study-only device), never by overwriting the reported value.
+#
+# Conditions follow the committed P2 feasibility study (0.5C/1C/2C discharge)
+# so rankings stay comparable with results/p2/diffusivity_feasibility.
+run_id: sensitivity_oat
+description: >
+  One-at-a-time +/-5% sensitivity screen of the Chen2020 DFN terminal-voltage
+  trace across 0.5C, 1C and 2C galvanostatic discharges. Dimensionless
+  elasticity S = (y+ - y-) / (2 * rel * std(y0)) is computed per parameter and
+  condition, ranked, and checked against a duplicate-baseline numerical noise
+  floor. Correlation and pivoted-QR redundancy are reported for the combined
+  sensitivity matrix. No estimation is performed.
+
+model_name: DFN
+parameter_set: Chen2020
+rel_perturbation: 0.05
+noise_control: true
+
+conditions:
+  - name: "0.5C"
+    steps: ["Discharge at 0.5C for 1800 s"]
+    t_query: [10.0, 1790.0, 24]
+  - name: "1C"
+    steps: ["Discharge at 1C for 900 s"]
+    t_query: [10.0, 890.0, 24]
+  - name: "2C"
+    steps: ["Discharge at 2C for 450 s"]
+    t_query: [10.0, 440.0, 24]
+
+# Pinned study list: every numeric key of the installed Chen2020 set.
+study_parameters:
+  - name: Ambient temperature [K]
+    kind: scalar
+  - name: Bulk solvent concentration [mol.m-3]
+    kind: scalar
+  - name: Cation transference number
+    kind: scalar
+  - name: Cell cooling surface area [m2]
+    kind: scalar
+  - name: Cell thermal expansion coefficient [m.K-1]
+    kind: scalar
+  - name: Cell volume [m3]
+    kind: scalar
+  - name: Contact resistance [Ohm]
+    kind: scalar
+  - name: Current function [A]
+    kind: scalar
+  - name: EC diffusivity [m2.s-1]
+    kind: scalar
+  - name: EC initial concentration in electrolyte [mol.m-3]
+    kind: scalar
+  - name: Electrode height [m]
+    kind: scalar
+  - name: Electrode width [m]
+    kind: scalar
+  - name: Initial SEI thickness [m]
+    kind: scalar
+  - name: Initial concentration in electrolyte [mol.m-3]
+    kind: scalar
+  - name: Initial concentration in negative electrode [mol.m-3]
+    kind: scalar
+  - name: Initial concentration in positive electrode [mol.m-3]
+    kind: scalar
+  - name: Initial temperature [K]
+    kind: scalar
+  - name: Lithium interstitial reference concentration [mol.m-3]
+    kind: scalar
+  - name: Lower voltage cut-off [V]
+    kind: scalar
+  - name: Maximum concentration in negative electrode [mol.m-3]
+    kind: scalar
+  - name: Maximum concentration in positive electrode [mol.m-3]
+    kind: scalar
+  - name: Negative current collector conductivity [S.m-1]
+    kind: scalar
+  - name: Negative current collector density [kg.m-3]
+    kind: scalar
+  - name: Negative current collector specific heat capacity [J.kg-1.K-1]
+    kind: scalar
+  - name: Negative current collector thermal conductivity [W.m-1.K-1]
+    kind: scalar
+  - name: Negative current collector thickness [m]
+    kind: scalar
+  - name: Negative electrode Bruggeman coefficient (electrode)
+    kind: scalar
+  - name: Negative electrode Bruggeman coefficient (electrolyte)
+    kind: scalar
+  - name: Negative electrode OCP entropic change [V.K-1]
+    kind: scalar
+  - name: Negative electrode active material volume fraction
+    kind: scalar
+  - name: Negative electrode charge transfer coefficient
+    kind: scalar
+  - name: Negative electrode conductivity [S.m-1]
+    kind: scalar
+  - name: Negative electrode density [kg.m-3]
+    kind: scalar
+  - name: Negative electrode double-layer capacity [F.m-2]
+    kind: scalar
+  - name: Negative electrode porosity
+    kind: scalar
+  - name: Negative electrode reaction-driven LAM factor [m3.mol-1]
+    kind: scalar
+  - name: Negative electrode specific heat capacity [J.kg-1.K-1]
+    kind: scalar
+  - name: Negative electrode thermal conductivity [W.m-1.K-1]
+    kind: scalar
+  - name: Negative electrode thickness [m]
+    kind: scalar
+  - name: Negative particle diffusivity [m2.s-1]
+    kind: scalar
+  - name: Negative particle radius [m]
+    kind: scalar
+  - name: Nominal cell capacity [A.h]
+    kind: scalar
+  - name: Number of cells connected in series to make a battery
+    kind: scalar
+  - name: Number of electrodes connected in parallel to make a cell
+    kind: scalar
+  - name: Open-circuit voltage at 0% SOC [V]
+    kind: scalar
+  - name: Open-circuit voltage at 100% SOC [V]
+    kind: scalar
+  - name: Positive current collector conductivity [S.m-1]
+    kind: scalar
+  - name: Positive current collector density [kg.m-3]
+    kind: scalar
+  - name: Positive current collector specific heat capacity [J.kg-1.K-1]
+    kind: scalar
+  - name: Positive current collector thermal conductivity [W.m-1.K-1]
+    kind: scalar
+  - name: Positive current collector thickness [m]
+    kind: scalar
+  - name: Positive electrode Bruggeman coefficient (electrode)
+    kind: scalar
+  - name: Positive electrode Bruggeman coefficient (electrolyte)
+    kind: scalar
+  - name: Positive electrode OCP entropic change [V.K-1]
+    kind: scalar
+  - name: Positive electrode active material volume fraction
+    kind: scalar
+  - name: Positive electrode charge transfer coefficient
+    kind: scalar
+  - name: Positive electrode conductivity [S.m-1]
+    kind: scalar
+  - name: Positive electrode density [kg.m-3]
+    kind: scalar
+  - name: Positive electrode double-layer capacity [F.m-2]
+    kind: scalar
+  - name: Positive electrode porosity
+    kind: scalar
+  - name: Positive electrode reaction-driven LAM factor [m3.mol-1]
+    kind: scalar
+  - name: Positive electrode specific heat capacity [J.kg-1.K-1]
+    kind: scalar
+  - name: Positive electrode thermal conductivity [W.m-1.K-1]
+    kind: scalar
+  - name: Positive electrode thickness [m]
+    kind: scalar
+  - name: Positive particle diffusivity [m2.s-1]
+    kind: scalar
+  - name: Positive particle radius [m]
+    kind: scalar
+  - name: Ratio of lithium moles to SEI moles
+    kind: scalar
+  - name: Reference temperature [K]
+    kind: scalar
+  - name: SEI electron conductivity [S.m-1]
+    kind: scalar
+  - name: SEI growth activation energy [J.mol-1]
+    kind: scalar
+  - name: SEI kinetic rate constant [m.s-1]
+    kind: scalar
+  - name: SEI lithium interstitial diffusivity [m2.s-1]
+    kind: scalar
+  - name: SEI open-circuit potential [V]
+    kind: scalar
+  - name: SEI partial molar volume [m3.mol-1]
+    kind: scalar
+  - name: SEI reaction exchange current density [A.m-2]
+    kind: scalar
+  - name: SEI resistivity [Ohm.m]
+    kind: scalar
+  - name: SEI solvent diffusivity [m2.s-1]
+    kind: scalar
+  - name: Separator Bruggeman coefficient (electrolyte)
+    kind: scalar
+  - name: Separator density [kg.m-3]
+    kind: scalar
+  - name: Separator porosity
+    kind: scalar
+  - name: Separator specific heat capacity [J.kg-1.K-1]
+    kind: scalar
+  - name: Separator thermal conductivity [W.m-1.K-1]
+    kind: scalar
+  - name: Separator thickness [m]
+    kind: scalar
+  - name: Thermodynamic factor
+    kind: scalar
+  - name: Total heat transfer coefficient [W.m-2.K-1]
+    kind: scalar
+  - name: Upper voltage cut-off [V]
+    kind: scalar
+  - name: Electrolyte conductivity [S.m-1]
+    kind: function
+  - name: Electrolyte diffusivity [m2.s-1]
+    kind: function
+  - name: Negative electrode OCP [V]
+    kind: function
+  - name: Negative electrode exchange-current density [A.m-2]
+    kind: function
+  - name: Positive electrode OCP [V]
+    kind: function
+  - name: Positive electrode exchange-current density [A.m-2]
+    kind: function
