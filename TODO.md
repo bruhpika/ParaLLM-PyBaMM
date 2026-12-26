@@ -34,6 +34,28 @@
   - edit: tests/unit/test_live_run_guard.py (append tests; read L1-30 for imports)
   - change: Keep `git_commit()` untouched. Add `git_provenance(repo_root: Path | None = None) -> dict[str, str | bool | None]` returning `{"commit": str | None, "branch": str | None, "dirty": bool | None}` using `subprocess.run` with `timeout=10` and `(OSError, subprocess.SubprocessError)` fallback returning all-`None` values (branch via `git rev-parse --abbrev-ref HEAD`, dirty via `bool(git status --porcelain)`). Add 2 unit tests: temp git repo via `tmp_path` (clean then dirty) and non-git `tmp_path` returning all `None`.
   - verify: python -m pytest -q tests/unit/test_live_run_guard.py tests/unit/test_run_ablation_summary.py
+- [ ] Add `staged_profile_likelihood` helper for 1D cost profiles (synthetic identifiability diagnostic, no benchmark run).
+  - edit: src/pybamm_closed_loop/calibration/staged.py (add helper near `fit_stage`/`fit_scale_block`; read L1-120 and the `fit_scale_block`/`fit_stage`/`stage_residual` signatures first)
+  - edit: tests/unit/test_staged_extension.py (append tests only; do not break existing tests)
+  - read: src/pybamm_closed_loop/calibration/identifiability.py (profile_likelihood signature/behavior for reference; do not refactor it)
+  - change: Add a small helper `profile_likelihood_1d(predict, x0, idx, bounds, grid, *, rel_step=1e-2)` (or a staged-specific wrapper that re-fits remaining free scales via `fit_scale_block` while fixing one scale on a grid) returning grid/cost/delta_chi2/best. Keep it pure/deterministic (no PyBaMM, no files, no randomness). Use existing numpy-only style. Do NOT run benchmarks, do NOT touch configs/ or results/, do NOT write artifacts.
+  - verify: python -m pytest -q tests/unit/test_staged_extension.py tests/unit/test_validation_checks_edge_cases.py
+
+- [ ] Add multiseed aggregation helper for staged-extension reports (pure math, no benchmark run).
+  - edit: benchmarks/sensitivity/staged_fit_extension.py (add a pure function e.g. `aggregate_multiseed_reports(reports: list[dict]) -> dict` near the bottom; do not add config-loading side effects, do not execute the script)
+  - edit: tests/unit/test_staged_extension.py (append tests only)
+  - read: benchmarks/sensitivity/staged_fit_extension.py (read only the report dict shape around `build_report`/`run` return and the `parameter_rows` structure)
+  - change: Implement aggregation that computes per-parameter mean/std of `rel_error_pct` and recovery-rate counts (<=10%, <=25%) across N report dicts, plus mean/std of held-out RMSE and Stage-D max|corr|/condition. Return a JSON-serialisable dict; no files, no PyBaMM, no randomness. Do NOT run benchmarks or write `results/`.
+  - verify: python -m pytest -q tests/unit/test_staged_extension.py
+
+- [ ] Add calibration-readiness report builder (reporting-only, no benchmark run, no data/registry writes).
+  - edit: src/pybamm_closed_loop/calibration/readiness.py (new small module)
+  - edit: tests/unit/test_calibration_readiness.py (new file)
+  - read: src/pybamm_closed_loop/registry/schema.py (ParameterStatus/RegistryEntry fields only; L1-120)
+  - read: results/sensitivity/assembly_lgm50/report.json (only the top-level structure: count how CALIBRATE entries appear) OR read src/pybamm_closed_loop/assembly/assemble.py for decision shape; prefer reading code, not large results.
+  - change: Implement `build_readiness_report(calibrate_params, observability_rows, staged_recovery_rows) -> dict` that joins name/status/observability_bucket/staged_rel_error_pct/data_gap_note into a per-parameter record and a summary. Pure function, no IO, no PyBaMM. Data-gap notes are passed in (do not invent). Add unit tests with synthetic inputs covering join + missing rows.
+  - verify: python -m pytest -q tests/unit/test_calibration_readiness.py
+
 - [ ] Add edge-case unit tests for `validation/checks.py` (do NOT edit `validation/checks.py`).
   - edit: tests/unit/test_validation_checks_edge_cases.py (new file)
   - read: src/pybamm_closed_loop/validation/checks.py (L48-51 `_strip_unit_suffix`, L138-150 `check_value_unit`, L195-228 `check_conditions`/`check_definition`, L256-272 `check_qualifier` only)
