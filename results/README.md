@@ -21,6 +21,12 @@ script, environment, provenance, and scientific limitations.
 | V2 synthetic mismatch | `benchmarks/v2/run_synthetic_validation.py` | `results/v2/synthetic_validation*` | Synthetic only |
 | V3 chemistry coverage | `configs/v3/` + `parallm assemble` | `docs/V3_CHEMISTRY_COVERAGE.md` and assembly artifacts | Multi-chemistry coverage diagnostic |
 | V03 first-party candidate | `scripts/v03/build_param_set.py` | `results/v03/param_set/` | Candidate only; not approved/exportable |
+| OAT sensitivity screen | `configs/p2/sensitivity_oat.yaml` + `benchmarks/sensitivity/oat_screen.py` | `results/sensitivity/sensitivity_oat/` | Screening only; no estimation |
+| M3 staged synthetic fit | `configs/p2/staged_fit.yaml` + `benchmarks/sensitivity/staged_fit.py` (ecosystem env) | `results/sensitivity/staged_fit/` | Synthetic method check |
+| Convergence check | `configs/p2/convergence.yaml` + `benchmarks/sensitivity/convergence_check.py` | `results/sensitivity/convergence_check/` | Numerical verification only |
+| Staged recovery extension (14 CALIBRATE) | `configs/p2/staged_fit_extension.yaml` + `benchmarks/sensitivity/staged_fit_extension.py` | `results/sensitivity/staged_fit_extension/` | Synthetic; coverage ≠ recovery (rule 7) |
+| LG M50 assembly + resolutions + gate | `parallm assemble` (see `docs/SENSITIVITY_STUDY.md` §7) | `results/sensitivity/assembly_lgm50/` | Decision support; export blocked pending human gate approval |
+| TEC LG M50 forward feasibility | `configs/v03/tec_feasibility.yaml` + `scripts/v03/run_tec_feasibility.py` | `results/v03/tec_feasibility/` | Simulation-only; zero fitting; feasibility, not validation |
 
 ## Provenance rules
 
