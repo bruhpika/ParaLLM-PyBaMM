@@ -1,0 +1,621 @@
+{
+  "arms": {
+    "eis": {
+      "applied_overrides": {
+        "function_scale_factors": {
+          "Negative electrode exchange-current density [A.m-2]": 0.8499025842768655,
+          "Positive electrode exchange-current density [A.m-2]": 1.2108554528726028
+        },
+        "scalar_overrides": {},
+        "scale_factors": {
+          "Negative electrode exchange-current density [A.m-2]": 0.8499025842768655,
+          "Positive electrode exchange-current density [A.m-2]": 1.2108554528726028
+        }
+      },
+      "arm": "eis",
+      "condition_number": 24.734254269073663,
+      "data": {
+        "n_points": 80,
+        "noise_seeds": {
+          "eis": 2064106305,
+          "trace": null
+        },
+        "uses_eis": true,
+        "uses_trace": false
+      },
+      "estimate_scales": {
+        "Negative electrode exchange-current density [A.m-2]": 0.8499025842768655,
+        "Positive electrode exchange-current density [A.m-2]": 1.2108554528726028
+      },
+      "fit": {
+        "all_start_estimates": [
+          [
+            1.2108553853061628,
+            0.8499025832887047
+          ],
+          [
+            1.2108554528726028,
+            0.8499025842768655
+          ],
+          [
+            1.2108555317775436,
+            0.8499025780163881
+          ]
+        ],
+        "best": {
+          "chi_square": 56.51408388860949,
+          "estimate_scales": [
+            1.2108554528726028,
+            0.8499025842768655
+          ],
+          "message": "`ftol` termination condition is satisfied.",
+          "nfev": 7,
+          "start_scales": [
+            1.1,
+            0.9
+          ],
+          "status": 2,
+          "success": true
+        },
+        "best_start_index": 1,
+        "estimate_scales": {
+          "Negative electrode exchange-current density [A.m-2]": 0.8499025842768655,
+          "Positive electrode exchange-current density [A.m-2]": 1.2108554528726028
+        },
+        "estimate_vector": [
+          1.2108554528726028,
+          0.8499025842768655
+        ],
+        "jacobian": {
+          "condition_number": 24.734254269073663,
+          "jacobian_shape": [
+            80,
+            2
+          ],
+          "max_abs_offdiag_correlation": 0.7962749900235919,
+          "parameter_correlation_matrix": [
+            [
+              1.0,
+              -0.7962749900235897
+            ],
+            [
+              -0.7962749900235919,
+              1.0
+            ]
+          ],
+          "rank": 2,
+          "singular_values": [
+            1339.074743193734,
+            54.138472444994584
+          ]
+        },
+        "max_nfev": 60,
+        "multi_start_spread_ratio": {
+          "Negative electrode exchange-current density [A.m-2]": 1.0000000073661117,
+          "Positive electrode exchange-current density [A.m-2]": 1.000000120965214
+        },
+        "parameters": [
+          "Positive electrode exchange-current density [A.m-2]",
+          "Negative electrode exchange-current density [A.m-2]"
+        ],
+        "runs": [
+          {
+            "chi_square": 56.514083888744665,
+            "estimate_scales": [
+              1.2108553853061628,
+              0.8499025832887047
+            ],
+            "message": "`ftol` termination condition is satisfied.",
+            "nfev": 10,
+            "start_scales": [
+              1.0,
+              1.0
+            ],
+            "status": 2,
+            "success": true
+          },
+          {
+            "chi_square": 56.51408388860949,
+            "estimate_scales": [
+              1.2108554528726028,
+              0.8499025842768655
+            ],
+            "message": "`ftol` termination condition is satisfied.",
+            "nfev": 7,
+            "start_scales": [
+              1.1,
+              0.9
+            ],
+            "status": 2,
+            "success": true
+          },
+          {
+            "chi_square": 56.51408388893566,
+            "estimate_scales": [
+              1.2108555317775436,
+              0.8499025780163881
+            ],
+            "message": "`ftol` termination condition is satisfied.",
+            "nfev": 9,
+            "start_scales": [
+              0.9,
+              1.1
+            ],
+            "status": 2,
+            "success": true
+          }
+        ],
+        "start_rows": [
+          [
+            1.0,
+            1.0
+          ],
+          [
+            1.1,
+            0.9
+          ],
+          [
+            0.9,
+            1.1
+          ]
+        ]
+      },
+      "max_abs_correlation": 0.7962749900235919,
+      "recovery": {
+        "Negative electrode exchange-current density [A.m-2]": {
+          "estimate_scale": 0.8499025842768655,
+          "rel_error_pct": 0.011460673309939568,
+          "truth_scale": 0.85
+        },
+        "Positive electrode exchange-current density [A.m-2]": {
+          "estimate_scale": 1.2108554528726028,
+          "rel_error_pct": 0.904621072716901,
+          "truth_scale": 1.2
+        }
+      },
+      "runtime_s": 47.92389917299988
+    },
+    "eis_plus_trace": {
+      "applied_overrides": {
+        "function_scale_factors": {
+          "Negative electrode exchange-current density [A.m-2]": 0.8504161366573029,
+          "Positive electrode exchange-current density [A.m-2]": 1.1967740272307636
+        },
+        "scalar_overrides": {},
+        "scale_factors": {
+          "Negative electrode exchange-current density [A.m-2]": 0.8504161366573029,
+          "Positive electrode exchange-current density [A.m-2]": 1.1967740272307636
+        }
+      },
+      "arm": "eis_plus_trace",
+      "condition_number": 10.799343230046972,
+      "data": {
+        "n_points": 141,
+        "noise_seeds": {
+          "eis": 727426814,
+          "trace": 1302820785
+        },
+        "uses_eis": true,
+        "uses_trace": true
+      },
+      "estimate_scales": {
+        "Negative electrode exchange-current density [A.m-2]": 0.8504161366573029,
+        "Positive electrode exchange-current density [A.m-2]": 1.1967740272307636
+      },
+      "fit": {
+        "all_start_estimates": [
+          [
+            1.1967740272307636,
+            0.8504161366573029
+          ],
+          [
+            1.1967690499962786,
+            0.8504164944016174
+          ],
+          [
+            1.1967757528527398,
+            0.8504160654212722
+          ]
+        ],
+        "best": {
+          "chi_square": 139.88863490005355,
+          "estimate_scales": [
+            1.1967740272307636,
+            0.8504161366573029
+          ],
+          "message": "`ftol` termination condition is satisfied.",
+          "nfev": 9,
+          "start_scales": [
+            1.0,
+            1.0
+          ],
+          "status": 2,
+          "success": true
+        },
+        "best_start_index": 0,
+        "estimate_scales": {
+          "Negative electrode exchange-current density [A.m-2]": 0.8504161366573029,
+          "Positive electrode exchange-current density [A.m-2]": 1.1967740272307636
+        },
+        "estimate_vector": [
+          1.1967740272307636,
+          0.8504161366573029
+        ],
+        "jacobian": {
+          "condition_number": 10.799343230046972,
+          "jacobian_shape": [
+            141,
+            2
+          ],
+          "max_abs_offdiag_correlation": 0.5977250133439521,
+          "parameter_correlation_matrix": [
+            [
+              1.0,
+              -0.597725013343952
+            ],
+            [
+              -0.5977250133439521,
+              1.0
+            ]
+          ],
+          "rank": 2,
+          "singular_values": [
+            1359.6101521931448,
+            125.8974849887451
+          ]
+        },
+        "max_nfev": 60,
+        "multi_start_spread_ratio": {
+          "Negative electrode exchange-current density [A.m-2]": 1.0000005044358433,
+          "Positive electrode exchange-current density [A.m-2]": 1.000005600793621
+        },
+        "parameters": [
+          "Positive electrode exchange-current density [A.m-2]",
+          "Negative electrode exchange-current density [A.m-2]"
+        ],
+        "runs": [
+          {
+            "chi_square": 139.88863490005355,
+            "estimate_scales": [
+              1.1967740272307636,
+              0.8504161366573029
+            ],
+            "message": "`ftol` termination condition is satisfied.",
+            "nfev": 9,
+            "start_scales": [
+              1.0,
+              1.0
+            ],
+            "status": 2,
+            "success": true
+          },
+          {
+            "chi_square": 139.88863518847535,
+            "estimate_scales": [
+              1.1967690499962786,
+              0.8504164944016174
+            ],
+            "message": "`ftol` termination condition is satisfied.",
+            "nfev": 9,
+            "start_scales": [
+              1.1,
+              0.9
+            ],
+            "status": 2,
+            "success": true
+          },
+          {
+            "chi_square": 139.88863497203357,
+            "estimate_scales": [
+              1.1967757528527398,
+              0.8504160654212722
+            ],
+            "message": "`ftol` termination condition is satisfied.",
+            "nfev": 8,
+            "start_scales": [
+              0.9,
+              1.1
+            ],
+            "status": 2,
+            "success": true
+          }
+        ],
+        "start_rows": [
+          [
+            1.0,
+            1.0
+          ],
+          [
+            1.1,
+            0.9
+          ],
+          [
+            0.9,
+            1.1
+          ]
+        ]
+      },
+      "max_abs_correlation": 0.5977250133439521,
+      "recovery": {
+        "Negative electrode exchange-current density [A.m-2]": {
+          "estimate_scale": 0.8504161366573029,
+          "rel_error_pct": 0.04895725380034002,
+          "truth_scale": 0.85
+        },
+        "Positive electrode exchange-current density [A.m-2]": {
+          "estimate_scale": 1.1967740272307636,
+          "rel_error_pct": 0.2688310641030256,
+          "truth_scale": 1.2
+        }
+      },
+      "runtime_s": 58.116328956999496
+    },
+    "trace_3c": {
+      "applied_overrides": {
+        "function_scale_factors": {
+          "Negative electrode exchange-current density [A.m-2]": 0.9417871088606146,
+          "Positive electrode exchange-current density [A.m-2]": 1.043028594469103
+        },
+        "scalar_overrides": {},
+        "scale_factors": {
+          "Negative electrode exchange-current density [A.m-2]": 0.9417871088606146,
+          "Positive electrode exchange-current density [A.m-2]": 1.043028594469103
+        }
+      },
+      "arm": "trace_3c",
+      "condition_number": 22.608355688500005,
+      "data": {
+        "n_points": 61,
+        "noise_seeds": {
+          "eis": null,
+          "trace": 2095399540
+        },
+        "uses_eis": false,
+        "uses_trace": true
+      },
+      "estimate_scales": {
+        "Negative electrode exchange-current density [A.m-2]": 0.9417871088606146,
+        "Positive electrode exchange-current density [A.m-2]": 1.043028594469103
+      },
+      "fit": {
+        "all_start_estimates": [
+          [
+            1.043028594469103,
+            0.9417871088606146
+          ],
+          [
+            1.0433628812803024,
+            0.9415458212760065
+          ],
+          [
+            1.0430291670415066,
+            0.9417846955040057
+          ]
+        ],
+        "best": {
+          "chi_square": 63.730012603442134,
+          "estimate_scales": [
+            1.043028594469103,
+            0.9417871088606146
+          ],
+          "message": "`xtol` termination condition is satisfied.",
+          "nfev": 17,
+          "start_scales": [
+            1.0,
+            1.0
+          ],
+          "status": 3,
+          "success": true
+        },
+        "best_start_index": 0,
+        "estimate_scales": {
+          "Negative electrode exchange-current density [A.m-2]": 0.9417871088606146,
+          "Positive electrode exchange-current density [A.m-2]": 1.043028594469103
+        },
+        "estimate_vector": [
+          1.043028594469103,
+          0.9417871088606146
+        ],
+        "jacobian": {
+          "condition_number": 22.608355688500005,
+          "jacobian_shape": [
+            61,
+            2
+          ],
+          "max_abs_offdiag_correlation": 0.9956695332545997,
+          "parameter_correlation_matrix": [
+            [
+              1.0,
+              -0.9956695332545997
+            ],
+            [
+              -0.9956695332545997,
+              1.0
+            ]
+          ],
+          "rank": 2,
+          "singular_values": [
+            262.87531902979146,
+            11.62735241128155
+          ]
+        },
+        "max_nfev": 60,
+        "multi_start_spread_ratio": {
+          "Negative electrode exchange-current density [A.m-2]": 1.0002562674902864,
+          "Positive electrode exchange-current density [A.m-2]": 1.0003204963056356
+        },
+        "parameters": [
+          "Positive electrode exchange-current density [A.m-2]",
+          "Negative electrode exchange-current density [A.m-2]"
+        ],
+        "runs": [
+          {
+            "chi_square": 63.730012603442134,
+            "estimate_scales": [
+              1.043028594469103,
+              0.9417871088606146
+            ],
+            "message": "`xtol` termination condition is satisfied.",
+            "nfev": 17,
+            "start_scales": [
+              1.0,
+              1.0
+            ],
+            "status": 3,
+            "success": true
+          },
+          {
+            "chi_square": 63.73004099431067,
+            "estimate_scales": [
+              1.0433628812803024,
+              0.9415458212760065
+            ],
+            "message": "Both `ftol` and `xtol` termination conditions are satisfied.",
+            "nfev": 14,
+            "start_scales": [
+              1.1,
+              0.9
+            ],
+            "status": 4,
+            "success": true
+          },
+          {
+            "chi_square": 63.73001265035031,
+            "estimate_scales": [
+              1.0430291670415066,
+              0.9417846955040057
+            ],
+            "message": "`ftol` termination condition is satisfied.",
+            "nfev": 13,
+            "start_scales": [
+              0.9,
+              1.1
+            ],
+            "status": 2,
+            "success": true
+          }
+        ],
+        "start_rows": [
+          [
+            1.0,
+            1.0
+          ],
+          [
+            1.1,
+            0.9
+          ],
+          [
+            0.9,
+            1.1
+          ]
+        ]
+      },
+      "max_abs_correlation": 0.9956695332545997,
+      "recovery": {
+        "Negative electrode exchange-current density [A.m-2]": {
+          "estimate_scale": 0.9417871088606146,
+          "rel_error_pct": 10.798483395366421,
+          "truth_scale": 0.85
+        },
+        "Positive electrode exchange-current density [A.m-2]": {
+          "estimate_scale": 1.043028594469103,
+          "rel_error_pct": 13.080950460908088,
+          "truth_scale": 1.2
+        }
+      },
+      "runtime_s": 30.337840120999317
+    }
+  },
+  "config": {
+    "arms": [
+      "trace_3c",
+      "eis",
+      "eis_plus_trace"
+    ],
+    "bounds_scale": [
+      0.5,
+      2.0
+    ],
+    "eis": {
+      "frequencies_Hz": [
+        0.01,
+        10000.0,
+        40
+      ],
+      "initial_soc": 0.5
+    },
+    "max_nfev": 60,
+    "model_name": "DFN",
+    "multi_start": [
+      [
+        1.0,
+        1.0
+      ],
+      [
+        1.1,
+        0.9
+      ],
+      [
+        0.9,
+        1.1
+      ]
+    ],
+    "noise_sigma_V": 0.002,
+    "noise_sigma_Z_Ohm": 0.0001,
+    "parameter_set": "Chen2020",
+    "run_id": "kinetics_eis",
+    "seed": 20261226,
+    "trace": {
+      "steps": [
+        "Discharge at 3C for 90 s"
+      ],
+      "t_query": [
+        0.0,
+        90.0,
+        61
+      ]
+    },
+    "truth_scale_factors": {
+      "Negative electrode exchange-current density [A.m-2]": 0.85,
+      "Positive electrode exchange-current density [A.m-2]": 1.2
+    }
+  },
+  "config_sha256": "1d4177b2ef86b14382ba560bdef205a3844bf3e4517b1dfe028138e67add4d57",
+  "environment": {
+    "numpy": "2.5.4",
+    "package_version": "0.2.0b1",
+    "pybamm_version": "26.8.0.0",
+    "python": "3.14.10"
+  },
+  "label": "SYNTHETIC \u2014 model-generated data with declared noise and seed; not experimental validation (scientific rules 7 and 8)",
+  "run_id": "kinetics_eis",
+  "runtime_s": 138.52786259000004,
+  "scientific_note": "Prior-free synthetic method comparison for the j0 scale pair. The correlation/condition metrics are design properties, not noise realizations; recovery errors are single-realization. NOT experimental validation (rule 8) and NOT a general identifiability proof (rule 7). No registry value or dossier decision is written (rule 10).",
+  "stage_d_reference": {
+    "max_abs_offdiag_correlation": 0.9976567769309965,
+    "note": "Stage D of the staged extension fits the same pair under staged priors (thermo/diffusivity estimates) with data generated from the full 14-parameter truth; this benchmark is prior-free with only the j0 pair offset, so errors are not directly comparable \u2014 the correlation is.",
+    "recovery": {
+      "Negative electrode exchange-current density [A.m-2]": {
+        "estimate_scale": 1.058555106688093,
+        "rel_error_pct": 24.535894904481527,
+        "truth_scale": 0.85
+      },
+      "Positive electrode exchange-current density [A.m-2]": {
+        "estimate_scale": 0.8622130258329612,
+        "rel_error_pct": 28.148914513919898,
+        "truth_scale": 1.2
+      }
+    },
+    "report_path": "/home/bruhpika/Projects/Parameters/results/sensitivity/staged_fit_extension/report.json",
+    "report_sha256": "f825c6a3b5e70fa6182667140762a725a071fab05de6065606f1b74fee1f4f71"
+  },
+  "truth_scale_factors": {
+    "Negative electrode exchange-current density [A.m-2]": 0.85,
+    "Positive electrode exchange-current density [A.m-2]": 1.2
+  },
+  "verdicts": {
+    "eis_plus_trace_reduces_further": true,
+    "eis_reduces_correlation": true,
+    "max_recovery_error_pct": 13.080950460908088
+  }
+}

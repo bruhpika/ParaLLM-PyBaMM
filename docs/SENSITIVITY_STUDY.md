@@ -540,3 +540,49 @@ deliberately simple; weaker recovery may improve with richer protocols (e.g.
 EIS for the j0 pair, longer/lower-rate electrolyte windows), but must not be
 read as experimental evidence. No calibration data were fitted and no gate
 approval/export state changes.
+
+## 10. EIS-kinetics method comparison — separating the j0 pair (SYNTHETIC)
+
+Benchmark: `benchmarks/sensitivity/kinetics_eis.py`
+(config `configs/p2/kinetics_eis.yaml`; artifacts
+`results/sensitivity/kinetics_eis/{report.json,summary.md,manifest.json}`;
+helpers `src/pybamm_closed_loop/calibration/kinetics.py`; tests
+`tests/unit/test_kinetics_eis.py`, `tests/integration/test_kinetics_eis.py`).
+
+**Motivation.** Stage D of the staged extension (§9) fitted the positive and
+negative exchange-current-density scales from a single short 3C discharge and
+recovered them poorly (28.15 % / 24.54 % error) with near-collinear Jacobian
+directions (max |corr| 0.998). That means the 3C voltage trace cannot
+separate the two j0 scales: the optimiser moved along a compensated direction
+and the staged-prior bias amplified the error.
+
+**Controlled, prior-free comparison.** Same declared truth as Stage D
+(pos j0 ×1.20, neg j0 ×0.85), everything else nominal, same noise/bounds/
+multi-starts, three data designs:
+
+| arm | pos j0 err | neg j0 err | max |corr| | cond | spread (pos/neg) |
+|---|---:|---:|---:|---:|---|
+| 3C trace only | 13.08 % | 10.80 % | 0.996 | 22.6 | 1.0003 / 1.0003 |
+| EIS only (40 pts, 10 mHz–10 kHz, 50 % SOC) | 0.90 % | 0.01 % | 0.796 | 24.7 | 1.0000 / 1.0000 |
+| EIS + 3C combined | 0.27 % | 0.05 % | 0.598 | 10.8 | 1.0000 / 1.0000 |
+
+**Findings (synthetic, method-check only):**
+1. The 3C-only arm reproduces the Stage-D collinearity (|corr| 0.996). In
+   this prior-free run the errors are smaller (13 %/11 %) than Stage D
+   (28 %/25 %) because there is no upstream bias to propagate — confirming
+   that Stage-D's large errors were prior bias moving along a collinear
+   direction, not a random failure.
+2. EIS alone substantially decorrelates the pair (0.996 → 0.796) and recovers
+   both scales to <1 % at the declared 1e-4 Ω noise.
+3. Combining EIS with the 3C trace separates them further (|corr| 0.598,
+   condition 22.6 → 10.8) and gives the best recovery (0.27 % / 0.05 %).
+
+**Limitations:** single noise realization; EIS is small-signal at one SOC
+(0.5) with a simple Gaussian impedance-noise model (no Kramers-Kronig /
+instrument model). The correlation/condition are design properties of the
+data design, but this is still a synthetic method check — not experimental
+validation and not a general identifiability proof (rules 7/8). No parameter
+is persisted and no registry/dossier decision is changed (rule 10). The
+next method step is to replace Stage D's trace-only j0 fit with an
+EIS+short-pulse design inside the staged extension, then re-run the full
+14-parameter recovery.

@@ -1,0 +1,43 @@
+# EIS-kinetics identifiability comparison — SYNTHETIC, prior-free method check.
+#
+# Question: does the EIS observable separate the positive/negative
+# exchange-current-density scale pair better than a single short 3C discharge
+# (which the staged 14-parameter extension showed to be near-collinear,
+# Jacobian correlation -0.998)?
+#
+# Declared truth: pos j0 x1.20 / neg j0 x0.85, everything else nominal.
+# Noise: 1e-4 Ohm Gaussian on both impedance components; 2 mV on voltage
+# (same convention as the staged studies). Deterministic seeds per arm.
+#
+# Run from the repo root (core .venv; no PyBOP needed):
+#   .venv/bin/python benchmarks/sensitivity/kinetics_eis.py \
+#       --config configs/p2/kinetics_eis.yaml --out results/sensitivity
+
+run_id: kinetics_eis
+parameter_set: Chen2020
+model_name: DFN
+seed: 20261226
+
+noise_sigma_Z_Ohm: 1.0e-4
+noise_sigma_V: 0.002
+
+truth_scale_factors:
+  Positive electrode exchange-current density [A.m-2]: 1.20
+  Negative electrode exchange-current density [A.m-2]: 0.85
+
+eis:
+  frequencies_Hz: [1.0e-2, 1.0e+4, 40]   # log-spaced [f_min_Hz, f_max_Hz, n]
+  initial_soc: 0.5
+
+trace:
+  steps: ["Discharge at 3C for 90 s"]
+  t_query: [0.0, 90.0, 61]
+
+bounds_scale: [0.5, 2.0]
+multi_start:
+  - [1.0, 1.0]
+  - [1.1, 0.9]
+  - [0.9, 1.1]
+max_nfev: 60
+
+arms: [trace_3c, eis, eis_plus_trace]

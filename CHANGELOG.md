@@ -8,6 +8,21 @@ documented with provenance.
 
 ## [Unreleased]
 
+### EIS-kinetics method comparison — j0 pair separation (synthetic, 2026-12-26)
+
+- **`benchmarks/sensitivity/kinetics_eis.py`** (+ `configs/p2/kinetics_eis.yaml`,
+  `calibration/kinetics.py`, unit + integration smoke tests) compares three
+  data designs for the positive/negative exchange-current-density scale pair
+  (same declared truth as Stage D: pos×1.20, neg×0.85; prior-free, 2 mV trace
+  noise / 1e-4 Ω impedance noise): 3C trace only, EIS only, EIS+3C combined.
+  Result (synthetic): 3C reproduces Stage-D collinearity (|corr| 0.996);
+  EIS decorrelates to 0.796 (errors 0.90%/0.01%); EIS+3C to 0.598 with
+  condition 22.6→10.8 (errors 0.27%/0.05%). Confirms Stage-D's 28%/25%
+  errors were prior bias moving along a collinear direction, and that an
+  EIS+short-pulse design is the right replacement for the kinetics stage.
+  Method check only (rules 7/8); no parameter/dossier writes.
+  Artifacts: `results/sensitivity/kinetics_eis/`. Docs: SENSITIVITY_STUDY §10.
+
 ### First human-approved LG M50 export (owner gate approval, 2026-12-26)
 
 - The owner approved all 82 exportable dossier decisions (9 `USE` +

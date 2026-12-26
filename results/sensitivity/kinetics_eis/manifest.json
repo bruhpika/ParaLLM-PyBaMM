@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "kinetics_eis",
+  "status": "synthetic_method_comparison_only",
+  "scientific_note": "Prior-free synthetic method comparison for the j0 scale pair. The correlation/condition metrics are design properties, not noise realizations; recovery errors are single-realization. NOT experimental validation (rule 8) and NOT a general identifiability proof (rule 7). No registry value or dossier decision is written (rule 10).",
+  "inputs": {
+    "config": {
+      "path": "configs/p2/kinetics_eis.yaml",
+      "sha256": "1d4177b2ef86b14382ba560bdef205a3844bf3e4517b1dfe028138e67add4d57"
+    }
+  },
+  "outputs": {
+    "report.json": "81e67eec467b3a32c480122b8ace0e304fbfbfa27fd98b388a5a88199c194978",
+    "summary.md": "6dd854e87bff2f3650af5b0d2163492f2a200e8277570daa696df41aa951e2c2"
+  },
+  "scope_flags": {
+    "synthetic_only": true,
+    "experimental_validation_claimed": false,
+    "identifiability_proven": false,
+    "registry_values_written": false,
+    "dossier_decisions_changed": false
+  }
+}

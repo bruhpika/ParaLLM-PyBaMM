@@ -25,6 +25,7 @@ script, environment, provenance, and scientific limitations.
 | M3 staged synthetic fit | `configs/p2/staged_fit.yaml` + `benchmarks/sensitivity/staged_fit.py` (ecosystem env) | `results/sensitivity/staged_fit/` | Synthetic method check |
 | Convergence check | `configs/p2/convergence.yaml` + `benchmarks/sensitivity/convergence_check.py` | `results/sensitivity/convergence_check/` | Numerical verification only |
 | Staged recovery extension (14 CALIBRATE) | `configs/p2/staged_fit_extension.yaml` + `benchmarks/sensitivity/staged_fit_extension.py` | `results/sensitivity/staged_fit_extension/` | Synthetic; coverage ≠ recovery (rule 7) |
+| Kinetics EIS method comparison | `configs/p2/kinetics_eis.yaml` + `benchmarks/sensitivity/kinetics_eis.py` | `results/sensitivity/kinetics_eis/` | Synthetic; EIS separates j0 pair better than 3C trace |
 | LG M50 assembly + resolutions + approved gate | `parallm assemble --gate gate.approved.json` (see `docs/SENSITIVITY_STUDY.md` §7) | `results/sensitivity/assembly_lgm50/` incl. `lgm50_approved_parameters.{json,py}` | Owner-approved baseline export (82 values); NOT calibrated/validated; 14 CALIBRATE excluded |
 | TEC LG M50 forward feasibility | `configs/v03/tec_feasibility.yaml` + `scripts/v03/run_tec_feasibility.py` | `results/v03/tec_feasibility/` | Simulation-only; zero fitting; feasibility, not validation |
 
