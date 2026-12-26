@@ -57,6 +57,11 @@ Work committed after the v0.2 beta release is recorded here.
   `tests/unit/test_sensitivity.py`, `tests/integration/test_sensitivity_screen.py`,
   `tests/integration/test_staged_fit.py` (ecosystem-gated), 8 added
   observability-join tests and resolution next_step tests.
+- **Gate review sheet:** `parallm assemble` now also writes
+  `gate.review.md` (rendered from `report.json` + `gate.pending.json`) grouped
+  by `USE`/`FIX` with values, basis, sources and binding hashes, plus the
+  non-exportable decisions that cannot yet be approved. Markdown is read-only
+  guidance; `gate.pending.json` remains the sole approval input (rule 10).
 
 ### V2.6 closed-loop bounded demo under owner override (2026-12-21)
 

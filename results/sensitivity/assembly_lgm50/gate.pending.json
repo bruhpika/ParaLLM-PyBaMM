@@ -822,7 +822,7 @@
     }
   ],
   "gate_version": 1,
-  "generated": "2026-12-26T01:25:21.417459+00:00",
+  "generated": "2026-12-26T01:33:46.538557+00:00",
   "note": "SYNTHETIC PENDING GATE - no human has approved anything. Copy this file, set approved=true, approver, timestamp and a review reason for only the decisions you accept, then re-run `parallm assemble --gate <edited-file> --out <new-dir>`. Unedited, this file exports nothing.",
   "rubric_version": "rubric-v6",
   "target": "lgm50_chen2020_dfn"

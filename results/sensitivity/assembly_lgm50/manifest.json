@@ -10,7 +10,7 @@
     "path": null,
     "sha256": null
   },
-  "generated": "2026-12-26T01:25:21.417459+00:00",
+  "generated": "2026-12-26T01:33:46.538557+00:00",
   "n_exported": 0,
   "note": "Every dossier field traces to a verified quote or carries an explicit status flag (see report.json 'traceability'). The PyBaMM export contains only human-approved parameters (decision D6); with no gate file it is empty by design.",
   "observability": {
@@ -150,9 +150,11 @@
     "pybamm_export.json",
     "blocked.json",
     "gate.pending.json",
+    "gate.review.md",
     "manifest.json"
   ],
   "outputs_sha256": {
+    "gate.review.md": "36471371bed39c1efc0d105593894bf5570d104e36ed21fae4e6e49dea0b9f41",
     "pybamm_export.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
   },
   "registry": {

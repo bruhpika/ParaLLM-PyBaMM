@@ -199,16 +199,19 @@ def assemble_command(
 
     generated = datetime.now(timezone.utc).isoformat()
     from ...assembly.gate import pending_gate_payload
+    from ...assembly.gate_review import render_gate_review
 
+    pending_payload = pending_gate_payload(
+        report.dossiers, target=target_spec.target_id,
+        rubric_version=rubric.version, generated=generated,
+    )
     pending_path.write_text(
-        json.dumps(
-            pending_gate_payload(
-                report.dossiers, target=target_spec.target_id,
-                rubric_version=rubric.version, generated=generated,
-            ),
-            indent=2, sort_keys=True,
-        ),
+        json.dumps(pending_payload, indent=2, sort_keys=True),
         encoding="utf-8",
+    )
+    review_path = out_dir / "gate.review.md"
+    review_path.write_text(
+        render_gate_review(payload, pending_payload), encoding="utf-8"
     )
 
     blocked_path = out_dir / "blocked.json"
@@ -254,8 +257,12 @@ def assemble_command(
         "traceability": counts,
         "n_exported": len(exported),
         "outputs": ["report.json", "report.md", "pybamm_export.json",
-                    "blocked.json", "gate.pending.json", "manifest.json"],
-        "outputs_sha256": {"pybamm_export.json": sha256(export_path)},
+                    "blocked.json", "gate.pending.json", "gate.review.md",
+                    "manifest.json"],
+        "outputs_sha256": {
+            "pybamm_export.json": sha256(export_path),
+            "gate.review.md": sha256(review_path),
+        },
         "note": (
             "Every dossier field traces to a verified quote or carries an "
             "explicit status flag (see report.json 'traceability'). The PyBaMM "
