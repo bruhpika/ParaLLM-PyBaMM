@@ -89,6 +89,23 @@ Work committed after the v0.2 beta release is recorded here.
   docs `docs/TEC_FORWARD_FEASIBILITY.md` (+ D4 pointer); unit + integration
   tests. Explicitly no fitting/writes, no validation claim (rules 7–9).
 
+### CLI workflow modes: `parallm modes` (2026-12-26)
+
+- **User-facing wizard** (`cli_app/modes.py` catalog +
+  `cli_app/commands/modes.py`, wired as `parallm modes`): asks "what do you
+  need?" interactively (Questionary with numbered plain-input fallback,
+  mirroring `init`) and prints the exact commands for each research workflow —
+  workspace setup, OAT sensitivity screen, M3 staged fit, the new 14-parameter
+  staged extension, convergence check, TEC feasibility pilot, assemble,
+  human REVIEW resolution, approved-only export, baseline simulation and
+  single synthetic PyBOP fit — each with its binding scientific caveats
+  (SYNTHETIC-only, fail-closed gate, rule 7/8 statements) and the required
+  environment (core vs ecosystem). `--list` and `--mode ID` are scriptable;
+  piped/non-TTY invocations safely print the catalog instead of prompting;
+  unknown ids are a structured `E201`. Guidance only: the command never
+  executes anything and never changes scientific state. Docs: `docs/CLI.md`,
+  README table; tests `tests/unit/test_cli_modes.py` (8).
+
 ### Staged synthetic recovery extension — all 14 `CALIBRATE` parameters (2026-12-26)
 
 - **Extension benchmark** `benchmarks/sensitivity/staged_fit_extension.py`

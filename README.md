@@ -141,6 +141,7 @@ Core workflow:
 | Calibration | `parallm calibrate report`, `parallm calibrate synthetic --config YAML --out DIR` |
 | Export | `parallm export --format json\|pybamm --from PATH --output FILE` |
 | Simulation | `parallm simulate --config YAML --out DIR` |
+| Guidance | `parallm modes` — ask what you need, get the exact commands |
 
 Automation: global `--json`, `--quiet`, `--no-color` and `--debug` options go
 before the subcommand. JSON output is a single structured envelope; errors are

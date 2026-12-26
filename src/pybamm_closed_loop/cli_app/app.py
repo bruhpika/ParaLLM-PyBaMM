@@ -35,7 +35,8 @@ APP_HELP = """ParaLLM-PyBaMM — literature-driven parameter intelligence.
 Commands follow the research workflow: set up a workspace (init), check the
 environment (doctor), collect evidence (extract), inspect provenance (evidence,
 explain), check candidates (validate), assemble dossiers (assemble), and export
-only human-approved values (export).
+only human-approved values (export). Not sure where to start? Run
+`parallm modes` and answer "what do you need?" to get the exact commands.
 
 Extracted values are candidates, not validated or calibrated parameters.
 Synthetic calibration is not experimental validation.
@@ -112,7 +113,7 @@ def root(
 
 
 from .commands import (  # noqa: E402
-    assemble, calibration, core, export, loop, promote, resolve, science,
+    assemble, calibration, core, export, loop, modes, promote, resolve, science,
 )
 
 app.command("assemble")(assemble.assemble_command)
@@ -128,5 +129,6 @@ app.command("doctor")(core.doctor)
 app.command("init")(core.init)
 app.command("status")(core.status)
 app.command("loop")(loop.loop_command)
+app.command("modes")(modes.modes_command)
 app.command("simulate")(core.simulate)
 app.add_typer(core.project_app, name="project")

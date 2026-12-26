@@ -60,6 +60,11 @@ parallm doctor
 parallm status
 ```
 
+Not sure which workflow you need? `parallm modes` asks interactively and
+prints the exact commands for the sensitivity screen, staged fits, assembly,
+gate resolution and export, each with its binding scientific caveats
+(SYNTHETIC-only, gate approval, rule 7/8 statements). It never runs anything.
+
 `init` creates directories and a TOML configuration; it never installs or
 modifies packages. Without a TTY it uses safe defaults. To replace an existing
 config, pass `--force` explicitly. To use a non-default config path:
@@ -101,6 +106,7 @@ configuration instead of failing before it can help.
 |---|---|
 | `parallm doctor [--deep]` | Python/version/dependency/version-pin/workspace/registry/document checks with actionable remedies. `--deep` imports PyBaMM to inspect installed parameter sets. |
 | `parallm status` | Show configured paths, existence and parameter count. |
+| `parallm modes [--mode ID] [--list]` | Ask "what do you need?" and print the exact workflow commands with their scientific caveats. Interactive on a TTY; safely prints the catalog when piped. Guidance only — never executes or changes state. |
 | `parallm project create NAME` | Create a project directory with standard subdirectories. Refuses to overwrite. |
 | `parallm project list` | List projects in the active workspace. |
 | `parallm project inspect NAME` | Show project paths and file counts. |
