@@ -18,6 +18,10 @@ REPORT = ROOT / "results/v03/tec_feasibility/report.json"
 MANIFEST = ROOT / "results/v03/tec_feasibility/manifest.json"
 SUMMARY = ROOT / "results/v03/tec_feasibility/summary.md"
 ARCHIVE = ROOT / "data/experimental/tec_lgm50_2021"
+pytestmark = pytest.mark.skipif(
+    not (ARCHIVE / "Cell781_0p1C_25degC.csv").is_file(),
+    reason="TEC LG M50 raw archive not present (gitignored local data)",
+)
 
 _spec = importlib.util.spec_from_file_location("run_tec_feasibility_v03", SCRIPT)
 assert _spec and _spec.loader

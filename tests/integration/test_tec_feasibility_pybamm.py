@@ -22,6 +22,7 @@ from pybamm_closed_loop.pybamm_engine import (
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = ROOT / "scripts/v03/run_tec_feasibility.py"
 CONFIG = ROOT / "configs/v03/tec_feasibility.yaml"
+ARCHIVE = ROOT / "data/experimental/tec_lgm50_2021"
 
 _spec = importlib.util.spec_from_file_location("run_tec_feasibility_v03_int", SCRIPT)
 assert _spec and _spec.loader
@@ -74,6 +75,10 @@ def test_engine_galvanostatic_discharge_isothermal_and_lumped() -> None:
         run_galvanostatic_discharge("Chen2020", current_A=-1.0)
 
 
+@pytest.mark.skipif(
+    not (ARCHIVE / "Cell781_0p1C_25degC.csv").is_file(),
+    reason="TEC LG M50 raw archive not present (gitignored local data)",
+)
 def test_tec_feasibility_script_smoke_single_model(tmp_path: Path) -> None:
     cfg = yaml.safe_load(CONFIG.read_text(encoding="utf-8"))
     cfg["run_id"] = "tec_feasibility_smoke"
