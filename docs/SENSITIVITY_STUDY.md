@@ -586,3 +586,33 @@ is persisted and no registry/dossier decision is changed (rule 10). The
 next method step is to replace Stage D's trace-only j0 fit with an
 EIS+short-pulse design inside the staged extension, then re-run the full
 14-parameter recovery.
+
+## 11. Staged extension + EIS kinetics (P1, SYNTHETIC)
+
+Artifact: `results/sensitivity/staged_fit_extension_eis/` (config
+`configs/p2/staged_fit_extension.yaml`, run_id `staged_fit_extension_eis`).
+This reruns the 14-parameter staged extension (§9) with Stage D changed from a
+3C-trace-only fit to **EIS (40 pts, 10 mHz–10 kHz, 50 % SOC, 1e-4 Ω noise) +
+3C trace** (2 mV noise), the design selected by §10. The trace-only Stage D
+is retained as an ablation inside the same report. The §9 artifact
+(`results/sensitivity/staged_fit_extension/`) is kept as the before-baseline.
+
+| metric | §9 trace-only Stage D | §11 EIS+3C Stage D |
+|---|---:|---:|
+| Stage D pos/neg j0 error | 28.15 % / 24.54 % | **6.13 % / 0.55 %** |
+| Stage D max |corr| / cond | 0.998 / 29.2 | **0.622 / 9.7** |
+| trace-only ablation (same run) | — | 28.15 % / 24.54 %, |corr| 0.998 |
+| overall recovery ≤10 % / ≤25 % | 5/14 / 9/14 | **9/14 / 12/14** |
+| Stage E errors (diff/cond/t+/thermo) | 19.4/20.7/68.5/66.7 % (thermo at bound) | **15.1/4.4/29.1/11.3 %** (no bound) |
+| Stage F pos conductivity error | 35.06 % | **4.01 %** |
+| held-out RMSE baseline → staged | 42.24 → 3.76 mV (2.12× noise floor) | **42.24 → 2.07 mV (1.17× noise floor)** |
+
+**Reading (synthetic, rule 7/8):** fixing the kinetics collinearity removes the
+large Stage-D prior bias, which materially improves downstream electrolyte and
+microstructure recovery (notably thermodynamic factor no longer hits its
+bound, and positive-electrode conductivity drops to 4.01 %). Two parameters
+remain >25 % (cation transference 29.11 %, separator Bruggeman 28.04 %,
+separator spread 1.35) and Stage E still shows |corr| 0.923 — so the workflow
+is improved but not “identified”. The D_neg negative control is unchanged in
+meaning (still absorbs D_pos offset when fitted alone). No parameter is
+persisted; no registry/dossier decision changes.

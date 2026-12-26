@@ -19,7 +19,7 @@
 #   .venv/bin/python benchmarks/sensitivity/staged_fit_extension.py \
 #       --config configs/p2/staged_fit_extension.yaml --out results/sensitivity
 
-run_id: staged_fit_extension
+run_id: staged_fit_extension_eis
 parameter_set: Chen2020
 model_name: DFN
 noise_sigma_V: 0.002
@@ -91,9 +91,12 @@ stage_c_particle_transport:
     - [2.0]
   max_nfev: 100
 
-# Stage D — kinetics from a short 3C discharge (activation overpotential),
-# with Stage B/C held at their estimates.
+# Stage D — kinetics: EIS + short 3C discharge (separates the j0 pair).
+# The prior-free kinetics_eis comparison showed 3C-only gives |corr|~0.996
+# (collinear) while EIS+3C gives |corr|~0.598 and cond 22.6->10.8. We keep a
+# trace-only ablation in the report for auditability.
 stage_d_kinetics:
+  mode: eis_plus_trace
   parameters:
     - Positive electrode exchange-current density [A.m-2]
     - Negative electrode exchange-current density [A.m-2]
@@ -101,12 +104,16 @@ stage_d_kinetics:
     - name: 3C_kinetics
       steps: ["Discharge at 3C for 90 s"]
       t_query: [0.0, 90.0, 61]
+  eis:
+    frequencies_Hz: [1.0e-2, 1.0e+4, 40]   # [f_min_Hz, f_max_Hz, n]
+    initial_soc: 0.5
+    noise_sigma_Z_Ohm: 1.0e-4
   bounds_scale: [0.5, 2.0]
   multi_start:
     - [1.0, 1.0]
     - [1.1, 0.9]
     - [0.9, 1.1]
-  max_nfev: 50
+  max_nfev: 60
 
 # Stage E — electrolyte transport from multi-rate discharges, with earlier
 # stages held at their estimates.

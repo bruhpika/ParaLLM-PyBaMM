@@ -8,6 +8,20 @@ documented with provenance.
 
 ## [Unreleased]
 
+### Staged extension P1 — EIS+3C kinetics stage (synthetic, 2026-12-26)
+
+- Re-ran the 14-parameter staged extension with Stage D = EIS+3C (the §10-selected
+  design) plus a trace-only ablation recorded in the same report
+  (`results/sensitivity/staged_fit_extension_eis/`, config run_id
+  `staged_fit_extension_eis`; §9 baseline artifact kept). Stage D improved from
+  28.15/24.54% & |corr| 0.998 to **6.13/0.55% & |corr| 0.622** (ablation reproduces
+  the old collinearity). Downstream: overall recovery 5/14→9/14 within 10%
+  (9/14→12/14 within 25%), thermodynamic factor no longer bound (66.7%→11.3%),
+  pos conductivity 35.1%→4.0%, held-out RMSE 3.76→2.07 mV (1.17× noise floor).
+  Remaining weak: cation transference 29.1%, separator Bruggeman 28.0% (spread
+  1.35), Stage E |corr| 0.923. Synthetic method check only (rules 7/8); no
+  parameter/dossier writes. Docs: SENSITIVITY_STUDY §11.
+
 ### EIS-kinetics method comparison — j0 pair separation (synthetic, 2026-12-26)
 
 - **`benchmarks/sensitivity/kinetics_eis.py`** (+ `configs/p2/kinetics_eis.yaml`,

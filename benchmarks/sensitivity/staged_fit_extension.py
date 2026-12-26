@@ -54,6 +54,10 @@ sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from pybamm_closed_loop import __version__ as package_version  # noqa: E402
 from pybamm_closed_loop.calibration.sensitivity import build_inventory  # noqa: E402
+from pybamm_closed_loop.calibration.kinetics import (  # noqa: E402
+    eis_residual_vector,
+    parse_freq_grid,
+)
 from pybamm_closed_loop.calibration.staged import (  # noqa: E402
     build_scale_overrides,
     fit_scale_block,
@@ -71,6 +75,7 @@ from pybamm_closed_loop.pybamm_engine import (  # noqa: E402
     installed_scalar_values,
     run_gitt_d,
 )
+from pybamm_closed_loop.pybamm_engine.observables import compute_eis  # noqa: E402
 from pybamm_closed_loop.pybamm_engine.sensitivity_runs import (  # noqa: E402
     build_scaled_parameter_values,
     run_voltage_trace,
@@ -502,6 +507,144 @@ def run_particle_transport_stage(
     }
 
 
+def run_kinetics_stage(
+    ctx: Mapping[str, Any],
+    cfg: Mapping[str, Any],
+    stage_name: str,
+    stage_cfg: Mapping[str, Any],
+    *,
+    stage_truth_scales: Mapping[str, float],
+    prior_estimate_scales: Mapping[str, float],
+) -> dict[str, Any]:
+    """Kinetics (j0 pair): EIS+trace by default, with trace-only ablation."""
+    mode = str(stage_cfg.get("mode", "eis_plus_trace"))
+    if mode not in ("eis_plus_trace", "trace_3c"):
+        raise ValueError(f"stage_d mode must be eis_plus_trace or trace_3c, got {mode!r}")
+    t0 = time.perf_counter()
+    names = list(stage_cfg["parameters"])
+    unknown = [n for n in names if n not in ctx["inventory"]]
+    if unknown:
+        raise KeyError(f"stage {stage_name}: unknown parameters {unknown}")
+    sigma_v = float(cfg["noise_sigma_V"])
+    trace_data = _make_condition_data(
+        ctx, cfg, stage_truth_scales, list(stage_cfg["conditions"]), prefix=stage_name
+    )
+    lo, hi = resolve_bounds_scale(stage_cfg["bounds_scale"], names)
+
+    eis_payload = None
+    if mode == "eis_plus_trace":
+        eis_cfg = dict(stage_cfg.get("eis") or {})
+        if not eis_cfg:
+            raise ValueError("stage_d eis_plus_trace mode requires an 'eis' block")
+        freqs = parse_freq_grid(eis_cfg["frequencies_Hz"])
+        soc = eis_cfg.get("initial_soc", 0.5)
+        sigma_z = float(eis_cfg.get("noise_sigma_Z_Ohm", 1e-4))
+        if not np.isfinite(sigma_z) or sigma_z <= 0:
+            raise ValueError("stage_d eis.noise_sigma_Z_Ohm must be > 0")
+        scalar, function = build_scale_overrides(
+            stage_truth_scales, inventory=ctx["inventory"], baseline_scalars=ctx["baseline_scalars"]
+        )
+        pv = build_scaled_parameter_values(
+            cfg["parameter_set"], scalar_overrides=scalar, function_scale_factors=function
+        )
+        clean = compute_eis(cfg["model_name"], pv, freqs, initial_soc=soc)
+        clean_z = eis_residual_vector(clean)
+        seed = noise_seed(int(cfg["seed"]), f"{stage_name}:eis")
+        rng = np.random.default_rng(seed)
+        noisy_z = clean_z + rng.normal(0.0, sigma_z, size=clean_z.shape)
+        eis_payload = {
+            "frequencies_Hz": [float(x) for x in freqs],
+            "n_frequencies": int(freqs.size),
+            "initial_soc": soc,
+            "noise_sigma_Z_Ohm": sigma_z,
+            "noise_seed": seed,
+            "clean_z_re_Ohm": [float(x) for x in clean.z_re_Ohm],
+            "clean_z_im_Ohm": [float(x) for x in clean.z_im_Ohm],
+            "noisy_z": [float(x) for x in noisy_z],
+        }
+
+        def eis_vec(scales: Mapping[str, float]) -> np.ndarray:
+            scalar_s, function_s = build_scale_overrides(
+                scales, inventory=ctx["inventory"], baseline_scalars=ctx["baseline_scalars"]
+            )
+            pv_s = build_scaled_parameter_values(
+                cfg["parameter_set"], scalar_overrides=scalar_s, function_scale_factors=function_s
+            )
+            return eis_residual_vector(compute_eis(cfg["model_name"], pv_s, freqs, initial_soc=soc))
+    else:
+        freqs = None
+        sigma_z = None
+
+    def residual_trace(vec: np.ndarray) -> np.ndarray:
+        scales = {**prior_estimate_scales, **dict(zip(names, vec, strict=True))}
+        chunks = []
+        for item in trace_data:
+            pred = run_trace(ctx, cfg, scales, item["steps"], item["t_query"])
+            chunks.append((pred - item["voltage_V"]) / sigma_v)
+        return np.concatenate(chunks)
+
+    def residual_combined(vec: np.ndarray) -> np.ndarray:
+        scales = {**prior_estimate_scales, **dict(zip(names, vec, strict=True))}
+        chunks = []
+        for item in trace_data:
+            pred = run_trace(ctx, cfg, scales, item["steps"], item["t_query"])
+            chunks.append((pred - item["voltage_V"]) / sigma_v)
+        chunks.append((eis_vec(scales) - np.asarray(eis_payload["noisy_z"], dtype=float)) / float(sigma_z))
+        return np.concatenate(chunks)
+
+    # Primary fit (mode-selected)
+    primary_residual = residual_combined if mode == "eis_plus_trace" else residual_trace
+    fit = fit_scale_block(
+        primary_residual,
+        names=names,
+        bounds_lo=lo,
+        bounds_hi=hi,
+        start_rows=stage_cfg["multi_start"],
+        max_nfev=int(stage_cfg.get("max_nfev", 100)),
+    )
+    estimates = dict(fit["estimate_scales"])
+
+    # Ablation: always record trace-only result when primary uses EIS.
+    ablation = None
+    if mode == "eis_plus_trace":
+        fit_trace = fit_scale_block(
+            residual_trace,
+            names=names,
+            bounds_lo=lo,
+            bounds_hi=hi,
+            start_rows=stage_cfg["multi_start"],
+            max_nfev=int(stage_cfg.get("max_nfev", 100)),
+        )
+        ablation = {
+            "mode": "trace_3c_only_ablation",
+            "fit": _public_fit(fit_trace),
+            "estimate_scales": dict(fit_trace["estimate_scales"]),
+            "recovery": recovery_summary(names, fit_trace["estimate_scales"], stage_truth_scales),
+        }
+
+    result = {
+        "stage": stage_name,
+        "mode": "eis_plus_trace_least_squares_noise_weighted" if mode == "eis_plus_trace" else "time_domain_trace_least_squares_noise_weighted",
+        "parameters": names,
+        "conditions": [item["meta"] for item in trace_data],
+        "eis": None if eis_payload is None else {k: v for k, v in eis_payload.items() if k != "noisy_z"},
+        "truth_scales_applied": {n: float(stage_truth_scales[n]) for n in names},
+        "prior_scales_at_fit": {k: float(v) for k, v in prior_estimate_scales.items()},
+        "bounds_scale": {n: [float(lo[i]), float(hi[i])] for i, n in enumerate(names)},
+        "fit": _public_fit(fit),
+        "estimate_scales": estimates,
+        "recovery": recovery_summary(names, estimates, stage_truth_scales),
+        "trace_only_ablation": ablation,
+        "applied_overrides": scale_overrides_for_stage(
+            {**prior_estimate_scales, **estimates},
+            inventory=ctx["inventory"],
+            baseline_scalars=ctx["baseline_scalars"],
+        ),
+        "runtime_s": time.perf_counter() - t0,
+    }
+    return result
+
+
 def run_held_out_stage(
     ctx: Mapping[str, Any],
     cfg: Mapping[str, Any],
@@ -713,12 +856,17 @@ def render_summary(payload: Mapping[str, Any]) -> str:
         f"against nominal truth {neg_rec['truth_scale']:.4f}: with D_pos held nominal "
         "in that isolated fit, D_neg absorbs the positive-diffusivity offset, so it "
         "is not a recovery of the negative control.",
-        f"- **Stage D (kinetics):** positive/negative j0 scale errors are "
+        f"- **Stage D (kinetics, {d_stage.get('mode','trace')}):** positive/negative j0 scale errors are "
         f"{d_stage['recovery']['Positive electrode exchange-current density [A.m-2]']['rel_error_pct']:.2f} % / "
         f"{d_stage['recovery']['Negative electrode exchange-current density [A.m-2]']['rel_error_pct']:.2f} % "
-        f"with max |Jacobian correlation| {d_max_corr:.3f} (near-collinear): a single short "
-        "3C discharge cannot separate the two exchange-current scales, and the "
-        "Stage-B/C prior bias propagates into this stage.",
+        f"with max |Jacobian correlation| {d_max_corr:.3f}." + (
+            ( " Trace-only ablation (same truth/priors): pos/neg errors "
+              f"{d_stage['trace_only_ablation']['recovery']['Positive electrode exchange-current density [A.m-2]']['rel_error_pct']:.2f} % / "
+              f"{d_stage['trace_only_ablation']['recovery']['Negative electrode exchange-current density [A.m-2]']['rel_error_pct']:.2f} %, "
+              f"max |corr| {d_stage['trace_only_ablation']['fit']['jacobian']['max_abs_offdiag_correlation']:.3f}.")
+            if d_stage.get('trace_only_ablation') else
+            " A single short 3C discharge cannot separate the two exchange-current scales, and the Stage-B/C prior bias propagates into this stage."
+        ),
         f"- **Stage E (electrolyte transport):** errors span "
         f"{min(e_errs):.2f}–{max(e_errs):.2f} % (max |corr| "
         f"{e_stage['fit']['jacobian']['max_abs_offdiag_correlation']:.3f}); "
@@ -827,12 +975,12 @@ def run(config_path: Path, out_root: Path) -> tuple[dict[str, Any], Path]:
     pos_est = stages["stage_c_particle_transport"]["estimate_scales"][pos_name]
     neg_est = stages["stage_c_particle_transport"]["estimate_scales"][neg_name]
 
-    # Stage D — kinetics (2 function j0 scales)
+    # Stage D — kinetics (2 function j0 scales; EIS+3C by default)
     sd = cfg["stage_d_kinetics"]
     d_names = list(sd["parameters"])
     d_truth = {**c_truth, **{n: float(cfg["truth_scale_factors"][n]) for n in d_names}}
     prior_c = {**b_est, pos_name: float(pos_est)}
-    stages["stage_d_kinetics"] = run_trace_stage(
+    stages["stage_d_kinetics"] = run_kinetics_stage(
         ctx, cfg, "stage_d_kinetics", sd,
         stage_truth_scales=d_truth, prior_estimate_scales=prior_c,
     )
