@@ -1,0 +1,1031 @@
+#!/usr/bin/env python
+"""Synthetic staged recovery of the 14 CALIBRATE parameters (M3 extension).
+
+    .venv/bin/python benchmarks/sensitivity/staged_fit_extension.py \
+        --config configs/p2/staged_fit_extension.yaml --out results/sensitivity
+
+SYNTHETIC only: model-generated data with declared noise and seed. This is a
+method check, not experimental validation (rule 8) and not an identifiability
+proof (rule 7). No registry record or dossier decision is changed (rule 10).
+
+The benchmark covers every LG M50 parameter whose assembly decision is
+``CALIBRATE`` (verified against the committed assembly report) by physics class
+in declared stages:
+
+  B  thermodynamics at C/20: positive max concentration + electrode OCP scales
+  C  particle transport from low-SOC GITT rest-relaxation features (D_pos),
+     with D_neg as the unobservable negative control (same protocol as M3)
+  D  kinetics from a 3C short discharge: positive/negative j0 function scales
+  E  electrolyte transport from multi-rate discharges: electrolyte diffusivity
+     and conductivity function scales, cation transference number and
+     thermodynamic factor (all scalars/functions scaled in memory by the
+     installed ``pybamm_engine`` helpers)
+  F  microstructure/electronic from multi-rate discharges: three Bruggeman
+     coefficients and positive electrode conductivity
+  G  held-out-rate validation: baseline vs staged vs staged + unobservable
+     D_neg, judged against the declared noise floor
+
+Progressive synthetic truth: each stage's data are generated from the declared
+truth for that stage and all earlier stages, while later stages stay nominal.
+Each fit holds earlier stages at their estimates, so the report shows staged
+error propagation instead of leaking later truths into earlier fits. Every
+stage is bounded, multi-start, and reports Jacobian condition number and
+pairwise parameter correlations. The 4 ``not_assessed`` registry parameters
+(activation energies / embedded reaction rates) are assessed against the
+installed parameter set and documented, never invented.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import platform
+import sys
+import time
+from pathlib import Path
+from typing import Any, Mapping
+
+import numpy as np
+import yaml
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO_ROOT / "src"))
+
+from pybamm_closed_loop import __version__ as package_version  # noqa: E402
+from pybamm_closed_loop.calibration.sensitivity import build_inventory  # noqa: E402
+from pybamm_closed_loop.calibration.staged import (  # noqa: E402
+    build_scale_overrides,
+    fit_scale_block,
+    noise_seed,
+    parse_t_query,
+    recovery_summary,
+    resolve_bounds_scale,
+    rest_relaxation_features,
+    scale_overrides_for_stage,
+    validate_stage_definition,
+)
+from pybamm_closed_loop.pybamm_engine import (  # noqa: E402
+    installed_parameter_names,
+    installed_pybamm_version,
+    installed_scalar_values,
+    run_gitt_d,
+)
+from pybamm_closed_loop.pybamm_engine.sensitivity_runs import (  # noqa: E402
+    build_scaled_parameter_values,
+    run_voltage_trace,
+)
+
+LABEL_SYNTHETIC = (
+    "SYNTHETIC — model-generated data with declared noise and seed; not "
+    "experimental validation (scientific rules 7 and 8)"
+)
+SCIENTIFIC_NOTE = (
+    "Staged synthetic recovery is a workflow/method check under the generating "
+    "model's assumptions. It is NOT experimental validation and does NOT prove "
+    "parameter identifiability (rules 7 and 8). All 14 LG M50 CALIBRATE "
+    "parameters are covered; no registry value or dossier decision is written "
+    "or changed (rule 10)."
+)
+
+
+def sha256_file(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def load_config(path: Path) -> dict[str, Any]:
+    raw = yaml.safe_load(path.read_text(encoding="utf-8"))
+    if not isinstance(raw, dict):
+        raise ValueError(f"config {path} is not a mapping")
+    required = (
+        "run_id",
+        "parameter_set",
+        "model_name",
+        "noise_sigma_V",
+        "seed",
+        "assembly_report",
+        "truth_scale_factors",
+        "not_assessed_ids",
+        "stage_b_thermodynamics",
+        "stage_c_particle_transport",
+        "stage_d_kinetics",
+        "stage_e_electrolyte_transport",
+        "stage_f_microstructure",
+        "stage_g_held_out",
+    )
+    for key in required:
+        if key not in raw:
+            raise ValueError(f"config {path} missing required key {key!r}")
+    if float(raw["noise_sigma_V"]) < 0.0:
+        raise ValueError("noise_sigma_V must be >= 0")
+    if not raw["truth_scale_factors"]:
+        raise ValueError("truth_scale_factors must not be empty")
+    for name, scale in raw["truth_scale_factors"].items():
+        if not np.isfinite(float(scale)) or float(scale) <= 0.0:
+            raise ValueError(f"truth scale for {name!r} must be positive and finite")
+    for stage_key in (
+        "stage_b_thermodynamics",
+        "stage_c_particle_transport",
+        "stage_d_kinetics",
+        "stage_e_electrolyte_transport",
+        "stage_f_microstructure",
+    ):
+        stage = raw[stage_key]
+        if stage_key == "stage_c_particle_transport":
+            for key in (
+                "positive_parameter",
+                "negative_control_parameter",
+                "gitt",
+                "scale_bounds",
+                "multi_start",
+                "max_nfev",
+            ):
+                if key not in stage:
+                    raise ValueError(f"{stage_key} missing required key {key!r}")
+        else:
+            validate_stage_definition(stage)
+    held_out = raw["stage_g_held_out"]
+    if not held_out.get("held_out"):
+        raise ValueError("stage_g_held_out.held_out must not be empty")
+    for cond in held_out["held_out"]:
+        for key in ("name", "steps", "t_query"):
+            if key not in cond:
+                raise ValueError(f"held-out condition missing key {key!r}")
+    return raw
+
+
+# ---------------------------------------------------------------------------
+# context: assembly report, inventory, not-assessed assessment
+# ---------------------------------------------------------------------------
+def load_assembly_context(
+    cfg: Mapping[str, Any], *, registry_root: Path | None = None
+) -> dict[str, Any]:
+    """Resolve the assembly CALIBRATE/not_assessed sets against installed PyBaMM."""
+    from pybamm_closed_loop.registry.store import RegistryStore
+
+    report_path = Path(cfg["assembly_report"])
+    if not report_path.is_absolute():
+        report_path = REPO_ROOT / report_path
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+
+    cal_ids = sorted(
+        p["parameter"]
+        for p in report["parameters"]
+        if p["recommendation"]["decision"] == "CALIBRATE"
+    )
+    not_assessed_ids = sorted(
+        p["parameter"]
+        for p in report["parameters"]
+        if (p.get("identifiability") or {}).get("status") == "not_assessed"
+    )
+    if set(cfg["not_assessed_ids"]) != set(not_assessed_ids):
+        raise ValueError(
+            "config not_assessed_ids do not match assembly report: "
+            f"config={sorted(cfg['not_assessed_ids'])} report={not_assessed_ids}"
+        )
+
+    specs = build_inventory(cfg["parameter_set"])
+    inventory = {spec.pybamm_name: spec for spec in specs}
+    by_cid: dict[str, str] = {}
+    for spec in specs:
+        if spec.canonical_id:
+            if spec.canonical_id in by_cid:
+                raise ValueError(f"duplicate canonical id {spec.canonical_id!r} in inventory")
+            by_cid[spec.canonical_id] = spec.pybamm_name
+    missing = [cid for cid in cal_ids if cid not in by_cid]
+    if missing:
+        raise KeyError(f"CALIBRATE parameters not in installed inventory: {missing}")
+    cal_names = {by_cid[cid] for cid in cal_ids}
+    if set(cfg["truth_scale_factors"]) != cal_names:
+        raise ValueError(
+            "truth_scale_factors must cover exactly the assembly CALIBRATE set; "
+            f"missing={sorted(cal_names - set(cfg['truth_scale_factors']))} "
+            f"extra={sorted(set(cfg['truth_scale_factors']) - cal_names)}"
+        )
+
+    # Assess the not_assessed registry parameters against the pinned model.
+    root = Path(registry_root) if registry_root is not None else REPO_ROOT / "data/registry"
+    store = RegistryStore(root)
+    installed_names = set(installed_parameter_names(cfg["parameter_set"]))
+    assessments: list[dict[str, Any]] = []
+    for cid in not_assessed_ids:
+        rec = store.get(cid)
+        pybamm_names = list(getattr(rec, "pybamm_names", []) or [])
+        present = [name for name in pybamm_names if name in installed_names]
+        compatibility = dict(getattr(rec, "compatibility", {}) or {})
+        if present:
+            status = "needs_reassessment_installed_key_present"
+        else:
+            status = "not_assessable_current_model"
+        assessments.append(
+            {
+                "canonical_id": cid,
+                "pybamm_names": pybamm_names,
+                "installed_in_parameter_set": bool(present),
+                "measured_pybamm_names": present,
+                "assessment": status,
+                "compatibility": compatibility,
+                "method": getattr(rec, "method", None),
+                "disposition": (
+                    "keep not_assessed; no value invented or fitted; "
+                    "no registry/dossier change (rule 10)"
+                ),
+            }
+        )
+    if any(a["installed_in_parameter_set"] for a in assessments):
+        raise ValueError(
+            "a not_assessed parameter has an installed key; reassess before running"
+        )
+
+    return {
+        "report_path": report_path,
+        "report": report,
+        "calibrate_canonical_ids": cal_ids,
+        "calibrate_pybamm_names": sorted(cal_names),
+        "canonical_to_pybamm": {cid: by_cid[cid] for cid in cal_ids},
+        "inventory": inventory,
+        "baseline_scalars": installed_scalar_values(cfg["parameter_set"]),
+        "not_assessed_assessment": assessments,
+        "installed_names": installed_names,
+    }
+
+
+# ---------------------------------------------------------------------------
+# engine wrappers (all PyBaMM interaction stays in pybamm_engine)
+# ---------------------------------------------------------------------------
+def run_trace(ctx: Mapping[str, Any], cfg: Mapping[str, Any], scales: Mapping[str, float],
+              steps: list[str], t_query: np.ndarray) -> np.ndarray:
+    scalar, function = build_scale_overrides(
+        scales,
+        inventory=ctx["inventory"],
+        baseline_scalars=ctx["baseline_scalars"],
+    )
+    return run_voltage_trace(
+        cfg["parameter_set"],
+        cfg["model_name"],
+        steps,
+        t_query,
+        scalar_overrides=scalar,
+        function_scale_factors=function,
+    )
+
+
+def run_gitt(ctx: Mapping[str, Any], cfg: Mapping[str, Any], scales: Mapping[str, float],
+             gitt: Mapping[str, Any]):
+    scalar, function = build_scale_overrides(
+        scales,
+        inventory=ctx["inventory"],
+        baseline_scalars=ctx["baseline_scalars"],
+    )
+    pv = build_scaled_parameter_values(
+        cfg["parameter_set"],
+        scalar_overrides=scalar,
+        function_scale_factors=function,
+    )
+    return run_gitt_d(
+        pv,
+        current_A=float(gitt["current_A"]),
+        pulse_duration_s=float(gitt["pulse_duration_s"]),
+        rest_duration_s=float(gitt["rest_duration_s"]),
+        n_pulses=int(gitt["n_pulses"]),
+        period_s=float(gitt["period_s"]),
+        model_name=cfg["model_name"],
+        initial_soc=gitt.get("initial_soc"),
+    )
+
+
+def _public_fit(fit: dict[str, Any]) -> dict[str, Any]:
+    return {k: v for k, v in fit.items() if k != "best_run"}
+
+
+def _make_condition_data(
+    ctx: Mapping[str, Any],
+    cfg: Mapping[str, Any],
+    scales: Mapping[str, float],
+    conditions: list[dict[str, Any]],
+    *,
+    prefix: str,
+) -> list[dict[str, Any]]:
+    sigma = float(cfg["noise_sigma_V"])
+    rows = []
+    for cond in conditions:
+        t_query = parse_t_query(cond["t_query"])
+        steps = list(cond["steps"])
+        clean = run_trace(ctx, cfg, scales, steps, t_query)
+        seed = noise_seed(int(cfg["seed"]), f"{prefix}:{cond['name']}")
+        rng = np.random.default_rng(seed)
+        noisy = clean + rng.normal(0.0, sigma, size=clean.shape)
+        rows.append(
+            {
+                "name": str(cond["name"]),
+                "steps": steps,
+                "t_query": t_query,
+                "clean_voltage_V": clean,
+                "voltage_V": noisy,
+                "noise_seed": seed,
+                "meta": {
+                    "name": str(cond["name"]),
+                    "steps": steps,
+                    "n_points": int(t_query.size),
+                    "t_start_s": float(t_query[0]),
+                    "t_end_s": float(t_query[-1]),
+                    "noise_sigma_V": sigma,
+                    "noise_seed": seed,
+                    "clean_voltage_range_V": [float(clean.min()), float(clean.max())],
+                },
+            }
+        )
+    return rows
+
+
+# ---------------------------------------------------------------------------
+# stage runners
+# ---------------------------------------------------------------------------
+def run_trace_stage(
+    ctx: Mapping[str, Any],
+    cfg: Mapping[str, Any],
+    stage_name: str,
+    stage_cfg: Mapping[str, Any],
+    *,
+    stage_truth_scales: Mapping[str, float],
+    prior_estimate_scales: Mapping[str, float],
+) -> dict[str, Any]:
+    """Generate noisy synthetic traces and fit one bounded scale block."""
+    validate_stage_definition(stage_cfg)
+    names = list(stage_cfg["parameters"])
+    unknown = [n for n in names if n not in ctx["inventory"]]
+    if unknown:
+        raise KeyError(f"stage {stage_name}: unknown parameters {unknown}")
+    missing_truth = [n for n in names if n not in stage_truth_scales]
+    if missing_truth:
+        raise KeyError(f"stage {stage_name}: missing truth scales for {missing_truth}")
+    t0 = time.perf_counter()
+    data = _make_condition_data(
+        ctx, cfg, stage_truth_scales, list(stage_cfg["conditions"]), prefix=stage_name
+    )
+    sigma = float(cfg["noise_sigma_V"])
+
+    def residual(vec: np.ndarray) -> np.ndarray:
+        scales = {**prior_estimate_scales, **dict(zip(names, vec, strict=True))}
+        chunks = []
+        for item in data:
+            pred = run_trace(ctx, cfg, scales, item["steps"], item["t_query"])
+            chunks.append((pred - item["voltage_V"]) / sigma)
+        return np.concatenate(chunks)
+
+    lo, hi = resolve_bounds_scale(stage_cfg["bounds_scale"], names)
+    fit = fit_scale_block(
+        residual,
+        names=names,
+        bounds_lo=lo,
+        bounds_hi=hi,
+        start_rows=stage_cfg["multi_start"],
+        max_nfev=int(stage_cfg.get("max_nfev", 100)),
+    )
+    estimates = dict(fit["estimate_scales"])
+    recovery = recovery_summary(names, estimates, stage_truth_scales)
+    return {
+        "stage": stage_name,
+        "mode": "time_domain_trace_least_squares_noise_weighted",
+        "parameters": names,
+        "conditions": [item["meta"] for item in data],
+        "truth_scales_applied": {n: float(stage_truth_scales[n]) for n in names},
+        "prior_scales_at_fit": {k: float(v) for k, v in prior_estimate_scales.items()},
+        "bounds_scale": {n: [float(lo[i]), float(hi[i])] for i, n in enumerate(names)},
+        "fit": _public_fit(fit),
+        "estimate_scales": estimates,
+        "recovery": recovery,
+        "applied_overrides": scale_overrides_for_stage(
+            {**prior_estimate_scales, **estimates},
+            inventory=ctx["inventory"],
+            baseline_scalars=ctx["baseline_scalars"],
+        ),
+        "runtime_s": time.perf_counter() - t0,
+    }
+
+
+def run_particle_transport_stage(
+    ctx: Mapping[str, Any],
+    cfg: Mapping[str, Any],
+    stage_cfg: Mapping[str, Any],
+    *,
+    stage_truth_scales: Mapping[str, float],
+    prior_estimate_scales: Mapping[str, float],
+) -> dict[str, Any]:
+    """GITT rest-relaxation D_pos fit with the unobservable D_neg control."""
+    t0 = time.perf_counter()
+    gitt = dict(stage_cfg["gitt"])
+    sigma = float(cfg["noise_sigma_V"])
+    pos_name = str(stage_cfg["positive_parameter"])
+    neg_name = str(stage_cfg["negative_control_parameter"])
+    for name in (pos_name, neg_name):
+        if name not in ctx["inventory"]:
+            raise KeyError(f"stage_c: unknown parameter {name!r}")
+
+    truth_result = run_gitt(ctx, cfg, stage_truth_scales, gitt)
+    seed = noise_seed(int(cfg["seed"]), "stage_c:gitt_truth_voltage")
+    rng = np.random.default_rng(seed)
+    clean_v = np.asarray(truth_result.voltage_V, dtype=float)
+    noisy_v = clean_v + rng.normal(0.0, sigma, size=clean_v.shape)
+    data_features = rest_relaxation_features(truth_result, voltage=noisy_v)
+
+    scale_bounds = [float(v) for v in stage_cfg["scale_bounds"]]
+    lo, hi = np.array([scale_bounds[0]]), np.array([scale_bounds[1]])
+    max_nfev = int(stage_cfg.get("max_nfev", 100))
+
+    def make_residual(param_name: str):
+        def residual(vec: np.ndarray) -> np.ndarray:
+            scales = {**prior_estimate_scales, param_name: float(vec[0])}
+            pred = rest_relaxation_features(run_gitt(ctx, cfg, scales, gitt))
+            if pred.shape != data_features.shape:
+                raise ValueError(
+                    f"feature shape {pred.shape} != data shape {data_features.shape}"
+                )
+            return (pred - data_features) / sigma
+        return residual
+
+    starts = stage_cfg["multi_start"]
+    pos_fit = fit_scale_block(
+        make_residual(pos_name),
+        names=[pos_name],
+        bounds_lo=lo,
+        bounds_hi=hi,
+        start_rows=starts,
+        max_nfev=max_nfev,
+    )
+    neg_fit = fit_scale_block(
+        make_residual(neg_name),
+        names=[neg_name],
+        bounds_lo=lo,
+        bounds_hi=hi,
+        start_rows=starts,
+        max_nfev=max_nfev,
+    )
+    pos_truth = float(stage_truth_scales.get(pos_name, 1.0))
+    neg_truth = float(stage_truth_scales.get(neg_name, 1.0))
+    pos_est = dict(pos_fit["estimate_scales"])
+    neg_est = dict(neg_fit["estimate_scales"])
+    return {
+        "stage": "particle_transport_gitt",
+        "mode": "gitt_rest_relaxation_features_least_squares",
+        "observable": (
+            "rest-relaxation voltage features (per-rest V relative to its first "
+            "sample; the OCV/thermo level cancels, isolating diffusion)"
+        ),
+        "protocol": gitt,
+        "n_feature_points": int(data_features.size),
+        "noise_sigma_V": sigma,
+        "noise_seed": seed,
+        "truth_scales_applied": {
+            k: float(v)
+            for k, v in stage_truth_scales.items()
+            if k in set(ctx["calibrate_pybamm_names"]) | {pos_name, neg_name}
+        },
+        "prior_scales_at_fit": {k: float(v) for k, v in prior_estimate_scales.items()},
+        "data_generation_note": (
+            "GITT truth data use the declared truth for Stage-B parameters and "
+            "D_pos; D_neg is nominal (1.0) as in the M3 negative control design."
+        ),
+        "positive_fit": _public_fit(pos_fit),
+        "negative_control_fit": _public_fit(neg_fit),
+        "positive_recovery": recovery_summary([pos_name], pos_est, {pos_name: pos_truth}),
+        "negative_control_recovery": recovery_summary(
+            [neg_name], neg_est, {neg_name: neg_truth}
+        ),
+        "estimate_scales": {**pos_est, **neg_est},
+        "applied_overrides": scale_overrides_for_stage(
+            {**prior_estimate_scales, **pos_est},
+            inventory=ctx["inventory"],
+            baseline_scalars=ctx["baseline_scalars"],
+        ),
+        "runtime_s": time.perf_counter() - t0,
+    }
+
+
+def run_held_out_stage(
+    ctx: Mapping[str, Any],
+    cfg: Mapping[str, Any],
+    stage_cfg: Mapping[str, Any],
+    *,
+    full_truth_scales: Mapping[str, float],
+    staged_scales: Mapping[str, float],
+    unobservable_name: str,
+    unobservable_estimate: float,
+) -> dict[str, Any]:
+    """Held-out synthetic validation + unobservable negative-control verdicts."""
+    t0 = time.perf_counter()
+    conditions = list(stage_cfg["held_out"])
+    data = _make_condition_data(
+        ctx, cfg, full_truth_scales, conditions, prefix="stage_g_held_out"
+    )
+    sigma = float(cfg["noise_sigma_V"])
+    arms: dict[str, dict[str, float]] = {
+        "baseline": {},
+        "staged": {**staged_scales},
+        "staged_plus_unobservable": {
+            **staged_scales,
+            unobservable_name: float(unobservable_estimate),
+        },
+    }
+    per_arm: dict[str, dict[str, Any]] = {}
+    for arm_name, scales in arms.items():
+        errors: dict[str, float] = {}
+        for item in data:
+            pred = run_trace(ctx, cfg, scales, item["steps"], item["t_query"])
+            errors[item["name"]] = float(
+                np.sqrt(np.mean((pred - item["voltage_V"]) ** 2))
+            )
+        per_arm[arm_name] = {
+            "rmse_V": errors,
+            "mean_rmse_V": float(np.mean(list(errors.values()))),
+            "n_fitted_parameters": len(scales),
+        }
+    # Noise-floor reference: clean truth prediction vs the noisy held-out data.
+    noise_floor_errors = {}
+    for item in data:
+        pred = run_trace(ctx, cfg, full_truth_scales, item["steps"], item["t_query"])
+        noise_floor_errors[item["name"]] = float(
+            np.sqrt(np.mean((pred - item["voltage_V"]) ** 2))
+        )
+    base_mean = per_arm["baseline"]["mean_rmse_V"]
+    staged_mean = per_arm["staged"]["mean_rmse_V"]
+    plus_mean = per_arm["staged_plus_unobservable"]["mean_rmse_V"]
+    tol = float(stage_cfg.get("tolerance", 0.99))
+    sensitive_improves = staged_mean < base_mean * tol
+    delta = plus_mean - staged_mean
+    unobservable_adds_nothing = abs(delta) <= sigma
+    return {
+        "stage": "held_out_validation",
+        "conditions": [item["meta"] for item in data],
+        "arms": per_arm,
+        "noise_floor_rmse_V": noise_floor_errors,
+        "noise_floor_mean_rmse_V": float(np.mean(list(noise_floor_errors.values()))),
+        "tolerance": tol,
+        "noise_sigma_V": sigma,
+        "unobservable_parameter": unobservable_name,
+        "verdicts": {
+            "staged_improves_held_out": bool(sensitive_improves),
+            "sensitive_improves_observed": bool(sensitive_improves),
+            "unobservable_adds_nothing": bool(unobservable_adds_nothing),
+            "unobservable_delta_V": float(delta),
+            "unobservable_delta_rel_pct": (
+                float(delta / staged_mean * 100.0) if staged_mean else None
+            ),
+            "unobservable_delta_below_noise": bool(abs(delta) <= sigma),
+            "prediction_reproduced": bool(sensitive_improves and unobservable_adds_nothing),
+        },
+        "scientific_note": (
+            "Held-out RMSE is measured against synthetic noisy held-out data "
+            "generated from the full declared 14-parameter truth. The improve / "
+            "adds-nothing verdicts are method checks against the declared noise "
+            "floor, not experimental validation (rule 8)."
+        ),
+        "runtime_s": time.perf_counter() - t0,
+    }
+
+
+# ---------------------------------------------------------------------------
+# summary
+# ---------------------------------------------------------------------------
+def render_summary(payload: Mapping[str, Any]) -> str:
+    stages = payload["stages"]
+    lines = [
+        "# M3 extension — synthetic staged recovery of the 14 CALIBRATE parameters",
+        "",
+        f"**Label:** {payload['label']}",
+        "",
+        "## Coverage",
+        "",
+        f"- Assembly report: `{payload['assembly']['report_path']}` "
+        f"({payload['assembly']['n_calibrate']} `CALIBRATE` decisions verified; "
+        "the config truth scale set matches exactly).",
+        "- Stages:",
+    ]
+    for key in (
+        "stage_b_thermodynamics",
+        "stage_c_particle_transport",
+        "stage_d_kinetics",
+        "stage_e_electrolyte_transport",
+        "stage_f_microstructure",
+    ):
+        stage = stages[key]
+        names = (
+            list(stage["estimate_scales"])
+            if "estimate_scales" in stage
+            else []
+        )
+        lines.append(f"  - `{key}`: {', '.join(names)}")
+    lines += [
+        "",
+        "## Synthetic recovery by stage",
+        "",
+        "| stage | parameter | truth scale | estimate scale | rel err | multi-start spread | stage cond. |",
+        "|---|---|---:|---:|---:|---:|---:|",
+    ]
+    for key in (
+        "stage_b_thermodynamics",
+        "stage_c_particle_transport",
+        "stage_d_kinetics",
+        "stage_e_electrolyte_transport",
+        "stage_f_microstructure",
+    ):
+        stage = stages[key]
+        if key == "stage_c_particle_transport":
+            rows = [
+                (
+                    "positive_fit",
+                    stage["positive_fit"],
+                    stage["positive_recovery"],
+                    stage["positive_fit"]["parameters"][0],
+                ),
+                (
+                    "negative_control_fit",
+                    stage["negative_control_fit"],
+                    stage["negative_control_recovery"],
+                    stage["negative_control_fit"]["parameters"][0],
+                ),
+            ]
+            for label, fit, rec, name in rows:
+                cond = fit["jacobian"]["condition_number"]
+                r = rec[name]
+                spread = fit["multi_start_spread_ratio"][name]
+                lines.append(
+                    f"| {key} ({label}) | {name} | {r['truth_scale']:.4f} | "
+                    f"{r['estimate_scale']:.4f} | {r['rel_error_pct']:.2f} % | "
+                    f"{spread:.4f} | {cond:.1f} |"
+                    if cond is not None else
+                    f"| {key} ({label}) | {name} | {r['truth_scale']:.4f} | "
+                    f"{r['estimate_scale']:.4f} | {r['rel_error_pct']:.2f} % | "
+                    f"{spread:.4f} | n/a |"
+                )
+        else:
+            cond = stage["fit"]["jacobian"]["condition_number"]
+            for name, r in stage["recovery"].items():
+                spread = stage["fit"]["multi_start_spread_ratio"][name]
+                cond_txt = f"{cond:.1f}" if cond is not None else "n/a"
+                lines.append(
+                    f"| {key} | {name} | {r['truth_scale']:.4f} | "
+                    f"{r['estimate_scale']:.4f} | {r['rel_error_pct']:.2f} % | "
+                    f"{spread:.4f} | {cond_txt} |"
+                )
+    counts = payload["recovery_counts"]
+    at_bound: list[str] = []
+    for key in (
+        "stage_b_thermodynamics",
+        "stage_d_kinetics",
+        "stage_e_electrolyte_transport",
+        "stage_f_microstructure",
+    ):
+        stage = stages[key]
+        bs = stage["bounds_scale"]
+        for name in stage["parameters"]:
+            pair = bs[name] if isinstance(bs, dict) else bs
+            est = float(stage["estimate_scales"][name])
+            tol = 1e-4 * max(1.0, abs(float(pair[0])), abs(float(pair[1])))
+            if abs(est - float(pair[0])) <= tol or abs(est - float(pair[1])) <= tol:
+                at_bound.append(name)
+    b_stage = stages["stage_b_thermodynamics"]
+    c_stage = stages["stage_c_particle_transport"]
+    d_stage = stages["stage_d_kinetics"]
+    e_stage = stages["stage_e_electrolyte_transport"]
+    f_stage = stages["stage_f_microstructure"]
+    pos_name = c_stage["positive_fit"]["parameters"][0]
+    neg_name = c_stage["negative_control_fit"]["parameters"][0]
+    neg_rec = c_stage["negative_control_recovery"][neg_name]
+    pos_rec = c_stage["positive_recovery"][pos_name]
+    d_max_corr = d_stage["fit"]["jacobian"]["max_abs_offdiag_correlation"]
+    e_errs = [r["rel_error_pct"] for r in e_stage["recovery"].values()]
+    f_errs = {n: r["rel_error_pct"] for n, r in f_stage["recovery"].items()}
+    lines += [
+        "",
+        f"- **Overall declared-truth recovery:** "
+        f"{counts['within_10pct']}/{counts['n_calibrate']} parameters within "
+        f"10 %, {counts['within_25pct']}/{counts['n_calibrate']} within 25 %.",
+        f"- **Stage B (thermo):** `Maximum concentration in positive electrode` "
+        f"error {b_stage['recovery']['Maximum concentration in positive electrode [mol.m-3]']['rel_error_pct']:.2f} %, "
+        f"`Positive electrode OCP` error {b_stage['recovery']['Positive electrode OCP [V]']['rel_error_pct']:.2f} %, "
+        f"`Negative electrode OCP` error {b_stage['recovery']['Negative electrode OCP [V]']['rel_error_pct']:.2f} % "
+        f"(max |corr| {b_stage['fit']['jacobian']['max_abs_offdiag_correlation']:.3f}); "
+        "the negative-OCP scale is weakly separated from the other thermo scales.",
+        f"- **Stage C (particle transport):** D_pos error {pos_rec['rel_error_pct']:.2f} %, "
+        f"multi-start spread {c_stage['positive_fit']['multi_start_spread_ratio'][pos_name]:.4f}. "
+        f"The negative-control D_neg estimate is {neg_rec['estimate_scale']:.4f} "
+        f"against nominal truth {neg_rec['truth_scale']:.4f}: with D_pos held nominal "
+        "in that isolated fit, D_neg absorbs the positive-diffusivity offset, so it "
+        "is not a recovery of the negative control.",
+        f"- **Stage D (kinetics):** positive/negative j0 scale errors are "
+        f"{d_stage['recovery']['Positive electrode exchange-current density [A.m-2]']['rel_error_pct']:.2f} % / "
+        f"{d_stage['recovery']['Negative electrode exchange-current density [A.m-2]']['rel_error_pct']:.2f} % "
+        f"with max |Jacobian correlation| {d_max_corr:.3f} (near-collinear): a single short "
+        "3C discharge cannot separate the two exchange-current scales, and the "
+        "Stage-B/C prior bias propagates into this stage.",
+        f"- **Stage E (electrolyte transport):** errors span "
+        f"{min(e_errs):.2f}–{max(e_errs):.2f} % (max |corr| "
+        f"{e_stage['fit']['jacobian']['max_abs_offdiag_correlation']:.3f}); "
+        f"parameters at a declared bound: {', '.join(n for n in at_bound if n in e_stage['parameters']) or 'none'}. "
+        "The four electrolyte scales trade off against each other and against the "
+        "biased Stage-D prior instead of recovering independently.",
+        f"- **Stage F (microstructure/electronic):** separator Bruggeman error "
+        f"{f_errs['Separator Bruggeman coefficient (electrolyte)']:.2f} % and positive "
+        f"conductivity error {f_errs['Positive electrode conductivity [S.m-1]']:.2f} %; "
+        "multi-start spread is largest for those two parameters, while the negative "
+        "Bruggeman scale is recovered within 10 %.",
+        "",
+        "**Key finding:** covering all 14 `CALIBRATE` parameters in a staged fit "
+        "does not mean recovering them. Terminal-voltage fit quality and held-out "
+        "prediction improve strongly while several individual scales remain biased "
+        "or trade off — a direct demonstration of scientific rule 7 (optimization "
+        "success is not identifiability).",
+    ]
+    held = stages["stage_g_held_out"]
+    v = held["verdicts"]
+    lines += [
+        "",
+        "## Stage G — held-out validation (SYNTHETIC)",
+        "",
+        "| arm | mean RMSE [mV] |",
+        "|---|---:|",
+    ]
+    for arm in ("baseline", "staged", "staged_plus_unobservable"):
+        lines.append(
+            f"| {arm} | {held['arms'][arm]['mean_rmse_V'] * 1000.0:.3f} |"
+        )
+    lines += [
+        f"| noise floor (truth prediction vs noisy data) | "
+        f"{held['noise_floor_mean_rmse_V'] * 1000.0:.3f} |",
+        "",
+        f"- staged improves held-out: **{v['staged_improves_held_out']}** "
+        f"(baseline -> staged is {held['arms']['baseline']['mean_rmse_V'] / held['arms']['staged']['mean_rmse_V']:.1f}x lower "
+        f"RMSE; staged remains {held['arms']['staged']['mean_rmse_V'] / held['noise_floor_mean_rmse_V']:.2f}x "
+        "the declared noise-floor reference)",
+        "- note: the staged arm still holds the error-compensating estimates of "
+        "the poorly recovered stages above; low held-out RMSE does not validate "
+        "those individual parameter values (rule 7).",
+        f"- adding unobservable `{held['unobservable_parameter']}` changes held-out "
+        f"by {v['unobservable_delta_V'] * 1000.0:+.4f} mV "
+        f"({v['unobservable_delta_rel_pct']:+.3f} %) -> within the declared "
+        f"{held['noise_sigma_V'] * 1000.0:.1f} mV absolute noise threshold: "
+        f"**{v['unobservable_adds_nothing']}**",
+        f"- prediction reproduced: **{v['prediction_reproduced']}**",
+        "",
+        "## Not-assessed registry parameters (4)",
+        "",
+        "| canonical id | installed PyBaMM key? | assessment | disposition |",
+        "|---|---|---|---|",
+    ]
+    for item in payload["assembly"]["not_assessed_assessment"]:
+        lines.append(
+            f"| `{item['canonical_id']}` | {item['installed_in_parameter_set']} | "
+            f"`{item['assessment']}` | {item['disposition']} |"
+        )
+    lines += [
+        "",
+        "## Limits",
+        "",
+        f"- {payload['scientific_note']}",
+        "- Progressive synthetic truth: stage data are generated with declared "
+        "truth for that stage and earlier stages, later stages nominal; each fit "
+        "holds earlier stages at their estimates (staged error propagation).",
+        "- Stage-F separator Bruggeman and other weakly pinned parameters are "
+        "visible through the multi-start spread, Jacobian condition number and "
+        "pairwise correlations; a low error is not an identifiability proof.",
+        "- All PyBaMM interaction is inside `pybamm_engine`; no registry value "
+        "or dossier decision is written.",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+# ---------------------------------------------------------------------------
+# main
+# ---------------------------------------------------------------------------
+def run(config_path: Path, out_root: Path) -> tuple[dict[str, Any], Path]:
+    cfg = load_config(config_path)
+    ctx = load_assembly_context(cfg)
+    t0 = time.perf_counter()
+    stages: dict[str, Any] = {}
+
+    # Stage B — thermodynamics (3 params)
+    sb = cfg["stage_b_thermodynamics"]
+    b_names = list(sb["parameters"])
+    b_truth = {n: float(cfg["truth_scale_factors"][n]) for n in b_names}
+    stages["stage_b_thermodynamics"] = run_trace_stage(
+        ctx, cfg, "stage_b_thermodynamics", sb,
+        stage_truth_scales=b_truth, prior_estimate_scales={},
+    )
+    b_est = stages["stage_b_thermodynamics"]["estimate_scales"]
+
+    # Stage C — particle transport GITT (D_pos + D_neg negative control)
+    sc = cfg["stage_c_particle_transport"]
+    pos_name = str(sc["positive_parameter"])
+    neg_name = str(sc["negative_control_parameter"])
+    c_truth = {**b_truth, pos_name: float(cfg["truth_scale_factors"][pos_name])}
+    stages["stage_c_particle_transport"] = run_particle_transport_stage(
+        ctx, cfg, sc,
+        stage_truth_scales=c_truth, prior_estimate_scales=b_est,
+    )
+    pos_est = stages["stage_c_particle_transport"]["estimate_scales"][pos_name]
+    neg_est = stages["stage_c_particle_transport"]["estimate_scales"][neg_name]
+
+    # Stage D — kinetics (2 function j0 scales)
+    sd = cfg["stage_d_kinetics"]
+    d_names = list(sd["parameters"])
+    d_truth = {**c_truth, **{n: float(cfg["truth_scale_factors"][n]) for n in d_names}}
+    prior_c = {**b_est, pos_name: float(pos_est)}
+    stages["stage_d_kinetics"] = run_trace_stage(
+        ctx, cfg, "stage_d_kinetics", sd,
+        stage_truth_scales=d_truth, prior_estimate_scales=prior_c,
+    )
+    d_est = stages["stage_d_kinetics"]["estimate_scales"]
+
+    # Stage E — electrolyte transport (4 params)
+    se = cfg["stage_e_electrolyte_transport"]
+    e_names = list(se["parameters"])
+    e_truth = {**d_truth, **{n: float(cfg["truth_scale_factors"][n]) for n in e_names}}
+    prior_d = {**prior_c, **d_est}
+    stages["stage_e_electrolyte_transport"] = run_trace_stage(
+        ctx, cfg, "stage_e_electrolyte_transport", se,
+        stage_truth_scales=e_truth, prior_estimate_scales=prior_d,
+    )
+    e_est = stages["stage_e_electrolyte_transport"]["estimate_scales"]
+
+    # Stage F — microstructure/electronic (4 params)
+    sf = cfg["stage_f_microstructure"]
+    f_names = list(sf["parameters"])
+    f_truth = {**e_truth, **{n: float(cfg["truth_scale_factors"][n]) for n in f_names}}
+    prior_e = {**prior_d, **e_est}
+    stages["stage_f_microstructure"] = run_trace_stage(
+        ctx, cfg, "stage_f_microstructure", sf,
+        stage_truth_scales=f_truth, prior_estimate_scales=prior_e,
+    )
+    f_est = stages["stage_f_microstructure"]["estimate_scales"]
+
+    staged_scales = {**b_est, pos_name: float(pos_est), **d_est, **e_est, **f_est}
+    covered = set(staged_scales)
+    expected = set(ctx["calibrate_pybamm_names"])
+    if covered != expected:
+        raise ValueError(
+            f"staged coverage mismatch: missing={sorted(expected - covered)} "
+            f"extra={sorted(covered - expected)}"
+        )
+
+    # Stage G — held-out validation at the full declared truth
+    full_truth = {
+        name: float(scale) for name, scale in cfg["truth_scale_factors"].items()
+    }
+    stages["stage_g_held_out"] = run_held_out_stage(
+        ctx, cfg, cfg["stage_g_held_out"],
+        full_truth_scales=full_truth,
+        staged_scales=staged_scales,
+        unobservable_name=neg_name,
+        unobservable_estimate=float(neg_est),
+    )
+
+    calibrate_recovery = recovery_summary(
+        sorted(full_truth), staged_scales, full_truth
+    )
+    within_10 = [
+        n for n, r in calibrate_recovery.items()
+        if r["rel_error_pct"] is not None and r["rel_error_pct"] <= 10.0
+    ]
+    within_25 = [
+        n for n, r in calibrate_recovery.items()
+        if r["rel_error_pct"] is not None and r["rel_error_pct"] <= 25.0
+    ]
+    out_root.mkdir(parents=True, exist_ok=True)
+    report_path = out_root / "report.json"
+    payload: dict[str, Any] = {
+        "run_id": cfg["run_id"],
+        "label": LABEL_SYNTHETIC,
+        "config": cfg,
+        "config_sha256": sha256_file(config_path),
+        "assembly": {
+            "report_path": str(context_rel(ctx["report_path"])),
+            "report_sha256": sha256_file(ctx["report_path"]),
+            "n_calibrate": len(ctx["calibrate_canonical_ids"]),
+            "calibrate_canonical_ids": ctx["calibrate_canonical_ids"],
+            "calibrate_pybamm_names": ctx["calibrate_pybamm_names"],
+            "all_14_calibrate_covered": True,
+            "not_assessed_assessment": ctx["not_assessed_assessment"],
+        },
+        "environment": {
+            "python": platform.python_version(),
+            "pybamm_version": installed_pybamm_version(),
+            "package_version": package_version,
+            "packages": {
+                "numpy": np.__version__,
+                **{
+                    name: getattr(__import__(name), "__version__", "?")
+                    for name in ("scipy", "yaml")
+                },
+            },
+        },
+        "truth_scale_factors": full_truth,
+        "calibrate_recovery": calibrate_recovery,
+        "recovery_counts": {
+            "n_calibrate": len(full_truth),
+            "within_10pct": len(within_10),
+            "within_25pct": len(within_25),
+            "within_10pct_names": sorted(within_10),
+            "not_within_10pct_names": sorted(set(full_truth) - set(within_10)),
+        },
+        "stages": stages,
+        "scientific_note": SCIENTIFIC_NOTE,
+        "runtime_s": time.perf_counter() - t0,
+    }
+    summary_path = out_root / "summary.md"
+    manifest_path = out_root / "manifest.json"
+    report_path.write_text(json.dumps(payload, indent=2, sort_keys=True), encoding="utf-8")
+    summary_path.write_text(render_summary(payload), encoding="utf-8")
+    manifest = {
+        "schema_version": 1,
+        "run_id": cfg["run_id"],
+        "status": "synthetic_staged_fit_method_check_only",
+        "scientific_note": SCIENTIFIC_NOTE,
+        "inputs": {
+            "config": {"path": _rel(config_path), "sha256": sha256_file(config_path)},
+            "assembly_report": {
+                "path": _rel(ctx["report_path"]),
+                "sha256": sha256_file(ctx["report_path"]),
+            },
+        },
+        "outputs": {
+            "report.json": sha256_file(report_path),
+            "summary.md": sha256_file(summary_path),
+        },
+        "scope_flags": {
+            "synthetic_only": True,
+            "experimental_validation_claimed": False,
+            "identifiability_proven": False,
+            "registry_values_written": False,
+            "dossier_decisions_changed": False,
+            "all_14_calibrate_covered": True,
+        },
+    }
+    manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    return payload, out_root
+
+
+def _rel(path: Path) -> str:
+    try:
+        return str(path.resolve().relative_to(REPO_ROOT))
+    except ValueError:
+        return str(path.resolve())
+
+
+def context_rel(path: Path) -> str:
+    return _rel(path)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", required=True)
+    parser.add_argument("--out", required=True)
+    parser.add_argument("--force", action="store_true")
+    args = parser.parse_args(argv)
+    cfg = load_config(Path(args.config))
+    out_dir = Path(args.out) / str(cfg["run_id"])
+    report_path = out_dir / "report.json"
+    if report_path.exists() and not args.force:
+        print(f"report already exists at {report_path}; use --force to re-run")
+        return 0
+    print(f"run_id      : {cfg['run_id']}")
+    print(f"pybamm      : {installed_pybamm_version()}")
+    payload, out_root = run(Path(args.config), out_dir)
+    for key in (
+        "stage_b_thermodynamics",
+        "stage_c_particle_transport",
+        "stage_d_kinetics",
+        "stage_e_electrolyte_transport",
+        "stage_f_microstructure",
+    ):
+        stage = payload["stages"][key]
+        if key == "stage_c_particle_transport":
+            for label in ("positive", "negative_control"):
+                fit = stage[f"{label}_fit"]
+                rec = stage[f"{label}_recovery"]
+                name = fit["parameters"][0]
+                print(
+                    f"{key:32s} {label:16s} {name}: "
+                    f"est={rec[name]['estimate_scale']:.4f} "
+                    f"truth={rec[name]['truth_scale']:.4f} "
+                    f"rel_err={rec[name]['rel_error_pct']:.2f}%"
+                )
+        else:
+            for name, rec in stage["recovery"].items():
+                print(
+                    f"{key:32s} {name}: est={rec['estimate_scale']:.4f} "
+                    f"truth={rec['truth_scale']:.4f} "
+                    f"rel_err={rec['rel_error_pct']:.2f}%"
+                )
+    held = payload["stages"]["stage_g_held_out"]
+    for arm in ("baseline", "staged", "staged_plus_unobservable"):
+        print(f"held_out {arm:24s} mean RMSE "
+              f"{held['arms'][arm]['mean_rmse_V'] * 1000.0:.3f} mV")
+    print(f"verdicts: {held['verdicts']}")
+    print(f"wrote {out_root / 'report.json'} (runtime {payload['runtime_s']:.0f} s)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

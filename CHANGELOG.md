@@ -89,6 +89,37 @@ Work committed after the v0.2 beta release is recorded here.
   docs `docs/TEC_FORWARD_FEASIBILITY.md` (+ D4 pointer); unit + integration
   tests. Explicitly no fitting/writes, no validation claim (rules 7–9).
 
+### Staged synthetic recovery extension — all 14 `CALIBRATE` parameters (2026-12-26)
+
+- **Extension benchmark** `benchmarks/sensitivity/staged_fit_extension.py`
+  (+ `configs/p2/staged_fit_extension.yaml`, reusable
+  `calibration/staged.py`, tests `tests/unit/test_staged_extension.py` and
+  `tests/integration/test_staged_fit_extension.py`, core env/scipy only)
+  covers all 14 assembly-`CALIBRATE` parameters in declared stages validated
+  against `results/sensitivity/assembly_lgm50/report.json`: B thermo
+  (pos max concentration + pos/neg OCP), C particle transport (D_pos GITT
+  rest features + D_neg negative control), D kinetics (pos/neg j0), E
+  electrolyte transport (diffusivity, conductivity, transference,
+  thermodynamic factor), F microstructure/electronic (three Bruggeman +
+  pos conductivity), G held-out synthetic validation. SYNTHETIC only: declared
+  truth offsets, 2 mV noise seeds, bounded multi-start fits, staged prior
+  propagation; no registry value or dossier decision changed.
+- **Results** (`results/sensitivity/staged_fit_extension/`): full coverage
+  14/14, but declared-truth recovery **5/14 within 10 %**, 9/14 within 25 %.
+  Stage B pos max/pos OCP 0.11 %/0.05 %, neg OCP 2.14 %; D_pos 3.70 %;
+  negative-control D_neg 1.3315 vs nominal 1.0 (absorbs D_pos offset);
+  kinetics j0 errors 28.15 %/24.54 % with correlation −0.998; electrolyte
+  errors 19.4–68.5 % (thermodynamic factor at upper bound); microstructure
+  separator 33.8 %, pos conductivity 35.1 %. Held-out RMSE baseline 42.24 →
+  staged 3.76 mV (noise floor 1.77 mV); adding D_neg estimate changes
+  held-out by −0.515 mV (< declared 2 mV absolute noise threshold, −13.7 %
+  relative) — error compensation, not identifiability (rule 7).
+- **Not-assessed checks**: the 4 registry-`not_assessed` entries
+  (`neg/pos_activation_energy`, `neg/pos_reaction_rate`) have no installed
+  Chen2020 key and empty registry `pybamm_names`; reported as
+  `not_assessable_current_model`, never invented/fitted.
+  Docs: `docs/SENSITIVITY_STUDY.md` §9; CHANGELOG updated.
+
 ### V2.6 closed-loop bounded demo under owner override (2026-12-21)
 
 - Implemented `pybamm_closed_loop.closed_loop` (diagnosis, targeted evidence

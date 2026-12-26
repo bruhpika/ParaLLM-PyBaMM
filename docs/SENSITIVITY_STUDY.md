@@ -59,6 +59,15 @@ simulated at θᵢ(1±0.05), one parameter at a time:
 
 # M3 integration test (ecosystem-gated; skipped without PyBOP)
 .venv-ecosystem312/bin/python -m pytest -q tests/integration/test_staged_fit.py
+
+# Staged recovery extension covering all 14 CALIBRATE parameters (SYNTHETIC;
+# core env is sufficient — scipy only)
+.venv/bin/python benchmarks/sensitivity/staged_fit_extension.py \
+    --config configs/p2/staged_fit_extension.yaml --out results/sensitivity
+
+# Extension software test (unit + integration smoke)
+.venv/bin/python -m pytest -q tests/unit/test_staged_extension.py \
+    tests/integration/test_staged_fit_extension.py
 ```
 
 Artifacts: `results/sensitivity/sensitivity_oat/`
@@ -409,3 +418,100 @@ reference: trace RMSE ≤ 0.5 mV and max |ΔV| ≤ 2 mV; elasticity
    synthetic transport recovery using that protocol.
 4. Scope: numerical verification only — no parameter fitting and no
    experimental claim (rules 7/8).
+
+## 9. Staged recovery extension — all 14 `CALIBRATE` parameters (SYNTHETIC)
+
+Benchmark: `benchmarks/sensitivity/staged_fit_extension.py`
+(config `configs/p2/staged_fit_extension.yaml`; artifacts
+`results/sensitivity/staged_fit_extension/{report.json,summary.md,manifest.json}`;
+helper library `src/pybamm_closed_loop/calibration/staged.py`; tests
+`tests/unit/test_staged_extension.py` +
+`tests/integration/test_staged_fit_extension.py`, core env — scipy only).
+It extends the M3 staged method (`§6`) to **every parameter whose committed
+assembly decision is `CALIBRATE`** (14 parameters; set verified against
+`results/sensitivity/assembly_lgm50/report.json`, config truth scales must
+match the assembly set exactly).
+
+**Declared protocol and truth.** SYNTHETIC only: data are model-generated from
+a declared multiplicative truth offset per parameter
+(`configs/p2/staged_fit_extension.yaml`), with 2 mV Gaussian noise and
+deterministic per-condition seeds. Scalar parameters are fitted as positive
+scale factors on the installed Chen2020 nominal (`scale * nominal`); function
+parameters multiply the function output by the scale in memory through
+`pybamm_engine` helpers (no PyBaMM API outside `pybamm_engine`, no persisted
+value edits). Progressive truth: a stage's data use declared truth for that
+stage and earlier stages (later stages nominal), and each fit holds earlier
+stages at their **estimates** — exposing staged error propagation rather than
+leaking later truths. Every block is bounded, multi-start `scipy`
+`least_squares`, reporting all starts, Jacobian singular values/condition
+number and pairwise correlations. No registry value or dossier decision is
+written or changed (rule 10).
+
+**Coverage (all 14):**
+
+| stage | parameters | recovery result (declared truth) |
+|---|---|---|
+| **B** thermo at C/20 | pos max concentration, pos OCP, neg OCP | pos max **0.11 %**, pos OCP **0.05 %**, neg OCP **2.14 %**; max pairwise corr 0.797 |
+| **C** particle transport (GITT rest features) | D_pos (positive); D_neg negative control | D_pos **3.70 %** (truth 1.100, estimate 1.1407, spread 1.0055); negative control estimate **1.3315** vs nominal truth 1.0 |
+| **D** kinetics (short 3C discharge) | pos j0, neg j0 | pos j0 **28.15 %**, neg j0 **24.54 %**; Jacobian correlation **−0.998** |
+| **E** electrolyte transport (0.5C/1C/2C) | electrolyte diffusivity, conductivity, cation transference, thermodynamic factor | errors **19.4–68.5 %**; thermodynamic factor hits upper bound 2.0; max corr 0.85 |
+| **F** microstructure/electronic (0.5C/1C/2C) | neg/pos/sep Bruggeman, pos electrode conductivity | neg Bruggeman **3.91 %**, pos Bruggeman **10.89 %**, sep Bruggeman **33.80 %**, pos conductivity **35.06 %** |
+
+**Overall declared-truth recovery:** **5/14 within 10 %** (the three Stage-B
+thermo scales, D_pos, negative Bruggeman) and **9/14 within 25 %** (also
+negative j0, electrolyte diffusivity/conductivity and positive Bruggeman). Stage-F
+multi-start spread is 1.117 for separator Bruggeman and 1.040 for positive
+conductivity (less pinned); stage-E/D/B spreads are near 1.000 — the fits are
+precisely converged to **biased** optima because upstream prior error and
+parameter trade-offs dominate, not optimiser instability.
+
+**Stage G — held-out synthetic validation** (0.5C/1C/2C; data generated from
+the full declared 14-parameter truth + 2 mV noise):
+
+| arm | mean RMSE [mV] |
+|---|---:|
+| baseline (nominal) | 42.241 |
+| staged (all 14 estimates) | 3.758 |
+| staged + unobservable D_neg estimate | 3.243 |
+| noise-floor reference (truth vs noisy) | 1.772 |
+
+`staged_improves_held_out = True` (≈11× lower than baseline, though still
+2.12× the noise-floor reference). Adding the D_neg estimate changes held-out
+RMSE by **−0.515 mV (−13.7 %)**, below the declared 2 mV absolute noise
+threshold (`unobservable_adds_nothing = True`, `prediction_reproduced = True`),
+but the relative change shows it is compensating upstream staged errors rather
+than adding an identifiable physical effect.
+
+**Findings:**
+
+1. **Coverage is not recovery.** All 14 `CALIBRATE` parameters enter the staged
+   workflow, but only 5/14 recover within 10 %. The screen lists them as
+   `OBSERVABLE` (they move terminal voltage), which is not the same as being
+   independently identifiable.
+2. **Staged errors propagate and compound.** Stage-B neg-OCP bias and Stage-C
+   D_pos error propagate into kinetics (Stage D), which then biases electrolyte
+   transport (Stage E) and microstructure (Stage F); later stages absorb prior
+   mismatch instead of recovering their own scales.
+3. **Voltage-fit success hides trade-offs.** Held-out RMSE improves 42.2 →
+   3.8 mV while 9/14 individual parameters are >10 % off and the two j0 scales
+   are nearly collinear (correlation −0.998). Low multi-start spread does not
+   imply unbiased recovery. This directly enforces scientific rule 7.
+4. **Negative-control semantics.** Fitting D_neg alone to rest features
+   generated with an offset D_pos yields D_neg = 1.33 (truth nominal 1.0): the
+   two diffusivity scales enter rest relaxation similarly, so the isolated
+   negative control absorbs the positive offset. It is not evidence for a
+   physical D_neg change.
+5. **`not_assessed` registry parameters (4).** `neg_activation_energy`,
+   `pos_activation_energy`, `neg_reaction_rate`, `pos_reaction_rate` have no
+   installed Chen2020 key in the pinned PyBaMM model (installed inventory
+   checked; their registry `pybamm_names` are empty). They are reported as
+   `not_assessable_current_model`, kept `not_assessed`, and never invented or
+   fitted.
+
+**Limitations:** synthetic method check under the generating model's
+assumptions; not experimental validation (rule 8) and not an identifiability
+proof (rule 7). Declared offsets and short discharge/GITT protocols are
+deliberately simple; weaker recovery may improve with richer protocols (e.g.
+EIS for the j0 pair, longer/lower-rate electrolyte windows), but must not be
+read as experimental evidence. No calibration data were fitted and no gate
+approval/export state changes.
