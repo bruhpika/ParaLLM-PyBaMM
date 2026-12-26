@@ -69,6 +69,54 @@ def build_scaled_parameter_values(
     return pv
 
 
+def _numerics_kwargs(
+    model: Any,
+    *,
+    var_pts: Mapping[str, int] | None,
+    rtol: float | None,
+    atol: float | None,
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Build verified mesh/solver overrides for ``pybamm.Simulation``.
+
+    Returns ``(simulation_kwargs, recorded_numerics)``. ``var_pts`` keys are
+    checked against the model's own ``default_var_pts`` so a typo can never be
+    silently ignored; omitted keys keep the installed default.
+    """
+    import pybamm
+
+    sim_kwargs: dict[str, Any] = {}
+    recorded: dict[str, Any] = {
+        "var_pts": None,
+        "solver": "pybamm default",
+        "rtol": None,
+        "atol": None,
+    }
+    if var_pts is not None:
+        defaults = getattr(model, "default_var_pts", {})
+        cleaned: dict[str, int] = {}
+        for key, value in var_pts.items():
+            if key not in defaults:
+                raise KeyError(
+                    f"var_pts key {key!r} is not in the model's default_var_pts"
+                )
+            if int(value) != value or int(value) < 1:
+                raise ValueError(f"var_pts[{key!r}] must be a positive integer")
+            cleaned[str(key)] = int(value)
+        sim_kwargs["var_pts"] = cleaned
+        recorded["var_pts"] = cleaned
+    if rtol is not None or atol is not None:
+        solver_kwargs: dict[str, Any] = {}
+        if rtol is not None:
+            solver_kwargs["rtol"] = float(rtol)
+            recorded["rtol"] = float(rtol)
+        if atol is not None:
+            solver_kwargs["atol"] = float(atol)
+            recorded["atol"] = float(atol)
+        sim_kwargs["solver"] = pybamm.IDAKLUSolver(**solver_kwargs)
+        recorded["solver"] = "IDAKLUSolver"
+    return sim_kwargs, recorded
+
+
 def run_voltage_trace(
     parameter_set: str,
     model_name: str,
@@ -77,12 +125,19 @@ def run_voltage_trace(
     *,
     scalar_overrides: Mapping[str, float] | None = None,
     function_scale_factors: Mapping[str, float] | None = None,
+    var_pts: Mapping[str, int] | None = None,
+    rtol: float | None = None,
+    atol: float | None = None,
 ) -> np.ndarray:
     """Solve one experiment and return terminal voltage sampled at ``t_query``.
 
     ``model_name`` must be a verified class name of ``pybamm.lithium_ion``
     (``DFN``, ``SPMe``, ``SPM``); ``steps`` are PyBaMM experiment step strings.
     Returns a 1-D array of length ``len(t_query)``.
+
+    Optional ``var_pts`` / ``rtol`` / ``atol`` override the default mesh and
+    solver for numerical-convergence studies; ``None`` preserves the default
+    behaviour used by the committed screen.
 
     If a perturbation makes the model fail to build or solve, the exception
     propagates so callers can record the failure per parameter.
@@ -101,7 +156,10 @@ def run_voltage_trace(
     model_cls = getattr(pybamm.lithium_ion, model_name)
     model = model_cls()
     experiment = pybamm.Experiment(list(steps))
-    simulation = pybamm.Simulation(model, parameter_values=pv, experiment=experiment)
+    sim_kwargs, _ = _numerics_kwargs(model, var_pts=var_pts, rtol=rtol, atol=atol)
+    simulation = pybamm.Simulation(
+        model, parameter_values=pv, experiment=experiment, **sim_kwargs
+    )
     solution = simulation.solve()
     voltage = np.asarray(solution["Terminal voltage [V]"](t=t), dtype=float)
     return voltage

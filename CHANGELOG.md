@@ -62,6 +62,18 @@ Work committed after the v0.2 beta release is recorded here.
   by `USE`/`FIX` with values, basis, sources and binding hashes, plus the
   non-exportable decisions that cannot yet be approved. Markdown is read-only
   guidance; `gate.pending.json` remains the sole approval input (rule 10).
+- **Numerical convergence check** (`benchmarks/sensitivity/convergence_check.py`,
+  `configs/p2/convergence.yaml`, artifacts
+  `results/sensitivity/convergence_check/`): `mesh`/tolerance ladder vs an
+  80-point + `rtol=atol=1e-8` reference. PyBaMM-default mesh is **not**
+  converged on absolute voltage (0.5/1/2C RMSE 1.07/1.93/3.07 mV, max up to
+  10.3 mV); tight tolerance alone changes nothing (spatial error), `mesh_60`
+  is the first full pass (RMSE ≤ 0.20 mV, max ≤ 0.59 mV). ±5 % elasticities are
+  stable across levels (default vs reference ≤ 3.5 %), and the Stage-C GITT
+  rest features are converged on the default mesh (RMSE 0.26 mV).
+  `pybamm_engine/sensitivity_runs.py` + `observables.run_gitt_d` accept
+  verified `var_pts`/`rtol`/`atol` overrides; docs §8 updated; integration
+  test added.
 
 ### V2.6 closed-loop bounded demo under owner override (2026-12-21)
 

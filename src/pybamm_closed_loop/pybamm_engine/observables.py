@@ -49,7 +49,7 @@ Important scientific caveats (see docs/FORWARD_OBSERVABLES.md):
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Any, Callable
+from typing import Any, Callable, Mapping
 
 import numpy as np
 
@@ -414,6 +414,54 @@ def compute_ocv_vs_soc(
     )
 
 
+def _numerics_kwargs(
+    model: Any,
+    *,
+    var_pts: Mapping[str, int] | None,
+    rtol: float | None,
+    atol: float | None,
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Build verified mesh/solver overrides for ``pybamm.Simulation``.
+
+    Returns ``(simulation_kwargs, recorded_numerics)``. ``var_pts`` keys are
+    checked against the model's own ``default_var_pts`` so a typo can never be
+    silently ignored; omitted keys keep the installed default.
+    """
+    import pybamm
+
+    sim_kwargs: dict[str, Any] = {}
+    recorded: dict[str, Any] = {
+        "var_pts": None,
+        "solver": "pybamm default",
+        "rtol": None,
+        "atol": None,
+    }
+    if var_pts is not None:
+        defaults = getattr(model, "default_var_pts", {})
+        cleaned: dict[str, int] = {}
+        for key, value in var_pts.items():
+            if key not in defaults:
+                raise KeyError(
+                    f"var_pts key {key!r} is not in the model's default_var_pts"
+                )
+            if int(value) != value or int(value) < 1:
+                raise ValueError(f"var_pts[{key!r}] must be a positive integer")
+            cleaned[str(key)] = int(value)
+        sim_kwargs["var_pts"] = cleaned
+        recorded["var_pts"] = cleaned
+    if rtol is not None or atol is not None:
+        solver_kwargs: dict[str, Any] = {}
+        if rtol is not None:
+            solver_kwargs["rtol"] = float(rtol)
+            recorded["rtol"] = float(rtol)
+        if atol is not None:
+            solver_kwargs["atol"] = float(atol)
+            recorded["atol"] = float(atol)
+        sim_kwargs["solver"] = pybamm.IDAKLUSolver(**solver_kwargs)
+        recorded["solver"] = "IDAKLUSolver"
+    return sim_kwargs, recorded
+
+
 def run_gitt_d(
     parameter_values: Any,
     *,
@@ -424,6 +472,9 @@ def run_gitt_d(
     period_s: float,
     model_name: str = "SPM",
     initial_soc: float | None = None,
+    var_pts: Mapping[str, int] | None = None,
+    rtol: float | None = None,
+    atol: float | None = None,
 ) -> GittdResult:
     """Galvanostatic intermittent titration, discharge direction (GITT-D).
 
@@ -431,6 +482,8 @@ def run_gitt_d(
     intermittent protocol from verified ``pybamm.Experiment`` step strings:
     alternating ``Discharge at <I> A for <t> s`` and ``Rest for <t> s``.
     All values are user-supplied protocol settings, *not* invented chemistry.
+    Optional ``var_pts`` / ``rtol`` / ``atol`` select a coarser/finer mesh or
+    tighter solver tolerances for numerical-convergence studies.
     """
     import pybamm
 
@@ -448,7 +501,16 @@ def run_gitt_d(
         steps.append(f"Rest for {rest_duration_s:g} s")
     experiment = pybamm.Experiment(steps, period=f"{period_s:g} s")
     model_cls = getattr(pybamm.lithium_ion, model_name)
-    simulation = pybamm.Simulation(model_cls(), parameter_values=parameter_values, experiment=experiment)
+    model = model_cls()
+    sim_kwargs, numerics = _numerics_kwargs(
+        model, var_pts=var_pts, rtol=rtol, atol=atol
+    )
+    simulation = pybamm.Simulation(
+        model,
+        parameter_values=parameter_values,
+        experiment=experiment,
+        **sim_kwargs,
+    )
     solve_kwargs: dict[str, Any] = {}
     if initial_soc is not None:
         solve_kwargs["initial_soc"] = float(initial_soc)
@@ -484,6 +546,7 @@ def run_gitt_d(
                 "does not account for capacity fade or non-unity coulombic efficiency)"
             ),
             "api": "pybamm.Experiment + pybamm.Simulation.solve (no dedicated GITT API)",
+            "numerics": numerics,
             "pybamm_version": str(pybamm.__version__),
             "synthetic_only": True,
         },

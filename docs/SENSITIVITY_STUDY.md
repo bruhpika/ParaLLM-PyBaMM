@@ -366,3 +366,46 @@ No registry value is written (rule 10). `gate.pending.json` holds 82 unapproved
 hash-bound entries (73 FIX + 9 USE); `pybamm_export.json` is empty and
 `blocked.json` lists all 96 parameters until a human approves the gate. The
 14 `CALIBRATE` decisions remain non-exportable until calibrated and approved.
+
+## 8. Numerical convergence (mesh & solver tolerances)
+
+Benchmark: `benchmarks/sensitivity/convergence_check.py`,
+config `configs/p2/convergence.yaml`,
+artifacts `results/sensitivity/convergence_check/{report.json,summary.md,traces.json}`,
+integration test `tests/integration/test_convergence_check.py`.
+
+Declared before running: reference = 80 points in every 1D domain with
+`IDAKLUSolver(rtol=atol=1e-8)`; ladder = PyBaMM-default DFN mesh (20 points) +
+default solver, 30/40/60-point meshes, and a `tol_tight` level (20-point mesh
++ `rtol=atol=1e-8`) that isolates solver tolerance. Acceptance thresholds vs
+reference: trace RMSE ≤ 0.5 mV and max |ΔV| ≤ 2 mV; elasticity
+|ΔS| ≤ max(0.005, 5 %·|S_ref|).
+
+| condition | default RMSE / max (mV) | mesh_40 | mesh_60 | tol_tight | first pass |
+|---|---:|---:|---:|---:|---|
+| 0.5C discharge | 1.07 / 4.95 | 0.26 / 1.19 | 0.07 / 0.31 | 1.08 / 4.95 | mesh_40 |
+| 1C discharge | 1.93 / 8.53 | 0.46 / 2.00 | 0.12 / 0.50 | 1.93 / 8.52 | mesh_60 |
+| 2C discharge | 3.07 / 10.33 | 0.69 / 2.21 | 0.20 / 0.59 | 3.07 / 10.33 | mesh_60 |
+| Stage-C GITT (trace) | 0.21 / 0.46 | 0.05 / 0.11 | 0.02 / 0.04 | 0.21 / 0.46 | default |
+| Stage-C GITT (rest features) | 0.26 / 0.42 | — | — | — | default |
+
+**Findings:**
+
+1. **The default DFN mesh is not converged on absolute voltage** (up to 10 mV
+   max / 3 mV RMSE at 2C). Tightening only the solver tolerance changes
+   essentially nothing (`tol_tight` matches `default`), so the error is
+   spatial discretisation, not time integration. **`mesh_60` is the first
+   level that passes all thresholds; `mesh_40` is borderline** (2C max
+   2.21 mV). Future calibration/validation runs should use ≥60 points or the
+   reported voltage bias (~1–3 mV RMSE) must be kept in mind.
+2. **The ±5 % screen elasticities are stable across all levels**: default
+   vs reference deviations are ≤ 3.5 % for the declared shortlist (D_pos
+   3.5 %, OCP 1.2 %, positive max concentration 0.8 %, Bruggeman 2.7 %,
+   electrolyte diffusivity 0.7 %, j0 1.1 %; zero parameter 0.0000), and
+   `mesh_60` is within 0.4 %. The screen ranking is therefore not a mesh
+   artifact.
+3. **The Stage-C GITT rest-relaxation signal is already converged on the
+   default mesh** (feature RMSE 0.26 mV, max 0.42 mV), which supports the M3
+   synthetic transport recovery using that protocol.
+4. Scope: numerical verification only — no parameter fitting and no
+   experimental claim (rules 7/8).

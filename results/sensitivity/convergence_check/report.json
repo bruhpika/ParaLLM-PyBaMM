@@ -1,0 +1,1128 @@
+{
+  "run_id": "convergence_check",
+  "description": "Mesh/solver convergence of DFN terminal-voltage traces and \u00b15% elasticities on the committed screen conditions and the Stage-C GITT rest protocol. Thresholds are declared a priori below; the finest mesh + tightest solver is the reference.\n",
+  "config": {
+    "run_id": "convergence_check",
+    "description": "Mesh/solver convergence of DFN terminal-voltage traces and \u00b15% elasticities on the committed screen conditions and the Stage-C GITT rest protocol. Thresholds are declared a priori below; the finest mesh + tightest solver is the reference.\n",
+    "model_name": "DFN",
+    "parameter_set": "Chen2020",
+    "rel_perturbation": 0.05,
+    "reference_level": "reference",
+    "thresholds": {
+      "voltage_rmse_mV": 0.5,
+      "voltage_max_abs_mV": 2.0,
+      "sensitivity_rel": 0.05,
+      "sensitivity_abs": 0.005
+    },
+    "levels": [
+      {
+        "name": "default",
+        "note": "PyBaMM default DFN mesh (20,20,20,20,20) + default IDAKLU solver",
+        "var_pts": null,
+        "rtol": null,
+        "atol": null
+      },
+      {
+        "name": "mesh_30",
+        "note": "30 points in every 1D domain, default solver tolerance",
+        "var_pts": {
+          "x_n": 30,
+          "x_s": 30,
+          "x_p": 30,
+          "r_n": 30,
+          "r_p": 30
+        },
+        "rtol": "1e-4",
+        "atol": "1e-6"
+      },
+      {
+        "name": "mesh_40",
+        "note": "40 points in every 1D domain, default solver tolerance",
+        "var_pts": {
+          "x_n": 40,
+          "x_s": 40,
+          "x_p": 40,
+          "r_n": 40,
+          "r_p": 40
+        },
+        "rtol": "1e-4",
+        "atol": "1e-6"
+      },
+      {
+        "name": "mesh_60",
+        "note": "60 points in every 1D domain, default solver tolerance",
+        "var_pts": {
+          "x_n": 60,
+          "x_s": 60,
+          "x_p": 60,
+          "r_n": 60,
+          "r_p": 60
+        },
+        "rtol": "1e-4",
+        "atol": "1e-6"
+      },
+      {
+        "name": "tol_tight",
+        "note": "default mesh (20) with tight solver tolerances (isolates tolerance)",
+        "var_pts": {
+          "x_n": 20,
+          "x_s": 20,
+          "x_p": 20,
+          "r_n": 20,
+          "r_p": 20
+        },
+        "rtol": "1e-8",
+        "atol": "1e-8"
+      },
+      {
+        "name": "reference",
+        "note": "reference: 80 points in every 1D domain + rtol=atol=1e-8",
+        "var_pts": {
+          "x_n": 80,
+          "x_s": 80,
+          "x_p": 80,
+          "r_n": 80,
+          "r_p": 80
+        },
+        "rtol": "1e-8",
+        "atol": "1e-8"
+      }
+    ],
+    "conditions": [
+      {
+        "name": "0.5C",
+        "kind": "trace",
+        "steps": [
+          "Discharge at 0.5C for 1800 s"
+        ],
+        "t_query": [
+          10.0,
+          1790.0,
+          24
+        ]
+      },
+      {
+        "name": "1C",
+        "kind": "trace",
+        "steps": [
+          "Discharge at 1C for 900 s"
+        ],
+        "t_query": [
+          10.0,
+          890.0,
+          24
+        ]
+      },
+      {
+        "name": "2C",
+        "kind": "trace",
+        "steps": [
+          "Discharge at 2C for 450 s"
+        ],
+        "t_query": [
+          10.0,
+          440.0,
+          24
+        ]
+      },
+      {
+        "name": "GITT_stage_c",
+        "kind": "gitt",
+        "current_A": 1.0,
+        "pulse_duration_s": 120.0,
+        "rest_duration_s": 180.0,
+        "n_pulses": 5,
+        "period_s": 30.0,
+        "initial_soc": 0.2
+      }
+    ],
+    "sensitivity_check": {
+      "condition": "1C",
+      "parameters": [
+        {
+          "name": "Maximum concentration in positive electrode [mol.m-3]",
+          "kind": "scalar"
+        },
+        {
+          "name": "Positive electrode OCP [V]",
+          "kind": "function"
+        },
+        {
+          "name": "Positive particle diffusivity [m2.s-1]",
+          "kind": "scalar"
+        },
+        {
+          "name": "Negative particle diffusivity [m2.s-1]",
+          "kind": "scalar"
+        },
+        {
+          "name": "Negative electrode Bruggeman coefficient (electrolyte)",
+          "kind": "scalar"
+        },
+        {
+          "name": "Electrolyte diffusivity [m2.s-1]",
+          "kind": "function"
+        },
+        {
+          "name": "Positive electrode exchange-current density [A.m-2]",
+          "kind": "function"
+        },
+        {
+          "name": "Bulk solvent concentration [mol.m-3]",
+          "kind": "scalar"
+        }
+      ]
+    }
+  },
+  "environment": {
+    "python": "3.14.10",
+    "packages": {
+      "pybamm": "26.8.0.0",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1"
+    },
+    "pybamm_version": "26.8.0.0"
+  },
+  "scientific_note": "Numerical verification only: convergence of the numerical solution and of the local \u00b15% screen elasticities does not prove parameter identifiability (rule 7) and is not experimental validation (rule 8). No parameter is fitted or written.",
+  "baselines": {
+    "0.5C": {
+      "kind": "trace",
+      "t_query": [
+        10.0,
+        87.3913043478261,
+        164.7826086956522,
+        242.17391304347828,
+        319.5652173913044,
+        396.9565217391305,
+        474.34782608695656,
+        551.7391304347826,
+        629.1304347826087,
+        706.5217391304349,
+        783.913043478261,
+        861.304347826087,
+        938.6956521739131,
+        1016.0869565217392,
+        1093.4782608695652,
+        1170.8695652173915,
+        1248.2608695652175,
+        1325.6521739130435,
+        1403.0434782608697,
+        1480.4347826086957,
+        1557.826086956522,
+        1635.217391304348,
+        1712.608695652174,
+        1790.0
+      ],
+      "levels": {
+        "default": {
+          "rmse_mV": 1.0743656812323272,
+          "max_abs_mV": 4.945810161503417,
+          "runtime_s": 0.201006168000049
+        },
+        "mesh_30": {
+          "rmse_mV": 0.5012320231233164,
+          "max_abs_mV": 2.3045783935540243,
+          "runtime_s": 0.2539124869999796
+        },
+        "mesh_40": {
+          "rmse_mV": 0.2609980963533161,
+          "max_abs_mV": 1.191199182269287,
+          "runtime_s": 0.421943390000024
+        },
+        "mesh_60": {
+          "rmse_mV": 0.06998831506323158,
+          "max_abs_mV": 0.30963463762567756,
+          "runtime_s": 0.5439010339998731
+        },
+        "tol_tight": {
+          "rmse_mV": 1.0760225750173005,
+          "max_abs_mV": 4.951041133073986,
+          "runtime_s": 0.2172853419999683
+        },
+        "reference": {
+          "rmse_mV": 0.0,
+          "max_abs_mV": 0.0,
+          "runtime_s": 1.0420281059998615
+        }
+      }
+    },
+    "1C": {
+      "kind": "trace",
+      "t_query": [
+        10.0,
+        48.26086956521739,
+        86.52173913043478,
+        124.78260869565217,
+        163.04347826086956,
+        201.30434782608694,
+        239.56521739130434,
+        277.82608695652175,
+        316.0869565217391,
+        354.3478260869565,
+        392.6086956521739,
+        430.8695652173913,
+        469.1304347826087,
+        507.39130434782606,
+        545.6521739130435,
+        583.9130434782609,
+        622.1739130434783,
+        660.4347826086956,
+        698.695652173913,
+        736.9565217391304,
+        775.2173913043478,
+        813.4782608695652,
+        851.7391304347826,
+        890.0
+      ],
+      "levels": {
+        "default": {
+          "rmse_mV": 1.9317873849946003,
+          "max_abs_mV": 8.525979339810252,
+          "runtime_s": 0.20184770700006993
+        },
+        "mesh_30": {
+          "rmse_mV": 0.8866424067534139,
+          "max_abs_mV": 3.9143390750542295,
+          "runtime_s": 0.24118967699996574
+        },
+        "mesh_40": {
+          "rmse_mV": 0.4600775860571302,
+          "max_abs_mV": 2.00395032980083,
+          "runtime_s": 0.30849090800006707
+        },
+        "mesh_60": {
+          "rmse_mV": 0.11810575662771193,
+          "max_abs_mV": 0.5011358276960642,
+          "runtime_s": 0.5111321970000517
+        },
+        "tol_tight": {
+          "rmse_mV": 1.9328318409933893,
+          "max_abs_mV": 8.519613509147206,
+          "runtime_s": 0.22623936799982403
+        },
+        "reference": {
+          "rmse_mV": 0.0,
+          "max_abs_mV": 0.0,
+          "runtime_s": 1.0286020139999437
+        }
+      }
+    },
+    "2C": {
+      "kind": "trace",
+      "t_query": [
+        10.0,
+        28.695652173913043,
+        47.391304347826086,
+        66.08695652173913,
+        84.78260869565217,
+        103.47826086956522,
+        122.17391304347825,
+        140.8695652173913,
+        159.56521739130434,
+        178.26086956521738,
+        196.95652173913044,
+        215.65217391304347,
+        234.3478260869565,
+        253.04347826086956,
+        271.7391304347826,
+        290.4347826086956,
+        309.1304347826087,
+        327.82608695652175,
+        346.52173913043475,
+        365.2173913043478,
+        383.9130434782609,
+        402.6086956521739,
+        421.30434782608694,
+        440.0
+      ],
+      "levels": {
+        "default": {
+          "rmse_mV": 3.071791470312051,
+          "max_abs_mV": 10.333506327308228,
+          "runtime_s": 0.20083636399999705
+        },
+        "mesh_30": {
+          "rmse_mV": 1.3666769760802728,
+          "max_abs_mV": 4.5088967518642775,
+          "runtime_s": 0.25139807200002906
+        },
+        "mesh_40": {
+          "rmse_mV": 0.6884681462824724,
+          "max_abs_mV": 2.212384324296046,
+          "runtime_s": 0.32721488400011367
+        },
+        "mesh_60": {
+          "rmse_mV": 0.20249519782213193,
+          "max_abs_mV": 0.5850591354388257,
+          "runtime_s": 0.6236931920000188
+        },
+        "tol_tight": {
+          "rmse_mV": 3.074352243031064,
+          "max_abs_mV": 10.33342785736302,
+          "runtime_s": 0.2454122849999294
+        },
+        "reference": {
+          "rmse_mV": 0.0,
+          "max_abs_mV": 0.0,
+          "runtime_s": 1.2428349140000137
+        }
+      }
+    },
+    "GITT_stage_c": {
+      "kind": "gitt",
+      "levels": {
+        "default": {
+          "rmse_mV": 0.2098113263655741,
+          "max_abs_mV": 0.4597065716351878,
+          "feature_rmse_mV": 0.2596361541576476,
+          "feature_max_abs_mV": 0.4170502178584279,
+          "n_feature_points": 30,
+          "runtime_s": 0.4929587299998275
+        },
+        "mesh_30": {
+          "rmse_mV": 0.09202493071013705,
+          "max_abs_mV": 0.20122770443542493,
+          "feature_rmse_mV": 0.10616818661468967,
+          "feature_max_abs_mV": 0.17563852631630184,
+          "n_feature_points": 30,
+          "runtime_s": 0.6091808589999346
+        },
+        "mesh_40": {
+          "rmse_mV": 0.049693479347211376,
+          "max_abs_mV": 0.10621568048474472,
+          "feature_rmse_mV": 0.05290237043032268,
+          "feature_max_abs_mV": 0.08903943411242565,
+          "n_feature_points": 30,
+          "runtime_s": 0.797014407000006
+        },
+        "mesh_60": {
+          "rmse_mV": 0.016828872954668263,
+          "max_abs_mV": 0.035806597984855415,
+          "feature_rmse_mV": 0.012861008342485053,
+          "feature_max_abs_mV": 0.025763753563889935,
+          "n_feature_points": 30,
+          "runtime_s": 1.3323240570000507
+        },
+        "tol_tight": {
+          "rmse_mV": 0.20814182325405478,
+          "max_abs_mV": 0.4553315300990235,
+          "feature_rmse_mV": 0.2587208727361686,
+          "feature_max_abs_mV": 0.4128449456497485,
+          "n_feature_points": 30,
+          "runtime_s": 0.5542463920000955
+        },
+        "reference": {
+          "rmse_mV": 0.0,
+          "max_abs_mV": 0.0,
+          "feature_rmse_mV": 0.0,
+          "feature_max_abs_mV": 0.0,
+          "n_feature_points": 30,
+          "runtime_s": 3.034842946000026
+        }
+      }
+    }
+  },
+  "sensitivity": {
+    "condition": "1C",
+    "rel_perturbation": 0.05,
+    "parameters": [
+      "Maximum concentration in positive electrode [mol.m-3]",
+      "Positive electrode OCP [V]",
+      "Positive particle diffusivity [m2.s-1]",
+      "Negative particle diffusivity [m2.s-1]",
+      "Negative electrode Bruggeman coefficient (electrolyte)",
+      "Electrolyte diffusivity [m2.s-1]",
+      "Positive electrode exchange-current density [A.m-2]",
+      "Bulk solvent concentration [mol.m-3]"
+    ],
+    "per_level": {
+      "default": {
+        "Maximum concentration in positive electrode [mol.m-3]": {
+          "mean_abs_elasticity": 7.676902401669518,
+          "error": null
+        },
+        "Positive electrode OCP [V]": {
+          "mean_abs_elasticity": 59.827263030674004,
+          "error": null
+        },
+        "Positive particle diffusivity [m2.s-1]": {
+          "mean_abs_elasticity": 0.8253265019613464,
+          "error": null
+        },
+        "Negative particle diffusivity [m2.s-1]": {
+          "mean_abs_elasticity": 0.021372226834620284,
+          "error": null
+        },
+        "Negative electrode Bruggeman coefficient (electrolyte)": {
+          "mean_abs_elasticity": 0.8232651678013841,
+          "error": null
+        },
+        "Electrolyte diffusivity [m2.s-1]": {
+          "mean_abs_elasticity": 0.46666393461699435,
+          "error": null
+        },
+        "Positive electrode exchange-current density [A.m-2]": {
+          "mean_abs_elasticity": 0.22747543769343678,
+          "error": null
+        },
+        "Bulk solvent concentration [mol.m-3]": {
+          "mean_abs_elasticity": 0.0,
+          "error": null
+        }
+      },
+      "mesh_30": {
+        "Maximum concentration in positive electrode [mol.m-3]": {
+          "mean_abs_elasticity": 7.7119167088570935,
+          "error": null
+        },
+        "Positive electrode OCP [V]": {
+          "mean_abs_elasticity": 60.22114011371216,
+          "error": null
+        },
+        "Positive particle diffusivity [m2.s-1]": {
+          "mean_abs_elasticity": 0.8421675223160454,
+          "error": null
+        },
+        "Negative particle diffusivity [m2.s-1]": {
+          "mean_abs_elasticity": 0.02154416374603388,
+          "error": null
+        },
+        "Negative electrode Bruggeman coefficient (electrolyte)": {
+          "mean_abs_elasticity": 0.8340097829843899,
+          "error": null
+        },
+        "Electrolyte diffusivity [m2.s-1]": {
+          "mean_abs_elasticity": 0.46806377326870824,
+          "error": null
+        },
+        "Positive electrode exchange-current density [A.m-2]": {
+          "mean_abs_elasticity": 0.22895480927389847,
+          "error": null
+        },
+        "Bulk solvent concentration [mol.m-3]": {
+          "mean_abs_elasticity": 0.0,
+          "error": null
+        }
+      },
+      "mesh_40": {
+        "Maximum concentration in positive electrode [mol.m-3]": {
+          "mean_abs_elasticity": 7.723798796921972,
+          "error": null
+        },
+        "Positive electrode OCP [V]": {
+          "mean_abs_elasticity": 60.37638208380594,
+          "error": null
+        },
+        "Positive particle diffusivity [m2.s-1]": {
+          "mean_abs_elasticity": 0.8496089889752967,
+          "error": null
+        },
+        "Negative particle diffusivity [m2.s-1]": {
+          "mean_abs_elasticity": 0.021532260144282247,
+          "error": null
+        },
+        "Negative electrode Bruggeman coefficient (electrolyte)": {
+          "mean_abs_elasticity": 0.8389262324817525,
+          "error": null
+        },
+        "Electrolyte diffusivity [m2.s-1]": {
+          "mean_abs_elasticity": 0.4689919513944183,
+          "error": null
+        },
+        "Positive electrode exchange-current density [A.m-2]": {
+          "mean_abs_elasticity": 0.22924908941167307,
+          "error": null
+        },
+        "Bulk solvent concentration [mol.m-3]": {
+          "mean_abs_elasticity": 0.0,
+          "error": null
+        }
+      },
+      "mesh_60": {
+        "Maximum concentration in positive electrode [mol.m-3]": {
+          "mean_abs_elasticity": 7.735303352045011,
+          "error": null
+        },
+        "Positive electrode OCP [V]": {
+          "mean_abs_elasticity": 60.493183101347164,
+          "error": null
+        },
+        "Positive particle diffusivity [m2.s-1]": {
+          "mean_abs_elasticity": 0.8553451957985918,
+          "error": null
+        },
+        "Negative particle diffusivity [m2.s-1]": {
+          "mean_abs_elasticity": 0.022478770476716706,
+          "error": null
+        },
+        "Negative electrode Bruggeman coefficient (electrolyte)": {
+          "mean_abs_elasticity": 0.8427467575664048,
+          "error": null
+        },
+        "Electrolyte diffusivity [m2.s-1]": {
+          "mean_abs_elasticity": 0.4683184133816852,
+          "error": null
+        },
+        "Positive electrode exchange-current density [A.m-2]": {
+          "mean_abs_elasticity": 0.22997846780773123,
+          "error": null
+        },
+        "Bulk solvent concentration [mol.m-3]": {
+          "mean_abs_elasticity": 0.0,
+          "error": null
+        }
+      },
+      "tol_tight": {
+        "Maximum concentration in positive electrode [mol.m-3]": {
+          "mean_abs_elasticity": 7.674906024246862,
+          "error": null
+        },
+        "Positive electrode OCP [V]": {
+          "mean_abs_elasticity": 59.826539503948275,
+          "error": null
+        },
+        "Positive particle diffusivity [m2.s-1]": {
+          "mean_abs_elasticity": 0.8258605797432604,
+          "error": null
+        },
+        "Negative particle diffusivity [m2.s-1]": {
+          "mean_abs_elasticity": 0.021348595250307478,
+          "error": null
+        },
+        "Negative electrode Bruggeman coefficient (electrolyte)": {
+          "mean_abs_elasticity": 0.8231248431091297,
+          "error": null
+        },
+        "Electrolyte diffusivity [m2.s-1]": {
+          "mean_abs_elasticity": 0.4664187299387313,
+          "error": null
+        },
+        "Positive electrode exchange-current density [A.m-2]": {
+          "mean_abs_elasticity": 0.22746640969859033,
+          "error": null
+        },
+        "Bulk solvent concentration [mol.m-3]": {
+          "mean_abs_elasticity": 0.0,
+          "error": null
+        }
+      },
+      "reference": {
+        "Maximum concentration in positive electrode [mol.m-3]": {
+          "mean_abs_elasticity": 7.739088912287861,
+          "error": null
+        },
+        "Positive electrode OCP [V]": {
+          "mean_abs_elasticity": 60.534968843927324,
+          "error": null
+        },
+        "Positive particle diffusivity [m2.s-1]": {
+          "mean_abs_elasticity": 0.8549751795806099,
+          "error": null
+        },
+        "Negative particle diffusivity [m2.s-1]": {
+          "mean_abs_elasticity": 0.021713869145951234,
+          "error": null
+        },
+        "Negative electrode Bruggeman coefficient (electrolyte)": {
+          "mean_abs_elasticity": 0.8460683854464929,
+          "error": null
+        },
+        "Electrolyte diffusivity [m2.s-1]": {
+          "mean_abs_elasticity": 0.4700369535726667,
+          "error": null
+        },
+        "Positive electrode exchange-current density [A.m-2]": {
+          "mean_abs_elasticity": 0.22998533856153588,
+          "error": null
+        },
+        "Bulk solvent concentration [mol.m-3]": {
+          "mean_abs_elasticity": 0.0,
+          "error": null
+        }
+      }
+    },
+    "comparisons": {
+      "default": {
+        "Maximum concentration in positive electrode [mol.m-3]": {
+          "value": 7.676902401669518,
+          "reference": 7.739088912287861,
+          "abs_diff": 0.062186510618342794,
+          "rel_diff": 0.008035378753641811,
+          "allowed_abs_diff": 0.38695444561439307,
+          "pass": true
+        },
+        "Positive electrode OCP [V]": {
+          "value": 59.827263030674004,
+          "reference": 60.534968843927324,
+          "abs_diff": 0.7077058132533196,
+          "rel_diff": 0.011690859461379146,
+          "allowed_abs_diff": 3.026748442196366,
+          "pass": true
+        },
+        "Positive particle diffusivity [m2.s-1]": {
+          "value": 0.8253265019613464,
+          "reference": 0.8549751795806099,
+          "abs_diff": 0.029648677619263486,
+          "rel_diff": 0.034677822616800434,
+          "allowed_abs_diff": 0.04274875897903049,
+          "pass": true
+        },
+        "Negative particle diffusivity [m2.s-1]": {
+          "value": 0.021372226834620284,
+          "reference": 0.021713869145951234,
+          "abs_diff": 0.00034164231133095024,
+          "rel_diff": 0.015733829334356693,
+          "allowed_abs_diff": 0.005,
+          "pass": true
+        },
+        "Negative electrode Bruggeman coefficient (electrolyte)": {
+          "value": 0.8232651678013841,
+          "reference": 0.8460683854464929,
+          "abs_diff": 0.02280321764510873,
+          "rel_diff": 0.02695197934038732,
+          "allowed_abs_diff": 0.042303419272324644,
+          "pass": true
+        },
+        "Electrolyte diffusivity [m2.s-1]": {
+          "value": 0.46666393461699435,
+          "reference": 0.4700369535726667,
+          "abs_diff": 0.00337301895567238,
+          "rel_diff": 0.007176071859956258,
+          "allowed_abs_diff": 0.023501847678633336,
+          "pass": true
+        },
+        "Positive electrode exchange-current density [A.m-2]": {
+          "value": 0.22747543769343678,
+          "reference": 0.22998533856153588,
+          "abs_diff": 0.002509900868099102,
+          "rel_diff": 0.010913308143021222,
+          "allowed_abs_diff": 0.011499266928076795,
+          "pass": true
+        },
+        "Bulk solvent concentration [mol.m-3]": {
+          "value": 0.0,
+          "reference": 0.0,
+          "abs_diff": 0.0,
+          "rel_diff": null,
+          "allowed_abs_diff": 0.005,
+          "pass": true
+        }
+      },
+      "mesh_30": {
+        "Maximum concentration in positive electrode [mol.m-3]": {
+          "value": 7.7119167088570935,
+          "reference": 7.739088912287861,
+          "abs_diff": 0.02717220343076754,
+          "rel_diff": 0.0035110338876743544,
+          "allowed_abs_diff": 0.38695444561439307,
+          "pass": true
+        },
+        "Positive electrode OCP [V]": {
+          "value": 60.22114011371216,
+          "reference": 60.534968843927324,
+          "abs_diff": 0.3138287302151639,
+          "rel_diff": 0.005184255252931318,
+          "allowed_abs_diff": 3.026748442196366,
+          "pass": true
+        },
+        "Positive particle diffusivity [m2.s-1]": {
+          "value": 0.8421675223160454,
+          "reference": 0.8549751795806099,
+          "abs_diff": 0.012807657264564454,
+          "rel_diff": 0.01498015096864798,
+          "allowed_abs_diff": 0.04274875897903049,
+          "pass": true
+        },
+        "Negative particle diffusivity [m2.s-1]": {
+          "value": 0.02154416374603388,
+          "reference": 0.021713869145951234,
+          "abs_diff": 0.00016970539991735534,
+          "rel_diff": 0.007815530193014845,
+          "allowed_abs_diff": 0.005,
+          "pass": true
+        },
+        "Negative electrode Bruggeman coefficient (electrolyte)": {
+          "value": 0.8340097829843899,
+          "reference": 0.8460683854464929,
+          "abs_diff": 0.012058602462102996,
+          "rel_diff": 0.014252515127059558,
+          "allowed_abs_diff": 0.042303419272324644,
+          "pass": true
+        },
+        "Electrolyte diffusivity [m2.s-1]": {
+          "value": 0.46806377326870824,
+          "reference": 0.4700369535726667,
+          "abs_diff": 0.0019731803039584883,
+          "rel_diff": 0.0041979259055287,
+          "allowed_abs_diff": 0.023501847678633336,
+          "pass": true
+        },
+        "Positive electrode exchange-current density [A.m-2]": {
+          "value": 0.22895480927389847,
+          "reference": 0.22998533856153588,
+          "abs_diff": 0.0010305292876374161,
+          "rel_diff": 0.00448084775352618,
+          "allowed_abs_diff": 0.011499266928076795,
+          "pass": true
+        },
+        "Bulk solvent concentration [mol.m-3]": {
+          "value": 0.0,
+          "reference": 0.0,
+          "abs_diff": 0.0,
+          "rel_diff": null,
+          "allowed_abs_diff": 0.005,
+          "pass": true
+        }
+      },
+      "mesh_40": {
+        "Maximum concentration in positive electrode [mol.m-3]": {
+          "value": 7.723798796921972,
+          "reference": 7.739088912287861,
+          "abs_diff": 0.015290115365888646,
+          "rel_diff": 0.00197569966428626,
+          "allowed_abs_diff": 0.38695444561439307,
+          "pass": true
+        },
+        "Positive electrode OCP [V]": {
+          "value": 60.37638208380594,
+          "reference": 60.534968843927324,
+          "abs_diff": 0.15858676012138062,
+          "rel_diff": 0.0026197545509646287,
+          "allowed_abs_diff": 3.026748442196366,
+          "pass": true
+        },
+        "Positive particle diffusivity [m2.s-1]": {
+          "value": 0.8496089889752967,
+          "reference": 0.8549751795806099,
+          "abs_diff": 0.005366190605313181,
+          "rel_diff": 0.00627642852503093,
+          "allowed_abs_diff": 0.04274875897903049,
+          "pass": true
+        },
+        "Negative particle diffusivity [m2.s-1]": {
+          "value": 0.021532260144282247,
+          "reference": 0.021713869145951234,
+          "abs_diff": 0.0001816090016689871,
+          "rel_diff": 0.008363732895703201,
+          "allowed_abs_diff": 0.005,
+          "pass": true
+        },
+        "Negative electrode Bruggeman coefficient (electrolyte)": {
+          "value": 0.8389262324817525,
+          "reference": 0.8460683854464929,
+          "abs_diff": 0.007142152964740411,
+          "rel_diff": 0.008441578822226417,
+          "allowed_abs_diff": 0.042303419272324644,
+          "pass": true
+        },
+        "Electrolyte diffusivity [m2.s-1]": {
+          "value": 0.4689919513944183,
+          "reference": 0.4700369535726667,
+          "abs_diff": 0.0010450021782484331,
+          "rel_diff": 0.0022232340889488766,
+          "allowed_abs_diff": 0.023501847678633336,
+          "pass": true
+        },
+        "Positive electrode exchange-current density [A.m-2]": {
+          "value": 0.22924908941167307,
+          "reference": 0.22998533856153588,
+          "abs_diff": 0.000736249149862811,
+          "rel_diff": 0.003201287327565087,
+          "allowed_abs_diff": 0.011499266928076795,
+          "pass": true
+        },
+        "Bulk solvent concentration [mol.m-3]": {
+          "value": 0.0,
+          "reference": 0.0,
+          "abs_diff": 0.0,
+          "rel_diff": null,
+          "allowed_abs_diff": 0.005,
+          "pass": true
+        }
+      },
+      "mesh_60": {
+        "Maximum concentration in positive electrode [mol.m-3]": {
+          "value": 7.735303352045011,
+          "reference": 7.739088912287861,
+          "abs_diff": 0.003785560242850039,
+          "rel_diff": 0.0004891480490474086,
+          "allowed_abs_diff": 0.38695444561439307,
+          "pass": true
+        },
+        "Positive electrode OCP [V]": {
+          "value": 60.493183101347164,
+          "reference": 60.534968843927324,
+          "abs_diff": 0.04178574258015999,
+          "rel_diff": 0.000690274454223194,
+          "allowed_abs_diff": 3.026748442196366,
+          "pass": true
+        },
+        "Positive particle diffusivity [m2.s-1]": {
+          "value": 0.8553451957985918,
+          "reference": 0.8549751795806099,
+          "abs_diff": 0.00037001621798193884,
+          "rel_diff": 0.00043278006990032453,
+          "allowed_abs_diff": 0.04274875897903049,
+          "pass": true
+        },
+        "Negative particle diffusivity [m2.s-1]": {
+          "value": 0.022478770476716706,
+          "reference": 0.021713869145951234,
+          "abs_diff": 0.0007649013307654724,
+          "rel_diff": 0.03522639496554652,
+          "allowed_abs_diff": 0.005,
+          "pass": true
+        },
+        "Negative electrode Bruggeman coefficient (electrolyte)": {
+          "value": 0.8427467575664048,
+          "reference": 0.8460683854464929,
+          "abs_diff": 0.0033216278800880517,
+          "rel_diff": 0.003925956739696803,
+          "allowed_abs_diff": 0.042303419272324644,
+          "pass": true
+        },
+        "Electrolyte diffusivity [m2.s-1]": {
+          "value": 0.4683184133816852,
+          "reference": 0.4700369535726667,
+          "abs_diff": 0.0017185401909815545,
+          "rel_diff": 0.0036561810255964734,
+          "allowed_abs_diff": 0.023501847678633336,
+          "pass": true
+        },
+        "Positive electrode exchange-current density [A.m-2]": {
+          "value": 0.22997846780773123,
+          "reference": 0.22998533856153588,
+          "abs_diff": 6.870753804649743e-06,
+          "rel_diff": 2.9874747006150454e-05,
+          "allowed_abs_diff": 0.011499266928076795,
+          "pass": true
+        },
+        "Bulk solvent concentration [mol.m-3]": {
+          "value": 0.0,
+          "reference": 0.0,
+          "abs_diff": 0.0,
+          "rel_diff": null,
+          "allowed_abs_diff": 0.005,
+          "pass": true
+        }
+      },
+      "tol_tight": {
+        "Maximum concentration in positive electrode [mol.m-3]": {
+          "value": 7.674906024246862,
+          "reference": 7.739088912287861,
+          "abs_diff": 0.0641828880409987,
+          "rel_diff": 0.008293339018122832,
+          "allowed_abs_diff": 0.38695444561439307,
+          "pass": true
+        },
+        "Positive electrode OCP [V]": {
+          "value": 59.826539503948275,
+          "reference": 60.534968843927324,
+          "abs_diff": 0.7084293399790482,
+          "rel_diff": 0.011702811672465502,
+          "allowed_abs_diff": 3.026748442196366,
+          "pass": true
+        },
+        "Positive particle diffusivity [m2.s-1]": {
+          "value": 0.8258605797432604,
+          "reference": 0.8549751795806099,
+          "abs_diff": 0.02911459983734943,
+          "rel_diff": 0.03405315210627633,
+          "allowed_abs_diff": 0.04274875897903049,
+          "pass": true
+        },
+        "Negative particle diffusivity [m2.s-1]": {
+          "value": 0.021348595250307478,
+          "reference": 0.021713869145951234,
+          "abs_diff": 0.00036527389564375637,
+          "rel_diff": 0.016822146858698615,
+          "allowed_abs_diff": 0.005,
+          "pass": true
+        },
+        "Negative electrode Bruggeman coefficient (electrolyte)": {
+          "value": 0.8231248431091297,
+          "reference": 0.8460683854464929,
+          "abs_diff": 0.022943542337363176,
+          "rel_diff": 0.02711783436424617,
+          "allowed_abs_diff": 0.042303419272324644,
+          "pass": true
+        },
+        "Electrolyte diffusivity [m2.s-1]": {
+          "value": 0.4664187299387313,
+          "reference": 0.4700369535726667,
+          "abs_diff": 0.0036182236339354357,
+          "rel_diff": 0.007697742925176341,
+          "allowed_abs_diff": 0.023501847678633336,
+          "pass": true
+        },
+        "Positive electrode exchange-current density [A.m-2]": {
+          "value": 0.22746640969859033,
+          "reference": 0.22998533856153588,
+          "abs_diff": 0.002518928862945552,
+          "rel_diff": 0.010952562796830531,
+          "allowed_abs_diff": 0.011499266928076795,
+          "pass": true
+        },
+        "Bulk solvent concentration [mol.m-3]": {
+          "value": 0.0,
+          "reference": 0.0,
+          "abs_diff": 0.0,
+          "rel_diff": null,
+          "allowed_abs_diff": 0.005,
+          "pass": true
+        }
+      },
+      "reference": {
+        "Maximum concentration in positive electrode [mol.m-3]": {
+          "value": 7.739088912287861,
+          "reference": 7.739088912287861,
+          "abs_diff": 0.0,
+          "rel_diff": 0.0,
+          "allowed_abs_diff": 0.38695444561439307,
+          "pass": true
+        },
+        "Positive electrode OCP [V]": {
+          "value": 60.534968843927324,
+          "reference": 60.534968843927324,
+          "abs_diff": 0.0,
+          "rel_diff": 0.0,
+          "allowed_abs_diff": 3.026748442196366,
+          "pass": true
+        },
+        "Positive particle diffusivity [m2.s-1]": {
+          "value": 0.8549751795806099,
+          "reference": 0.8549751795806099,
+          "abs_diff": 0.0,
+          "rel_diff": 0.0,
+          "allowed_abs_diff": 0.04274875897903049,
+          "pass": true
+        },
+        "Negative particle diffusivity [m2.s-1]": {
+          "value": 0.021713869145951234,
+          "reference": 0.021713869145951234,
+          "abs_diff": 0.0,
+          "rel_diff": 0.0,
+          "allowed_abs_diff": 0.005,
+          "pass": true
+        },
+        "Negative electrode Bruggeman coefficient (electrolyte)": {
+          "value": 0.8460683854464929,
+          "reference": 0.8460683854464929,
+          "abs_diff": 0.0,
+          "rel_diff": 0.0,
+          "allowed_abs_diff": 0.042303419272324644,
+          "pass": true
+        },
+        "Electrolyte diffusivity [m2.s-1]": {
+          "value": 0.4700369535726667,
+          "reference": 0.4700369535726667,
+          "abs_diff": 0.0,
+          "rel_diff": 0.0,
+          "allowed_abs_diff": 0.023501847678633336,
+          "pass": true
+        },
+        "Positive electrode exchange-current density [A.m-2]": {
+          "value": 0.22998533856153588,
+          "reference": 0.22998533856153588,
+          "abs_diff": 0.0,
+          "rel_diff": 0.0,
+          "allowed_abs_diff": 0.011499266928076795,
+          "pass": true
+        },
+        "Bulk solvent concentration [mol.m-3]": {
+          "value": 0.0,
+          "reference": 0.0,
+          "abs_diff": 0.0,
+          "rel_diff": null,
+          "allowed_abs_diff": 0.005,
+          "pass": true
+        }
+      }
+    }
+  },
+  "verdicts": {
+    "thresholds": {
+      "voltage_rmse_mV": 0.5,
+      "voltage_max_abs_mV": 2.0,
+      "sensitivity_rel": 0.05,
+      "sensitivity_abs": 0.005
+    },
+    "reference_level": "reference",
+    "per_level": {
+      "default": {
+        "traces_pass": false,
+        "sensitivity_pass": true,
+        "converged": false,
+        "conditions": {
+          "0.5C": false,
+          "1C": false,
+          "2C": false,
+          "GITT_stage_c": true
+        }
+      },
+      "mesh_30": {
+        "traces_pass": false,
+        "sensitivity_pass": true,
+        "converged": false,
+        "conditions": {
+          "0.5C": false,
+          "1C": false,
+          "2C": false,
+          "GITT_stage_c": true
+        }
+      },
+      "mesh_40": {
+        "traces_pass": false,
+        "sensitivity_pass": true,
+        "converged": false,
+        "conditions": {
+          "0.5C": true,
+          "1C": false,
+          "2C": false,
+          "GITT_stage_c": true
+        }
+      },
+      "mesh_60": {
+        "traces_pass": true,
+        "sensitivity_pass": true,
+        "converged": true,
+        "conditions": {
+          "0.5C": true,
+          "1C": true,
+          "2C": true,
+          "GITT_stage_c": true
+        }
+      },
+      "tol_tight": {
+        "traces_pass": false,
+        "sensitivity_pass": true,
+        "converged": false,
+        "conditions": {
+          "0.5C": false,
+          "1C": false,
+          "2C": false,
+          "GITT_stage_c": true
+        }
+      },
+      "reference": {
+        "traces_pass": true,
+        "sensitivity_pass": true,
+        "converged": true,
+        "conditions": {
+          "0.5C": true,
+          "1C": true,
+          "2C": true,
+          "GITT_stage_c": true
+        }
+      }
+    },
+    "default_level": "default",
+    "default_converged": false,
+    "converged_levels": [
+      "mesh_60",
+      "reference"
+    ],
+    "first_converged_level": "mesh_60"
+  },
+  "runtime_s": 73.12207625999986
+}

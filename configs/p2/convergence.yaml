@@ -1,0 +1,105 @@
+# Mesh and solver-tolerance convergence check for the DFN screen/fit protocols.
+#
+# Numerical verification only: no parameter estimation and no experimental
+# claim. Compares the PyBaMM-default DFN mesh/solver against finer meshes and
+# tighter tolerances on the screen conditions (0.5C/1C/2C) and the Stage-C
+# GITT protocol, and checks whether the ±5% screen elasticities of a declared
+# shortlist are stable. Every parameter name is validated against the
+# installed Chen2020 set at run time.
+run_id: convergence_check
+description: >
+  Mesh/solver convergence of DFN terminal-voltage traces and ±5% elasticities
+  on the committed screen conditions and the Stage-C GITT rest protocol.
+  Thresholds are declared a priori below; the finest mesh + tightest solver
+  is the reference.
+model_name: DFN
+parameter_set: Chen2020
+rel_perturbation: 0.05
+reference_level: reference
+
+# Declared acceptance thresholds vs the reference level.
+thresholds:
+  voltage_rmse_mV: 0.5
+  voltage_max_abs_mV: 2.0
+  sensitivity_rel: 0.05
+  sensitivity_abs: 0.005
+
+# var_pts keys are verified against DFN().default_var_pts. Default mesh is
+# x_n/x_s/x_p/r_n/r_p = 20; PyBaMM's default IDAKLU solver in 26.8.0.0 is
+# rtol=1e-4, atol=1e-6 (null entries keep the installed default).
+levels:
+  - name: default
+    note: "PyBaMM default DFN mesh (20,20,20,20,20) + default IDAKLU solver"
+    var_pts: null
+    rtol: null
+    atol: null
+  - name: mesh_30
+    note: "30 points in every 1D domain, default solver tolerance"
+    var_pts: {x_n: 30, x_s: 30, x_p: 30, r_n: 30, r_p: 30}
+    rtol: 1e-4
+    atol: 1e-6
+  - name: mesh_40
+    note: "40 points in every 1D domain, default solver tolerance"
+    var_pts: {x_n: 40, x_s: 40, x_p: 40, r_n: 40, r_p: 40}
+    rtol: 1e-4
+    atol: 1e-6
+  - name: mesh_60
+    note: "60 points in every 1D domain, default solver tolerance"
+    var_pts: {x_n: 60, x_s: 60, x_p: 60, r_n: 60, r_p: 60}
+    rtol: 1e-4
+    atol: 1e-6
+  - name: tol_tight
+    note: "default mesh (20) with tight solver tolerances (isolates tolerance)"
+    var_pts: {x_n: 20, x_s: 20, x_p: 20, r_n: 20, r_p: 20}
+    rtol: 1e-8
+    atol: 1e-8
+  - name: reference
+    note: "reference: 80 points in every 1D domain + rtol=atol=1e-8"
+    var_pts: {x_n: 80, x_s: 80, x_p: 80, r_n: 80, r_p: 80}
+    rtol: 1e-8
+    atol: 1e-8
+
+conditions:
+  - name: "0.5C"
+    kind: trace
+    steps: ["Discharge at 0.5C for 1800 s"]
+    t_query: [10.0, 1790.0, 24]
+  - name: "1C"
+    kind: trace
+    steps: ["Discharge at 1C for 900 s"]
+    t_query: [10.0, 890.0, 24]
+  - name: "2C"
+    kind: trace
+    steps: ["Discharge at 2C for 450 s"]
+    t_query: [10.0, 440.0, 24]
+  - name: "GITT_stage_c"
+    kind: gitt
+    current_A: 1.0
+    pulse_duration_s: 120.0
+    rest_duration_s: 180.0
+    n_pulses: 5
+    period_s: 30.0
+    initial_soc: 0.20
+
+# A declared shortlist spanning sensitive scalars/functions, weak/zero
+# parameters, and the D_neg negative control. Elasticities are evaluated on
+# the named condition and compared with the reference level.
+sensitivity_check:
+  condition: "1C"
+  parameters:
+    - name: Maximum concentration in positive electrode [mol.m-3]
+      kind: scalar
+    - name: Positive electrode OCP [V]
+      kind: function
+    - name: Positive particle diffusivity [m2.s-1]
+      kind: scalar
+    - name: Negative particle diffusivity [m2.s-1]
+      kind: scalar
+    - name: Negative electrode Bruggeman coefficient (electrolyte)
+      kind: scalar
+    - name: Electrolyte diffusivity [m2.s-1]
+      kind: function
+    - name: Positive electrode exchange-current density [A.m-2]
+      kind: function
+    - name: Bulk solvent concentration [mol.m-3]
+      kind: scalar
