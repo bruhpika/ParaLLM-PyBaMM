@@ -1,0 +1,829 @@
+{
+  "approvals": [
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "fe4101ec7250d11184eb89234a3e2b0526c6af63bf81e9f478bdf3ea5e404f68",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "ambient_temperature",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "0f89c53fd7a8d12224c53c11c1a9722f13fb596a5d2d709fa022220469b68ed3",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "bulk_solvent_concentration",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "2153d7fd84269f0fceb4e431187fa1e98a2cc037b41ec8abcf6b78705444bbd7",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "cell_cooling_surface_area",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "85fb95b8a97bebd8d5beb4a315187ac4c16b6d020ee35d4ee592785490c6c25a",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "cell_electrode_height",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "2f84b9a03f5afa68dc285a191ba91805781ba4221988b93facea0acf13acca10",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "cell_electrode_width",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "586c51a5280c396fc8b5ea4c022a0a63eaa3bbc9b0da486b020716f6048e92fb",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "cell_thermal_expansion_coefficient",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "4d8642596c134d356361d20553dbb6b13a613cf73b5167f043849f76f1499683",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "cell_volume",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "68c6fdb4d43ca89c7a8a8b54ccd80be67241b114bda8d4908c937d8886d13794",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "contact_resistance",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "88054d810ca184e3ffed1f50ccf0b1b00dda23c088a9c58e2c494d62d374ad01",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "current_function",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "bb2c7d41596446f222b242b219cbdfcd9bff7feeab8b61e4e78fd972d17587de",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "ec_diffusivity",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "f94bbbc08413932debda83bf3a79c07e8f662695cfca42e7cdf10020f71ffa78",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "ec_initial_concentration_in_electrolyte",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "9565800c0feac2e48e456e818aafab1afc708974383334e1779e54c7b040f109",
+      "decision": "USE",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "initial_electrolyte_concentration",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "2da1542a78c414235990d94d0ad821fcc8e385293584589221d4472c33a8ecca",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "initial_sei_thickness",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "308f60a2f7f80bc8f34e4ac7196f092f95e9541c6332a8074c29e077bb04f01d",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "initial_temperature",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "d66498565a9c4a5677663210ad7bfb3798bb48f0e33a52bf83f1c4323afd6a64",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "lithium_interstitial_reference_concentration",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "511b14c23d63c8103b16819d9b4045b616e0b3687f8aacbf3bada481fc70073f",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "lower_voltage_cutoff",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "00231b4089957fae170fcc474ffb59fe5934ae112d4031d0a4315effcd8f5468",
+      "decision": "USE",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "neg_activation_energy",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "3d678927184c5f656b3d71e1e52324a9f1f9c846fb1b652457ad732f1a3a02dc",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "neg_bruggeman_electrode",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "01896e33bd58f508f6a7dcd18a2a2afd907645454b1af4c62bcf7c4d372bebf0",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "neg_charge_transfer_coefficient",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "731ba9e08c399e93497fa010502b3110d7ea03a2fc64b51d62fca10e979121d8",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "neg_current_collector_thickness",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "84a41d2b0b4df6e5606306ff44ae6654f15b52e6fa1d02bd81b36263b2c37c7a",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "neg_electrode_active_material_volume_fraction",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "20584e6189d085320d318f533c0b42b3a02c6d67e6a4d3e238f40e3727af661b",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "neg_electrode_conductivity",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "c3dd5431b04829044f3b36aabfc40d8bc4ae807709534094d2fa2a5189552690",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "neg_electrode_porosity",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "3029ec8524bc6cfed807620535f988ab7ba99880fe08900d13eb21a11416a952",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "neg_electrode_thickness",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "b6c9a4e9d2a60e667fce23044276ad619ad9f324de23501ce2d1ac27e0d048cf",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "neg_entropic_change",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "d20fb0ffa303919501ab4854a58fd00fe53864d1f7c14ec1e285be89bba5a071",
+      "decision": "USE",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "neg_initial_concentration",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "47f46aba57c47f0cfed5fc1735fd2f540306b3070f414567b90ff47ba6f0f20a",
+      "decision": "USE",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "neg_max_concentration",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "9f423650c3cba47202841154fb13bfddfa1c17dd315797d2a8b0ebdce61817ee",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "neg_particle_diffusivity",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "2ea2e8f85c8ac388702c26adcee0f6c0025f07c40a21515a30cfe9089d8de94d",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "neg_particle_radius",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "e3fef984b75556085f27e0430a9183a36f5f91ec762befe8cfd09bb3a8fbd4a2",
+      "decision": "USE",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "neg_reaction_rate",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "8dee041e8bc0307274c4164758f3d470499917006af8c661816fa2dda84136fd",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "negative_current_collector_conductivity",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "952b6d636e145d46f851740249f9453a724e7df6f4c13ed9702e23e0aa2f29df",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "negative_current_collector_density",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "1674413ddc193269ca02b037d33d3be380ff1b09c723ee5eeab5b896828949e9",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "negative_current_collector_specific_heat_capacity",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "d4db907862cf0244ab94ea13f501db76a76c74f35d03b87e50377712f7f4a4e1",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "negative_current_collector_thermal_conductivity",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "22ad91ab6037b7ddc90af56fe5e65758f44bca74fc314af729961595524274a1",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "negative_electrode_density",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "4900faeb1facc5cb68a6a16e2a990eae8fd94252ae1a51e5d43a235114bf4e2a",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "negative_electrode_double_layer_capacity",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "91219215bad46fe853abf77177c140ddeaa8894487021c0f7fbe589cc4ea37ca",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "negative_electrode_reaction_driven_lam_factor",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "ec0750103f1d7f730d91ba0601e262f9c33a1cc3af2c7606c59bea188dc3e833",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "negative_electrode_specific_heat_capacity",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "9fde51f67879a9a3cddd846df1c778fde0a7df1e7d65dde0cb1926bcca0b8648",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "negative_electrode_thermal_conductivity",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "decc6e298516b8d81a9c5a5c28c7bf058dd8253ca00b718978fbceeb489c0432",
+      "decision": "USE",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "nominal_cell_capacity",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "e362736b459e41bbadb8ec773cc26f66e9664ddaa7764e72ec2f6b4f3ff914fc",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "number_of_cells_connected_in_series_to_make_a_battery",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "0323e3f664a927d5c0225a391a168270ea54952ba072ef37be8a7500c650d39c",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "number_of_electrodes_connected_in_parallel_to_make_a_cell",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "bbad7d5b500f74897efb3f4d23270a8e37423f31b9c7a2aee15ae5cb519e9caa",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "ocv_at_0pct_soc",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "ccb73ad8883ed3ee64efd1b128958e3d8935e14279931214ab5c1b77ba90dfdd",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "ocv_at_100pct_soc",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "feb68f270bf5ecd922bed5a365c4f852ec4f81a21f5adfb990a830e10a7f2bf8",
+      "decision": "USE",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "pos_activation_energy",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "b9aebb798c60f87a9c2afa09b827fd67143a860f3e70ba18b8b55c540495b03f",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "pos_bruggeman_electrode",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "7621dabdd98ad900091eb176056b7d1f93cb948b5394cf661e8d4af66f24c706",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "pos_charge_transfer_coefficient",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "466b1563e48999dda0ebe9476556eeea12af42f974f3eb20bc0ebc779d76edca",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "pos_current_collector_thickness",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "2bd77f6a8baea34b57db1ccaaedefa6f937d2e2dc6f055a7f7f840bbdb024521",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "pos_electrode_active_material_volume_fraction",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "d8114842c31de77544f06e55d437df4874e0f82f5c3c7c2ad62062b5c8674ec0",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "pos_electrode_porosity",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "c23fe6f5eecb7004b219499158b4f83f211f6486cc2aa3736ac7de375a9a59b0",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "pos_electrode_thickness",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "f711d16971f3ab82e514285c27aba6ddec4e66de45de7ef731c5a929b0423d9a",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "pos_entropic_change",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "ddd12d85db98041d52ee46e891b005631831fbfc7f615376cbadf8a0cbdb00c2",
+      "decision": "USE",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "pos_initial_concentration",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "a49e94cc175321d20bed4810f6ebe1350d6ef09db6c8e0efa28eb8e799d00a4a",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "pos_particle_radius",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "31f20f8159593b36a09cb40481c692ef3995fda07bd3a107aeba42813ef20089",
+      "decision": "USE",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "pos_reaction_rate",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "c0c32890236160608e47faebf825859c3764ba4df4be97017ce4846cf32efa4c",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "positive_current_collector_conductivity",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "2183aeca6702ce9d3fb42eba0bdeb9bb4db6062ae0cd4c31470468d86b7164fd",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "positive_current_collector_density",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "62bfb7c2d81c390b5ca358aa68c74bdab758cc1e3ead0165ce6983eec97a6d50",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "positive_current_collector_specific_heat_capacity",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "f45673f2c71c5940b87dfa0bb089ee251ce2395acf4b8a56ef37f9a5b9d44c8b",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "positive_current_collector_thermal_conductivity",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "6ca5755a06f32aca4353ff4219ef0fc6920ecf0cd8115d529bf736313ff89505",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "positive_electrode_density",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "30f8359731ae598d10dfee2b2092a79b13ea457828850f426632a765506ab5f5",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "positive_electrode_double_layer_capacity",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "45b2273e67892df5f0fe653cfaaadf82be4973cf3f605dc92ef631c29b22259b",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "positive_electrode_reaction_driven_lam_factor",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "96c43f9048091bd62173c699ba91e9473f98491fe632a7da48bf5ff4d9470576",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "positive_electrode_specific_heat_capacity",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "0d55150864e55f37268543f65de1e040c8214c1f2257e71e3b31eb737b1cc530",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "positive_electrode_thermal_conductivity",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "952307299a818f317d4542d0eb200acf4330481f7cc54839e2a3a03eb7fed8b6",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "ratio_of_lithium_moles_to_sei_moles",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "6efb3aee8ea752d0f4ee1a0309f72c3b4b50e6a0f0b2882537be0f3133fc4296",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "reference_temperature",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "165402ee150eb77009c56098a1b4de451050b2f9bd8675f4e46503411fbc276f",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "sei_electron_conductivity",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "e70a53c32c9439ec5fa138b3f8bfb6f3776bfe9a9c67dac22bce4146b027be0f",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "sei_growth_activation_energy",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "3c82a321abe76642a204d05fc576b918558d784ab0e1cc4755e8122061e809b2",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "sei_kinetic_rate_constant",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "bf7c396beefc7082774f5398b0190ea5b0fa49b7d92f01c5e9cc3170e92f9c89",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "sei_lithium_interstitial_diffusivity",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "851753d201a98ffb6bc510b3aeac4b918981edf2489db68524adee79330e880c",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "sei_open_circuit_potential",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "6db65aff083c3fcc93607bf9e5a8698b624efeef5318caf411b239e97da8351f",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "sei_partial_molar_volume",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "bbecf99093a1afd5bee0376376bd965478bf75b6a0d0deb4f9d0db98e11d27cf",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "sei_reaction_exchange_current_density",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "ccc19bc3b60ea41fab8c4970c60affeaa3f60b14ee893f9101705e8670ded33a",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "sei_resistivity",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "b6c219e754b61af62192b7090836cfaf4d5e58970f81e118e0d1a6d9f883b7e8",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "sei_solvent_diffusivity",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "7314624c7472f65a5991131c8ac930f50d1aa8e7afb6bd81222c609103a3a599",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "separator_density",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "9fee668df65c4d4dfc6231e93418caac64a487ac7c82ca535e94b3ffacb55aaa",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "separator_porosity",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "5a6c9221b7fd75eebe5903e04b8e3d8c42bbab2c4e3fad24b2ff13a99cc94ffc",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "separator_specific_heat_capacity",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "9f9eeceea0813b06b6454f9cf0f1fbd7a393053f6407b487aefc39ae60045047",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "separator_thermal_conductivity",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "c90ae3ca9f23a8c7f931c39e2cc7a95addb76980a9fa947355a8521f902314b4",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "separator_thickness",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "1f2b5d5d4f7d9db8b7b0b0928d53badd73f3b1c7298cb7063df68d09c153f6ec",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "total_heat_transfer_coefficient",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    },
+    {
+      "approved": true,
+      "approver": "bruhpika",
+      "binding_sha256": "1101f7bbfdd1f9f2439f806066b7aceeafb532df754328bcea37eab78f8a8736",
+      "decision": "FIX",
+      "note": "Owner approval of the assembled LG M50 dossier decision, recorded by bruhpika on 2026-12-26 in a live session ('ok i approve and do 1 and 2'). Basis: gate.review.md grouping, resolution.json (52 REVIEW resolutions by the same owner, 2026-12-26), the OAT sensitivity screen and the staged synthetic method checks (results/sensitivity/). Approving the recorded decision (USE baseline / FIX at resolved value); not a calibration or validation claim (rules 7-9).",
+      "parameter": "upper_voltage_cutoff",
+      "rubric_version": "rubric-v6",
+      "timestamp": "2026-12-26T13:11:10.497536+00:00"
+    }
+  ],
+  "gate_version": 1,
+  "generated": "2026-12-26T01:33:46.538557+00:00",
+  "note": "HUMAN-APPROVED GATE - 82/82 decisions approved by bruhpika on 2026-12-26T13:11:10.497536+00:00; see per-entry notes. Template: gate.pending.json (unchanged).",
+  "rubric_version": "rubric-v6",
+  "target": "lgm50_chen2020_dfn"
+}

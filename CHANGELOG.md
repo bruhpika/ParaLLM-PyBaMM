@@ -8,6 +8,25 @@ documented with provenance.
 
 ## [Unreleased]
 
+### First human-approved LG M50 export (owner gate approval, 2026-12-26)
+
+- The owner approved all 82 exportable dossier decisions (9 `USE` +
+  73 `FIX`) after reviewing `gate.review.md`, the 52 REVIEW resolutions and
+  the sensitivity artifacts. Recorded in
+  `results/sensitivity/assembly_lgm50/gate.approved.json` (approver
+  `bruhpika`, real ISO timestamps, per-entry reasons; the fail-closed
+  `gate.pending.json` template is untouched). Re-running `parallm assemble`
+  with `--gate` reproduced the dossiers byte-identically (all binding hashes
+  re-verified) and unblocked the export: `n_exported=82`, `blocked=0`.
+  Artifacts: `pybamm_export.json` plus
+  `lgm50_approved_parameters.{json,py}` — all 82 approved canonical values
+  (`approved_only: true`, 2 recorded literature-fit limitations) and 78
+  PyBaMM-mapped scalar keys verified against the installed Chen2020 set
+  (function-valued parameters never coerced to numbers). This is an approved
+  baseline export with provenance, **not** a calibrated/validated parameter
+  set: the 14 `CALIBRATE` decisions remain excluded by design (rules 7–9).
+  Docs: `docs/SENSITIVITY_STUDY.md` §7.3.
+
 Work committed after the v0.2 beta release is recorded here.
 
 ### Parameter sensitivity screen, staged parametrization and decision join (2026-12-24)

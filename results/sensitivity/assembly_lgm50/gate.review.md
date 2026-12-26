@@ -1,7 +1,7 @@
 # Approval gate review — lgm50_chen2020_dfn
 
 - **Rubric:** rubric-v6
-- **Generated:** 2026-12-26T01:33:46.538557+00:00
+- **Generated:** 2026-12-26T13:11:48.433474+00:00
 - **Pending entries:** 82 (all unapproved)
 - **Authority:** `gate.pending.json` is the approval input; editing this Markdown sheet has no effect.
 

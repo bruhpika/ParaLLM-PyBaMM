@@ -1,0 +1,580 @@
+{
+  "approved_only": true,
+  "complete": false,
+  "limitations": [
+    "neg_max_concentration: origin records a literature fit; no recorded calibration report",
+    "neg_particle_diffusivity: origin records a literature fit; no recorded calibration report"
+  ],
+  "n_requested": 82,
+  "parameter_set": null,
+  "parameters": {
+    "ambient_temperature": {
+      "pybamm_names": [
+        "Ambient temperature [K]"
+      ],
+      "unit": "K",
+      "value": 298.15
+    },
+    "bulk_solvent_concentration": {
+      "pybamm_names": [
+        "Bulk solvent concentration [mol.m-3]"
+      ],
+      "unit": "mol.m-3",
+      "value": 2636.0
+    },
+    "cell_cooling_surface_area": {
+      "pybamm_names": [
+        "Cell cooling surface area [m2]"
+      ],
+      "unit": "m2",
+      "value": 0.00531
+    },
+    "cell_electrode_height": {
+      "pybamm_names": [
+        "Electrode height [m]"
+      ],
+      "unit": "m",
+      "value": 0.065
+    },
+    "cell_electrode_width": {
+      "pybamm_names": [
+        "Electrode width [m]"
+      ],
+      "unit": "m",
+      "value": 1.58
+    },
+    "cell_thermal_expansion_coefficient": {
+      "pybamm_names": [
+        "Cell thermal expansion coefficient [m.K-1]"
+      ],
+      "unit": "m.K-1",
+      "value": 1.1e-06
+    },
+    "cell_volume": {
+      "pybamm_names": [
+        "Cell volume [m3]"
+      ],
+      "unit": "m3",
+      "value": 2.42e-05
+    },
+    "contact_resistance": {
+      "pybamm_names": [
+        "Contact resistance [Ohm]"
+      ],
+      "unit": "Ohm",
+      "value": 0.0
+    },
+    "current_function": {
+      "pybamm_names": [
+        "Current function [A]"
+      ],
+      "unit": "A",
+      "value": 5.0
+    },
+    "ec_diffusivity": {
+      "pybamm_names": [
+        "EC diffusivity [m2.s-1]"
+      ],
+      "unit": "m2.s-1",
+      "value": 2e-18
+    },
+    "ec_initial_concentration_in_electrolyte": {
+      "pybamm_names": [
+        "EC initial concentration in electrolyte [mol.m-3]"
+      ],
+      "unit": "mol.m-3",
+      "value": 4541.0
+    },
+    "initial_electrolyte_concentration": {
+      "pybamm_names": [
+        "Initial concentration in electrolyte [mol.m-3]"
+      ],
+      "unit": "mol.m-3",
+      "value": 1000.0
+    },
+    "initial_sei_thickness": {
+      "pybamm_names": [
+        "Initial SEI thickness [m]"
+      ],
+      "unit": "m",
+      "value": 5e-09
+    },
+    "initial_temperature": {
+      "pybamm_names": [
+        "Initial temperature [K]"
+      ],
+      "unit": "K",
+      "value": 298.15
+    },
+    "lithium_interstitial_reference_concentration": {
+      "pybamm_names": [
+        "Lithium interstitial reference concentration [mol.m-3]"
+      ],
+      "unit": "mol.m-3",
+      "value": 15.0
+    },
+    "lower_voltage_cutoff": {
+      "pybamm_names": [
+        "Lower voltage cut-off [V]"
+      ],
+      "unit": "V",
+      "value": 2.5
+    },
+    "neg_activation_energy": {
+      "pybamm_names": [],
+      "unit": "J.mol-1",
+      "value": 35000.0
+    },
+    "neg_bruggeman_electrode": {
+      "pybamm_names": [
+        "Negative electrode Bruggeman coefficient (electrode)"
+      ],
+      "unit": "dimensionless",
+      "value": 0
+    },
+    "neg_charge_transfer_coefficient": {
+      "pybamm_names": [
+        "Negative electrode charge transfer coefficient"
+      ],
+      "unit": "dimensionless",
+      "value": 0.5
+    },
+    "neg_current_collector_thickness": {
+      "pybamm_names": [
+        "Negative current collector thickness [m]"
+      ],
+      "unit": "m",
+      "value": 1.2e-05
+    },
+    "neg_electrode_active_material_volume_fraction": {
+      "pybamm_names": [
+        "Negative electrode active material volume fraction"
+      ],
+      "unit": "dimensionless",
+      "value": 0.75
+    },
+    "neg_electrode_conductivity": {
+      "pybamm_names": [
+        "Negative electrode conductivity [S.m-1]"
+      ],
+      "unit": "S.m-1",
+      "value": 215.0
+    },
+    "neg_electrode_porosity": {
+      "pybamm_names": [
+        "Negative electrode porosity"
+      ],
+      "unit": "dimensionless",
+      "value": 0.25
+    },
+    "neg_electrode_thickness": {
+      "pybamm_names": [
+        "Negative electrode thickness [m]"
+      ],
+      "unit": "m",
+      "value": 8.52e-05
+    },
+    "neg_entropic_change": {
+      "pybamm_names": [
+        "Negative electrode OCP entropic change [V.K-1]"
+      ],
+      "unit": "V.K-1",
+      "value": 0.0
+    },
+    "neg_initial_concentration": {
+      "pybamm_names": [
+        "Initial concentration in negative electrode [mol.m-3]"
+      ],
+      "unit": "mol.m-3",
+      "value": 29866.0
+    },
+    "neg_max_concentration": {
+      "pybamm_names": [
+        "Maximum concentration in negative electrode [mol.m-3]"
+      ],
+      "unit": "mol.m-3",
+      "value": 33133.0
+    },
+    "neg_particle_diffusivity": {
+      "pybamm_names": [
+        "Negative particle diffusivity [m2.s-1]"
+      ],
+      "unit": "m2.s-1",
+      "value": 3.3e-14
+    },
+    "neg_particle_radius": {
+      "pybamm_names": [
+        "Negative particle radius [m]"
+      ],
+      "unit": "m",
+      "value": 5.86e-06
+    },
+    "neg_reaction_rate": {
+      "pybamm_names": [],
+      "unit": "A.m-2.(m3.mol-1)^1.5",
+      "value": 6.48e-07
+    },
+    "negative_current_collector_conductivity": {
+      "pybamm_names": [
+        "Negative current collector conductivity [S.m-1]"
+      ],
+      "unit": "S.m-1",
+      "value": 58411000.0
+    },
+    "negative_current_collector_density": {
+      "pybamm_names": [
+        "Negative current collector density [kg.m-3]"
+      ],
+      "unit": "kg.m-3",
+      "value": 8960.0
+    },
+    "negative_current_collector_specific_heat_capacity": {
+      "pybamm_names": [
+        "Negative current collector specific heat capacity [J.kg-1.K-1]"
+      ],
+      "unit": "J.kg-1.K-1",
+      "value": 385.0
+    },
+    "negative_current_collector_thermal_conductivity": {
+      "pybamm_names": [
+        "Negative current collector thermal conductivity [W.m-1.K-1]"
+      ],
+      "unit": "W.m-1.K-1",
+      "value": 401.0
+    },
+    "negative_electrode_density": {
+      "pybamm_names": [
+        "Negative electrode density [kg.m-3]"
+      ],
+      "unit": "kg.m-3",
+      "value": 1657.0
+    },
+    "negative_electrode_double_layer_capacity": {
+      "pybamm_names": [
+        "Negative electrode double-layer capacity [F.m-2]"
+      ],
+      "unit": "F.m-2",
+      "value": 0.2
+    },
+    "negative_electrode_reaction_driven_lam_factor": {
+      "pybamm_names": [
+        "Negative electrode reaction-driven LAM factor [m3.mol-1]"
+      ],
+      "unit": "m3.mol-1",
+      "value": 0.0
+    },
+    "negative_electrode_specific_heat_capacity": {
+      "pybamm_names": [
+        "Negative electrode specific heat capacity [J.kg-1.K-1]"
+      ],
+      "unit": "J.kg-1.K-1",
+      "value": 700.0
+    },
+    "negative_electrode_thermal_conductivity": {
+      "pybamm_names": [
+        "Negative electrode thermal conductivity [W.m-1.K-1]"
+      ],
+      "unit": "W.m-1.K-1",
+      "value": 1.7
+    },
+    "nominal_cell_capacity": {
+      "pybamm_names": [
+        "Nominal cell capacity [A.h]"
+      ],
+      "unit": "A.h",
+      "value": 5.0
+    },
+    "number_of_cells_connected_in_series_to_make_a_battery": {
+      "pybamm_names": [
+        "Number of cells connected in series to make a battery"
+      ],
+      "unit": "dimensionless",
+      "value": 1.0
+    },
+    "number_of_electrodes_connected_in_parallel_to_make_a_cell": {
+      "pybamm_names": [
+        "Number of electrodes connected in parallel to make a cell"
+      ],
+      "unit": "dimensionless",
+      "value": 1.0
+    },
+    "ocv_at_0pct_soc": {
+      "pybamm_names": [
+        "Open-circuit voltage at 0% SOC [V]"
+      ],
+      "unit": "V",
+      "value": 2.5
+    },
+    "ocv_at_100pct_soc": {
+      "pybamm_names": [
+        "Open-circuit voltage at 100% SOC [V]"
+      ],
+      "unit": "V",
+      "value": 4.2
+    },
+    "pos_activation_energy": {
+      "pybamm_names": [],
+      "unit": "J.mol-1",
+      "value": 17800.0
+    },
+    "pos_bruggeman_electrode": {
+      "pybamm_names": [
+        "Positive electrode Bruggeman coefficient (electrode)"
+      ],
+      "unit": "dimensionless",
+      "value": 0
+    },
+    "pos_charge_transfer_coefficient": {
+      "pybamm_names": [
+        "Positive electrode charge transfer coefficient"
+      ],
+      "unit": "dimensionless",
+      "value": 0.5
+    },
+    "pos_current_collector_thickness": {
+      "pybamm_names": [
+        "Positive current collector thickness [m]"
+      ],
+      "unit": "m",
+      "value": 1.6e-05
+    },
+    "pos_electrode_active_material_volume_fraction": {
+      "pybamm_names": [
+        "Positive electrode active material volume fraction"
+      ],
+      "unit": "dimensionless",
+      "value": 0.665
+    },
+    "pos_electrode_porosity": {
+      "pybamm_names": [
+        "Positive electrode porosity"
+      ],
+      "unit": "dimensionless",
+      "value": 0.335
+    },
+    "pos_electrode_thickness": {
+      "pybamm_names": [
+        "Positive electrode thickness [m]"
+      ],
+      "unit": "m",
+      "value": 7.56e-05
+    },
+    "pos_entropic_change": {
+      "pybamm_names": [
+        "Positive electrode OCP entropic change [V.K-1]"
+      ],
+      "unit": "V.K-1",
+      "value": 0.0
+    },
+    "pos_initial_concentration": {
+      "pybamm_names": [
+        "Initial concentration in positive electrode [mol.m-3]"
+      ],
+      "unit": "mol.m-3",
+      "value": 17038.0
+    },
+    "pos_particle_radius": {
+      "pybamm_names": [
+        "Positive particle radius [m]"
+      ],
+      "unit": "m",
+      "value": 5.22e-06
+    },
+    "pos_reaction_rate": {
+      "pybamm_names": [],
+      "unit": "A.m-2.(m3.mol-1)^1.5",
+      "value": 3.42e-06
+    },
+    "positive_current_collector_conductivity": {
+      "pybamm_names": [
+        "Positive current collector conductivity [S.m-1]"
+      ],
+      "unit": "S.m-1",
+      "value": 36914000.0
+    },
+    "positive_current_collector_density": {
+      "pybamm_names": [
+        "Positive current collector density [kg.m-3]"
+      ],
+      "unit": "kg.m-3",
+      "value": 2700.0
+    },
+    "positive_current_collector_specific_heat_capacity": {
+      "pybamm_names": [
+        "Positive current collector specific heat capacity [J.kg-1.K-1]"
+      ],
+      "unit": "J.kg-1.K-1",
+      "value": 897.0
+    },
+    "positive_current_collector_thermal_conductivity": {
+      "pybamm_names": [
+        "Positive current collector thermal conductivity [W.m-1.K-1]"
+      ],
+      "unit": "W.m-1.K-1",
+      "value": 237.0
+    },
+    "positive_electrode_density": {
+      "pybamm_names": [
+        "Positive electrode density [kg.m-3]"
+      ],
+      "unit": "kg.m-3",
+      "value": 3262.0
+    },
+    "positive_electrode_double_layer_capacity": {
+      "pybamm_names": [
+        "Positive electrode double-layer capacity [F.m-2]"
+      ],
+      "unit": "F.m-2",
+      "value": 0.2
+    },
+    "positive_electrode_reaction_driven_lam_factor": {
+      "pybamm_names": [
+        "Positive electrode reaction-driven LAM factor [m3.mol-1]"
+      ],
+      "unit": "m3.mol-1",
+      "value": 0.0
+    },
+    "positive_electrode_specific_heat_capacity": {
+      "pybamm_names": [
+        "Positive electrode specific heat capacity [J.kg-1.K-1]"
+      ],
+      "unit": "J.kg-1.K-1",
+      "value": 700.0
+    },
+    "positive_electrode_thermal_conductivity": {
+      "pybamm_names": [
+        "Positive electrode thermal conductivity [W.m-1.K-1]"
+      ],
+      "unit": "W.m-1.K-1",
+      "value": 2.1
+    },
+    "ratio_of_lithium_moles_to_sei_moles": {
+      "pybamm_names": [
+        "Ratio of lithium moles to SEI moles"
+      ],
+      "unit": "dimensionless",
+      "value": 2.0
+    },
+    "reference_temperature": {
+      "pybamm_names": [
+        "Reference temperature [K]"
+      ],
+      "unit": "K",
+      "value": 298.15
+    },
+    "sei_electron_conductivity": {
+      "pybamm_names": [
+        "SEI electron conductivity [S.m-1]"
+      ],
+      "unit": "S.m-1",
+      "value": 8.95e-14
+    },
+    "sei_growth_activation_energy": {
+      "pybamm_names": [
+        "SEI growth activation energy [J.mol-1]"
+      ],
+      "unit": "J.mol-1",
+      "value": 0.0
+    },
+    "sei_kinetic_rate_constant": {
+      "pybamm_names": [
+        "SEI kinetic rate constant [m.s-1]"
+      ],
+      "unit": "m.s-1",
+      "value": 1e-12
+    },
+    "sei_lithium_interstitial_diffusivity": {
+      "pybamm_names": [
+        "SEI lithium interstitial diffusivity [m2.s-1]"
+      ],
+      "unit": "m2.s-1",
+      "value": 1e-20
+    },
+    "sei_open_circuit_potential": {
+      "pybamm_names": [
+        "SEI open-circuit potential [V]"
+      ],
+      "unit": "V",
+      "value": 0.4
+    },
+    "sei_partial_molar_volume": {
+      "pybamm_names": [
+        "SEI partial molar volume [m3.mol-1]"
+      ],
+      "unit": "m3.mol-1",
+      "value": 9.585e-05
+    },
+    "sei_reaction_exchange_current_density": {
+      "pybamm_names": [
+        "SEI reaction exchange current density [A.m-2]"
+      ],
+      "unit": "A.m-2",
+      "value": 1.5e-07
+    },
+    "sei_resistivity": {
+      "pybamm_names": [
+        "SEI resistivity [Ohm.m]"
+      ],
+      "unit": "Ohm.m",
+      "value": 200000.0
+    },
+    "sei_solvent_diffusivity": {
+      "pybamm_names": [
+        "SEI solvent diffusivity [m2.s-1]"
+      ],
+      "unit": "m2.s-1",
+      "value": 2.5e-22
+    },
+    "separator_density": {
+      "pybamm_names": [
+        "Separator density [kg.m-3]"
+      ],
+      "unit": "kg.m-3",
+      "value": 397.0
+    },
+    "separator_porosity": {
+      "pybamm_names": [
+        "Separator porosity"
+      ],
+      "unit": "dimensionless",
+      "value": 0.47
+    },
+    "separator_specific_heat_capacity": {
+      "pybamm_names": [
+        "Separator specific heat capacity [J.kg-1.K-1]"
+      ],
+      "unit": "J.kg-1.K-1",
+      "value": 700.0
+    },
+    "separator_thermal_conductivity": {
+      "pybamm_names": [
+        "Separator thermal conductivity [W.m-1.K-1]"
+      ],
+      "unit": "W.m-1.K-1",
+      "value": 0.16
+    },
+    "separator_thickness": {
+      "pybamm_names": [
+        "Separator thickness [m]"
+      ],
+      "unit": "m",
+      "value": 1.2e-05
+    },
+    "total_heat_transfer_coefficient": {
+      "pybamm_names": [
+        "Total heat transfer coefficient [W.m-2.K-1]"
+      ],
+      "unit": "W.m-2.K-1",
+      "value": 10.0
+    },
+    "upper_voltage_cutoff": {
+      "pybamm_names": [
+        "Upper voltage cut-off [V]"
+      ],
+      "unit": "V",
+      "value": 4.2
+    }
+  },
+  "schema_version": 1,
+  "source": "/home/bruhpika/Projects/Parameters/results/sensitivity/assembly_lgm50 (attested by manifest+gate+registry)"
+}

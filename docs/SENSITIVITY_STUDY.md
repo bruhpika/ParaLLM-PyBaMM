@@ -371,10 +371,35 @@ the staged calibration workflow, not to this resolution. `apply_resolutions`
 now also updates `recommendation.next_step` so a resolved dossier no longer
 reports "unresolved".
 
-No registry value is written (rule 10). `gate.pending.json` holds 82 unapproved
-hash-bound entries (73 FIX + 9 USE); `pybamm_export.json` is empty and
-`blocked.json` lists all 96 parameters until a human approves the gate. The
-14 `CALIBRATE` decisions remain non-exportable until calibrated and approved.
+No registry value is written (rule 10). `gate.pending.json` is the fail-closed
+template (82 hash-bound entries, 73 FIX + 9 USE); the 14 `CALIBRATE` decisions
+remain non-exportable until calibrated and approved. The gate was then approved
+by the owner — see §7.3.
+
+### 7.3 Human gate approval and first approved export (2026-12-26)
+
+After reviewing the gate sheet (`gate.review.md`), the resolutions and the
+sensitivity artifacts, the owner approved all 82 exportable decisions
+(9 `USE` + 73 `FIX`) in a live session on **2026-12-26**
+(`gate.approved.json`: approver `bruhpika`, real ISO timestamp, per-entry
+reason recorded; `gate.pending.json` left untouched as the fail-closed
+template). Re-running `parallm assemble` with the identical arguments plus
+`--gate gate.approved.json` reproduced the dossiers **byte-identically**
+(the binding hashes all re-verified) and the export unblocked:
+
+- `n_exported = 82`, `blocked = 0` (`pybamm_export.json`).
+- `lgm50_approved_parameters.json` — all 82 approved canonical values,
+  `approved_only: true`, with 2 recorded limitations (literature-fit origin
+  for `neg_max_concentration` / `neg_particle_diffusivity` without a
+  recorded calibration report).
+- `lgm50_approved_parameters.py` — 78 PyBaMM-mapped scalar keys, every key
+  verified against the installed Chen2020 parameter set; function-valued
+  parameters are never coerced to numbers (hence 82→78).
+
+This is an **approved baseline export** (Chen2020 operative values with
+recorded provenance), not a calibrated or validated parameter set: the 14
+`CALIBRATE` decisions are still excluded by design, and the export's
+limitations travel with the artifact (rules 7–9).
 
 ## 8. Numerical convergence (mesh & solver tolerances)
 

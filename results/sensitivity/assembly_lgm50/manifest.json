@@ -6,12 +6,12 @@
     "quote_verification": {}
   },
   "gate": {
-    "n_approved": 0,
-    "path": null,
-    "sha256": null
+    "n_approved": 82,
+    "path": "/home/bruhpika/Projects/Parameters/results/sensitivity/assembly_lgm50/gate.approved.json",
+    "sha256": "baa31f3ebfcd74bc6619b97dadf8e6c51f790201c71a402b36500c4502d1e848"
   },
-  "generated": "2026-12-26T01:33:46.538557+00:00",
-  "n_exported": 0,
+  "generated": "2026-12-26T13:11:48.433474+00:00",
+  "n_exported": 82,
   "note": "Every dossier field traces to a verified quote or carries an explicit status flag (see report.json 'traceability'). The PyBaMM export contains only human-approved parameters (decision D6); with no gate file it is empty by design.",
   "observability": {
     "accuracy_critical": [],
@@ -154,8 +154,8 @@
     "manifest.json"
   ],
   "outputs_sha256": {
-    "gate.review.md": "36471371bed39c1efc0d105593894bf5570d104e36ed21fae4e6e49dea0b9f41",
-    "pybamm_export.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    "gate.review.md": "ae736deb48d0b1cae0feb2160c6e9101f7e82f8e5be9b394f3efc4fa461c94b6",
+    "pybamm_export.json": "3dfed451aedd20f3a5c2775f797b7d22bba2240d95a416e5e78a055cce2d7c36"
   },
   "registry": {
     "n_records": 96,
