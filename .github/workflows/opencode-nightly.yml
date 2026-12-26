@@ -16,6 +16,11 @@ on:
           - opencode-go/qwen3.8-flash
           - opencode-go/deepseek-v4.1-flash
           - opencode-go/glm-5.3
+      research_mode:
+        description: "One-off research mode (synthetic benchmarks/configs/results allowed; data/gate/registry still blocked). Manual dispatch only."
+        required: false
+        default: false
+        type: boolean
 
 permissions: {}
 
@@ -25,6 +30,7 @@ concurrency:
 
 env:
   DEFAULT_MODEL: opencode-go/mimo-v2.6-flash
+  RESEARCH_MODE: ${{ inputs.research_mode && 'true' || 'false' }}
   AUTO_MODELS: |
     opencode-go/mimo-v2.6-flash
     opencode-go/qwen3.8-flash
@@ -39,7 +45,7 @@ jobs:
   agent:
     name: agent (plan+edit, read-only)
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 180
     permissions:
       contents: read
       pull-requests: read
