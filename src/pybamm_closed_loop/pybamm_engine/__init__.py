@@ -23,6 +23,10 @@ from pybamm_closed_loop.pybamm_engine.engine import (
     validate_model_options,
     verify_parameter_names,
 )
+from pybamm_closed_loop.pybamm_engine.forward_runs import (
+    DischargeResult,
+    run_galvanostatic_discharge,
+)
 from pybamm_closed_loop.pybamm_engine.outputs import (
     ExtractionResult,
     ProfileResult,
@@ -50,6 +54,7 @@ __all__ = [
     "BaselineRunConfig",
     "BaselineRunResult",
     "DqDvResult",
+    "DischargeResult",
     "EisResult",
     "ExtractionResult",
     "GittdResult",
@@ -79,6 +84,7 @@ __all__ = [
     "parameter_set_chemistry",
     "parameter_set_ocp_names",
     "run",
+    "run_galvanostatic_discharge",
     "run_gitt_d",
     "save_result",
     "validate_model_options",

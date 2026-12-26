@@ -1,0 +1,3052 @@
+{
+  "run_id": "tec_feasibility",
+  "status": "forward_simulation_feasibility_only",
+  "description": "Forward-simulation feasibility comparison of unmodified PyBaMM Chen2020 and ORegan2022 DFN parameter sets against the Warwick TEC LG M50 25 degC constant-current discharges (C/10, C/2, 1C, 2C). Zero fitting; no validation claim; no parameter is modified or written.",
+  "scientific_note": "Forward-simulation feasibility only: zero parameter fitting, zero parameter writes, no calibration and no validation claim. Disagreement or agreement with measured curves is diagnostic, not identifiability proof (rule 7) and not experimental validation (rule 9).",
+  "config": {
+    "protocol_version": 1,
+    "run_id": "tec_feasibility",
+    "status": "forward_simulation_feasibility_only",
+    "description": "Forward-simulation feasibility comparison of unmodified PyBaMM Chen2020 and ORegan2022 DFN parameter sets against the Warwick TEC LG M50 25 degC constant-current discharges (C/10, C/2, 1C, 2C). Zero fitting; no validation claim; no parameter is modified or written.",
+    "scientific_scope": {
+      "fitting_authorized": false,
+      "validation_claimed": false,
+      "dataset_role": "acquired_for_feasibility_only",
+      "parameter_writes": false,
+      "notice": "Forward-simulation feasibility only. Agreement or disagreement with the measured curves is a diagnostic, not parameter identifiability (rule 7) and not experimental validation (rule 9). No parameter values are fitted, calibrated or written."
+    },
+    "dataset": {
+      "dataset_id": "tec_lgm50_2021",
+      "manifest": "data/registry/dataset_tec_lgm50_2021.json",
+      "archive_dir": "data/experimental/tec_lgm50_2021",
+      "primary_cycle": "1",
+      "discharge_status": "DCH",
+      "temperature_channel": "LogTempMid",
+      "cycle_selection_note": "Cycle 1 is the primary discharge because it is complete in all 16 archived files; cycle 2 is complete in 15/16 (Cell796 ends during the post-discharge rest) and is not used here."
+    },
+    "split_declaration": {
+      "executed": false,
+      "note": "No fitting or validation is executed by this protocol. The split below is recorded only as a pre-declared proposal requiring separate owner approval before any future fitting or validation.",
+      "proposed_future_calibration_candidate_cells": [
+        781,
+        782,
+        785,
+        786,
+        789,
+        790,
+        793,
+        794
+      ],
+      "proposed_future_validation_candidate_cells": [
+        783,
+        784,
+        787,
+        788,
+        791,
+        792,
+        795,
+        796
+      ]
+    },
+    "discharge_cutoff_V": 2.5,
+    "time_alignment": "discharge_onset",
+    "initial_state": "parameter_set_default_unmodified",
+    "rates": [
+      {
+        "name": "C/10",
+        "current_A": 0.5,
+        "thermal_scope": "near_isothermal"
+      },
+      {
+        "name": "C/2",
+        "current_A": 2.5,
+        "thermal_scope": "near_isothermal"
+      },
+      {
+        "name": "1C",
+        "current_A": 5.0,
+        "thermal_scope": "self_heating_caveat"
+      },
+      {
+        "name": "2C",
+        "current_A": 10.0,
+        "thermal_scope": "self_heating_caveat"
+      }
+    ],
+    "models": [
+      {
+        "id": "chen2020_isothermal",
+        "label": "Chen2020 DFN isothermal",
+        "parameter_set": "Chen2020",
+        "model_name": "DFN",
+        "thermal_option": "isothermal"
+      },
+      {
+        "id": "oregan2022_isothermal",
+        "label": "ORegan2022 DFN isothermal",
+        "parameter_set": "ORegan2022",
+        "model_name": "DFN",
+        "thermal_option": "isothermal"
+      },
+      {
+        "id": "oregan2022_lumped_thermal",
+        "label": "ORegan2022 DFN lumped thermal",
+        "parameter_set": "ORegan2022",
+        "model_name": "DFN",
+        "thermal_option": "lumped"
+      }
+    ],
+    "numerics": {
+      "var_pts": {
+        "x_n": 60,
+        "x_s": 60,
+        "x_p": 60,
+        "r_n": 60,
+        "r_p": 60
+      },
+      "rtol": 1e-06,
+      "atol": 1e-06,
+      "output_period_s": 10.0
+    },
+    "outputs": {
+      "dir": "results/v03/tec_feasibility",
+      "report": "report.json",
+      "summary": "summary.md",
+      "manifest": "manifest.json",
+      "figures": {
+        "voltage_svg": "tec_voltage.svg",
+        "voltage_png": "tec_voltage.png",
+        "capacity_svg": "tec_capacity.svg",
+        "capacity_png": "tec_capacity.png"
+      }
+    }
+  },
+  "config_path": "configs/v03/tec_feasibility.yaml",
+  "config_sha256": "7b4fef10ed59bb12280a58bb6eaaa55b39be988224ff388bea6eb5f6d5050289",
+  "environment": {
+    "python": "3.14.10",
+    "pybamm_version": "26.8.0.0",
+    "package_version": "0.2.0b1",
+    "packages": {
+      "numpy": "2.5.4",
+      "matplotlib": "3.11.2",
+      "pyyaml": "6.0.3"
+    }
+  },
+  "dataset": {
+    "dataset_id": "tec_lgm50_2021",
+    "manifest_path": "data/registry/dataset_tec_lgm50_2021.json",
+    "manifest_sha256": "c301dcc71ec133f9706fcb2f4a612d18a31bf0bed8f051e7a54fee615828e54f",
+    "archive_dir": "data/experimental/tec_lgm50_2021",
+    "archive_integrity_verified": true,
+    "n_files_verified": 16,
+    "diagnostic_temperature_channel": "LogTempMid",
+    "n_files_with_diagnostic_temperature_channel": 4,
+    "primary_cycle": "1",
+    "cycle_note": "Cycle 1 is used for all files: it is complete in all 16 archived files; cycle 2 is complete in 15/16 files (Cell796 ends during the post-discharge rest). Repeated logger timestamps inside a discharge segment are collapsed to the last row at that timestamp (recorded per cell); no values are edited.",
+    "temperature_note": "Temperature comparison is diagnostic only and uses the LogTempMid channel only (present in 4/16 files, one cell per rate). Files with only LogTemp001/LogTemp002 record single channels with unidentified sensor locations; their per-channel maxima are retained in report.json and are not mixed into the cell-mid diagnostic. The lumped thermal model is not a spatial thermal validation and no thermal parameter is fitted.",
+    "rates": {
+      "C/10": {
+        "current_A": 0.5,
+        "thermal_scope": "near_isothermal",
+        "n_cells": 4,
+        "exp_capacity_Ah_mean": 4.9445699011874975,
+        "exp_capacity_Ah_min": 4.928609656109718,
+        "exp_capacity_Ah_max": 4.961088267863887,
+        "temperature_max_C_mean": 25.3,
+        "temperature_max_C_min": 25.3,
+        "temperature_max_C_max": 25.3,
+        "cells": [
+          {
+            "file": "Cell781_0p1C_25degC.csv",
+            "sha256": "8a55538774f4106b6f98cc49ebc10978d1bef247dc1e585a3c3ed2e8482595e2",
+            "n_rows": 762,
+            "n_duplicate_timestamps": 1,
+            "t_end_s": 35737.375,
+            "v_start_V": 4.16273,
+            "v_end_V": 2.49982,
+            "median_current_A": -0.49992,
+            "capacity_exp_Ah": 4.961088267863887,
+            "temperature_channel": "LogTempMid",
+            "temp_max_C": 25.3,
+            "temperature_channels_present": [
+              "LogTempPositive",
+              "LogTempMid",
+              "LogTempNegative",
+              "LogTemp001"
+            ],
+            "temperature_channel_stats": {
+              "LogTempPositive": {
+                "min_C": 24.1,
+                "max_C": 24.6,
+                "end_C": 24.5
+              },
+              "LogTempMid": {
+                "min_C": 24.0,
+                "max_C": 25.3,
+                "end_C": 25.3
+              },
+              "LogTempNegative": {
+                "min_C": 24.1,
+                "max_C": 24.8,
+                "end_C": 24.8
+              },
+              "LogTemp001": {
+                "min_C": 24.3,
+                "max_C": 25.3,
+                "end_C": 24.3
+              }
+            },
+            "metadata": {
+              "Measurement ID": "6310",
+              "Battery Name": "LG M50",
+              "Battery Type": "",
+              "Circuit": "MCCD_1250",
+              "Program": "189 - MSM_Rate_C10",
+              "Start Time": "8/20/2020 11:18:44 AM",
+              "End Time": "8/21/2020 8:25:52 PM",
+              "Test section": "TS006003",
+              "Comment": "",
+              "OrderNo": ""
+            }
+          },
+          {
+            "file": "Cell782_0p1C_25degC.csv",
+            "sha256": "d70ad9b1f2b91197e016f448231bec7699c3223ce7316b1295308ccc92afebb2",
+            "n_rows": 760,
+            "n_duplicate_timestamps": 0,
+            "t_end_s": 35609.54,
+            "v_start_V": 4.15691,
+            "v_end_V": 2.49988,
+            "median_current_A": -0.49999,
+            "capacity_exp_Ah": 4.9439778560055565,
+            "temperature_channel": null,
+            "temp_max_C": null,
+            "temperature_channels_present": [
+              "LogTemp001"
+            ],
+            "temperature_channel_stats": {
+              "LogTemp001": {
+                "min_C": 24.0,
+                "max_C": 25.3,
+                "end_C": 25.3
+              }
+            },
+            "metadata": {
+              "Measurement ID": "6311",
+              "Battery Name": "LG M50",
+              "Battery Type": "",
+              "Circuit": "MCCD_1252",
+              "Program": "189 - MSM_Rate_C10",
+              "Start Time": "8/20/2020 11:13:26 AM",
+              "End Time": "8/21/2020 8:48:59 PM",
+              "Test section": "TS006004",
+              "Comment": "",
+              "OrderNo": ""
+            }
+          },
+          {
+            "file": "Cell783_0p1C_25degC.csv",
+            "sha256": "ec6ee88ea50e6a8df77d0eb8927f9054d0cf07655b2ab03b7892cfceba585656",
+            "n_rows": 760,
+            "n_duplicate_timestamps": 0,
+            "t_end_s": 35607.961,
+            "v_start_V": 4.16103,
+            "v_end_V": 2.49984,
+            "median_current_A": -0.50007,
+            "capacity_exp_Ah": 4.944603824770831,
+            "temperature_channel": null,
+            "temp_max_C": null,
+            "temperature_channels_present": [
+              "LogTemp001"
+            ],
+            "temperature_channel_stats": {
+              "LogTemp001": {
+                "min_C": 24.1,
+                "max_C": 25.3,
+                "end_C": 25.3
+              }
+            },
+            "metadata": {
+              "Measurement ID": "6312",
+              "Battery Name": "LG M50",
+              "Battery Type": "",
+              "Circuit": "MCCD_1253",
+              "Program": "189 - MSM_Rate_C10",
+              "Start Time": "8/20/2020 11:13:42 AM",
+              "End Time": "8/21/2020 8:17:11 PM",
+              "Test section": "TS006005",
+              "Comment": "",
+              "OrderNo": ""
+            }
+          },
+          {
+            "file": "Cell784_0p1C_25degC.csv",
+            "sha256": "81d9ca8db66651c51107e6ed7bbb98386c390ea173f3d5d806e4c965c6e3c958",
+            "n_rows": 759,
+            "n_duplicate_timestamps": 0,
+            "t_end_s": 35503.836,
+            "v_start_V": 4.16315,
+            "v_end_V": 2.49984,
+            "median_current_A": -0.49992,
+            "capacity_exp_Ah": 4.928609656109718,
+            "temperature_channel": null,
+            "temp_max_C": null,
+            "temperature_channels_present": [
+              "LogTemp001"
+            ],
+            "temperature_channel_stats": {
+              "LogTemp001": {
+                "min_C": 24.2,
+                "max_C": 25.2,
+                "end_C": 25.2
+              }
+            },
+            "metadata": {
+              "Measurement ID": "6313",
+              "Battery Name": "LG M50",
+              "Battery Type": "",
+              "Circuit": "MCCD_1254",
+              "Program": "189 - MSM_Rate_C10",
+              "Start Time": "8/20/2020 11:14:07 AM",
+              "End Time": "8/21/2020 8:11:56 PM",
+              "Test section": "TS006006",
+              "Comment": "",
+              "OrderNo": ""
+            }
+          }
+        ]
+      },
+      "C/2": {
+        "current_A": 2.5,
+        "thermal_scope": "near_isothermal",
+        "n_cells": 4,
+        "exp_capacity_Ah_mean": 4.818144171442015,
+        "exp_capacity_Ah_min": 4.7812874767124995,
+        "exp_capacity_Ah_max": 4.842052920744446,
+        "temperature_max_C_mean": 29.2,
+        "temperature_max_C_min": 29.2,
+        "temperature_max_C_max": 29.2,
+        "cells": [
+          {
+            "file": "Cell785_0p5C_25degC.csv",
+            "sha256": "9be11091243ab1585a1e337e4be8fbb831765db8247d5d21a196e821e164170c",
+            "n_rows": 277,
+            "n_duplicate_timestamps": 0,
+            "t_end_s": 6973.04,
+            "v_start_V": 4.10187,
+            "v_end_V": 2.49965,
+            "median_current_A": -2.49965,
+            "capacity_exp_Ah": 4.842052920744446,
+            "temperature_channel": "LogTempMid",
+            "temp_max_C": 29.2,
+            "temperature_channels_present": [
+              "LogTempPositive",
+              "LogTempMid",
+              "LogTempNegative"
+            ],
+            "temperature_channel_stats": {
+              "LogTempPositive": {
+                "min_C": 24.4,
+                "max_C": 26.1,
+                "end_C": 26.1
+              },
+              "LogTempMid": {
+                "min_C": 24.5,
+                "max_C": 29.2,
+                "end_C": 29.2
+              },
+              "LogTempNegative": {
+                "min_C": 24.5,
+                "max_C": 27.9,
+                "end_C": 27.9
+              }
+            },
+            "metadata": {
+              "Measurement ID": "6314",
+              "Battery Name": "LG M50",
+              "Battery Type": "",
+              "Circuit": "MCCD_1256",
+              "Program": "166 - MSM_Rate_05C",
+              "Start Time": "8/20/2020 11:14:28 AM",
+              "End Time": "8/21/2020 4:22:22 AM",
+              "Test section": "TS006007",
+              "Comment": "",
+              "OrderNo": ""
+            }
+          },
+          {
+            "file": "Cell786_0p5C_25degC.csv",
+            "sha256": "bc0aebe017a06458407a92e0284dbc9269cfe8313ac356af45c1385ca670d6f8",
+            "n_rows": 277,
+            "n_duplicate_timestamps": 0,
+            "t_end_s": 6962.413,
+            "v_start_V": 4.09901,
+            "v_end_V": 2.49964,
+            "median_current_A": -2.49967,
+            "capacity_exp_Ah": 4.83471143468611,
+            "temperature_channel": null,
+            "temp_max_C": null,
+            "temperature_channels_present": [
+              "LogTemp001"
+            ],
+            "temperature_channel_stats": {
+              "LogTemp001": {
+                "min_C": 24.5,
+                "max_C": 29.4,
+                "end_C": 29.4
+              }
+            },
+            "metadata": {
+              "Measurement ID": "6315",
+              "Battery Name": "LG M50",
+              "Battery Type": "",
+              "Circuit": "MCCD_1258",
+              "Program": "166 - MSM_Rate_05C",
+              "Start Time": "8/20/2020 11:14:47 AM",
+              "End Time": "8/21/2020 4:22:49 AM",
+              "Test section": "TS006008",
+              "Comment": "",
+              "OrderNo": ""
+            }
+          },
+          {
+            "file": "Cell787_0p5C_25degC.csv",
+            "sha256": "4fd58337a6b8fc94cdc6d6c33f83cb28d8c720bab80c61bace592e126014980b",
+            "n_rows": 275,
+            "n_duplicate_timestamps": 1,
+            "t_end_s": 6933.501,
+            "v_start_V": 4.09798,
+            "v_end_V": 2.49957,
+            "median_current_A": -2.49961,
+            "capacity_exp_Ah": 4.814524853625001,
+            "temperature_channel": null,
+            "temp_max_C": null,
+            "temperature_channels_present": [
+              "LogTemp001"
+            ],
+            "temperature_channel_stats": {
+              "LogTemp001": {
+                "min_C": 24.6,
+                "max_C": 29.1,
+                "end_C": 29.1
+              }
+            },
+            "metadata": {
+              "Measurement ID": "6316",
+              "Battery Name": "LG M50",
+              "Battery Type": "",
+              "Circuit": "MCCD_1259",
+              "Program": "166 - MSM_Rate_05C",
+              "Start Time": "8/20/2020 11:15:10 AM",
+              "End Time": "8/21/2020 4:21:44 AM",
+              "Test section": "TS006009",
+              "Comment": "",
+              "OrderNo": ""
+            }
+          },
+          {
+            "file": "Cell788_0p5C_25degC.csv",
+            "sha256": "43c68c66851189b7fe1bd2f731a40f0112f66ade386f46320dc27cc9f8cbb30e",
+            "n_rows": 275,
+            "n_duplicate_timestamps": 0,
+            "t_end_s": 6885.918,
+            "v_start_V": 4.10051,
+            "v_end_V": 2.49955,
+            "median_current_A": -2.49952,
+            "capacity_exp_Ah": 4.7812874767124995,
+            "temperature_channel": null,
+            "temp_max_C": null,
+            "temperature_channels_present": [
+              "LogTemp001"
+            ],
+            "temperature_channel_stats": {
+              "LogTemp001": {
+                "min_C": 24.6,
+                "max_C": 29.1,
+                "end_C": 29.1
+              }
+            },
+            "metadata": {
+              "Measurement ID": "6317",
+              "Battery Name": "LG M50",
+              "Battery Type": "",
+              "Circuit": "MCCD_1260",
+              "Program": "166 - MSM_Rate_05C",
+              "Start Time": "8/20/2020 11:15:31 AM",
+              "End Time": "8/21/2020 4:19:23 AM",
+              "Test section": "TS006010",
+              "Comment": "",
+              "OrderNo": ""
+            }
+          }
+        ]
+      },
+      "1C": {
+        "current_A": 5.0,
+        "thermal_scope": "self_heating_caveat",
+        "n_cells": 4,
+        "exp_capacity_Ah_mean": 4.829093632628121,
+        "exp_capacity_Ah_min": 4.782519528219443,
+        "exp_capacity_Ah_max": 4.8495208111444414,
+        "temperature_max_C_mean": 33.6,
+        "temperature_max_C_min": 33.6,
+        "temperature_max_C_max": 33.6,
+        "cells": [
+          {
+            "file": "Cell789_1C_25degC.csv",
+            "sha256": "641c89e6a5221939cc20e194c1e8565a71c4e3fbc7a870f935f5b787db9c3713",
+            "n_rows": 3574,
+            "n_duplicate_timestamps": 22,
+            "t_end_s": 3443.477,
+            "v_start_V": 4.02629,
+            "v_end_V": 2.49912,
+            "median_current_A": -4.99973,
+            "capacity_exp_Ah": 4.782519528219443,
+            "temperature_channel": "LogTempMid",
+            "temp_max_C": 33.6,
+            "temperature_channels_present": [
+              "LogTempPositive",
+              "LogTempMid",
+              "LogTempNegative"
+            ],
+            "temperature_channel_stats": {
+              "LogTempPositive": {
+                "min_C": 24.6,
+                "max_C": 28.4,
+                "end_C": 28.4
+              },
+              "LogTempMid": {
+                "min_C": 24.6,
+                "max_C": 33.6,
+                "end_C": 33.6
+              },
+              "LogTempNegative": {
+                "min_C": 24.6,
+                "max_C": 32.6,
+                "end_C": 32.6
+              }
+            },
+            "metadata": {
+              "Measurement ID": "6318",
+              "Battery Name": "LG M50",
+              "Battery Type": "",
+              "Circuit": "MCCD_1262",
+              "Program": "167 - MSM_Rate_1C",
+              "Start Time": "8/20/2020 11:15:48 AM",
+              "End Time": "8/21/2020 2:24:30 AM",
+              "Test section": "TS006011",
+              "Comment": "",
+              "OrderNo": ""
+            }
+          },
+          {
+            "file": "Cell790_1C_25degC.csv",
+            "sha256": "d50ad6da00d54d7aadf8e7c680f4885580e8bce263756fe8bfd4c0ec0720a4f5",
+            "n_rows": 3625,
+            "n_duplicate_timestamps": 19,
+            "t_end_s": 3491.048,
+            "v_start_V": 4.02309,
+            "v_end_V": 2.49885,
+            "median_current_A": -4.99969,
+            "capacity_exp_Ah": 4.8485239204055635,
+            "temperature_channel": null,
+            "temp_max_C": null,
+            "temperature_channels_present": [
+              "LogTemp001"
+            ],
+            "temperature_channel_stats": {
+              "LogTemp001": {
+                "min_C": 24.6,
+                "max_C": 37.3,
+                "end_C": 37.3
+              }
+            },
+            "metadata": {
+              "Measurement ID": "6319",
+              "Battery Name": "LG M50",
+              "Battery Type": "",
+              "Circuit": "MCCD_1264",
+              "Program": "167 - MSM_Rate_1C",
+              "Start Time": "8/20/2020 11:16:08 AM",
+              "End Time": "8/21/2020 2:29:46 AM",
+              "Test section": "TS006012",
+              "Comment": "",
+              "OrderNo": ""
+            }
+          },
+          {
+            "file": "Cell791_1C_25degC.csv",
+            "sha256": "6823c6812b5d8afb76091a11f156613b0c7a619882d944dbec61768934386e7f",
+            "n_rows": 3624,
+            "n_duplicate_timestamps": 10,
+            "t_end_s": 3481.961,
+            "v_start_V": 4.01795,
+            "v_end_V": 2.49878,
+            "median_current_A": -4.99958,
+            "capacity_exp_Ah": 4.835810270743036,
+            "temperature_channel": null,
+            "temp_max_C": null,
+            "temperature_channels_present": [
+              "LogTemp001"
+            ],
+            "temperature_channel_stats": {
+              "LogTemp001": {
+                "min_C": 24.5,
+                "max_C": 57.4,
+                "end_C": 27.5
+              }
+            },
+            "metadata": {
+              "Measurement ID": "6320",
+              "Battery Name": "LG M50",
+              "Battery Type": "",
+              "Circuit": "MCCD_1265",
+              "Program": "167 - MSM_Rate_1C",
+              "Start Time": "8/20/2020 11:16:32 AM",
+              "End Time": "8/21/2020 2:29:18 AM",
+              "Test section": "TS006013",
+              "Comment": "",
+              "OrderNo": ""
+            }
+          },
+          {
+            "file": "Cell792_1C_25degC.csv",
+            "sha256": "52fa3f318ce2d96ed70468ace6c941f4b9a505c6615cbd4ebb6c36b78c9a3afa",
+            "n_rows": 3627,
+            "n_duplicate_timestamps": 17,
+            "t_end_s": 3491.742,
+            "v_start_V": 4.0244,
+            "v_end_V": 2.499,
+            "median_current_A": -4.99971,
+            "capacity_exp_Ah": 4.8495208111444414,
+            "temperature_channel": null,
+            "temp_max_C": null,
+            "temperature_channels_present": [
+              "LogTemp001"
+            ],
+            "temperature_channel_stats": {
+              "LogTemp001": {
+                "min_C": 24.6,
+                "max_C": 37.0,
+                "end_C": 37.0
+              }
+            },
+            "metadata": {
+              "Measurement ID": "6321",
+              "Battery Name": "LG M50",
+              "Battery Type": "",
+              "Circuit": "MCCD_1266",
+              "Program": "167 - MSM_Rate_1C",
+              "Start Time": "8/20/2020 11:16:56 AM",
+              "End Time": "8/21/2020 2:30:35 AM",
+              "Test section": "TS006014",
+              "Comment": "",
+              "OrderNo": ""
+            }
+          }
+        ]
+      },
+      "2C": {
+        "current_A": 10.0,
+        "thermal_scope": "self_heating_caveat",
+        "n_cells": 4,
+        "exp_capacity_Ah_mean": 4.851916199040279,
+        "exp_capacity_Ah_min": 4.82537705293611,
+        "exp_capacity_Ah_max": 4.865728720295831,
+        "temperature_max_C_mean": 57.6,
+        "temperature_max_C_min": 57.6,
+        "temperature_max_C_max": 57.6,
+        "cells": [
+          {
+            "file": "Cell793_2C_25degC.csv",
+            "sha256": "a08459e63be8fadf155f65c1f80de294989ade52e6b2a7076046159140dd445b",
+            "n_rows": 1875,
+            "n_duplicate_timestamps": 12,
+            "t_end_s": 1749.553,
+            "v_start_V": 3.87681,
+            "v_end_V": 2.49931,
+            "median_current_A": -9.99974,
+            "capacity_exp_Ah": 4.85980547370139,
+            "temperature_channel": "LogTempMid",
+            "temp_max_C": 57.6,
+            "temperature_channels_present": [
+              "LogTempPositive",
+              "LogTempMid",
+              "LogTempNegative"
+            ],
+            "temperature_channel_stats": {
+              "LogTempPositive": {
+                "min_C": 24.5,
+                "max_C": 38.1,
+                "end_C": 38.1
+              },
+              "LogTempMid": {
+                "min_C": 24.6,
+                "max_C": 57.6,
+                "end_C": 57.5
+              },
+              "LogTempNegative": {
+                "min_C": 24.5,
+                "max_C": 44.5,
+                "end_C": 44.4
+              }
+            },
+            "metadata": {
+              "Measurement ID": "6322",
+              "Battery Name": "LG M50",
+              "Battery Type": "",
+              "Circuit": "MCCD_1268",
+              "Program": "168 - MSM_Rate_2C",
+              "Start Time": "8/20/2020 11:17:21 AM",
+              "End Time": "8/21/2020 1:33:24 AM",
+              "Test section": "TS006015",
+              "Comment": "",
+              "OrderNo": ""
+            }
+          },
+          {
+            "file": "Cell794_2C_25degC.csv",
+            "sha256": "beee0a5d6f2a96806eb52212f3a4e4061bcdfef9b39e22e26a4eab00ac1a77f0",
+            "n_rows": 1874,
+            "n_duplicate_timestamps": 15,
+            "t_end_s": 1751.725,
+            "v_start_V": 3.86901,
+            "v_end_V": 2.4988,
+            "median_current_A": -9.99952,
+            "capacity_exp_Ah": 4.865728720295831,
+            "temperature_channel": null,
+            "temp_max_C": null,
+            "temperature_channels_present": [
+              "LogTemp001"
+            ],
+            "temperature_channel_stats": {
+              "LogTemp001": {
+                "min_C": 24.5,
+                "max_C": 57.2,
+                "end_C": 57.2
+              }
+            },
+            "metadata": {
+              "Measurement ID": "6323",
+              "Battery Name": "LG M50",
+              "Battery Type": "",
+              "Circuit": "MCCD_1270",
+              "Program": "168 - MSM_Rate_2C",
+              "Start Time": "8/20/2020 11:17:47 AM",
+              "End Time": "8/21/2020 1:34:18 AM",
+              "Test section": "TS006016",
+              "Comment": "",
+              "OrderNo": ""
+            }
+          },
+          {
+            "file": "Cell795_2C_25degC.csv",
+            "sha256": "39cbc59e7b343050f0804fe1a3d45a1c47290b676eeb916ff98f8e87fe893ee7",
+            "n_rows": 1870,
+            "n_duplicate_timestamps": 15,
+            "t_end_s": 1748.483,
+            "v_start_V": 3.86596,
+            "v_end_V": 2.49956,
+            "median_current_A": -9.99953,
+            "capacity_exp_Ah": 4.856753549227787,
+            "temperature_channel": null,
+            "temp_max_C": null,
+            "temperature_channels_present": [
+              "LogTemp001"
+            ],
+            "temperature_channel_stats": {
+              "LogTemp001": {
+                "min_C": 24.5,
+                "max_C": 57.1,
+                "end_C": 57.1
+              }
+            },
+            "metadata": {
+              "Measurement ID": "6324",
+              "Battery Name": "LG M50",
+              "Battery Type": "",
+              "Circuit": "MCCD_1271",
+              "Program": "168 - MSM_Rate_2C",
+              "Start Time": "8/20/2020 11:18:15 AM",
+              "End Time": "8/21/2020 1:34:12 AM",
+              "Test section": "TS006017",
+              "Comment": "",
+              "OrderNo": ""
+            }
+          },
+          {
+            "file": "Cell796_2C_25degC.csv",
+            "sha256": "2ca02a7654dbb2692a8a1cf59051206c2fc7ef9c09f96c2abe17cc0cbb438cad",
+            "n_rows": 1856,
+            "n_duplicate_timestamps": 19,
+            "t_end_s": 1737.139,
+            "v_start_V": 3.87004,
+            "v_end_V": 2.49939,
+            "median_current_A": -10.00016,
+            "capacity_exp_Ah": 4.82537705293611,
+            "temperature_channel": null,
+            "temp_max_C": null,
+            "temperature_channels_present": [
+              "LogTemp001",
+              "LogTemp002"
+            ],
+            "temperature_channel_stats": {
+              "LogTemp001": {
+                "min_C": 24.5,
+                "max_C": 56.5,
+                "end_C": 56.5
+              },
+              "LogTemp002": {
+                "min_C": 23.2,
+                "max_C": 23.4,
+                "end_C": 23.2
+              }
+            },
+            "metadata": {
+              "Measurement ID": "6325",
+              "Battery Name": "LG M50",
+              "Battery Type": "",
+              "Circuit": "MCCD_1272",
+              "Program": "168 - MSM_Rate_2C",
+              "Start Time": "8/20/2020 11:19:01 AM",
+              "End Time": "8/21/2020 1:33:31 AM",
+              "Test section": "TS006018",
+              "Comment": "",
+              "OrderNo": ""
+            }
+          }
+        ]
+      }
+    }
+  },
+  "models": {
+    "chen2020_isothermal": {
+      "label": "Chen2020 DFN isothermal",
+      "parameter_set": "Chen2020",
+      "model_name": "DFN",
+      "thermal_option": "isothermal",
+      "rates": {
+        "C/10": {
+          "simulation": {
+            "parameter_set": "Chen2020",
+            "model_name": "DFN",
+            "thermal_option": "isothermal",
+            "effective_thermal_option": "isothermal",
+            "current_A": 0.5,
+            "cutoff_V": 2.5,
+            "experiment_step": "Discharge at 0.5 A until 2.5 V",
+            "output_period_s": 10.0,
+            "t_end_s": 36579.0997297336,
+            "capacity_Ah": 5.080430518018556,
+            "final_voltage_V": 2.4999999999997446,
+            "n_output_points": 3659,
+            "numerics": {
+              "var_pts": {
+                "x_n": 60,
+                "x_s": 60,
+                "x_p": 60,
+                "r_n": 60,
+                "r_p": 60
+              },
+              "solver": "IDAKLUSolver",
+              "rtol": 1e-06,
+              "atol": 1e-06,
+              "var_pts_overrides": {
+                "x_n": 60,
+                "x_s": 60,
+                "x_p": 60,
+                "r_n": 60,
+                "r_p": 60
+              },
+              "effective_var_pts": {
+                "x_n": 60,
+                "x_s": 60,
+                "x_p": 60,
+                "r_n": 60,
+                "r_p": 60,
+                "r_n_prim": 20,
+                "r_p_prim": 20,
+                "r_n_sec": 20,
+                "r_p_sec": 20,
+                "y": 10,
+                "z": 10,
+                "R_n": 30,
+                "R_p": 30,
+                "R_n_prim": 30,
+                "R_p_prim": 30,
+                "R_n_sec": 30,
+                "R_p_sec": 30
+              }
+            },
+            "parameter_set_modified": false,
+            "pybamm_version": "26.8.0.0",
+            "temperature_max_C": 25.0,
+            "temperature_end_C": 25.0
+          },
+          "cells": {
+            "Cell781_0p1C_25degC.csv": {
+              "n_points": 762,
+              "t_window_end_s": 35737.375,
+              "coverage_fraction": 1.0,
+              "voltage_rmse_mV": 94.83665443497758,
+              "voltage_max_abs_mV": 378.67179774905367,
+              "voltage_mean_bias_mV": 70.05805673441974,
+              "temperature_rmse_K": 0.6546522388304911,
+              "temperature_max_abs_K": 1.0,
+              "temperature_mean_bias_K": 0.5849081364829395,
+              "temperature_exp_max_C": 25.3,
+              "temperature_sim_max_C": 25.0,
+              "temperature_channel": "LogTempMid",
+              "capacity_sim_Ah": 5.080430518018556,
+              "capacity_exp_Ah": 4.961088267863887,
+              "capacity_error_Ah": 0.11934225015466904,
+              "capacity_error_pct": 2.4055659506750655
+            },
+            "Cell782_0p1C_25degC.csv": {
+              "n_points": 760,
+              "t_window_end_s": 35609.54,
+              "coverage_fraction": 1.0,
+              "voltage_rmse_mV": 102.16117535462809,
+              "voltage_max_abs_mV": 415.1204368522894,
+              "voltage_mean_bias_mV": 74.04751751211718,
+              "temperature_channel": null,
+              "capacity_sim_Ah": 5.080430518018556,
+              "capacity_exp_Ah": 4.9439778560055565,
+              "capacity_error_Ah": 0.13645266201299933,
+              "capacity_error_pct": 2.759977208377811
+            },
+            "Cell783_0p1C_25degC.csv": {
+              "n_points": 760,
+              "t_window_end_s": 35607.961,
+              "coverage_fraction": 1.0,
+              "voltage_rmse_mV": 101.71995852515738,
+              "voltage_max_abs_mV": 415.5852944118665,
+              "voltage_mean_bias_mV": 74.24564930783798,
+              "temperature_channel": null,
+              "capacity_sim_Ah": 5.080430518018556,
+              "capacity_exp_Ah": 4.944603824770831,
+              "capacity_error_Ah": 0.13582669324772478,
+              "capacity_error_pct": 2.746968170984254
+            },
+            "Cell784_0p1C_25degC.csv": {
+              "n_points": 759,
+              "t_window_end_s": 35503.836,
+              "coverage_fraction": 1.0,
+              "voltage_rmse_mV": 108.75624128263335,
+              "voltage_max_abs_mV": 442.45851548760885,
+              "voltage_mean_bias_mV": 77.04430661049558,
+              "temperature_channel": null,
+              "capacity_sim_Ah": 5.080430518018556,
+              "capacity_exp_Ah": 4.928609656109718,
+              "capacity_error_Ah": 0.15182086190883748,
+              "capacity_error_pct": 3.0803993925677142
+            }
+          },
+          "aggregate": {
+            "voltage_rmse_mV": {
+              "mean": 101.8685073993491,
+              "std": 5.686110429797432,
+              "min": 94.83665443497758,
+              "max": 108.75624128263335,
+              "n": 4
+            },
+            "voltage_max_abs_mV": {
+              "mean": 412.9590111252046,
+              "std": 26.187801764719353,
+              "min": 378.67179774905367,
+              "max": 442.45851548760885,
+              "n": 4
+            },
+            "voltage_mean_bias_mV": {
+              "mean": 73.84888254121762,
+              "std": 2.8739041389002753,
+              "min": 70.05805673441974,
+              "max": 77.04430661049558,
+              "n": 4
+            },
+            "coverage_fraction": {
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0,
+              "n": 4
+            },
+            "capacity_error_Ah": {
+              "mean": 0.13586061683105766,
+              "std": 0.013265714315550287,
+              "min": 0.11934225015466904,
+              "max": 0.15182086190883748,
+              "n": 4
+            },
+            "capacity_error_pct": {
+              "mean": 2.7482276806512114,
+              "std": 0.2756173344537583,
+              "min": 2.4055659506750655,
+              "max": 3.0803993925677142,
+              "n": 4
+            },
+            "temperature_rmse_K": {
+              "mean": 0.6546522388304911,
+              "std": 0.0,
+              "min": 0.6546522388304911,
+              "max": 0.6546522388304911,
+              "n": 1
+            },
+            "temperature_exp_max_C": {
+              "mean": 25.3,
+              "std": 0.0,
+              "min": 25.3,
+              "max": 25.3,
+              "n": 1
+            },
+            "temperature_sim_max_C": {
+              "mean": 25.0,
+              "std": 0.0,
+              "min": 25.0,
+              "max": 25.0,
+              "n": 1
+            }
+          }
+        },
+        "C/2": {
+          "simulation": {
+            "parameter_set": "Chen2020",
+            "model_name": "DFN",
+            "thermal_option": "isothermal",
+            "effective_thermal_option": "isothermal",
+            "current_A": 2.5,
+            "cutoff_V": 2.5,
+            "experiment_step": "Discharge at 2.5 A until 2.5 V",
+            "output_period_s": 10.0,
+            "t_end_s": 7221.958267906951,
+            "capacity_Ah": 5.015248797157605,
+            "final_voltage_V": 2.499999999999782,
+            "n_output_points": 724,
+            "numerics": {
+              "var_pts": {
+                "x_n": 60,
+                "x_s": 60,
+                "x_p": 60,
+                "r_n": 60,
+                "r_p": 60
+              },
+              "solver": "IDAKLUSolver",
+              "rtol": 1e-06,
+              "atol": 1e-06,
+              "var_pts_overrides": {
+                "x_n": 60,
+                "x_s": 60,
+                "x_p": 60,
+                "r_n": 60,
+                "r_p": 60
+              },
+              "effective_var_pts": {
+                "x_n": 60,
+                "x_s": 60,
+                "x_p": 60,
+                "r_n": 60,
+                "r_p": 60,
+                "r_n_prim": 20,
+                "r_p_prim": 20,
+                "r_n_sec": 20,
+                "r_p_sec": 20,
+                "y": 10,
+                "z": 10,
+                "R_n": 30,
+                "R_p": 30,
+                "R_n_prim": 30,
+                "R_p_prim": 30,
+                "R_n_sec": 30,
+                "R_p_sec": 30
+              }
+            },
+            "parameter_set_modified": false,
+            "pybamm_version": "26.8.0.0",
+            "temperature_max_C": 25.0,
+            "temperature_end_C": 25.0
+          },
+          "cells": {
+            "Cell785_0p5C_25degC.csv": {
+              "n_points": 277,
+              "t_window_end_s": 6973.04,
+              "coverage_fraction": 1.0,
+              "voltage_rmse_mV": 134.3105913072245,
+              "voltage_max_abs_mV": 414.2441229088574,
+              "voltage_mean_bias_mV": 93.05345142659743,
+              "temperature_rmse_K": 1.9302082714357884,
+              "temperature_max_abs_K": 4.199999999999999,
+              "temperature_mean_bias_K": -1.6101083032490975,
+              "temperature_exp_max_C": 29.2,
+              "temperature_sim_max_C": 25.0,
+              "temperature_channel": "LogTempMid",
+              "capacity_sim_Ah": 5.015248797157605,
+              "capacity_exp_Ah": 4.842052920744446,
+              "capacity_error_Ah": 0.1731958764131596,
+              "capacity_error_pct": 3.5769100265540144
+            },
+            "Cell786_0p5C_25degC.csv": {
+              "n_points": 277,
+              "t_window_end_s": 6962.413,
+              "coverage_fraction": 1.0,
+              "voltage_rmse_mV": 139.44772570714625,
+              "voltage_max_abs_mV": 424.07722740111086,
+              "voltage_mean_bias_mV": 96.63763859156188,
+              "temperature_channel": null,
+              "capacity_sim_Ah": 5.015248797157605,
+              "capacity_exp_Ah": 4.83471143468611,
+              "capacity_error_Ah": 0.18053736247149565,
+              "capacity_error_pct": 3.734191066218555
+            },
+            "Cell787_0p5C_25degC.csv": {
+              "n_points": 275,
+              "t_window_end_s": 6933.501,
+              "coverage_fraction": 1.0,
+              "voltage_rmse_mV": 149.10019769644455,
+              "voltage_max_abs_mV": 448.9476277997708,
+              "voltage_mean_bias_mV": 104.06799584420193,
+              "temperature_channel": null,
+              "capacity_sim_Ah": 5.015248797157605,
+              "capacity_exp_Ah": 4.814524853625001,
+              "capacity_error_Ah": 0.20072394353260403,
+              "capacity_error_pct": 4.169132980619529
+            },
+            "Cell788_0p5C_25degC.csv": {
+              "n_points": 275,
+              "t_window_end_s": 6885.918,
+              "coverage_fraction": 1.0,
+              "voltage_rmse_mV": 158.09657831284198,
+              "voltage_max_abs_mV": 484.6410864254493,
+              "voltage_mean_bias_mV": 107.55081539772355,
+              "temperature_channel": null,
+              "capacity_sim_Ah": 5.015248797157605,
+              "capacity_exp_Ah": 4.7812874767124995,
+              "capacity_error_Ah": 0.23396132044510587,
+              "capacity_error_pct": 4.8932703081466284
+            }
+          },
+          "aggregate": {
+            "voltage_rmse_mV": {
+              "mean": 145.2387732559143,
+              "std": 10.538740310676625,
+              "min": 134.3105913072245,
+              "max": 158.09657831284198,
+              "n": 4
+            },
+            "voltage_max_abs_mV": {
+              "mean": 442.97751613379705,
+              "std": 31.381120243173598,
+              "min": 414.2441229088574,
+              "max": 484.6410864254493,
+              "n": 4
+            },
+            "voltage_mean_bias_mV": {
+              "mean": 100.3274753150212,
+              "std": 6.650675513428331,
+              "min": 93.05345142659743,
+              "max": 107.55081539772355,
+              "n": 4
+            },
+            "coverage_fraction": {
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0,
+              "n": 4
+            },
+            "capacity_error_Ah": {
+              "mean": 0.1971046257155913,
+              "std": 0.027188342553693023,
+              "min": 0.1731958764131596,
+              "max": 0.23396132044510587,
+              "n": 4
+            },
+            "capacity_error_pct": {
+              "mean": 4.093376095384682,
+              "std": 0.5891578573696005,
+              "min": 3.5769100265540144,
+              "max": 4.8932703081466284,
+              "n": 4
+            },
+            "temperature_rmse_K": {
+              "mean": 1.9302082714357884,
+              "std": 0.0,
+              "min": 1.9302082714357884,
+              "max": 1.9302082714357884,
+              "n": 1
+            },
+            "temperature_exp_max_C": {
+              "mean": 29.2,
+              "std": 0.0,
+              "min": 29.2,
+              "max": 29.2,
+              "n": 1
+            },
+            "temperature_sim_max_C": {
+              "mean": 25.0,
+              "std": 0.0,
+              "min": 25.0,
+              "max": 25.0,
+              "n": 1
+            }
+          }
+        },
+        "1C": {
+          "simulation": {
+            "parameter_set": "Chen2020",
+            "model_name": "DFN",
+            "thermal_option": "isothermal",
+            "effective_thermal_option": "isothermal",
+            "current_A": 5.0,
+            "cutoff_V": 2.5,
+            "experiment_step": "Discharge at 5 A until 2.5 V",
+            "output_period_s": 10.0,
+            "t_end_s": 3555.2533169310714,
+            "capacity_Ah": 4.937851829070933,
+            "final_voltage_V": 2.4999999999999996,
+            "n_output_points": 357,
+            "numerics": {
+              "var_pts": {
+                "x_n": 60,
+                "x_s": 60,
+                "x_p": 60,
+                "r_n": 60,
+                "r_p": 60
+              },
+              "solver": "IDAKLUSolver",
+              "rtol": 1e-06,
+              "atol": 1e-06,
+              "var_pts_overrides": {
+                "x_n": 60,
+                "x_s": 60,
+                "x_p": 60,
+                "r_n": 60,
+                "r_p": 60
+              },
+              "effective_var_pts": {
+                "x_n": 60,
+                "x_s": 60,
+                "x_p": 60,
+                "r_n": 60,
+                "r_p": 60,
+                "r_n_prim": 20,
+                "r_p_prim": 20,
+                "r_n_sec": 20,
+                "r_p_sec": 20,
+                "y": 10,
+                "z": 10,
+                "R_n": 30,
+                "R_p": 30,
+                "R_n_prim": 30,
+                "R_p_prim": 30,
+                "R_n_sec": 30,
+                "R_p_sec": 30
+              }
+            },
+            "parameter_set_modified": false,
+            "pybamm_version": "26.8.0.0",
+            "temperature_max_C": 25.0,
+            "temperature_end_C": 25.0
+          },
+          "cells": {
+            "Cell789_1C_25degC.csv": {
+              "n_points": 3574,
+              "t_window_end_s": 3443.477,
+              "coverage_fraction": 1.0,
+              "voltage_rmse_mV": 74.85852189450394,
+              "voltage_max_abs_mV": 326.4006841827727,
+              "voltage_mean_bias_mV": 58.223878212444326,
+              "temperature_rmse_K": 4.852522578796314,
+              "temperature_max_abs_K": 8.600000000000001,
+              "temperature_mean_bias_K": -4.484359261331841,
+              "temperature_exp_max_C": 33.6,
+              "temperature_sim_max_C": 25.0,
+              "temperature_channel": "LogTempMid",
+              "capacity_sim_Ah": 4.937851829070933,
+              "capacity_exp_Ah": 4.782519528219443,
+              "capacity_error_Ah": 0.15533230085148997,
+              "capacity_error_pct": 3.247917754124069
+            },
+            "Cell790_1C_25degC.csv": {
+              "n_points": 3625,
+              "t_window_end_s": 3491.048,
+              "coverage_fraction": 1.0,
+              "voltage_rmse_mV": 59.64393075658699,
+              "voltage_max_abs_mV": 224.075506448004,
+              "voltage_mean_bias_mV": 49.44292928057755,
+              "temperature_channel": null,
+              "capacity_sim_Ah": 4.937851829070933,
+              "capacity_exp_Ah": 4.8485239204055635,
+              "capacity_error_Ah": 0.08932790866536955,
+              "capacity_error_pct": 1.8423732693041464
+            },
+            "Cell791_1C_25degC.csv": {
+              "n_points": 3624,
+              "t_window_end_s": 3481.961,
+              "coverage_fraction": 1.0,
+              "voltage_rmse_mV": 65.5595811904372,
+              "voltage_max_abs_mV": 246.86272501866836,
+              "voltage_mean_bias_mV": 54.82368514827571,
+              "temperature_channel": null,
+              "capacity_sim_Ah": 4.937851829070933,
+              "capacity_exp_Ah": 4.835810270743036,
+              "capacity_error_Ah": 0.10204155832789663,
+              "capacity_error_pct": 2.1101232805855648
+            },
+            "Cell792_1C_25degC.csv": {
+              "n_points": 3627,
+              "t_window_end_s": 3491.742,
+              "coverage_fraction": 1.0,
+              "voltage_rmse_mV": 59.35985574776619,
+              "voltage_max_abs_mV": 222.0585216352844,
+              "voltage_mean_bias_mV": 50.08531954549504,
+              "temperature_channel": null,
+              "capacity_sim_Ah": 4.937851829070933,
+              "capacity_exp_Ah": 4.8495208111444414,
+              "capacity_error_Ah": 0.08833101792649156,
+              "capacity_error_pct": 1.821438062983511
+            }
+          },
+          "aggregate": {
+            "voltage_rmse_mV": {
+              "mean": 64.85547239732358,
+              "std": 7.255313847280119,
+              "min": 59.35985574776619,
+              "max": 74.85852189450394,
+              "n": 4
+            },
+            "voltage_max_abs_mV": {
+              "mean": 254.84935932118236,
+              "std": 49.00900418540067,
+              "min": 222.0585216352844,
+              "max": 326.4006841827727,
+              "n": 4
+            },
+            "voltage_mean_bias_mV": {
+              "mean": 53.14395304669816,
+              "std": 4.150500188118816,
+              "min": 49.44292928057755,
+              "max": 58.223878212444326,
+              "n": 4
+            },
+            "coverage_fraction": {
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0,
+              "n": 4
+            },
+            "capacity_error_Ah": {
+              "mean": 0.10875819644281193,
+              "std": 0.0316705232789578,
+              "min": 0.08833101792649156,
+              "max": 0.15533230085148997,
+              "n": 4
+            },
+            "capacity_error_pct": {
+              "mean": 2.2554630917493226,
+              "std": 0.6745642654290347,
+              "min": 1.821438062983511,
+              "max": 3.247917754124069,
+              "n": 4
+            },
+            "temperature_rmse_K": {
+              "mean": 4.852522578796314,
+              "std": 0.0,
+              "min": 4.852522578796314,
+              "max": 4.852522578796314,
+              "n": 1
+            },
+            "temperature_exp_max_C": {
+              "mean": 33.6,
+              "std": 0.0,
+              "min": 33.6,
+              "max": 33.6,
+              "n": 1
+            },
+            "temperature_sim_max_C": {
+              "mean": 25.0,
+              "std": 0.0,
+              "min": 25.0,
+              "max": 25.0,
+              "n": 1
+            }
+          }
+        },
+        "2C": {
+          "simulation": {
+            "parameter_set": "Chen2020",
+            "model_name": "DFN",
+            "thermal_option": "isothermal",
+            "effective_thermal_option": "isothermal",
+            "current_A": 10.0,
+            "cutoff_V": 2.5,
+            "experiment_step": "Discharge at 10 A until 2.5 V",
+            "output_period_s": 10.0,
+            "t_end_s": 1703.0274851277363,
+            "capacity_Ah": 4.7306319031326005,
+            "final_voltage_V": 2.4999999999999085,
+            "n_output_points": 172,
+            "numerics": {
+              "var_pts": {
+                "x_n": 60,
+                "x_s": 60,
+                "x_p": 60,
+                "r_n": 60,
+                "r_p": 60
+              },
+              "solver": "IDAKLUSolver",
+              "rtol": 1e-06,
+              "atol": 1e-06,
+              "var_pts_overrides": {
+                "x_n": 60,
+                "x_s": 60,
+                "x_p": 60,
+                "r_n": 60,
+                "r_p": 60
+              },
+              "effective_var_pts": {
+                "x_n": 60,
+                "x_s": 60,
+                "x_p": 60,
+                "r_n": 60,
+                "r_p": 60,
+                "r_n_prim": 20,
+                "r_p_prim": 20,
+                "r_n_sec": 20,
+                "r_p_sec": 20,
+                "y": 10,
+                "z": 10,
+                "R_n": 30,
+                "R_p": 30,
+                "R_n_prim": 30,
+                "R_p_prim": 30,
+                "R_n_sec": 30,
+                "R_p_sec": 30
+              }
+            },
+            "parameter_set_modified": false,
+            "pybamm_version": "26.8.0.0",
+            "temperature_max_C": 25.0,
+            "temperature_end_C": 25.0
+          },
+          "cells": {
+            "Cell793_2C_25degC.csv": {
+              "n_points": 1811,
+              "t_window_end_s": 1703.0274851277363,
+              "coverage_fraction": 0.9734071989403786,
+              "voltage_rmse_mV": 50.03356268680222,
+              "voltage_max_abs_mV": 189.7469469405455,
+              "voltage_mean_bias_mV": -12.860693125413254,
+              "temperature_rmse_K": 21.617343922302474,
+              "temperature_max_abs_K": 31.6,
+              "temperature_mean_bias_K": -19.800276090557706,
+              "temperature_exp_max_C": 57.6,
+              "temperature_sim_max_C": 25.0,
+              "temperature_channel": "LogTempMid",
+              "capacity_sim_Ah": 4.7306319031326005,
+              "capacity_exp_Ah": 4.85980547370139,
+              "capacity_error_Ah": -0.1291735705687893,
+              "capacity_error_pct": -2.6579987875606554
+            },
+            "Cell794_2C_25degC.csv": {
+              "n_points": 1807,
+              "t_window_end_s": 1703.0274851277363,
+              "coverage_fraction": 0.9722002512538991,
+              "voltage_rmse_mV": 50.85002251961654,
+              "voltage_max_abs_mV": 192.45214348541674,
+              "voltage_mean_bias_mV": -10.961563047649795,
+              "temperature_channel": null,
+              "capacity_sim_Ah": 4.7306319031326005,
+              "capacity_exp_Ah": 4.865728720295831,
+              "capacity_error_Ah": -0.1350968171632303,
+              "capacity_error_pct": -2.776497107200349
+            },
+            "Cell795_2C_25degC.csv": {
+              "n_points": 1807,
+              "t_window_end_s": 1703.0274851277363,
+              "coverage_fraction": 0.9740028842875432,
+              "voltage_rmse_mV": 48.75939549087852,
+              "voltage_max_abs_mV": 185.07561778716308,
+              "voltage_mean_bias_mV": -9.21238535987613,
+              "temperature_channel": null,
+              "capacity_sim_Ah": 4.7306319031326005,
+              "capacity_exp_Ah": 4.856753549227787,
+              "capacity_error_Ah": -0.1261216460951866,
+              "capacity_error_pct": -2.5968302656666546
+            },
+            "Cell796_2C_25degC.csv": {
+              "n_points": 1807,
+              "t_window_end_s": 1703.0274851277363,
+              "coverage_fraction": 0.9803633935613307,
+              "voltage_rmse_mV": 42.22443756494199,
+              "voltage_max_abs_mV": 147.79403738443264,
+              "voltage_mean_bias_mV": -3.981325449177036,
+              "temperature_channel": null,
+              "capacity_sim_Ah": 4.7306319031326005,
+              "capacity_exp_Ah": 4.82537705293611,
+              "capacity_error_Ah": -0.09474514980350968,
+              "capacity_error_pct": -1.9634766105139876
+            }
+          },
+          "aggregate": {
+            "voltage_rmse_mV": {
+              "mean": 47.966854565559814,
+              "std": 3.9237488042686346,
+              "min": 42.22443756494199,
+              "max": 50.85002251961654,
+              "n": 4
+            },
+            "voltage_max_abs_mV": {
+              "mean": 178.7671863993895,
+              "std": 20.872353792073888,
+              "min": 147.79403738443264,
+              "max": 192.45214348541674,
+              "n": 4
+            },
+            "voltage_mean_bias_mV": {
+              "mean": -9.253991745529053,
+              "std": 3.8178019662059706,
+              "min": -12.860693125413254,
+              "max": -3.981325449177036,
+              "n": 4
+            },
+            "coverage_fraction": {
+              "mean": 0.9749934320107879,
+              "std": 0.003657670749746235,
+              "min": 0.9722002512538991,
+              "max": 0.9803633935613307,
+              "n": 4
+            },
+            "capacity_error_Ah": {
+              "mean": -0.12128429590767897,
+              "std": 0.018080861252426732,
+              "min": -0.1350968171632303,
+              "max": -0.09474514980350968,
+              "n": 4
+            },
+            "capacity_error_pct": {
+              "mean": -2.498700692735412,
+              "std": 0.36452753082035816,
+              "min": -2.776497107200349,
+              "max": -1.9634766105139876,
+              "n": 4
+            },
+            "temperature_rmse_K": {
+              "mean": 21.617343922302474,
+              "std": 0.0,
+              "min": 21.617343922302474,
+              "max": 21.617343922302474,
+              "n": 1
+            },
+            "temperature_exp_max_C": {
+              "mean": 57.6,
+              "std": 0.0,
+              "min": 57.6,
+              "max": 57.6,
+              "n": 1
+            },
+            "temperature_sim_max_C": {
+              "mean": 25.0,
+              "std": 0.0,
+              "min": 25.0,
+              "max": 25.0,
+              "n": 1
+            }
+          }
+        }
+      }
+    },
+    "oregan2022_isothermal": {
+      "label": "ORegan2022 DFN isothermal",
+      "parameter_set": "ORegan2022",
+      "model_name": "DFN",
+      "thermal_option": "isothermal",
+      "rates": {
+        "C/10": {
+          "simulation": {
+            "parameter_set": "ORegan2022",
+            "model_name": "DFN",
+            "thermal_option": "isothermal",
+            "effective_thermal_option": "isothermal",
+            "current_A": 0.5,
+            "cutoff_V": 2.5,
+            "experiment_step": "Discharge at 0.5 A until 2.5 V",
+            "output_period_s": 10.0,
+            "t_end_s": 34955.44227665111,
+            "capacity_Ah": 4.854922538423765,
+            "final_voltage_V": 2.4999999999996914,
+            "n_output_points": 3497,
+            "numerics": {
+              "var_pts": {
+                "x_n": 60,
+                "x_s": 60,
+                "x_p": 60,
+                "r_n": 60,
+                "r_p": 60
+              },
+              "solver": "IDAKLUSolver",
+              "rtol": 1e-06,
+              "atol": 1e-06,
+              "var_pts_overrides": {
+                "x_n": 60,
+                "x_s": 60,
+                "x_p": 60,
+                "r_n": 60,
+                "r_p": 60
+              },
+              "effective_var_pts": {
+                "x_n": 60,
+                "x_s": 60,
+                "x_p": 60,
+                "r_n": 60,
+                "r_p": 60,
+                "r_n_prim": 20,
+                "r_p_prim": 20,
+                "r_n_sec": 20,
+                "r_p_sec": 20,
+                "y": 10,
+                "z": 10,
+                "R_n": 30,
+                "R_p": 30,
+                "R_n_prim": 30,
+                "R_p_prim": 30,
+                "R_n_sec": 30,
+                "R_p_sec": 30
+              }
+            },
+            "parameter_set_modified": false,
+            "pybamm_version": "26.8.0.0",
+            "temperature_max_C": 25.0,
+            "temperature_end_C": 25.0
+          },
+          "cells": {
+            "Cell781_0p1C_25degC.csv": {
+              "n_points": 710,
+              "t_window_end_s": 34955.44227665111,
+              "coverage_fraction": 0.9781200291473874,
+              "voltage_rmse_mV": 53.22787276133098,
+              "voltage_max_abs_mV": 367.7586784781668,
+              "voltage_mean_bias_mV": -20.823106727294522,
+              "temperature_rmse_K": 0.6768194050426254,
+              "temperature_max_abs_K": 1.0,
+              "temperature_mean_bias_K": 0.6354929577464787,
+              "temperature_exp_max_C": 25.3,
+              "temperature_sim_max_C": 25.0,
+              "temperature_channel": "LogTempMid",
+              "capacity_sim_Ah": 4.854922538423765,
+              "capacity_exp_Ah": 4.961088267863887,
+              "capacity_error_Ah": -0.10616572944012148,
+              "capacity_error_pct": -2.139968565522694
+            },
+            "Cell782_0p1C_25degC.csv": {
+              "n_points": 713,
+              "t_window_end_s": 34955.44227665111,
+              "coverage_fraction": 0.9816313908197385,
+              "voltage_rmse_mV": 48.63307106373275,
+              "voltage_max_abs_mV": 328.5220696159441,
+              "voltage_mean_bias_mV": -18.082376176495757,
+              "temperature_channel": null,
+              "capacity_sim_Ah": 4.854922538423765,
+              "capacity_exp_Ah": 4.9439778560055565,
+              "capacity_error_Ah": -0.0890553175817912,
+              "capacity_error_pct": -1.8012887633308021
+            },
+            "Cell783_0p1C_25degC.csv": {
+              "n_points": 714,
+              "t_window_end_s": 34955.44227665111,
+              "coverage_fraction": 0.981674920298051,
+              "voltage_rmse_mV": 50.01541227247196,
+              "voltage_max_abs_mV": 342.61525266426185,
+              "voltage_mean_bias_mV": -17.93602935264618,
+              "temperature_channel": null,
+              "capacity_sim_Ah": 4.854922538423765,
+              "capacity_exp_Ah": 4.944603824770831,
+              "capacity_error_Ah": -0.08968128634706574,
+              "capacity_error_pct": -1.813720361129685
+            },
+            "Cell784_0p1C_25degC.csv": {
+              "n_points": 717,
+              "t_window_end_s": 34955.44227665111,
+              "coverage_fraction": 0.9845539585258086,
+              "voltage_rmse_mV": 44.15456090980984,
+              "voltage_max_abs_mV": 300.0831828190731,
+              "voltage_mean_bias_mV": -16.109664700421284,
+              "temperature_channel": null,
+              "capacity_sim_Ah": 4.854922538423765,
+              "capacity_exp_Ah": 4.928609656109718,
+              "capacity_error_Ah": -0.07368711768595304,
+              "capacity_error_pct": -1.4950893421759885
+            }
+          },
+          "aggregate": {
+            "voltage_rmse_mV": {
+              "mean": 49.00772925183638,
+              "std": 3.7646889214014476,
+              "min": 44.15456090980984,
+              "max": 53.22787276133098,
+              "n": 4
+            },
+            "voltage_max_abs_mV": {
+              "mean": 334.74479589436146,
+              "std": 28.237152101095845,
+              "min": 300.0831828190731,
+              "max": 367.7586784781668,
+              "n": 4
+            },
+            "voltage_mean_bias_mV": {
+              "mean": -18.237794239214438,
+              "std": 1.9431926320612667,
+              "min": -20.823106727294522,
+              "max": -16.109664700421284,
+              "n": 4
+            },
+            "coverage_fraction": {
+              "mean": 0.9814950746977463,
+              "std": 0.002633035590697723,
+              "min": 0.9781200291473874,
+              "max": 0.9845539585258086,
+              "n": 4
+            },
+            "capacity_error_Ah": {
+              "mean": -0.08964736276373286,
+              "std": 0.013265714315550287,
+              "min": -0.10616572944012148,
+              "max": -0.07368711768595304,
+              "n": 4
+            },
+            "capacity_error_pct": {
+              "mean": -1.8125167580397923,
+              "std": 0.26338334994919144,
+              "min": -2.139968565522694,
+              "max": -1.4950893421759885,
+              "n": 4
+            },
+            "temperature_rmse_K": {
+              "mean": 0.6768194050426254,
+              "std": 0.0,
+              "min": 0.6768194050426254,
+              "max": 0.6768194050426254,
+              "n": 1
+            },
+            "temperature_exp_max_C": {
+              "mean": 25.3,
+              "std": 0.0,
+              "min": 25.3,
+              "max": 25.3,
+              "n": 1
+            },
+            "temperature_sim_max_C": {
+              "mean": 25.0,
+              "std": 0.0,
+              "min": 25.0,
+              "max": 25.0,
+              "n": 1
+            }
+          }
+        },
+        "C/2": {
+          "simulation": {
+            "parameter_set": "ORegan2022",
+            "model_name": "DFN",
+            "thermal_option": "isothermal",
+            "effective_thermal_option": "isothermal",
+            "current_A": 2.5,
+            "cutoff_V": 2.5,
+            "experiment_step": "Discharge at 2.5 A until 2.5 V",
+            "output_period_s": 10.0,
+            "t_end_s": 6775.147502935791,
+            "capacity_Ah": 4.704963543705411,
+            "final_voltage_V": 2.4999999999997815,
+            "n_output_points": 679,
+            "numerics": {
+              "var_pts": {
+                "x_n": 60,
+                "x_s": 60,
+                "x_p": 60,
+                "r_n": 60,
+                "r_p": 60
+              },
+              "solver": "IDAKLUSolver",
+              "rtol": 1e-06,
+              "atol": 1e-06,
+              "var_pts_overrides": {
+                "x_n": 60,
+                "x_s": 60,
+                "x_p": 60,
+                "r_n": 60,
+                "r_p": 60
+              },
+              "effective_var_pts": {
+                "x_n": 60,
+                "x_s": 60,
+                "x_p": 60,
+                "r_n": 60,
+                "r_p": 60,
+                "r_n_prim": 20,
+                "r_p_prim": 20,
+                "r_n_sec": 20,
+                "r_p_sec": 20,
+                "y": 10,
+                "z": 10,
+                "R_n": 30,
+                "R_p": 30,
+                "R_n_prim": 30,
+                "R_p_prim": 30,
+                "R_n_sec": 30,
+                "R_p_sec": 30
+              }
+            },
+            "parameter_set_modified": false,
+            "pybamm_version": "26.8.0.0",
+            "temperature_max_C": 25.0,
+            "temperature_end_C": 25.0
+          },
+          "cells": {
+            "Cell785_0p5C_25degC.csv": {
+              "n_points": 237,
+              "t_window_end_s": 6775.147502935791,
+              "coverage_fraction": 0.9716203410472033,
+              "voltage_rmse_mV": 66.6162225993199,
+              "voltage_max_abs_mV": 330.3989721179361,
+              "voltage_mean_bias_mV": -24.175821562671754,
+              "temperature_rmse_K": 1.4974239483234728,
+              "temperature_max_abs_K": 3.0,
+              "temperature_mean_bias_K": -1.2877637130801691,
+              "temperature_exp_max_C": 29.2,
+              "temperature_sim_max_C": 25.0,
+              "temperature_channel": "LogTempMid",
+              "capacity_sim_Ah": 4.704963543705411,
+              "capacity_exp_Ah": 4.842052920744446,
+              "capacity_error_Ah": -0.13708937703903512,
+              "capacity_error_pct": -2.831224261339923
+            },
+            "Cell786_0p5C_25degC.csv": {
+              "n_points": 238,
+              "t_window_end_s": 6775.147502935791,
+              "coverage_fraction": 0.9731033627186136,
+              "voltage_rmse_mV": 62.605680153111074,
+              "voltage_max_abs_mV": 313.9915581827486,
+              "voltage_mean_bias_mV": -21.812072214796068,
+              "temperature_channel": null,
+              "capacity_sim_Ah": 4.704963543705411,
+              "capacity_exp_Ah": 4.83471143468611,
+              "capacity_error_Ah": -0.12974789098069905,
+              "capacity_error_pct": -2.683673942768062
+            },
+            "Cell787_0p5C_25degC.csv": {
+              "n_points": 241,
+              "t_window_end_s": 6775.147502935791,
+              "coverage_fraction": 0.9771611056140023,
+              "voltage_rmse_mV": 54.908106126122156,
+              "voltage_max_abs_mV": 286.7447136310313,
+              "voltage_mean_bias_mV": -15.983035100040262,
+              "temperature_channel": null,
+              "capacity_sim_Ah": 4.704963543705411,
+              "capacity_exp_Ah": 4.814524853625001,
+              "capacity_error_Ah": -0.10956130991959068,
+              "capacity_error_pct": -2.2756411743746354
+            },
+            "Cell788_0p5C_25degC.csv": {
+              "n_points": 249,
+              "t_window_end_s": 6775.147502935791,
+              "coverage_fraction": 0.9839134742725358,
+              "voltage_rmse_mV": 47.25269282175171,
+              "voltage_max_abs_mV": 234.44354852590533,
+              "voltage_mean_bias_mV": -14.648887743326346,
+              "temperature_channel": null,
+              "capacity_sim_Ah": 4.704963543705411,
+              "capacity_exp_Ah": 4.7812874767124995,
+              "capacity_error_Ah": -0.07632393300708884,
+              "capacity_error_pct": -1.5963050408248487
+            }
+          },
+          "aggregate": {
+            "voltage_rmse_mV": {
+              "mean": 57.84567542507621,
+              "std": 8.571673048809105,
+              "min": 47.25269282175171,
+              "max": 66.6162225993199,
+              "n": 4
+            },
+            "voltage_max_abs_mV": {
+              "mean": 291.39469811440534,
+              "std": 42.019865423543486,
+              "min": 234.44354852590533,
+              "max": 330.3989721179361,
+              "n": 4
+            },
+            "voltage_mean_bias_mV": {
+              "mean": -19.154954155208607,
+              "std": 4.569284805697898,
+              "min": -24.175821562671754,
+              "max": -14.648887743326346,
+              "n": 4
+            },
+            "coverage_fraction": {
+              "mean": 0.9764495709130887,
+              "std": 0.005499536506776488,
+              "min": 0.9716203410472033,
+              "max": 0.9839134742725358,
+              "n": 4
+            },
+            "capacity_error_Ah": {
+              "mean": -0.11318062773660342,
+              "std": 0.027188342553693023,
+              "min": -0.13708937703903512,
+              "max": -0.07632393300708884,
+              "n": 4
+            },
+            "capacity_error_pct": {
+              "mean": -2.346711104826867,
+              "std": 0.552707622796814,
+              "min": -2.831224261339923,
+              "max": -1.5963050408248487,
+              "n": 4
+            },
+            "temperature_rmse_K": {
+              "mean": 1.4974239483234728,
+              "std": 0.0,
+              "min": 1.4974239483234728,
+              "max": 1.4974239483234728,
+              "n": 1
+            },
+            "temperature_exp_max_C": {
+              "mean": 29.2,
+              "std": 0.0,
+              "min": 29.2,
+              "max": 29.2,
+              "n": 1
+            },
+            "temperature_sim_max_C": {
+              "mean": 25.0,
+              "std": 0.0,
+              "min": 25.0,
+              "max": 25.0,
+              "n": 1
+            }
+          }
+        },
+        "1C": {
+          "simulation": {
+            "parameter_set": "ORegan2022",
+            "model_name": "DFN",
+            "thermal_option": "isothermal",
+            "effective_thermal_option": "isothermal",
+            "current_A": 5.0,
+            "cutoff_V": 2.5,
+            "experiment_step": "Discharge at 5 A until 2.5 V",
+            "output_period_s": 10.0,
+            "t_end_s": 3283.523154958353,
+            "capacity_Ah": 4.560448826331046,
+            "final_voltage_V": 2.499999999999611,
+            "n_output_points": 330,
+            "numerics": {
+              "var_pts": {
+                "x_n": 60,
+                "x_s": 60,
+                "x_p": 60,
+                "r_n": 60,
+                "r_p": 60
+              },
+              "solver": "IDAKLUSolver",
+              "rtol": 1e-06,
+              "atol": 1e-06,
+              "var_pts_overrides": {
+                "x_n": 60,
+                "x_s": 60,
+                "x_p": 60,
+                "r_n": 60,
+                "r_p": 60
+              },
+              "effective_var_pts": {
+                "x_n": 60,
+                "x_s": 60,
+                "x_p": 60,
+                "r_n": 60,
+                "r_p": 60,
+                "r_n_prim": 20,
+                "r_p_prim": 20,
+                "r_n_sec": 20,
+                "r_p_sec": 20,
+                "y": 10,
+                "z": 10,
+                "R_n": 30,
+                "R_p": 30,
+                "R_n_prim": 30,
+                "R_p_prim": 30,
+                "R_n_sec": 30,
+                "R_p_sec": 30
+              }
+            },
+            "parameter_set_modified": false,
+            "pybamm_version": "26.8.0.0",
+            "temperature_max_C": 25.0,
+            "temperature_end_C": 25.0
+          },
+          "cells": {
+            "Cell789_1C_25degC.csv": {
+              "n_points": 3378,
+              "t_window_end_s": 3283.523154958353,
+              "coverage_fraction": 0.9535487401130757,
+              "voltage_rmse_mV": 70.9901216971483,
+              "voltage_max_abs_mV": 394.1714676805601,
+              "voltage_mean_bias_mV": -21.12937654190563,
+              "temperature_rmse_K": 4.613418724419084,
+              "temperature_max_abs_K": 7.399999999999999,
+              "temperature_mean_bias_K": -4.286175251628182,
+              "temperature_exp_max_C": 33.6,
+              "temperature_sim_max_C": 25.0,
+              "temperature_channel": "LogTempMid",
+              "capacity_sim_Ah": 4.560448826331046,
+              "capacity_exp_Ah": 4.782519528219443,
+              "capacity_error_Ah": -0.22207070188839673,
+              "capacity_error_pct": -4.643383065726337
+            },
+            "Cell790_1C_25degC.csv": {
+              "n_points": 3376,
+              "t_window_end_s": 3283.523154958353,
+              "coverage_fraction": 0.9405551441739998,
+              "voltage_rmse_mV": 79.82154307750636,
+              "voltage_max_abs_mV": 445.8214208068951,
+              "voltage_mean_bias_mV": -26.987806465285157,
+              "temperature_channel": null,
+              "capacity_sim_Ah": 4.560448826331046,
+              "capacity_exp_Ah": 4.8485239204055635,
+              "capacity_error_Ah": -0.28807509407451715,
+              "capacity_error_pct": -5.941500935204639
+            },
+            "Cell791_1C_25degC.csv": {
+              "n_points": 3385,
+              "t_window_end_s": 3283.523154958353,
+              "coverage_fraction": 0.9430097450713415,
+              "voltage_rmse_mV": 76.45807540225287,
+              "voltage_max_abs_mV": 428.131248936789,
+              "voltage_mean_bias_mV": -22.23557133625045,
+              "temperature_channel": null,
+              "capacity_sim_Ah": 4.560448826331046,
+              "capacity_exp_Ah": 4.835810270743036,
+              "capacity_error_Ah": -0.27536144441199006,
+              "capacity_error_pct": -5.6942152192765825
+            },
+            "Cell792_1C_25degC.csv": {
+              "n_points": 3381,
+              "t_window_end_s": 3283.523154958353,
+              "coverage_fraction": 0.9403682044544966,
+              "voltage_rmse_mV": 80.24804920368892,
+              "voltage_max_abs_mV": 443.79485309574204,
+              "voltage_mean_bias_mV": -26.00589846966046,
+              "temperature_channel": null,
+              "capacity_sim_Ah": 4.560448826331046,
+              "capacity_exp_Ah": 4.8495208111444414,
+              "capacity_error_Ah": -0.28907198481339513,
+              "capacity_error_pct": -5.960836051040203
+            }
+          },
+          "aggregate": {
+            "voltage_rmse_mV": {
+              "mean": 76.87944734514912,
+              "std": 4.276490643903128,
+              "min": 70.9901216971483,
+              "max": 80.24804920368892,
+              "n": 4
+            },
+            "voltage_max_abs_mV": {
+              "mean": 427.9797476299966,
+              "std": 23.88490184495455,
+              "min": 394.1714676805601,
+              "max": 445.8214208068951,
+              "n": 4
+            },
+            "voltage_mean_bias_mV": {
+              "mean": -24.08966320327542,
+              "std": 2.8444182610932485,
+              "min": -26.987806465285157,
+              "max": -21.12937654190563,
+              "n": 4
+            },
+            "coverage_fraction": {
+              "mean": 0.9443704584532284,
+              "std": 0.006236106030068897,
+              "min": 0.9403682044544966,
+              "max": 0.9535487401130757,
+              "n": 4
+            },
+            "capacity_error_Ah": {
+              "mean": -0.26864480629707477,
+              "std": 0.0316705232789578,
+              "min": -0.28907198481339513,
+              "max": -0.22207070188839673,
+              "n": 4
+            },
+            "capacity_error_pct": {
+              "mean": -5.559983817811941,
+              "std": 0.6230069105049516,
+              "min": -5.960836051040203,
+              "max": -4.643383065726337,
+              "n": 4
+            },
+            "temperature_rmse_K": {
+              "mean": 4.613418724419084,
+              "std": 0.0,
+              "min": 4.613418724419084,
+              "max": 4.613418724419084,
+              "n": 1
+            },
+            "temperature_exp_max_C": {
+              "mean": 33.6,
+              "std": 0.0,
+              "min": 33.6,
+              "max": 33.6,
+              "n": 1
+            },
+            "temperature_sim_max_C": {
+              "mean": 25.0,
+              "std": 0.0,
+              "min": 25.0,
+              "max": 25.0,
+              "n": 1
+            }
+          }
+        },
+        "2C": {
+          "simulation": {
+            "parameter_set": "ORegan2022",
+            "model_name": "DFN",
+            "thermal_option": "isothermal",
+            "effective_thermal_option": "isothermal",
+            "current_A": 10.0,
+            "cutoff_V": 2.5,
+            "experiment_step": "Discharge at 10 A until 2.5 V",
+            "output_period_s": 10.0,
+            "t_end_s": 1412.171175970207,
+            "capacity_Ah": 3.9226977110283525,
+            "final_voltage_V": 2.499999999999999,
+            "n_output_points": 143,
+            "numerics": {
+              "var_pts": {
+                "x_n": 60,
+                "x_s": 60,
+                "x_p": 60,
+                "r_n": 60,
+                "r_p": 60
+              },
+              "solver": "IDAKLUSolver",
+              "rtol": 1e-06,
+              "atol": 1e-06,
+              "var_pts_overrides": {
+                "x_n": 60,
+                "x_s": 60,
+                "x_p": 60,
+                "r_n": 60,
+                "r_p": 60
+              },
+              "effective_var_pts": {
+                "x_n": 60,
+                "x_s": 60,
+                "x_p": 60,
+                "r_n": 60,
+                "r_p": 60,
+                "r_n_prim": 20,
+                "r_p_prim": 20,
+                "r_n_sec": 20,
+                "r_p_sec": 20,
+                "y": 10,
+                "z": 10,
+                "R_n": 30,
+                "R_p": 30,
+                "R_n_prim": 30,
+                "R_p_prim": 30,
+                "R_n_sec": 30,
+                "R_p_sec": 30
+              }
+            },
+            "parameter_set_modified": false,
+            "pybamm_version": "26.8.0.0",
+            "temperature_max_C": 25.0,
+            "temperature_end_C": 25.0
+          },
+          "cells": {
+            "Cell793_2C_25degC.csv": {
+              "n_points": 1487,
+              "t_window_end_s": 1412.171175970207,
+              "coverage_fraction": 0.807161129711536,
+              "voltage_rmse_mV": 163.08946900005304,
+              "voltage_max_abs_mV": 553.2914440289928,
+              "voltage_mean_bias_mV": -97.49019111972889,
+              "temperature_rmse_K": 19.3077483392395,
+              "temperature_max_abs_K": 28.6,
+              "temperature_mean_bias_K": -17.577135171486212,
+              "temperature_exp_max_C": 57.6,
+              "temperature_sim_max_C": 25.0,
+              "temperature_channel": "LogTempMid",
+              "capacity_sim_Ah": 3.9226977110283525,
+              "capacity_exp_Ah": 4.85980547370139,
+              "capacity_error_Ah": -0.9371077626730373,
+              "capacity_error_pct": -19.28282454398951
+            },
+            "Cell794_2C_25degC.csv": {
+              "n_points": 1484,
+              "t_window_end_s": 1412.171175970207,
+              "coverage_fraction": 0.8061603139592157,
+              "voltage_rmse_mV": 162.77623669379662,
+              "voltage_max_abs_mV": 553.1288603230075,
+              "voltage_mean_bias_mV": -94.92968597858734,
+              "temperature_channel": null,
+              "capacity_sim_Ah": 3.9226977110283525,
+              "capacity_exp_Ah": 4.865728720295831,
+              "capacity_error_Ah": -0.9430310092674783,
+              "capacity_error_pct": -19.381084796896427
+            },
+            "Cell795_2C_25degC.csv": {
+              "n_points": 1484,
+              "t_window_end_s": 1412.171175970207,
+              "coverage_fraction": 0.8076550792716927,
+              "voltage_rmse_mV": 160.34683377881834,
+              "voltage_max_abs_mV": 548.8124247794306,
+              "voltage_mean_bias_mV": -94.07553107019372,
+              "temperature_channel": null,
+              "capacity_sim_Ah": 3.9226977110283525,
+              "capacity_exp_Ah": 4.856753549227787,
+              "capacity_error_Ah": -0.9340558381994346,
+              "capacity_error_pct": -19.232102859078516
+            },
+            "Cell796_2C_25degC.csv": {
+              "n_points": 1484,
+              "t_window_end_s": 1412.171175970207,
+              "coverage_fraction": 0.8129292911909796,
+              "voltage_rmse_mV": 155.74807132250365,
+              "voltage_max_abs_mV": 539.2312884777155,
+              "voltage_mean_bias_mV": -90.72920139393831,
+              "temperature_channel": null,
+              "capacity_sim_Ah": 3.9226977110283525,
+              "capacity_exp_Ah": 4.82537705293611,
+              "capacity_error_Ah": -0.9026793419077577,
+              "capacity_error_pct": -18.706918278199666
+            }
+          },
+          "aggregate": {
+            "voltage_rmse_mV": {
+              "mean": 160.4901526987929,
+              "std": 3.3906981266587226,
+              "min": 155.74807132250365,
+              "max": 163.08946900005304,
+              "n": 4
+            },
+            "voltage_max_abs_mV": {
+              "mean": 548.6160044022865,
+              "std": 6.591334670449718,
+              "min": 539.2312884777155,
+              "max": 553.2914440289928,
+              "n": 4
+            },
+            "voltage_mean_bias_mV": {
+              "mean": -94.30615239061207,
+              "std": 2.791335486219579,
+              "min": -97.49019111972889,
+              "max": -90.72920139393831,
+              "n": 4
+            },
+            "coverage_fraction": {
+              "mean": 0.808476453533356,
+              "std": 0.0030329852272428137,
+              "min": 0.8061603139592157,
+              "max": 0.8129292911909796,
+              "n": 4
+            },
+            "capacity_error_Ah": {
+              "mean": -0.929218488011927,
+              "std": 0.018080861252426732,
+              "min": -0.9430310092674783,
+              "max": -0.9026793419077577,
+              "n": 4
+            },
+            "capacity_error_pct": {
+              "mean": -19.15073261954103,
+              "std": 0.3022706775830409,
+              "min": -19.381084796896427,
+              "max": -18.706918278199666,
+              "n": 4
+            },
+            "temperature_rmse_K": {
+              "mean": 19.3077483392395,
+              "std": 0.0,
+              "min": 19.3077483392395,
+              "max": 19.3077483392395,
+              "n": 1
+            },
+            "temperature_exp_max_C": {
+              "mean": 57.6,
+              "std": 0.0,
+              "min": 57.6,
+              "max": 57.6,
+              "n": 1
+            },
+            "temperature_sim_max_C": {
+              "mean": 25.0,
+              "std": 0.0,
+              "min": 25.0,
+              "max": 25.0,
+              "n": 1
+            }
+          }
+        }
+      }
+    },
+    "oregan2022_lumped_thermal": {
+      "label": "ORegan2022 DFN lumped thermal",
+      "parameter_set": "ORegan2022",
+      "model_name": "DFN",
+      "thermal_option": "lumped",
+      "rates": {
+        "C/10": {
+          "simulation": {
+            "parameter_set": "ORegan2022",
+            "model_name": "DFN",
+            "thermal_option": "lumped",
+            "effective_thermal_option": "lumped",
+            "current_A": 0.5,
+            "cutoff_V": 2.5,
+            "experiment_step": "Discharge at 0.5 A until 2.5 V",
+            "output_period_s": 10.0,
+            "t_end_s": 34966.766685840405,
+            "capacity_Ah": 4.85649537303339,
+            "final_voltage_V": 2.499999999999999,
+            "n_output_points": 3498,
+            "numerics": {
+              "var_pts": {
+                "x_n": 60,
+                "x_s": 60,
+                "x_p": 60,
+                "r_n": 60,
+                "r_p": 60
+              },
+              "solver": "IDAKLUSolver",
+              "rtol": 1e-06,
+              "atol": 1e-06,
+              "var_pts_overrides": {
+                "x_n": 60,
+                "x_s": 60,
+                "x_p": 60,
+                "r_n": 60,
+                "r_p": 60
+              },
+              "effective_var_pts": {
+                "x_n": 60,
+                "x_s": 60,
+                "x_p": 60,
+                "r_n": 60,
+                "r_p": 60,
+                "r_n_prim": 20,
+                "r_p_prim": 20,
+                "r_n_sec": 20,
+                "r_p_sec": 20,
+                "y": 10,
+                "z": 10,
+                "R_n": 30,
+                "R_p": 30,
+                "R_n_prim": 30,
+                "R_p_prim": 30,
+                "R_n_sec": 30,
+                "R_p_sec": 30
+              }
+            },
+            "parameter_set_modified": false,
+            "pybamm_version": "26.8.0.0",
+            "temperature_max_C": 26.216587000883862,
+            "temperature_end_C": 26.158459040701473
+          },
+          "cells": {
+            "Cell781_0p1C_25degC.csv": {
+              "n_points": 710,
+              "t_window_end_s": 34966.766685840405,
+              "coverage_fraction": 0.9784369077426757,
+              "voltage_rmse_mV": 52.06700151137974,
+              "voltage_max_abs_mV": 359.00375884081814,
+              "voltage_mean_bias_mV": -20.44674363256651,
+              "temperature_rmse_K": 0.9226143791426933,
+              "temperature_max_abs_K": 1.5165594135146314,
+              "temperature_mean_bias_K": 0.8703487608654848,
+              "temperature_exp_max_C": 25.3,
+              "temperature_sim_max_C": 26.216587000883862,
+              "temperature_channel": "LogTempMid",
+              "capacity_sim_Ah": 4.85649537303339,
+              "capacity_exp_Ah": 4.961088267863887,
+              "capacity_error_Ah": -0.10459289483049705,
+              "capacity_error_pct": -2.1082651463391917
+            },
+            "Cell782_0p1C_25degC.csv": {
+              "n_points": 714,
+              "t_window_end_s": 34966.766685840405,
+              "coverage_fraction": 0.9819494069802757,
+              "voltage_rmse_mV": 49.086110364799936,
+              "voltage_max_abs_mV": 337.6687548248931,
+              "voltage_mean_bias_mV": -18.14698345283397,
+              "temperature_channel": null,
+              "capacity_sim_Ah": 4.85649537303339,
+              "capacity_exp_Ah": 4.9439778560055565,
+              "capacity_error_Ah": -0.08748248297216676,
+              "capacity_error_pct": -1.7694756230734308
+            },
+            "Cell783_0p1C_25degC.csv": {
+              "n_points": 714,
+              "t_window_end_s": 34966.766685840405,
+              "coverage_fraction": 0.9819929505607019,
+              "voltage_rmse_mV": 48.81309309970869,
+              "voltage_max_abs_mV": 333.74981319136543,
+              "voltage_mean_bias_mV": -17.54422622686682,
+              "temperature_channel": null,
+              "capacity_sim_Ah": 4.85649537303339,
+              "capacity_exp_Ah": 4.944603824770831,
+              "capacity_error_Ah": -0.0881084517374413,
+              "capacity_error_pct": -1.781911248299552
+            },
+            "Cell784_0p1C_25degC.csv": {
+              "n_points": 718,
+              "t_window_end_s": 34966.766685840405,
+              "coverage_fraction": 0.9848729215017893,
+              "voltage_rmse_mV": 44.41135549946333,
+              "voltage_max_abs_mV": 305.78431205837785,
+              "voltage_mean_bias_mV": -16.115919042794992,
+              "temperature_channel": null,
+              "capacity_sim_Ah": 4.85649537303339,
+              "capacity_exp_Ah": 4.928609656109718,
+              "capacity_error_Ah": -0.07211428307632861,
+              "capacity_error_pct": -1.4631770034158136
+            }
+          },
+          "aggregate": {
+            "voltage_rmse_mV": {
+              "mean": 48.59439011883792,
+              "std": 3.154173336212848,
+              "min": 44.41135549946333,
+              "max": 52.06700151137974,
+              "n": 4
+            },
+            "voltage_max_abs_mV": {
+              "mean": 334.0516597288637,
+              "std": 21.869496890134737,
+              "min": 305.78431205837785,
+              "max": 359.00375884081814,
+              "n": 4
+            },
+            "voltage_mean_bias_mV": {
+              "mean": -18.063468088765575,
+              "std": 1.802732789528547,
+              "min": -20.44674363256651,
+              "max": -16.115919042794992,
+              "n": 4
+            },
+            "coverage_fraction": {
+              "mean": 0.9818130466963607,
+              "std": 0.0026338886072953295,
+              "min": 0.9784369077426757,
+              "max": 0.9848729215017893,
+              "n": 4
+            },
+            "capacity_error_Ah": {
+              "mean": -0.08807452815410843,
+              "std": 0.013265714315550287,
+              "min": -0.10459289483049705,
+              "max": -0.07211428307632861,
+              "n": 4
+            },
+            "capacity_error_pct": {
+              "mean": -1.780707255281997,
+              "std": 0.2634686774585635,
+              "min": -2.1082651463391917,
+              "max": -1.4631770034158136,
+              "n": 4
+            },
+            "temperature_rmse_K": {
+              "mean": 0.9226143791426933,
+              "std": 0.0,
+              "min": 0.9226143791426933,
+              "max": 0.9226143791426933,
+              "n": 1
+            },
+            "temperature_exp_max_C": {
+              "mean": 25.3,
+              "std": 0.0,
+              "min": 25.3,
+              "max": 25.3,
+              "n": 1
+            },
+            "temperature_sim_max_C": {
+              "mean": 26.216587000883862,
+              "std": 0.0,
+              "min": 26.216587000883862,
+              "max": 26.216587000883862,
+              "n": 1
+            }
+          }
+        },
+        "C/2": {
+          "simulation": {
+            "parameter_set": "ORegan2022",
+            "model_name": "DFN",
+            "thermal_option": "lumped",
+            "effective_thermal_option": "lumped",
+            "current_A": 2.5,
+            "cutoff_V": 2.5,
+            "experiment_step": "Discharge at 2.5 A until 2.5 V",
+            "output_period_s": 10.0,
+            "t_end_s": 6804.422814908065,
+            "capacity_Ah": 4.725293621463934,
+            "final_voltage_V": 2.4999999999996514,
+            "n_output_points": 682,
+            "numerics": {
+              "var_pts": {
+                "x_n": 60,
+                "x_s": 60,
+                "x_p": 60,
+                "r_n": 60,
+                "r_p": 60
+              },
+              "solver": "IDAKLUSolver",
+              "rtol": 1e-06,
+              "atol": 1e-06,
+              "var_pts_overrides": {
+                "x_n": 60,
+                "x_s": 60,
+                "x_p": 60,
+                "r_n": 60,
+                "r_p": 60
+              },
+              "effective_var_pts": {
+                "x_n": 60,
+                "x_s": 60,
+                "x_p": 60,
+                "r_n": 60,
+                "r_p": 60,
+                "r_n_prim": 20,
+                "r_p_prim": 20,
+                "r_n_sec": 20,
+                "r_p_sec": 20,
+                "y": 10,
+                "z": 10,
+                "R_n": 30,
+                "R_p": 30,
+                "R_n_prim": 30,
+                "R_p_prim": 30,
+                "R_n_sec": 30,
+                "R_p_sec": 30
+              }
+            },
+            "parameter_set_modified": false,
+            "pybamm_version": "26.8.0.0",
+            "temperature_max_C": 31.435973408256416,
+            "temperature_end_C": 31.435973408256416
+          },
+          "cells": {
+            "Cell785_0p5C_25degC.csv": {
+              "n_points": 242,
+              "t_window_end_s": 6804.422814908065,
+              "coverage_fraction": 0.9758186981442908,
+              "voltage_rmse_mV": 60.15395617416924,
+              "voltage_max_abs_mV": 312.34828232688506,
+              "voltage_mean_bias_mV": -16.002304901922567,
+              "temperature_rmse_K": 1.8242249787625493,
+              "temperature_max_abs_K": 3.4990205483749826,
+              "temperature_mean_bias_K": 1.4910989898071936,
+              "temperature_exp_max_C": 29.2,
+              "temperature_sim_max_C": 31.435973408256416,
+              "temperature_channel": "LogTempMid",
+              "capacity_sim_Ah": 4.725293621463934,
+              "capacity_exp_Ah": 4.842052920744446,
+              "capacity_error_Ah": -0.11675929928051154,
+              "capacity_error_pct": -2.4113594211308262
+            },
+            "Cell786_0p5C_25degC.csv": {
+              "n_points": 243,
+              "t_window_end_s": 6804.422814908065,
+              "coverage_fraction": 0.9773081279303693,
+              "voltage_rmse_mV": 55.477915118901564,
+              "voltage_max_abs_mV": 289.7236350346963,
+              "voltage_mean_bias_mV": -13.206235201468585,
+              "temperature_channel": null,
+              "capacity_sim_Ah": 4.725293621463934,
+              "capacity_exp_Ah": 4.83471143468611,
+              "capacity_error_Ah": -0.10941781322217548,
+              "capacity_error_pct": -2.263171539818681
+            },
+            "Cell787_0p5C_25degC.csv": {
+              "n_points": 246,
+              "t_window_end_s": 6804.422814908065,
+              "coverage_fraction": 0.9813834042726849,
+              "voltage_rmse_mV": 45.9584650238496,
+              "voltage_max_abs_mV": 246.53354304166618,
+              "voltage_mean_bias_mV": -6.101388473449586,
+              "temperature_channel": null,
+              "capacity_sim_Ah": 4.725293621463934,
+              "capacity_exp_Ah": 4.814524853625001,
+              "capacity_error_Ah": -0.0892312321610671,
+              "capacity_error_pct": -1.8533756678788813
+            },
+            "Cell788_0p5C_25degC.csv": {
+              "n_points": 255,
+              "t_window_end_s": 6804.422814908065,
+              "coverage_fraction": 0.9881649498161416,
+              "voltage_rmse_mV": 34.90455360839535,
+              "voltage_max_abs_mV": 181.26714648511387,
+              "voltage_mean_bias_mV": -2.869977529802489,
+              "temperature_channel": null,
+              "capacity_sim_Ah": 4.725293621463934,
+              "capacity_exp_Ah": 4.7812874767124995,
+              "capacity_error_Ah": -0.05599385524856526,
+              "capacity_error_pct": -1.1711041329618046
+            }
+          },
+          "aggregate": {
+            "voltage_rmse_mV": {
+              "mean": 49.12372248132894,
+              "std": 11.16908587132632,
+              "min": 34.90455360839535,
+              "max": 60.15395617416924,
+              "n": 4
+            },
+            "voltage_max_abs_mV": {
+              "mean": 257.4681517220904,
+              "std": 57.67265037851954,
+              "min": 181.26714648511387,
+              "max": 312.34828232688506,
+              "n": 4
+            },
+            "voltage_mean_bias_mV": {
+              "mean": -9.544976526660808,
+              "std": 6.096879396272995,
+              "min": -16.002304901922567,
+              "max": -2.869977529802489,
+              "n": 4
+            },
+            "coverage_fraction": {
+              "mean": 0.9806687950408716,
+              "std": 0.0055232999225351504,
+              "min": 0.9758186981442908,
+              "max": 0.9881649498161416,
+              "n": 4
+            },
+            "capacity_error_Ah": {
+              "mean": -0.09285054997807984,
+              "std": 0.027188342553693023,
+              "min": -0.11675929928051154,
+              "max": -0.05599385524856526,
+              "n": 4
+            },
+            "capacity_error_pct": {
+              "mean": -1.9247526904475483,
+              "std": 0.5550958642454052,
+              "min": -2.4113594211308262,
+              "max": -1.1711041329618046,
+              "n": 4
+            },
+            "temperature_rmse_K": {
+              "mean": 1.8242249787625493,
+              "std": 0.0,
+              "min": 1.8242249787625493,
+              "max": 1.8242249787625493,
+              "n": 1
+            },
+            "temperature_exp_max_C": {
+              "mean": 29.2,
+              "std": 0.0,
+              "min": 29.2,
+              "max": 29.2,
+              "n": 1
+            },
+            "temperature_sim_max_C": {
+              "mean": 31.435973408256416,
+              "std": 0.0,
+              "min": 31.435973408256416,
+              "max": 31.435973408256416,
+              "n": 1
+            }
+          }
+        },
+        "1C": {
+          "simulation": {
+            "parameter_set": "ORegan2022",
+            "model_name": "DFN",
+            "thermal_option": "lumped",
+            "effective_thermal_option": "lumped",
+            "current_A": 5.0,
+            "cutoff_V": 2.5,
+            "experiment_step": "Discharge at 5 A until 2.5 V",
+            "output_period_s": 10.0,
+            "t_end_s": 3342.5213546139935,
+            "capacity_Ah": 4.642390770297213,
+            "final_voltage_V": 2.499999999999999,
+            "n_output_points": 336,
+            "numerics": {
+              "var_pts": {
+                "x_n": 60,
+                "x_s": 60,
+                "x_p": 60,
+                "r_n": 60,
+                "r_p": 60
+              },
+              "solver": "IDAKLUSolver",
+              "rtol": 1e-06,
+              "atol": 1e-06,
+              "var_pts_overrides": {
+                "x_n": 60,
+                "x_s": 60,
+                "x_p": 60,
+                "r_n": 60,
+                "r_p": 60
+              },
+              "effective_var_pts": {
+                "x_n": 60,
+                "x_s": 60,
+                "x_p": 60,
+                "r_n": 60,
+                "r_p": 60,
+                "r_n_prim": 20,
+                "r_p_prim": 20,
+                "r_n_sec": 20,
+                "r_p_sec": 20,
+                "y": 10,
+                "z": 10,
+                "R_n": 30,
+                "R_p": 30,
+                "R_n_prim": 30,
+                "R_p_prim": 30,
+                "R_n_sec": 30,
+                "R_p_sec": 30
+              }
+            },
+            "parameter_set_modified": false,
+            "pybamm_version": "26.8.0.0",
+            "temperature_max_C": 39.19451962843465,
+            "temperature_end_C": 39.19451962843465
+          },
+          "cells": {
+            "Cell789_1C_25degC.csv": {
+              "n_points": 3446,
+              "t_window_end_s": 3342.5213546139935,
+              "coverage_fraction": 0.9706820619432026,
+              "voltage_rmse_mV": 46.15085086412749,
+              "voltage_max_abs_mV": 292.2548310316668,
+              "voltage_mean_bias_mV": 20.815274606831412,
+              "temperature_rmse_K": 2.9030986434538355,
+              "temperature_max_abs_K": 6.689993310593515,
+              "temperature_mean_bias_K": 2.323172442437037,
+              "temperature_exp_max_C": 33.6,
+              "temperature_sim_max_C": 39.19451962843465,
+              "temperature_channel": "LogTempMid",
+              "capacity_sim_Ah": 4.642390770297213,
+              "capacity_exp_Ah": 4.782519528219443,
+              "capacity_error_Ah": -0.14012875792222967,
+              "capacity_error_pct": -2.930019565950426
+            },
+            "Cell790_1C_25degC.csv": {
+              "n_points": 3442,
+              "t_window_end_s": 3342.5213546139935,
+              "coverage_fraction": 0.9574549976436857,
+              "voltage_rmse_mV": 53.27684585594311,
+              "voltage_max_abs_mV": 367.33097081107104,
+              "voltage_mean_bias_mV": 13.896159089393077,
+              "temperature_channel": null,
+              "capacity_sim_Ah": 4.642390770297213,
+              "capacity_exp_Ah": 4.8485239204055635,
+              "capacity_error_Ah": -0.2061331501083501,
+              "capacity_error_pct": -4.2514619602228905
+            },
+            "Cell791_1C_25degC.csv": {
+              "n_points": 3452,
+              "t_window_end_s": 3342.5213546139935,
+              "coverage_fraction": 0.9599537027020101,
+              "voltage_rmse_mV": 52.494272425926724,
+              "voltage_max_abs_mV": 348.6805290222779,
+              "voltage_mean_bias_mV": 18.82785330299032,
+              "temperature_channel": null,
+              "capacity_sim_Ah": 4.642390770297213,
+              "capacity_exp_Ah": 4.835810270743036,
+              "capacity_error_Ah": -0.193419500445823,
+              "capacity_error_pct": -3.999733025425407
+            },
+            "Cell792_1C_25degC.csv": {
+              "n_points": 3447,
+              "t_window_end_s": 3342.5213546139935,
+              "coverage_fraction": 0.9572646989995233,
+              "voltage_rmse_mV": 54.03116949231124,
+              "voltage_max_abs_mV": 366.25708705219796,
+              "voltage_mean_bias_mV": 14.857287008529424,
+              "temperature_channel": null,
+              "capacity_sim_Ah": 4.642390770297213,
+              "capacity_exp_Ah": 4.8495208111444414,
+              "capacity_error_Ah": -0.20713004084722808,
+              "capacity_error_pct": -4.271144488569528
+            }
+          },
+          "aggregate": {
+            "voltage_rmse_mV": {
+              "mean": 51.48828465957714,
+              "std": 3.613189972519587,
+              "min": 46.15085086412749,
+              "max": 54.03116949231124,
+              "n": 4
+            },
+            "voltage_max_abs_mV": {
+              "mean": 343.6308544793034,
+              "std": 35.30173231284882,
+              "min": 292.2548310316668,
+              "max": 367.33097081107104,
+              "n": 4
+            },
+            "voltage_mean_bias_mV": {
+              "mean": 17.09914350193606,
+              "std": 3.270224133452967,
+              "min": 13.896159089393077,
+              "max": 20.815274606831412,
+              "n": 4
+            },
+            "coverage_fraction": {
+              "mean": 0.9613388653221053,
+              "std": 0.006348156108984914,
+              "min": 0.9572646989995233,
+              "max": 0.9706820619432026,
+              "n": 4
+            },
+            "capacity_error_Ah": {
+              "mean": -0.18670286233090772,
+              "std": 0.0316705232789578,
+              "min": -0.20713004084722808,
+              "max": -0.14012875792222967,
+              "n": 4
+            },
+            "capacity_error_pct": {
+              "mean": -3.8630897600420626,
+              "std": 0.6342010712762288,
+              "min": -4.271144488569528,
+              "max": -2.930019565950426,
+              "n": 4
+            },
+            "temperature_rmse_K": {
+              "mean": 2.9030986434538355,
+              "std": 0.0,
+              "min": 2.9030986434538355,
+              "max": 2.9030986434538355,
+              "n": 1
+            },
+            "temperature_exp_max_C": {
+              "mean": 33.6,
+              "std": 0.0,
+              "min": 33.6,
+              "max": 33.6,
+              "n": 1
+            },
+            "temperature_sim_max_C": {
+              "mean": 39.19451962843465,
+              "std": 0.0,
+              "min": 39.19451962843465,
+              "max": 39.19451962843465,
+              "n": 1
+            }
+          }
+        },
+        "2C": {
+          "simulation": {
+            "parameter_set": "ORegan2022",
+            "model_name": "DFN",
+            "thermal_option": "lumped",
+            "effective_thermal_option": "lumped",
+            "current_A": 10.0,
+            "cutoff_V": 2.5,
+            "experiment_step": "Discharge at 10 A until 2.5 V",
+            "output_period_s": 10.0,
+            "t_end_s": 1582.0581336472342,
+            "capacity_Ah": 4.3946059267978725,
+            "final_voltage_V": 2.4999999999999796,
+            "n_output_points": 160,
+            "numerics": {
+              "var_pts": {
+                "x_n": 60,
+                "x_s": 60,
+                "x_p": 60,
+                "r_n": 60,
+                "r_p": 60
+              },
+              "solver": "IDAKLUSolver",
+              "rtol": 1e-06,
+              "atol": 1e-06,
+              "var_pts_overrides": {
+                "x_n": 60,
+                "x_s": 60,
+                "x_p": 60,
+                "r_n": 60,
+                "r_p": 60
+              },
+              "effective_var_pts": {
+                "x_n": 60,
+                "x_s": 60,
+                "x_p": 60,
+                "r_n": 60,
+                "r_p": 60,
+                "r_n_prim": 20,
+                "r_p_prim": 20,
+                "r_n_sec": 20,
+                "r_p_sec": 20,
+                "y": 10,
+                "z": 10,
+                "R_n": 30,
+                "R_p": 30,
+                "R_n_prim": 30,
+                "R_p_prim": 30,
+                "R_n_sec": 30,
+                "R_p_sec": 30
+              }
+            },
+            "parameter_set_modified": false,
+            "pybamm_version": "26.8.0.0",
+            "temperature_max_C": 53.12421783082016,
+            "temperature_end_C": 53.12421783082016
+          },
+          "cells": {
+            "Cell793_2C_25degC.csv": {
+              "n_points": 1668,
+              "t_window_end_s": 1582.0581336472342,
+              "coverage_fraction": 0.9042641941382936,
+              "voltage_rmse_mV": 75.97431649794453,
+              "voltage_max_abs_mV": 330.1252010392566,
+              "voltage_mean_bias_mV": 55.1899516814465,
+              "temperature_rmse_K": 4.390289227760512,
+              "temperature_max_abs_K": 5.895837922812007,
+              "temperature_mean_bias_K": -4.087312065166469,
+              "temperature_exp_max_C": 57.6,
+              "temperature_sim_max_C": 53.12421783082016,
+              "temperature_channel": "LogTempMid",
+              "capacity_sim_Ah": 4.3946059267978725,
+              "capacity_exp_Ah": 4.85980547370139,
+              "capacity_error_Ah": -0.4651995469035173,
+              "capacity_error_pct": -9.572390282304978
+            },
+            "Cell794_2C_25degC.csv": {
+              "n_points": 1666,
+              "t_window_end_s": 1582.0581336472342,
+              "coverage_fraction": 0.9031429782912468,
+              "voltage_rmse_mV": 79.05304331566921,
+              "voltage_max_abs_mV": 413.3330216604989,
+              "voltage_mean_bias_mV": 56.90100824121555,
+              "temperature_channel": null,
+              "capacity_sim_Ah": 4.3946059267978725,
+              "capacity_exp_Ah": 4.865728720295831,
+              "capacity_error_Ah": -0.47112279349795827,
+              "capacity_error_pct": -9.682471436042462
+            },
+            "Cell795_2C_25degC.csv": {
+              "n_points": 1666,
+              "t_window_end_s": 1582.0581336472342,
+              "coverage_fraction": 0.9048175667977523,
+              "voltage_rmse_mV": 79.41849268996572,
+              "voltage_max_abs_mV": 405.5082771133711,
+              "voltage_mean_bias_mV": 58.32201254703756,
+              "temperature_channel": null,
+              "capacity_sim_Ah": 4.3946059267978725,
+              "capacity_exp_Ah": 4.856753549227787,
+              "capacity_error_Ah": -0.4621476224299146,
+              "capacity_error_pct": -9.515566679379788
+            },
+            "Cell796_2C_25degC.csv": {
+              "n_points": 1665,
+              "t_window_end_s": 1582.0581336472342,
+              "coverage_fraction": 0.910726276738496,
+              "voltage_rmse_mV": 79.78117777392056,
+              "voltage_max_abs_mV": 346.8075435607818,
+              "voltage_mean_bias_mV": 62.07409981419066,
+              "temperature_channel": null,
+              "capacity_sim_Ah": 4.3946059267978725,
+              "capacity_exp_Ah": 4.82537705293611,
+              "capacity_error_Ah": -0.43077112613823765,
+              "capacity_error_pct": -8.927201365044109
+            }
+          },
+          "aggregate": {
+            "voltage_rmse_mV": {
+              "mean": 78.55675756937501,
+              "std": 1.7471017605112626,
+              "min": 75.97431649794453,
+              "max": 79.78117777392056,
+              "n": 4
+            },
+            "voltage_max_abs_mV": {
+              "mean": 373.9435108434771,
+              "std": 41.65042227294329,
+              "min": 330.1252010392566,
+              "max": 413.3330216604989,
+              "n": 4
+            },
+            "voltage_mean_bias_mV": {
+              "mean": 58.121768070972564,
+              "std": 2.929552068291098,
+              "min": 55.1899516814465,
+              "max": 62.07409981419066,
+              "n": 4
+            },
+            "coverage_fraction": {
+              "mean": 0.9057377539914472,
+              "std": 0.0033978592890446194,
+              "min": 0.9031429782912468,
+              "max": 0.910726276738496,
+              "n": 4
+            },
+            "capacity_error_Ah": {
+              "mean": -0.45731027224240695,
+              "std": 0.018080861252426732,
+              "min": -0.47112279349795827,
+              "max": -0.43077112613823765,
+              "n": 4
+            },
+            "capacity_error_pct": {
+              "mean": -9.424407440692836,
+              "std": 0.3386344319800772,
+              "min": -9.682471436042462,
+              "max": -8.927201365044109,
+              "n": 4
+            },
+            "temperature_rmse_K": {
+              "mean": 4.390289227760512,
+              "std": 0.0,
+              "min": 4.390289227760512,
+              "max": 4.390289227760512,
+              "n": 1
+            },
+            "temperature_exp_max_C": {
+              "mean": 57.6,
+              "std": 0.0,
+              "min": 57.6,
+              "max": 57.6,
+              "n": 1
+            },
+            "temperature_sim_max_C": {
+              "mean": 53.12421783082016,
+              "std": 0.0,
+              "min": 53.12421783082016,
+              "max": 53.12421783082016,
+              "n": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "outputs": {
+    "dir": "results/v03/tec_feasibility",
+    "figures": {
+      "voltage_svg": "tec_voltage.svg",
+      "voltage_png": "tec_voltage.png",
+      "capacity_svg": "tec_capacity.svg",
+      "capacity_png": "tec_capacity.png"
+    },
+    "figures_written": [
+      "tec_capacity.png",
+      "tec_capacity.svg",
+      "tec_voltage.png",
+      "tec_voltage.svg"
+    ],
+    "figure_descriptions": {
+      "voltage": "Measured cell discharges (gray) vs unmodified parameter sets (colored), voltage vs discharge capacity.",
+      "capacity": "Measured mean capacity (gray, min-max error bars) vs simulated capacity and capacity error (simulated - measured)."
+    }
+  }
+}

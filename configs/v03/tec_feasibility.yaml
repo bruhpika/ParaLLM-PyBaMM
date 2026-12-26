@@ -1,0 +1,115 @@
+# Pre-declared protocol: TEC LG M50 forward-simulation feasibility comparison.
+#
+# STATUS: forward-simulation feasibility ONLY.
+#   - No parameter fitting, no parameter updates/writes, no calibration.
+#   - No validation claim (AGENTS.md rules 7-9; D-2 acquisition decision).
+#   - Dataset role is "acquired_for_feasibility_only" per
+#     data/registry/dataset_tec_lgm50_2021.json and docs/D4_DATASET_CANDIDATE_TEC.md.
+#
+# The protocol is declared here before any simulation is run. It compares the
+# unmodified installed parameter sets Chen2020 (isothermal) and ORegan2022
+# (isothermal and lumped thermal) against the measured constant-current
+# discharges. All PyBaMM interaction happens through pybamm_engine.forward_runs.
+protocol_version: 1
+run_id: tec_feasibility
+status: forward_simulation_feasibility_only
+description: >-
+  Forward-simulation feasibility comparison of unmodified PyBaMM Chen2020 and
+  ORegan2022 DFN parameter sets against the Warwick TEC LG M50 25 degC
+  constant-current discharges (C/10, C/2, 1C, 2C). Zero fitting; no validation
+  claim; no parameter is modified or written.
+scientific_scope:
+  fitting_authorized: false
+  validation_claimed: false
+  dataset_role: acquired_for_feasibility_only
+  parameter_writes: false
+  notice: >-
+    Forward-simulation feasibility only. Agreement or disagreement with the
+    measured curves is a diagnostic, not parameter identifiability (rule 7)
+    and not experimental validation (rule 9). No parameter values are fitted,
+    calibrated or written.
+
+dataset:
+  dataset_id: tec_lgm50_2021
+  manifest: data/registry/dataset_tec_lgm50_2021.json
+  archive_dir: data/experimental/tec_lgm50_2021
+  primary_cycle: "1"
+  discharge_status: DCH
+  # Primary cell-temperature diagnostic channel. Only LogTempMid is used for
+  # temperature diagnostics (4/16 files, one cell per rate). Other files carry
+  # only single LogTemp001/LogTemp002 channels whose sensor locations are not
+  # identified in the CSV; their per-channel maxima are recorded separately in
+  # report.json and are never mixed into the cell-mid comparison.
+  temperature_channel: LogTempMid
+  cycle_selection_note: >-
+    Cycle 1 is the primary discharge because it is complete in all 16 archived
+    files; cycle 2 is complete in 15/16 (Cell796 ends during the post-discharge
+    rest) and is not used here.
+
+split_declaration:
+  executed: false
+  note: >-
+    No fitting or validation is executed by this protocol. The split below is
+    recorded only as a pre-declared proposal requiring separate owner approval
+    before any future fitting or validation.
+  proposed_future_calibration_candidate_cells:
+    [781, 782, 785, 786, 789, 790, 793, 794]
+  proposed_future_validation_candidate_cells:
+    [783, 784, 787, 788, 791, 792, 795, 796]
+
+discharge_cutoff_V: 2.5
+time_alignment: discharge_onset
+initial_state: parameter_set_default_unmodified
+
+# Rates and constants are declared from the dataset audit; the measured
+# median current magnitude is checked against current_A during the run.
+rates:
+  - name: C/10
+    current_A: 0.5
+    thermal_scope: near_isothermal
+  - name: C/2
+    current_A: 2.5
+    thermal_scope: near_isothermal
+  - name: 1C
+    current_A: 5.0
+    thermal_scope: self_heating_caveat
+  - name: 2C
+    current_A: 10.0
+    thermal_scope: self_heating_caveat
+
+models:
+  - id: chen2020_isothermal
+    label: Chen2020 DFN isothermal
+    parameter_set: Chen2020
+    model_name: DFN
+    thermal_option: isothermal
+  - id: oregan2022_isothermal
+    label: ORegan2022 DFN isothermal
+    parameter_set: ORegan2022
+    model_name: DFN
+    thermal_option: isothermal
+  - id: oregan2022_lumped_thermal
+    label: ORegan2022 DFN lumped thermal
+    parameter_set: ORegan2022
+    model_name: DFN
+    thermal_option: lumped
+
+# Mesh/tolerance settings follow the convergence study: 60 points in every 1D
+# domain (first level passing the declared trace thresholds,
+# docs/SENSITIVITY_STUDY.md section 8) with tight IDAKLU tolerances.
+numerics:
+  var_pts: {x_n: 60, x_s: 60, x_p: 60, r_n: 60, r_p: 60}
+  rtol: 1.0e-6
+  atol: 1.0e-6
+  output_period_s: 10.0
+
+outputs:
+  dir: results/v03/tec_feasibility
+  report: report.json
+  summary: summary.md
+  manifest: manifest.json
+  figures:
+    voltage_svg: tec_voltage.svg
+    voltage_png: tec_voltage.png
+    capacity_svg: tec_capacity.svg
+    capacity_png: tec_capacity.png

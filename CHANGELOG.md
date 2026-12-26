@@ -74,6 +74,20 @@ Work committed after the v0.2 beta release is recorded here.
   `pybamm_engine/sensitivity_runs.py` + `observables.run_gitt_d` accept
   verified `var_pts`/`rtol`/`atol` overrides; docs §8 updated; integration
   test added.
+- **TEC LG M50 forward-feasibility pilot (simulation-only, zero fitting):**
+  `configs/v03/tec_feasibility.yaml` (pre-declared C/10–2C, cycle 1, near-
+  isothermal vs self-heating caveat, proposed future split not executed),
+  `scripts/v03/run_tec_feasibility.py`, and
+  `pybamm_engine/forward_runs.py::run_galvanostatic_discharge` (verified
+  `isothermal`/`lumped` thermal options, unmodified parameter sets, 60-point
+  mesh + IDAKLU 1e-6 per convergence study). Compares `Chen2020` isothermal vs
+  `ORegan2022` isothermal/lumped thermal against all 16 sha256-verified TEC
+  CSVs: near-isothermal C/10–C/2 RMSE ~49–58 mV for ORegan2022 vs 102–145 mV
+  Chen2020; at 2C lumped thermal reduces ORegan RMSE from 160 to 79 mV and
+  gives 53.1 °C simulated vs 57.6 °C measured `LogTempMid`. Artifacts:
+  `results/v03/tec_feasibility/{report.json,summary.md,manifest.json,*.svg,*.png}`;
+  docs `docs/TEC_FORWARD_FEASIBILITY.md` (+ D4 pointer); unit + integration
+  tests. Explicitly no fitting/writes, no validation claim (rules 7–9).
 
 ### V2.6 closed-loop bounded demo under owner override (2026-12-21)
 

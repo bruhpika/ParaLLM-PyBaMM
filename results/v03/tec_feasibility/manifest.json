@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "run_id": "tec_feasibility",
+  "status": "forward_simulation_feasibility_only",
+  "scientific_note": "Forward-simulation feasibility only: zero parameter fitting, zero parameter writes, no calibration and no validation claim. Disagreement or agreement with measured curves is diagnostic, not identifiability proof (rule 7) and not experimental validation (rule 9).",
+  "script": "scripts/v03/run_tec_feasibility.py",
+  "generator": {
+    "package_version": "0.2.0b1",
+    "pybamm_version": "26.8.0.0",
+    "python": "3.14.10"
+  },
+  "inputs": {
+    "config": {
+      "path": "configs/v03/tec_feasibility.yaml",
+      "sha256": "7b4fef10ed59bb12280a58bb6eaaa55b39be988224ff388bea6eb5f6d5050289"
+    },
+    "dataset_manifest": {
+      "path": "data/registry/dataset_tec_lgm50_2021.json",
+      "sha256": "c301dcc71ec133f9706fcb2f4a612d18a31bf0bed8f051e7a54fee615828e54f"
+    },
+    "dataset_files_verified": 16,
+    "dataset_archive": "data/experimental/tec_lgm50_2021"
+  },
+  "outputs": {
+    "dir": "results/v03/tec_feasibility",
+    "sha256": {
+      "report.json": "92b672e8e7eda82494def3e16ae7824bd1fadb151ae36790ca595a39e70dbe32",
+      "summary.md": "1dda1e0d2d7a5922df9ed2733ea5c6ce0a81fbc180b29633f93eb7fc4f790b5e",
+      "tec_voltage.svg": "f47b459e330a7f2c84d3189ac3a4b0e1be39de64cb101f92c1e40f814a2f658e",
+      "tec_voltage.png": "e0940b9bc2bf3653e01afb34f135391bbc7a56d3849a942e957ecb2aa93545f9",
+      "tec_capacity.svg": "597c774d95bab8bc673f58dfd3324ae97843345144303ca551194b36d2cd5951",
+      "tec_capacity.png": "a1802a090d6211c94b58d0d82e1a437d7bdd53fccd8e78b56ea97e035c80235a"
+    }
+  },
+  "scope_flags": {
+    "forward_simulation_feasibility_only": true,
+    "parameter_fitting_performed": false,
+    "parameter_writes_performed": false,
+    "validation_claimed": false,
+    "split_executed": false
+  }
+}

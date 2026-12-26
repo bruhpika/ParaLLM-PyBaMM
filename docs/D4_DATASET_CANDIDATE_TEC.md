@@ -124,6 +124,19 @@ Example hashes (full sha256 in the scratch audit):
   authoritative record that no dataset satisfies the validation target; nothing
   in this acquisition changes that.
 
+## Forward-feasibility pilot executed (2026-12-26)
+
+The pre-declared simulation-only comparison was run and is recorded in
+`docs/TEC_FORWARD_FEASIBILITY.md` and `results/v03/tec_feasibility/`:
+unmodified `Chen2020` (isothermal) vs `ORegan2022` (isothermal and lumped
+thermal) on all 16 cycle-1 discharges, with cycle selection, timestamp
+handling, temperature-channel policy and a proposed (not executed) cell split
+declared in `configs/v03/tec_feasibility.yaml`. This remains feasibility-only:
+no parameter fitting, no parameter writes, no calibration/validation claim, and
+it does not lift the D4 validation blocker or the `D_neg` GITT gate. Any future
+fitting or validation still needs explicit owner approval of the scope and
+split.
+
 ## Sources
 
 - `https://github.com/brosaplanella/TEC-reduced-model` (v1.0, BSD-3-Clause)
