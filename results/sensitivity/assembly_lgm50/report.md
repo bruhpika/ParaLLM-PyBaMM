@@ -1,6 +1,6 @@
 # PARALLM parameter assembly — lgm50_chen2020_dfn
 
-Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
+Decisions: CALIBRATE=14, FIX=73, USE=9
 
 ## ambient_temperature
 
@@ -21,7 +21,7 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 
 ## bulk_solvent_concentration
 
-- **decision:** REVIEW
+- **decision:** FIX
 - **selected value:** 2636.0 mol.m-3
 - **literature value (as printed):** 2636.0 mol.m-3
 - **quotation / page:** "not stated" — pybamm-26.8.0.0:chen2020-defaults (verified: None)
@@ -30,7 +30,9 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 - **identifiability:** UNOBSERVABLE → FIX under 0.5C, 1C, 2C — unobservable from the ±5% OAT screen under 0.5C/1C/2C; a literature value must be held, not fitted (zero sensitivity: parameter is not exercised by this model configuration, so this is not a physical insensitivity claim)
   - rule `sensitivity_observability`: all screened conditions below threshold -> unobservable
 - **rationale:** REVIEW: single applicable candidate 2636.0 mol.m-3 (rubric score 0.686, method class unknown)
-- **recommendation:** unresolved
+- **rationale:** human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry — holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.
+- **rationale:** human evidence: Default/Chen2020 value 2636.0 ; screen sensitivity 0 (not exercised).
+- **recommendation:** human-resolved FIX: hold the resolved value; do not fit
 - **approval:** pending [rubric rubric-v6]
 
 ## cation_transference_number
@@ -51,7 +53,7 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 
 ## cell_cooling_surface_area
 
-- **decision:** REVIEW
+- **decision:** FIX
 - **selected value:** 0.00531 m2
 - **literature value (as printed):** 0.00531 m2
 - **quotation / page:** "not stated" — pybamm-26.8.0.0:chen2020-defaults (verified: None)
@@ -60,7 +62,9 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 - **identifiability:** UNOBSERVABLE → FIX under 0.5C, 1C, 2C — unobservable from the ±5% OAT screen under 0.5C/1C/2C; a literature value must be held, not fitted (zero sensitivity: parameter is not exercised by this model configuration, so this is not a physical insensitivity claim)
   - rule `sensitivity_observability`: all screened conditions below threshold -> unobservable
 - **rationale:** REVIEW: single applicable candidate 0.00531 m2 (rubric score 0.686, method class unknown)
-- **recommendation:** unresolved
+- **rationale:** human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry — holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.
+- **rationale:** human evidence: Default/Chen2020 value 0.00531 ; screen sensitivity 0 (not exercised).
+- **recommendation:** human-resolved FIX: hold the resolved value; do not fit
 - **approval:** pending [rubric rubric-v6]
 
 ## cell_electrode_height
@@ -99,7 +103,7 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 
 ## cell_thermal_expansion_coefficient
 
-- **decision:** REVIEW
+- **decision:** FIX
 - **selected value:** 1.1e-06 m.K-1
 - **literature value (as printed):** 1.1e-06 m.K-1
 - **quotation / page:** "not stated" — pybamm-26.8.0.0:chen2020-defaults (verified: None)
@@ -108,12 +112,14 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 - **identifiability:** UNOBSERVABLE → FIX under 0.5C, 1C, 2C — unobservable from the ±5% OAT screen under 0.5C/1C/2C; a literature value must be held, not fitted (zero sensitivity: parameter is not exercised by this model configuration, so this is not a physical insensitivity claim)
   - rule `sensitivity_observability`: all screened conditions below threshold -> unobservable
 - **rationale:** REVIEW: single applicable candidate 1.1e-06 m.K-1 (rubric score 0.686, method class unknown)
-- **recommendation:** unresolved
+- **rationale:** human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry — holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.
+- **rationale:** human evidence: Default/Chen2020 value 1.1e-06 ; screen sensitivity 0 (not exercised).
+- **recommendation:** human-resolved FIX: hold the resolved value; do not fit
 - **approval:** pending [rubric rubric-v6]
 
 ## cell_volume
 
-- **decision:** REVIEW
+- **decision:** FIX
 - **selected value:** 2.42e-05 m3
 - **literature value (as printed):** 2.42e-05 m3
 - **quotation / page:** "not stated" — pybamm-26.8.0.0:chen2020-defaults (verified: None)
@@ -122,7 +128,9 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 - **identifiability:** UNOBSERVABLE → FIX under 0.5C, 1C, 2C — unobservable from the ±5% OAT screen under 0.5C/1C/2C; a literature value must be held, not fitted (zero sensitivity: parameter is not exercised by this model configuration, so this is not a physical insensitivity claim)
   - rule `sensitivity_observability`: all screened conditions below threshold -> unobservable
 - **rationale:** REVIEW: single applicable candidate 2.42e-05 m3 (rubric score 0.686, method class unknown)
-- **recommendation:** unresolved
+- **rationale:** human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry — holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.
+- **rationale:** human evidence: Default/Chen2020 value 2.42e-05 ; screen sensitivity 0 (not exercised).
+- **recommendation:** human-resolved FIX: hold the resolved value; do not fit
 - **approval:** pending [rubric rubric-v6]
 
 ## contact_resistance
@@ -158,7 +166,7 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 
 ## ec_diffusivity
 
-- **decision:** REVIEW
+- **decision:** FIX
 - **selected value:** 2e-18 m2.s-1
 - **literature value (as printed):** 2e-18 m2.s-1
 - **quotation / page:** "not stated" — pybamm-26.8.0.0:chen2020-defaults (verified: None)
@@ -167,12 +175,14 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 - **identifiability:** UNOBSERVABLE → FIX under 0.5C, 1C, 2C — unobservable from the ±5% OAT screen under 0.5C/1C/2C; a literature value must be held, not fitted (zero sensitivity: parameter is not exercised by this model configuration, so this is not a physical insensitivity claim)
   - rule `sensitivity_observability`: all screened conditions below threshold -> unobservable
 - **rationale:** REVIEW: single applicable candidate 2e-18 m2.s-1 (rubric score 0.686, method class unknown)
-- **recommendation:** unresolved
+- **rationale:** human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry — holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.
+- **rationale:** human evidence: Default/Chen2020 value 2e-18 ; screen sensitivity 0 (not exercised).
+- **recommendation:** human-resolved FIX: hold the resolved value; do not fit
 - **approval:** pending [rubric rubric-v6]
 
 ## ec_initial_concentration_in_electrolyte
 
-- **decision:** REVIEW
+- **decision:** FIX
 - **selected value:** 4541.0 mol.m-3
 - **literature value (as printed):** 4541.0 mol.m-3
 - **quotation / page:** "not stated" — pybamm-26.8.0.0:chen2020-defaults (verified: None)
@@ -181,7 +191,9 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 - **identifiability:** UNOBSERVABLE → FIX under 0.5C, 1C, 2C — unobservable from the ±5% OAT screen under 0.5C/1C/2C; a literature value must be held, not fitted (zero sensitivity: parameter is not exercised by this model configuration, so this is not a physical insensitivity claim)
   - rule `sensitivity_observability`: all screened conditions below threshold -> unobservable
 - **rationale:** REVIEW: single applicable candidate 4541.0 mol.m-3 (rubric score 0.546, method class unknown)
-- **recommendation:** unresolved
+- **rationale:** human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry — holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.
+- **rationale:** human evidence: Default/Chen2020 value 4541.0 ; screen sensitivity 0 (not exercised).
+- **recommendation:** human-resolved FIX: hold the resolved value; do not fit
 - **approval:** pending [rubric rubric-v6]
 
 ## electrolyte_conductivity
@@ -218,7 +230,7 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 
 ## initial_electrolyte_concentration
 
-- **decision:** REVIEW
+- **decision:** USE
 - **selected value:** 1000.0 mol.m-3
 - **literature value (as printed):** 1000.0 mol.m-3
 - **basis:** experimental electrolyte composition (R&D 281); the exact commercial electrolyte is unknown
@@ -228,12 +240,14 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 - **identifiability:** OBSERVABLE → CALIBRATE under 0.5C, 1C, 2C — 
   - rule `sensitivity_observability`: at least one screened condition above threshold -> observable
 - **rationale:** REVIEW: single applicable candidate 1000.0 mol.m-3 (rubric score 0.380, method class unknown)
-- **recommendation:** unresolved
+- **rationale:** human resolution by bruhpika: Adopt Chen2020/LG M50 value for this exact target as baseline; conditions metadata gap in record, not a real target mismatch. Sensitive/fit-list parameter — to be refined by staged calibration (not by this resolution).
+- **rationale:** human evidence: Chen2020 LG M50 target match; selected value 1000.0  is the registry's operative value.
+- **recommendation:** human-resolved USE: adopt the resolved value
 - **approval:** pending [rubric rubric-v6]
 
 ## initial_sei_thickness
 
-- **decision:** REVIEW
+- **decision:** FIX
 - **selected value:** 5e-09 m
 - **literature value (as printed):** 5e-09 m
 - **quotation / page:** "not stated" — pybamm-26.8.0.0:chen2020-defaults (verified: None)
@@ -242,7 +256,9 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 - **identifiability:** UNOBSERVABLE → FIX under 0.5C, 1C, 2C — unobservable from the ±5% OAT screen under 0.5C/1C/2C; a literature value must be held, not fitted (zero sensitivity: parameter is not exercised by this model configuration, so this is not a physical insensitivity claim)
   - rule `sensitivity_observability`: all screened conditions below threshold -> unobservable
 - **rationale:** REVIEW: single applicable candidate 5e-09 m (rubric score 0.686, method class unknown)
-- **recommendation:** unresolved
+- **rationale:** human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry — holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.
+- **rationale:** human evidence: Default/Chen2020 value 5e-09 ; screen sensitivity 0 (not exercised).
+- **recommendation:** human-resolved FIX: hold the resolved value; do not fit
 - **approval:** pending [rubric rubric-v6]
 
 ## initial_temperature
@@ -263,7 +279,7 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 
 ## lithium_interstitial_reference_concentration
 
-- **decision:** REVIEW
+- **decision:** FIX
 - **selected value:** 15.0 mol.m-3
 - **literature value (as printed):** 15.0 mol.m-3
 - **quotation / page:** "not stated" — pybamm-26.8.0.0:chen2020-defaults (verified: None)
@@ -272,12 +288,14 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 - **identifiability:** UNOBSERVABLE → FIX under 0.5C, 1C, 2C — unobservable from the ±5% OAT screen under 0.5C/1C/2C; a literature value must be held, not fitted (zero sensitivity: parameter is not exercised by this model configuration, so this is not a physical insensitivity claim)
   - rule `sensitivity_observability`: all screened conditions below threshold -> unobservable
 - **rationale:** REVIEW: single applicable candidate 15.0 mol.m-3 (rubric score 0.686, method class unknown)
-- **recommendation:** unresolved
+- **rationale:** human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry — holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.
+- **rationale:** human evidence: Default/Chen2020 value 15.0 ; screen sensitivity 0 (not exercised).
+- **recommendation:** human-resolved FIX: hold the resolved value; do not fit
 - **approval:** pending [rubric rubric-v6]
 
 ## lower_voltage_cutoff
 
-- **decision:** REVIEW
+- **decision:** FIX
 - **selected value:** 2.5 V
 - **literature value (as printed):** 2.5 V
 - **basis:** manufacturer SOC reference (2.5 V at C/50 = 0% SOC) and validation protocol voltage window
@@ -287,7 +305,9 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 - **identifiability:** UNOBSERVABLE → FIX under 0.5C, 1C, 2C — unobservable from the ±5% OAT screen under 0.5C/1C/2C; a literature value must be held, not fitted (zero sensitivity: parameter is not exercised by this model configuration, so this is not a physical insensitivity claim)
   - rule `sensitivity_observability`: all screened conditions below threshold -> unobservable
 - **rationale:** REVIEW: single applicable candidate 2.5 V (rubric score 0.350, method class unknown)
-- **recommendation:** unresolved
+- **rationale:** human resolution by bruhpika: Fix at LG M50/Chen2020 operating-window value; target-defining, not a fit parameter.
+- **rationale:** human evidence: LG M50 operating window value 2.5 V (Chen2020).
+- **recommendation:** human-resolved FIX: hold the resolved value; do not fit
 - **approval:** pending [rubric rubric-v6]
 
 ## neg_activation_energy
@@ -340,7 +360,7 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 
 ## neg_charge_transfer_coefficient
 
-- **decision:** REVIEW
+- **decision:** FIX
 - **selected value:** 0.5 dimensionless
 - **literature value (as printed):** 0.5 dimensionless
 - **basis:** model assumption (symmetric Butler-Volmer, alpha = 0.5)
@@ -351,7 +371,9 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
   - rule `sensitivity_observability`: all screened conditions below threshold -> unobservable
 - **rationale:** REVIEW (rubric rubric-v6): neg_charge_transfer_coefficient is cell/chemistry-specific and the selected candidate has no stated, matching condition for this target; a specific value cannot be transferred on unstated conditions - a human must decide.
 - **rationale:** REVIEW: single applicable candidate 0.5 dimensionless (rubric score 0.206, method class assumed)
-- **recommendation:** unresolved
+- **rationale:** human resolution by bruhpika: Fix at conventional assumed value 0.5; assumed, not exercised/identifiable here. Keep as assumed unless a sourced value is provided (rule 5).
+- **rationale:** human evidence: Conventional assumed transfer coefficient 0.5; no sourced alternative in registry.
+- **recommendation:** human-resolved FIX: hold the resolved value; do not fit
 - **approval:** pending [rubric rubric-v6]
 
 ## neg_current_collector_thickness
@@ -486,7 +508,7 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 
 ## neg_initial_concentration
 
-- **decision:** REVIEW
+- **decision:** USE
 - **selected value:** 29866.0 mol.m-3
 - **literature value (as printed):** 29866.0 mol.m-3
 - **basis:** least-squares fitting of full-cell negative-electrode OCV features to map half-cell OCV to stoichiometry (paper assumes full lithiation at low voltage and zero lithium on delithiation)
@@ -497,12 +519,14 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
   - rule `sensitivity_observability`: at least one screened condition above threshold -> observable
 - **rationale:** REVIEW (rubric rubric-v6): neg_initial_concentration is cell/chemistry-specific and the selected candidate has no stated, matching condition for this target; a specific value cannot be transferred on unstated conditions - a human must decide.
 - **rationale:** REVIEW: single applicable candidate 29866.0 mol.m-3 (rubric score 0.414, method class calculated)
-- **recommendation:** unresolved
+- **rationale:** human resolution by bruhpika: Adopt Chen2020/LG M50 value for this exact target as baseline; conditions metadata gap in record, not a real target mismatch. Sensitive/fit-list parameter — to be refined by staged calibration (not by this resolution).
+- **rationale:** human evidence: Chen2020 LG M50 target match; selected value 29866.0  is the registry's operative value.
+- **recommendation:** human-resolved USE: adopt the resolved value
 - **approval:** pending [rubric rubric-v6]
 
 ## neg_max_concentration
 
-- **decision:** REVIEW (conflict: same_source)
+- **decision:** USE (conflict: same_source)
 - **selected value:** 33133.0 mol.m-3
 - **literature value (as printed):** 33133.0 mol.m-3
 - **basis:** calculated from electrode specific capacity per unit area, coating thickness and active material volume fraction (paper Eqs. 5-7)
@@ -514,9 +538,11 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 - **rationale:** CONFLICT (same source): the source's operative value is adopted because what is being parameterised is that source's model; the alternative value is preserved as a conflict with its method.
 - **rationale:** adopted 33133.0 mol.m-3 (source=10.1149/1945-7111/ab9050, method class calibrated, rubric score 0.382)
 - **rationale:** REVIEW (rubric rubric-v6): neg_max_concentration is cell/chemistry-specific and the selected candidate has no stated, matching condition for this target; a specific value cannot be transferred on unstated conditions - a human must decide.
+- **rationale:** human resolution by bruhpika: Adopt Chen2020 operative (model-parameterised) value 33133 mol/m3 for LG M50 target; same-source conflict with calculated 29583 is preserved in the dossier (do not drop). Conditions metadata gap noted; value is the correct Chen2020/LG M50 operative one.
+- **rationale:** human evidence: Chen2020 (LG M50) operative neg_max_concentration=33133; alternative 29583 (calculated, same source) retained as conflict; target is LG M50.
 - **alternative values / conflicts:**
   - 29583 mol m-3 — calculated — chen2020_jes_167_080534
-- **recommendation:** unresolved
+- **recommendation:** human-resolved USE: adopt the resolved value
 - **approval:** pending [rubric rubric-v6]
 
 ## neg_particle_diffusivity
@@ -540,7 +566,7 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 
 ## neg_particle_radius
 
-- **decision:** REVIEW
+- **decision:** FIX
 - **selected value:** 5.86e-06 m
 - **literature value (as printed):** 5.86e-06 m
 - **basis:** SEM top-down image particle-size analysis (ImageJ); particles assumed spherical
@@ -552,7 +578,9 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
   - rule `fix_override`: override to FIX: directly measurable (geometry) or an operating condition: fix at the measured value and do not fit, even though it is voltage-observable (professor's staged method; COBRAPRO fixes A/l/eps/R/brugg from measurement)
 - **rationale:** REVIEW (rubric rubric-v6): neg_particle_radius is cell/chemistry-specific and the selected candidate has no stated, matching condition for this target; a specific value cannot be transferred on unstated conditions - a human must decide.
 - **rationale:** REVIEW: single applicable candidate 5.86e-06 m (rubric score 0.566, method class measured)
-- **recommendation:** unresolved
+- **rationale:** human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry — holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.
+- **rationale:** human evidence: Default/Chen2020 value 5.86e-06 ; screen sensitivity 0 (not exercised).
+- **recommendation:** human-resolved FIX: hold the resolved value; do not fit
 - **approval:** pending [rubric rubric-v6]
 
 ## neg_reaction_rate
@@ -571,7 +599,7 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 
 ## negative_current_collector_conductivity
 
-- **decision:** REVIEW
+- **decision:** FIX
 - **selected value:** 58411000.0 S.m-1
 - **literature value (as printed):** 58411000.0 S.m-1
 - **quotation / page:** "not stated" — pybamm-26.8.0.0:chen2020-defaults (verified: None)
@@ -580,12 +608,14 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 - **identifiability:** UNOBSERVABLE → FIX under 0.5C, 1C, 2C — unobservable from the ±5% OAT screen under 0.5C/1C/2C; a literature value must be held, not fitted (zero sensitivity: parameter is not exercised by this model configuration, so this is not a physical insensitivity claim)
   - rule `sensitivity_observability`: all screened conditions below threshold -> unobservable
 - **rationale:** REVIEW: single applicable candidate 58411000.0 S.m-1 (rubric score 0.686, method class unknown)
-- **recommendation:** unresolved
+- **rationale:** human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry — holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.
+- **rationale:** human evidence: Default/Chen2020 value 58411000.0 ; screen sensitivity 0 (not exercised).
+- **recommendation:** human-resolved FIX: hold the resolved value; do not fit
 - **approval:** pending [rubric rubric-v6]
 
 ## negative_current_collector_density
 
-- **decision:** REVIEW
+- **decision:** FIX
 - **selected value:** 8960.0 kg.m-3
 - **literature value (as printed):** 8960.0 kg.m-3
 - **quotation / page:** "not stated" — pybamm-26.8.0.0:chen2020-defaults (verified: None)
@@ -594,12 +624,14 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 - **identifiability:** UNOBSERVABLE → FIX under 0.5C, 1C, 2C — unobservable from the ±5% OAT screen under 0.5C/1C/2C; a literature value must be held, not fitted (zero sensitivity: parameter is not exercised by this model configuration, so this is not a physical insensitivity claim)
   - rule `sensitivity_observability`: all screened conditions below threshold -> unobservable
 - **rationale:** REVIEW: single applicable candidate 8960.0 kg.m-3 (rubric score 0.686, method class unknown)
-- **recommendation:** unresolved
+- **rationale:** human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry — holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.
+- **rationale:** human evidence: Default/Chen2020 value 8960.0 ; screen sensitivity 0 (not exercised).
+- **recommendation:** human-resolved FIX: hold the resolved value; do not fit
 - **approval:** pending [rubric rubric-v6]
 
 ## negative_current_collector_specific_heat_capacity
 
-- **decision:** REVIEW
+- **decision:** FIX
 - **selected value:** 385.0 J.kg-1.K-1
 - **literature value (as printed):** 385.0 J.kg-1.K-1
 - **quotation / page:** "not stated" — pybamm-26.8.0.0:chen2020-defaults (verified: None)
@@ -608,12 +640,14 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 - **identifiability:** UNOBSERVABLE → FIX under 0.5C, 1C, 2C — unobservable from the ±5% OAT screen under 0.5C/1C/2C; a literature value must be held, not fitted (zero sensitivity: parameter is not exercised by this model configuration, so this is not a physical insensitivity claim)
   - rule `sensitivity_observability`: all screened conditions below threshold -> unobservable
 - **rationale:** REVIEW: single applicable candidate 385.0 J.kg-1.K-1 (rubric score 0.686, method class unknown)
-- **recommendation:** unresolved
+- **rationale:** human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry — holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.
+- **rationale:** human evidence: Default/Chen2020 value 385.0 ; screen sensitivity 0 (not exercised).
+- **recommendation:** human-resolved FIX: hold the resolved value; do not fit
 - **approval:** pending [rubric rubric-v6]
 
 ## negative_current_collector_thermal_conductivity
 
-- **decision:** REVIEW
+- **decision:** FIX
 - **selected value:** 401.0 W.m-1.K-1
 - **literature value (as printed):** 401.0 W.m-1.K-1
 - **quotation / page:** "not stated" — pybamm-26.8.0.0:chen2020-defaults (verified: None)
@@ -622,12 +656,14 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 - **identifiability:** UNOBSERVABLE → FIX under 0.5C, 1C, 2C — unobservable from the ±5% OAT screen under 0.5C/1C/2C; a literature value must be held, not fitted (zero sensitivity: parameter is not exercised by this model configuration, so this is not a physical insensitivity claim)
   - rule `sensitivity_observability`: all screened conditions below threshold -> unobservable
 - **rationale:** REVIEW: single applicable candidate 401.0 W.m-1.K-1 (rubric score 0.686, method class unknown)
-- **recommendation:** unresolved
+- **rationale:** human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry — holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.
+- **rationale:** human evidence: Default/Chen2020 value 401.0 ; screen sensitivity 0 (not exercised).
+- **recommendation:** human-resolved FIX: hold the resolved value; do not fit
 - **approval:** pending [rubric rubric-v6]
 
 ## negative_electrode_density
 
-- **decision:** REVIEW
+- **decision:** FIX
 - **selected value:** 1657.0 kg.m-3
 - **literature value (as printed):** 1657.0 kg.m-3
 - **quotation / page:** "not stated" — pybamm-26.8.0.0:chen2020-defaults (verified: None)
@@ -636,12 +672,14 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 - **identifiability:** UNOBSERVABLE → FIX under 0.5C, 1C, 2C — unobservable from the ±5% OAT screen under 0.5C/1C/2C; a literature value must be held, not fitted (zero sensitivity: parameter is not exercised by this model configuration, so this is not a physical insensitivity claim)
   - rule `sensitivity_observability`: all screened conditions below threshold -> unobservable
 - **rationale:** REVIEW: single applicable candidate 1657.0 kg.m-3 (rubric score 0.686, method class unknown)
-- **recommendation:** unresolved
+- **rationale:** human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry — holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.
+- **rationale:** human evidence: Default/Chen2020 value 1657.0 ; screen sensitivity 0 (not exercised).
+- **recommendation:** human-resolved FIX: hold the resolved value; do not fit
 - **approval:** pending [rubric rubric-v6]
 
 ## negative_electrode_double_layer_capacity
 
-- **decision:** REVIEW
+- **decision:** FIX
 - **selected value:** 0.2 F.m-2
 - **literature value (as printed):** 0.2 F.m-2
 - **quotation / page:** "not stated" — pybamm-26.8.0.0:chen2020-defaults (verified: None)
@@ -650,7 +688,9 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 - **identifiability:** UNOBSERVABLE → FIX under 0.5C, 1C, 2C — unobservable from the ±5% OAT screen under 0.5C/1C/2C; a literature value must be held, not fitted (zero sensitivity: parameter is not exercised by this model configuration, so this is not a physical insensitivity claim)
   - rule `sensitivity_observability`: all screened conditions below threshold -> unobservable
 - **rationale:** REVIEW: single applicable candidate 0.2 F.m-2 (rubric score 0.686, method class unknown)
-- **recommendation:** unresolved
+- **rationale:** human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry — holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.
+- **rationale:** human evidence: Default/Chen2020 value 0.2 ; screen sensitivity 0 (not exercised).
+- **recommendation:** human-resolved FIX: hold the resolved value; do not fit
 - **approval:** pending [rubric rubric-v6]
 
 ## negative_electrode_reaction_driven_lam_factor
@@ -670,7 +710,7 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 
 ## negative_electrode_specific_heat_capacity
 
-- **decision:** REVIEW
+- **decision:** FIX
 - **selected value:** 700.0 J.kg-1.K-1
 - **literature value (as printed):** 700.0 J.kg-1.K-1
 - **quotation / page:** "not stated" — pybamm-26.8.0.0:chen2020-defaults (verified: None)
@@ -679,12 +719,14 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 - **identifiability:** UNOBSERVABLE → FIX under 0.5C, 1C, 2C — unobservable from the ±5% OAT screen under 0.5C/1C/2C; a literature value must be held, not fitted (zero sensitivity: parameter is not exercised by this model configuration, so this is not a physical insensitivity claim)
   - rule `sensitivity_observability`: all screened conditions below threshold -> unobservable
 - **rationale:** REVIEW: single applicable candidate 700.0 J.kg-1.K-1 (rubric score 0.686, method class unknown)
-- **recommendation:** unresolved
+- **rationale:** human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry — holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.
+- **rationale:** human evidence: Default/Chen2020 value 700.0 ; screen sensitivity 0 (not exercised).
+- **recommendation:** human-resolved FIX: hold the resolved value; do not fit
 - **approval:** pending [rubric rubric-v6]
 
 ## negative_electrode_thermal_conductivity
 
-- **decision:** REVIEW
+- **decision:** FIX
 - **selected value:** 1.7 W.m-1.K-1
 - **literature value (as printed):** 1.7 W.m-1.K-1
 - **quotation / page:** "not stated" — pybamm-26.8.0.0:chen2020-defaults (verified: None)
@@ -693,12 +735,14 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 - **identifiability:** UNOBSERVABLE → FIX under 0.5C, 1C, 2C — unobservable from the ±5% OAT screen under 0.5C/1C/2C; a literature value must be held, not fitted (zero sensitivity: parameter is not exercised by this model configuration, so this is not a physical insensitivity claim)
   - rule `sensitivity_observability`: all screened conditions below threshold -> unobservable
 - **rationale:** REVIEW: single applicable candidate 1.7 W.m-1.K-1 (rubric score 0.686, method class unknown)
-- **recommendation:** unresolved
+- **rationale:** human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry — holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.
+- **rationale:** human evidence: Default/Chen2020 value 1.7 ; screen sensitivity 0 (not exercised).
+- **recommendation:** human-resolved FIX: hold the resolved value; do not fit
 - **approval:** pending [rubric rubric-v6]
 
 ## nominal_cell_capacity
 
-- **decision:** REVIEW
+- **decision:** USE
 - **selected value:** 5.0 A.h
 - **literature value (as printed):** 5.0 A.h
 - **basis:** cited from the manufacturer data sheet; normalized to 4.87 mAh cm-2 using the positive electrode plating area 1027 cm2
@@ -708,7 +752,9 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 - **identifiability:** OBSERVABLE → CALIBRATE under 0.5C, 1C, 2C — 
   - rule `sensitivity_observability`: at least one screened condition above threshold -> observable
 - **rationale:** REVIEW: single applicable candidate 5.0 A.h (rubric score 0.350, method class unknown)
-- **recommendation:** unresolved
+- **rationale:** human resolution by bruhpika: Adopt Chen2020/LG M50 value for this exact target as baseline; conditions metadata gap in record, not a real target mismatch. Sensitive/fit-list parameter — to be refined by staged calibration (not by this resolution).
+- **rationale:** human evidence: Chen2020 LG M50 target match; selected value 5.0  is the registry's operative value.
+- **recommendation:** human-resolved USE: adopt the resolved value
 - **approval:** pending [rubric rubric-v6]
 
 ## number_of_cells_connected_in_series_to_make_a_battery
@@ -744,7 +790,7 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 
 ## ocv_at_0pct_soc
 
-- **decision:** REVIEW
+- **decision:** FIX
 - **selected value:** 2.5 V
 - **literature value (as printed):** 2.5 V
 - **basis:** manufacturer SOC definition (2.5 V at C/50 = 0% SOC)
@@ -754,12 +800,14 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 - **identifiability:** UNOBSERVABLE → FIX under 0.5C, 1C, 2C — unobservable from the ±5% OAT screen under 0.5C/1C/2C; a literature value must be held, not fitted (zero sensitivity: parameter is not exercised by this model configuration, so this is not a physical insensitivity claim)
   - rule `sensitivity_observability`: all screened conditions below threshold -> unobservable
 - **rationale:** REVIEW: single applicable candidate 2.5 V (rubric score 0.350, method class unknown)
-- **recommendation:** unresolved
+- **rationale:** human resolution by bruhpika: Fix at LG M50/Chen2020 operating-window value; target-defining, not a fit parameter.
+- **rationale:** human evidence: LG M50 operating window value 2.5 V (Chen2020).
+- **recommendation:** human-resolved FIX: hold the resolved value; do not fit
 - **approval:** pending [rubric rubric-v6]
 
 ## ocv_at_100pct_soc
 
-- **decision:** REVIEW
+- **decision:** FIX
 - **selected value:** 4.2 V
 - **literature value (as printed):** 4.2 V
 - **basis:** manufacturer SOC definition
@@ -769,7 +817,9 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 - **identifiability:** UNOBSERVABLE → FIX under 0.5C, 1C, 2C — unobservable from the ±5% OAT screen under 0.5C/1C/2C; a literature value must be held, not fitted (zero sensitivity: parameter is not exercised by this model configuration, so this is not a physical insensitivity claim)
   - rule `sensitivity_observability`: all screened conditions below threshold -> unobservable
 - **rationale:** REVIEW: single applicable candidate 4.2 V (rubric score 0.350, method class unknown)
-- **recommendation:** unresolved
+- **rationale:** human resolution by bruhpika: Fix at LG M50/Chen2020 operating-window value; target-defining, not a fit parameter.
+- **rationale:** human evidence: LG M50 operating window value 4.2 V (Chen2020).
+- **recommendation:** human-resolved FIX: hold the resolved value; do not fit
 - **approval:** pending [rubric rubric-v6]
 
 ## pos_activation_energy
@@ -822,7 +872,7 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 
 ## pos_charge_transfer_coefficient
 
-- **decision:** REVIEW
+- **decision:** FIX
 - **selected value:** 0.5 dimensionless
 - **literature value (as printed):** 0.5 dimensionless
 - **basis:** model assumption (symmetric Butler-Volmer, alpha = 0.5)
@@ -833,7 +883,9 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
   - rule `sensitivity_observability`: all screened conditions below threshold -> unobservable
 - **rationale:** REVIEW (rubric rubric-v6): pos_charge_transfer_coefficient is cell/chemistry-specific and the selected candidate has no stated, matching condition for this target; a specific value cannot be transferred on unstated conditions - a human must decide.
 - **rationale:** REVIEW: single applicable candidate 0.5 dimensionless (rubric score 0.206, method class assumed)
-- **recommendation:** unresolved
+- **rationale:** human resolution by bruhpika: Fix at conventional assumed value 0.5; assumed, not exercised/identifiable here. Keep as assumed unless a sourced value is provided (rule 5).
+- **rationale:** human evidence: Conventional assumed transfer coefficient 0.5; no sourced alternative in registry.
+- **recommendation:** human-resolved FIX: hold the resolved value; do not fit
 - **approval:** pending [rubric rubric-v6]
 
 ## pos_current_collector_thickness
@@ -968,7 +1020,7 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 
 ## pos_initial_concentration
 
-- **decision:** REVIEW
+- **decision:** USE
 - **selected value:** 17038.0 mol.m-3
 - **literature value (as printed):** 17038.0 mol.m-3
 - **basis:** stoichiometry mapping from half-cell/three-electrode GITT-OCV; the 100% SOC positive stoichiometry was one of the eight tuned parameters
@@ -979,7 +1031,9 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
   - rule `sensitivity_observability`: at least one screened condition above threshold -> observable
 - **rationale:** REVIEW (rubric rubric-v6): pos_initial_concentration is cell/chemistry-specific and the selected candidate has no stated, matching condition for this target; a specific value cannot be transferred on unstated conditions - a human must decide.
 - **rationale:** REVIEW: single applicable candidate 17038.0 mol.m-3 (rubric score 0.390, method class calculated)
-- **recommendation:** unresolved
+- **rationale:** human resolution by bruhpika: Adopt Chen2020/LG M50 value for this exact target as baseline; conditions metadata gap in record, not a real target mismatch. Sensitive/fit-list parameter — to be refined by staged calibration (not by this resolution).
+- **rationale:** human evidence: Chen2020 LG M50 target match; selected value 17038.0  is the registry's operative value.
+- **recommendation:** human-resolved USE: adopt the resolved value
 - **approval:** pending [rubric rubric-v6]
 
 ## pos_max_concentration
@@ -1022,7 +1076,7 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 
 ## pos_particle_radius
 
-- **decision:** REVIEW
+- **decision:** FIX
 - **selected value:** 5.22e-06 m
 - **literature value (as printed):** 5.22e-06 m
 - **basis:** SEM top-down image particle-size analysis (ImageJ); particles assumed spherical
@@ -1034,7 +1088,9 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
   - rule `fix_override`: override to FIX: directly measurable (geometry) or an operating condition: fix at the measured value and do not fit, even though it is voltage-observable (professor's staged method; COBRAPRO fixes A/l/eps/R/brugg from measurement)
 - **rationale:** REVIEW (rubric rubric-v6): pos_particle_radius is cell/chemistry-specific and the selected candidate has no stated, matching condition for this target; a specific value cannot be transferred on unstated conditions - a human must decide.
 - **rationale:** REVIEW: single applicable candidate 5.22e-06 m (rubric score 0.566, method class measured)
-- **recommendation:** unresolved
+- **rationale:** human resolution by bruhpika: Fix at measured/Chen2020 LG M50 value; measurable geometry/material property — do not fit (professor's staged method / fix geometry). Conditions metadata gap noted.
+- **rationale:** human evidence: Chen2020 LG M50 value 5.22e-06 ; measurable property.
+- **recommendation:** human-resolved FIX: hold the resolved value; do not fit
 - **approval:** pending [rubric rubric-v6]
 
 ## pos_reaction_rate
@@ -1053,7 +1109,7 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 
 ## positive_current_collector_conductivity
 
-- **decision:** REVIEW
+- **decision:** FIX
 - **selected value:** 36914000.0 S.m-1
 - **literature value (as printed):** 36914000.0 S.m-1
 - **quotation / page:** "not stated" — pybamm-26.8.0.0:chen2020-defaults (verified: None)
@@ -1062,12 +1118,14 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 - **identifiability:** UNOBSERVABLE → FIX under 0.5C, 1C, 2C — unobservable from the ±5% OAT screen under 0.5C/1C/2C; a literature value must be held, not fitted (zero sensitivity: parameter is not exercised by this model configuration, so this is not a physical insensitivity claim)
   - rule `sensitivity_observability`: all screened conditions below threshold -> unobservable
 - **rationale:** REVIEW: single applicable candidate 36914000.0 S.m-1 (rubric score 0.686, method class unknown)
-- **recommendation:** unresolved
+- **rationale:** human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry — holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.
+- **rationale:** human evidence: Default/Chen2020 value 36914000.0 ; screen sensitivity 0 (not exercised).
+- **recommendation:** human-resolved FIX: hold the resolved value; do not fit
 - **approval:** pending [rubric rubric-v6]
 
 ## positive_current_collector_density
 
-- **decision:** REVIEW
+- **decision:** FIX
 - **selected value:** 2700.0 kg.m-3
 - **literature value (as printed):** 2700.0 kg.m-3
 - **quotation / page:** "not stated" — pybamm-26.8.0.0:chen2020-defaults (verified: None)
@@ -1076,12 +1134,14 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 - **identifiability:** UNOBSERVABLE → FIX under 0.5C, 1C, 2C — unobservable from the ±5% OAT screen under 0.5C/1C/2C; a literature value must be held, not fitted (zero sensitivity: parameter is not exercised by this model configuration, so this is not a physical insensitivity claim)
   - rule `sensitivity_observability`: all screened conditions below threshold -> unobservable
 - **rationale:** REVIEW: single applicable candidate 2700.0 kg.m-3 (rubric score 0.686, method class unknown)
-- **recommendation:** unresolved
+- **rationale:** human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry — holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.
+- **rationale:** human evidence: Default/Chen2020 value 2700.0 ; screen sensitivity 0 (not exercised).
+- **recommendation:** human-resolved FIX: hold the resolved value; do not fit
 - **approval:** pending [rubric rubric-v6]
 
 ## positive_current_collector_specific_heat_capacity
 
-- **decision:** REVIEW
+- **decision:** FIX
 - **selected value:** 897.0 J.kg-1.K-1
 - **literature value (as printed):** 897.0 J.kg-1.K-1
 - **quotation / page:** "not stated" — pybamm-26.8.0.0:chen2020-defaults (verified: None)
@@ -1090,12 +1150,14 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 - **identifiability:** UNOBSERVABLE → FIX under 0.5C, 1C, 2C — unobservable from the ±5% OAT screen under 0.5C/1C/2C; a literature value must be held, not fitted (zero sensitivity: parameter is not exercised by this model configuration, so this is not a physical insensitivity claim)
   - rule `sensitivity_observability`: all screened conditions below threshold -> unobservable
 - **rationale:** REVIEW: single applicable candidate 897.0 J.kg-1.K-1 (rubric score 0.686, method class unknown)
-- **recommendation:** unresolved
+- **rationale:** human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry — holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.
+- **rationale:** human evidence: Default/Chen2020 value 897.0 ; screen sensitivity 0 (not exercised).
+- **recommendation:** human-resolved FIX: hold the resolved value; do not fit
 - **approval:** pending [rubric rubric-v6]
 
 ## positive_current_collector_thermal_conductivity
 
-- **decision:** REVIEW
+- **decision:** FIX
 - **selected value:** 237.0 W.m-1.K-1
 - **literature value (as printed):** 237.0 W.m-1.K-1
 - **quotation / page:** "not stated" — pybamm-26.8.0.0:chen2020-defaults (verified: None)
@@ -1104,12 +1166,14 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 - **identifiability:** UNOBSERVABLE → FIX under 0.5C, 1C, 2C — unobservable from the ±5% OAT screen under 0.5C/1C/2C; a literature value must be held, not fitted (zero sensitivity: parameter is not exercised by this model configuration, so this is not a physical insensitivity claim)
   - rule `sensitivity_observability`: all screened conditions below threshold -> unobservable
 - **rationale:** REVIEW: single applicable candidate 237.0 W.m-1.K-1 (rubric score 0.686, method class unknown)
-- **recommendation:** unresolved
+- **rationale:** human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry — holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.
+- **rationale:** human evidence: Default/Chen2020 value 237.0 ; screen sensitivity 0 (not exercised).
+- **recommendation:** human-resolved FIX: hold the resolved value; do not fit
 - **approval:** pending [rubric rubric-v6]
 
 ## positive_electrode_density
 
-- **decision:** REVIEW
+- **decision:** FIX
 - **selected value:** 3262.0 kg.m-3
 - **literature value (as printed):** 3262.0 kg.m-3
 - **quotation / page:** "not stated" — pybamm-26.8.0.0:chen2020-defaults (verified: None)
@@ -1118,12 +1182,14 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 - **identifiability:** UNOBSERVABLE → FIX under 0.5C, 1C, 2C — unobservable from the ±5% OAT screen under 0.5C/1C/2C; a literature value must be held, not fitted (zero sensitivity: parameter is not exercised by this model configuration, so this is not a physical insensitivity claim)
   - rule `sensitivity_observability`: all screened conditions below threshold -> unobservable
 - **rationale:** REVIEW: single applicable candidate 3262.0 kg.m-3 (rubric score 0.686, method class unknown)
-- **recommendation:** unresolved
+- **rationale:** human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry — holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.
+- **rationale:** human evidence: Default/Chen2020 value 3262.0 ; screen sensitivity 0 (not exercised).
+- **recommendation:** human-resolved FIX: hold the resolved value; do not fit
 - **approval:** pending [rubric rubric-v6]
 
 ## positive_electrode_double_layer_capacity
 
-- **decision:** REVIEW
+- **decision:** FIX
 - **selected value:** 0.2 F.m-2
 - **literature value (as printed):** 0.2 F.m-2
 - **quotation / page:** "not stated" — pybamm-26.8.0.0:chen2020-defaults (verified: None)
@@ -1132,7 +1198,9 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 - **identifiability:** UNOBSERVABLE → FIX under 0.5C, 1C, 2C — unobservable from the ±5% OAT screen under 0.5C/1C/2C; a literature value must be held, not fitted (zero sensitivity: parameter is not exercised by this model configuration, so this is not a physical insensitivity claim)
   - rule `sensitivity_observability`: all screened conditions below threshold -> unobservable
 - **rationale:** REVIEW: single applicable candidate 0.2 F.m-2 (rubric score 0.686, method class unknown)
-- **recommendation:** unresolved
+- **rationale:** human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry — holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.
+- **rationale:** human evidence: Default/Chen2020 value 0.2 ; screen sensitivity 0 (not exercised).
+- **recommendation:** human-resolved FIX: hold the resolved value; do not fit
 - **approval:** pending [rubric rubric-v6]
 
 ## positive_electrode_reaction_driven_lam_factor
@@ -1152,7 +1220,7 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 
 ## positive_electrode_specific_heat_capacity
 
-- **decision:** REVIEW
+- **decision:** FIX
 - **selected value:** 700.0 J.kg-1.K-1
 - **literature value (as printed):** 700.0 J.kg-1.K-1
 - **quotation / page:** "not stated" — pybamm-26.8.0.0:chen2020-defaults (verified: None)
@@ -1161,12 +1229,14 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 - **identifiability:** UNOBSERVABLE → FIX under 0.5C, 1C, 2C — unobservable from the ±5% OAT screen under 0.5C/1C/2C; a literature value must be held, not fitted (zero sensitivity: parameter is not exercised by this model configuration, so this is not a physical insensitivity claim)
   - rule `sensitivity_observability`: all screened conditions below threshold -> unobservable
 - **rationale:** REVIEW: single applicable candidate 700.0 J.kg-1.K-1 (rubric score 0.686, method class unknown)
-- **recommendation:** unresolved
+- **rationale:** human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry — holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.
+- **rationale:** human evidence: Default/Chen2020 value 700.0 ; screen sensitivity 0 (not exercised).
+- **recommendation:** human-resolved FIX: hold the resolved value; do not fit
 - **approval:** pending [rubric rubric-v6]
 
 ## positive_electrode_thermal_conductivity
 
-- **decision:** REVIEW
+- **decision:** FIX
 - **selected value:** 2.1 W.m-1.K-1
 - **literature value (as printed):** 2.1 W.m-1.K-1
 - **quotation / page:** "not stated" — pybamm-26.8.0.0:chen2020-defaults (verified: None)
@@ -1175,12 +1245,14 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 - **identifiability:** UNOBSERVABLE → FIX under 0.5C, 1C, 2C — unobservable from the ±5% OAT screen under 0.5C/1C/2C; a literature value must be held, not fitted (zero sensitivity: parameter is not exercised by this model configuration, so this is not a physical insensitivity claim)
   - rule `sensitivity_observability`: all screened conditions below threshold -> unobservable
 - **rationale:** REVIEW: single applicable candidate 2.1 W.m-1.K-1 (rubric score 0.686, method class unknown)
-- **recommendation:** unresolved
+- **rationale:** human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry — holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.
+- **rationale:** human evidence: Default/Chen2020 value 2.1 ; screen sensitivity 0 (not exercised).
+- **recommendation:** human-resolved FIX: hold the resolved value; do not fit
 - **approval:** pending [rubric rubric-v6]
 
 ## ratio_of_lithium_moles_to_sei_moles
 
-- **decision:** REVIEW
+- **decision:** FIX
 - **selected value:** 2.0 dimensionless
 - **literature value (as printed):** 2.0 dimensionless
 - **quotation / page:** "not stated" — pybamm-26.8.0.0:chen2020-defaults (verified: None)
@@ -1189,7 +1261,9 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 - **identifiability:** UNOBSERVABLE → FIX under 0.5C, 1C, 2C — unobservable from the ±5% OAT screen under 0.5C/1C/2C; a literature value must be held, not fitted (zero sensitivity: parameter is not exercised by this model configuration, so this is not a physical insensitivity claim)
   - rule `sensitivity_observability`: all screened conditions below threshold -> unobservable
 - **rationale:** REVIEW: single applicable candidate 2.0 dimensionless (rubric score 0.686, method class unknown)
-- **recommendation:** unresolved
+- **rationale:** human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry — holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.
+- **rationale:** human evidence: Default/Chen2020 value 2.0 ; screen sensitivity 0 (not exercised).
+- **recommendation:** human-resolved FIX: hold the resolved value; do not fit
 - **approval:** pending [rubric rubric-v6]
 
 ## reference_temperature
@@ -1210,7 +1284,7 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 
 ## sei_electron_conductivity
 
-- **decision:** REVIEW
+- **decision:** FIX
 - **selected value:** 8.95e-14 S.m-1
 - **literature value (as printed):** 8.95e-14 S.m-1
 - **quotation / page:** "not stated" — pybamm-26.8.0.0:chen2020-defaults (verified: None)
@@ -1219,12 +1293,14 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 - **identifiability:** UNOBSERVABLE → FIX under 0.5C, 1C, 2C — unobservable from the ±5% OAT screen under 0.5C/1C/2C; a literature value must be held, not fitted (zero sensitivity: parameter is not exercised by this model configuration, so this is not a physical insensitivity claim)
   - rule `sensitivity_observability`: all screened conditions below threshold -> unobservable
 - **rationale:** REVIEW: single applicable candidate 8.95e-14 S.m-1 (rubric score 0.686, method class unknown)
-- **recommendation:** unresolved
+- **rationale:** human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry — holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.
+- **rationale:** human evidence: Default/Chen2020 value 8.95e-14 ; screen sensitivity 0 (not exercised).
+- **recommendation:** human-resolved FIX: hold the resolved value; do not fit
 - **approval:** pending [rubric rubric-v6]
 
 ## sei_growth_activation_energy
 
-- **decision:** REVIEW
+- **decision:** FIX
 - **selected value:** 0.0 J.mol-1
 - **literature value (as printed):** 0.0 J.mol-1
 - **quotation / page:** "not stated" — pybamm-26.8.0.0:chen2020-defaults (verified: None)
@@ -1233,12 +1309,14 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 - **identifiability:** UNOBSERVABLE → FIX under 0.5C, 1C, 2C — unobservable from the ±5% OAT screen under 0.5C/1C/2C; a literature value must be held, not fitted (zero sensitivity: parameter is not exercised by this model configuration, so this is not a physical insensitivity claim)
   - rule `sensitivity_observability`: all screened conditions below threshold -> unobservable
 - **rationale:** REVIEW: single applicable candidate 0.0 J.mol-1 (rubric score 0.686, method class unknown)
-- **recommendation:** unresolved
+- **rationale:** human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry — holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.
+- **rationale:** human evidence: Default/Chen2020 value 0.0 ; screen sensitivity 0 (not exercised).
+- **recommendation:** human-resolved FIX: hold the resolved value; do not fit
 - **approval:** pending [rubric rubric-v6]
 
 ## sei_kinetic_rate_constant
 
-- **decision:** REVIEW
+- **decision:** FIX
 - **selected value:** 1e-12 m.s-1
 - **literature value (as printed):** 1e-12 m.s-1
 - **quotation / page:** "not stated" — pybamm-26.8.0.0:chen2020-defaults (verified: None)
@@ -1247,12 +1325,14 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 - **identifiability:** UNOBSERVABLE → FIX under 0.5C, 1C, 2C — unobservable from the ±5% OAT screen under 0.5C/1C/2C; a literature value must be held, not fitted (zero sensitivity: parameter is not exercised by this model configuration, so this is not a physical insensitivity claim)
   - rule `sensitivity_observability`: all screened conditions below threshold -> unobservable
 - **rationale:** REVIEW: single applicable candidate 1e-12 m.s-1 (rubric score 0.686, method class unknown)
-- **recommendation:** unresolved
+- **rationale:** human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry — holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.
+- **rationale:** human evidence: Default/Chen2020 value 1e-12 ; screen sensitivity 0 (not exercised).
+- **recommendation:** human-resolved FIX: hold the resolved value; do not fit
 - **approval:** pending [rubric rubric-v6]
 
 ## sei_lithium_interstitial_diffusivity
 
-- **decision:** REVIEW
+- **decision:** FIX
 - **selected value:** 1e-20 m2.s-1
 - **literature value (as printed):** 1e-20 m2.s-1
 - **quotation / page:** "not stated" — pybamm-26.8.0.0:chen2020-defaults (verified: None)
@@ -1261,12 +1341,14 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 - **identifiability:** UNOBSERVABLE → FIX under 0.5C, 1C, 2C — unobservable from the ±5% OAT screen under 0.5C/1C/2C; a literature value must be held, not fitted (zero sensitivity: parameter is not exercised by this model configuration, so this is not a physical insensitivity claim)
   - rule `sensitivity_observability`: all screened conditions below threshold -> unobservable
 - **rationale:** REVIEW: single applicable candidate 1e-20 m2.s-1 (rubric score 0.686, method class unknown)
-- **recommendation:** unresolved
+- **rationale:** human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry — holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.
+- **rationale:** human evidence: Default/Chen2020 value 1e-20 ; screen sensitivity 0 (not exercised).
+- **recommendation:** human-resolved FIX: hold the resolved value; do not fit
 - **approval:** pending [rubric rubric-v6]
 
 ## sei_open_circuit_potential
 
-- **decision:** REVIEW
+- **decision:** FIX
 - **selected value:** 0.4 V
 - **literature value (as printed):** 0.4 V
 - **quotation / page:** "not stated" — pybamm-26.8.0.0:chen2020-defaults (verified: None)
@@ -1275,12 +1357,14 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 - **identifiability:** UNOBSERVABLE → FIX under 0.5C, 1C, 2C — unobservable from the ±5% OAT screen under 0.5C/1C/2C; a literature value must be held, not fitted (zero sensitivity: parameter is not exercised by this model configuration, so this is not a physical insensitivity claim)
   - rule `sensitivity_observability`: all screened conditions below threshold -> unobservable
 - **rationale:** REVIEW: single applicable candidate 0.4 V (rubric score 0.686, method class unknown)
-- **recommendation:** unresolved
+- **rationale:** human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry — holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.
+- **rationale:** human evidence: Default/Chen2020 value 0.4 ; screen sensitivity 0 (not exercised).
+- **recommendation:** human-resolved FIX: hold the resolved value; do not fit
 - **approval:** pending [rubric rubric-v6]
 
 ## sei_partial_molar_volume
 
-- **decision:** REVIEW
+- **decision:** FIX
 - **selected value:** 9.585e-05 m3.mol-1
 - **literature value (as printed):** 9.585e-05 m3.mol-1
 - **quotation / page:** "not stated" — pybamm-26.8.0.0:chen2020-defaults (verified: None)
@@ -1289,12 +1373,14 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 - **identifiability:** UNOBSERVABLE → FIX under 0.5C, 1C, 2C — unobservable from the ±5% OAT screen under 0.5C/1C/2C; a literature value must be held, not fitted (zero sensitivity: parameter is not exercised by this model configuration, so this is not a physical insensitivity claim)
   - rule `sensitivity_observability`: all screened conditions below threshold -> unobservable
 - **rationale:** REVIEW: single applicable candidate 9.585e-05 m3.mol-1 (rubric score 0.686, method class unknown)
-- **recommendation:** unresolved
+- **rationale:** human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry — holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.
+- **rationale:** human evidence: Default/Chen2020 value 9.585e-05 ; screen sensitivity 0 (not exercised).
+- **recommendation:** human-resolved FIX: hold the resolved value; do not fit
 - **approval:** pending [rubric rubric-v6]
 
 ## sei_reaction_exchange_current_density
 
-- **decision:** REVIEW
+- **decision:** FIX
 - **selected value:** 1.5e-07 A.m-2
 - **literature value (as printed):** 1.5e-07 A.m-2
 - **quotation / page:** "not stated" — pybamm-26.8.0.0:chen2020-defaults (verified: None)
@@ -1303,12 +1389,14 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 - **identifiability:** UNOBSERVABLE → FIX under 0.5C, 1C, 2C — unobservable from the ±5% OAT screen under 0.5C/1C/2C; a literature value must be held, not fitted (zero sensitivity: parameter is not exercised by this model configuration, so this is not a physical insensitivity claim)
   - rule `sensitivity_observability`: all screened conditions below threshold -> unobservable
 - **rationale:** REVIEW: single applicable candidate 1.5e-07 A.m-2 (rubric score 0.686, method class unknown)
-- **recommendation:** unresolved
+- **rationale:** human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry — holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.
+- **rationale:** human evidence: Default/Chen2020 value 1.5e-07 ; screen sensitivity 0 (not exercised).
+- **recommendation:** human-resolved FIX: hold the resolved value; do not fit
 - **approval:** pending [rubric rubric-v6]
 
 ## sei_resistivity
 
-- **decision:** REVIEW
+- **decision:** FIX
 - **selected value:** 200000.0 Ohm.m
 - **literature value (as printed):** 200000.0 Ohm.m
 - **quotation / page:** "not stated" — pybamm-26.8.0.0:chen2020-defaults (verified: None)
@@ -1317,12 +1405,14 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 - **identifiability:** UNOBSERVABLE → FIX under 0.5C, 1C, 2C — unobservable from the ±5% OAT screen under 0.5C/1C/2C; a literature value must be held, not fitted (zero sensitivity: parameter is not exercised by this model configuration, so this is not a physical insensitivity claim)
   - rule `sensitivity_observability`: all screened conditions below threshold -> unobservable
 - **rationale:** REVIEW: single applicable candidate 200000.0 Ohm.m (rubric score 0.686, method class unknown)
-- **recommendation:** unresolved
+- **rationale:** human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry — holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.
+- **rationale:** human evidence: Default/Chen2020 value 200000.0 ; screen sensitivity 0 (not exercised).
+- **recommendation:** human-resolved FIX: hold the resolved value; do not fit
 - **approval:** pending [rubric rubric-v6]
 
 ## sei_solvent_diffusivity
 
-- **decision:** REVIEW
+- **decision:** FIX
 - **selected value:** 2.5e-22 m2.s-1
 - **literature value (as printed):** 2.5e-22 m2.s-1
 - **quotation / page:** "not stated" — pybamm-26.8.0.0:chen2020-defaults (verified: None)
@@ -1331,7 +1421,9 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 - **identifiability:** UNOBSERVABLE → FIX under 0.5C, 1C, 2C — unobservable from the ±5% OAT screen under 0.5C/1C/2C; a literature value must be held, not fitted (zero sensitivity: parameter is not exercised by this model configuration, so this is not a physical insensitivity claim)
   - rule `sensitivity_observability`: all screened conditions below threshold -> unobservable
 - **rationale:** REVIEW: single applicable candidate 2.5e-22 m2.s-1 (rubric score 0.686, method class unknown)
-- **recommendation:** unresolved
+- **rationale:** human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry — holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.
+- **rationale:** human evidence: Default/Chen2020 value 2.5e-22 ; screen sensitivity 0 (not exercised).
+- **recommendation:** human-resolved FIX: hold the resolved value; do not fit
 - **approval:** pending [rubric rubric-v6]
 
 ## sep_bruggeman_electrolyte
@@ -1355,7 +1447,7 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 
 ## separator_density
 
-- **decision:** REVIEW
+- **decision:** FIX
 - **selected value:** 397.0 kg.m-3
 - **literature value (as printed):** 397.0 kg.m-3
 - **quotation / page:** "not stated" — pybamm-26.8.0.0:chen2020-defaults (verified: None)
@@ -1364,12 +1456,14 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 - **identifiability:** UNOBSERVABLE → FIX under 0.5C, 1C, 2C — unobservable from the ±5% OAT screen under 0.5C/1C/2C; a literature value must be held, not fitted (zero sensitivity: parameter is not exercised by this model configuration, so this is not a physical insensitivity claim)
   - rule `sensitivity_observability`: all screened conditions below threshold -> unobservable
 - **rationale:** REVIEW: single applicable candidate 397.0 kg.m-3 (rubric score 0.686, method class unknown)
-- **recommendation:** unresolved
+- **rationale:** human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry — holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.
+- **rationale:** human evidence: Default/Chen2020 value 397.0 ; screen sensitivity 0 (not exercised).
+- **recommendation:** human-resolved FIX: hold the resolved value; do not fit
 - **approval:** pending [rubric rubric-v6]
 
 ## separator_porosity
 
-- **decision:** REVIEW
+- **decision:** FIX
 - **selected value:** 0.47 dimensionless
 - **literature value (as printed):** 0.47 dimensionless
 - **basis:** physical/porosimetry analysis of the extracted separator (paper Table II row 'Electrolyte volume fraction')
@@ -1380,12 +1474,14 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
   - rule `sensitivity_observability`: at least one screened condition above threshold -> observable
   - rule `fix_override`: override to FIX: directly measurable (geometry) or an operating condition: fix at the measured value and do not fit, even though it is voltage-observable (professor's staged method; COBRAPRO fixes A/l/eps/R/brugg from measurement)
 - **rationale:** REVIEW: single applicable candidate 0.47 dimensionless (rubric score 0.350, method class unknown)
-- **recommendation:** unresolved
+- **rationale:** human resolution by bruhpika: Fix at measured/Chen2020 LG M50 value; measurable geometry/material property — do not fit (professor's staged method / fix geometry). Conditions metadata gap noted.
+- **rationale:** human evidence: Chen2020 LG M50 value 0.47 ; measurable property.
+- **recommendation:** human-resolved FIX: hold the resolved value; do not fit
 - **approval:** pending [rubric rubric-v6]
 
 ## separator_specific_heat_capacity
 
-- **decision:** REVIEW
+- **decision:** FIX
 - **selected value:** 700.0 J.kg-1.K-1
 - **literature value (as printed):** 700.0 J.kg-1.K-1
 - **quotation / page:** "not stated" — pybamm-26.8.0.0:chen2020-defaults (verified: None)
@@ -1394,12 +1490,14 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 - **identifiability:** UNOBSERVABLE → FIX under 0.5C, 1C, 2C — unobservable from the ±5% OAT screen under 0.5C/1C/2C; a literature value must be held, not fitted (zero sensitivity: parameter is not exercised by this model configuration, so this is not a physical insensitivity claim)
   - rule `sensitivity_observability`: all screened conditions below threshold -> unobservable
 - **rationale:** REVIEW: single applicable candidate 700.0 J.kg-1.K-1 (rubric score 0.686, method class unknown)
-- **recommendation:** unresolved
+- **rationale:** human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry — holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.
+- **rationale:** human evidence: Default/Chen2020 value 700.0 ; screen sensitivity 0 (not exercised).
+- **recommendation:** human-resolved FIX: hold the resolved value; do not fit
 - **approval:** pending [rubric rubric-v6]
 
 ## separator_thermal_conductivity
 
-- **decision:** REVIEW
+- **decision:** FIX
 - **selected value:** 0.16 W.m-1.K-1
 - **literature value (as printed):** 0.16 W.m-1.K-1
 - **quotation / page:** "not stated" — pybamm-26.8.0.0:chen2020-defaults (verified: None)
@@ -1408,7 +1506,9 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 - **identifiability:** UNOBSERVABLE → FIX under 0.5C, 1C, 2C — unobservable from the ±5% OAT screen under 0.5C/1C/2C; a literature value must be held, not fitted (zero sensitivity: parameter is not exercised by this model configuration, so this is not a physical insensitivity claim)
   - rule `sensitivity_observability`: all screened conditions below threshold -> unobservable
 - **rationale:** REVIEW: single applicable candidate 0.16 W.m-1.K-1 (rubric score 0.686, method class unknown)
-- **recommendation:** unresolved
+- **rationale:** human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry — holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.
+- **rationale:** human evidence: Default/Chen2020 value 0.16 ; screen sensitivity 0 (not exercised).
+- **recommendation:** human-resolved FIX: hold the resolved value; do not fit
 - **approval:** pending [rubric rubric-v6]
 
 ## separator_thickness
@@ -1446,7 +1546,7 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 
 ## total_heat_transfer_coefficient
 
-- **decision:** REVIEW
+- **decision:** FIX
 - **selected value:** 10.0 W.m-2.K-1
 - **literature value (as printed):** 10.0 W.m-2.K-1
 - **quotation / page:** "not stated" — pybamm-26.8.0.0:chen2020-defaults (verified: None)
@@ -1455,12 +1555,14 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 - **identifiability:** UNOBSERVABLE → FIX under 0.5C, 1C, 2C — unobservable from the ±5% OAT screen under 0.5C/1C/2C; a literature value must be held, not fitted (zero sensitivity: parameter is not exercised by this model configuration, so this is not a physical insensitivity claim)
   - rule `sensitivity_observability`: all screened conditions below threshold -> unobservable
 - **rationale:** REVIEW: single applicable candidate 10.0 W.m-2.K-1 (rubric score 0.686, method class unknown)
-- **recommendation:** unresolved
+- **rationale:** human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry — holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.
+- **rationale:** human evidence: Default/Chen2020 value 10.0 ; screen sensitivity 0 (not exercised).
+- **recommendation:** human-resolved FIX: hold the resolved value; do not fit
 - **approval:** pending [rubric rubric-v6]
 
 ## upper_voltage_cutoff
 
-- **decision:** REVIEW
+- **decision:** FIX
 - **selected value:** 4.2 V
 - **literature value (as printed):** 4.2 V
 - **basis:** manufacturer voltage window and validation protocol
@@ -1470,5 +1572,7 @@ Decisions: CALIBRATE=14, FIX=26, REVIEW=52, USE=4
 - **identifiability:** UNOBSERVABLE → FIX under 0.5C, 1C, 2C — unobservable from the ±5% OAT screen under 0.5C/1C/2C; a literature value must be held, not fitted (zero sensitivity: parameter is not exercised by this model configuration, so this is not a physical insensitivity claim)
   - rule `sensitivity_observability`: all screened conditions below threshold -> unobservable
 - **rationale:** REVIEW: single applicable candidate 4.2 V (rubric score 0.350, method class unknown)
-- **recommendation:** unresolved
+- **rationale:** human resolution by bruhpika: Fix at LG M50/Chen2020 operating-window value; target-defining, not a fit parameter.
+- **rationale:** human evidence: LG M50 operating window value 4.2 V (Chen2020).
+- **recommendation:** human-resolved FIX: hold the resolved value; do not fit
 - **approval:** pending [rubric rubric-v6]

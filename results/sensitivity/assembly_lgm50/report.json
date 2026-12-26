@@ -369,7 +369,7 @@
       },
       "conflict": false,
       "conflict_class": null,
-      "decision": "REVIEW",
+      "decision": "FIX",
       "evidence": {
         "document": "pybamm-26.8.0.0:chen2020-defaults",
         "locator": null,
@@ -423,13 +423,24 @@
       },
       "parameter": "bulk_solvent_concentration",
       "recommendation": {
-        "decision": "REVIEW",
-        "next_step": "unresolved",
+        "decision": "FIX",
+        "next_step": "human-resolved FIX: hold the resolved value; do not fit",
         "rationale": [
-          "REVIEW: single applicable candidate 2636.0 mol.m-3 (rubric score 0.686, method class unknown)"
+          "REVIEW: single applicable candidate 2636.0 mol.m-3 (rubric score 0.686, method class unknown)",
+          "human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+          "human evidence: Default/Chen2020 value 2636.0 ; screen sensitivity 0 (not exercised)."
         ]
       },
       "rejected": [],
+      "resolution": {
+        "evidence": "Default/Chen2020 value 2636.0 ; screen sensitivity 0 (not exercised).",
+        "original_decision": "REVIEW",
+        "reason": "Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika",
+        "rubric_version": "rubric-v6",
+        "timestamp": "2026-12-26T01:24:46+00:00"
+      },
       "review_required": false,
       "rubric_version": "rubric-v6",
       "selected": {
@@ -800,7 +811,7 @@
       },
       "conflict": false,
       "conflict_class": null,
-      "decision": "REVIEW",
+      "decision": "FIX",
       "evidence": {
         "document": "pybamm-26.8.0.0:chen2020-defaults",
         "locator": null,
@@ -854,13 +865,24 @@
       },
       "parameter": "cell_cooling_surface_area",
       "recommendation": {
-        "decision": "REVIEW",
-        "next_step": "unresolved",
+        "decision": "FIX",
+        "next_step": "human-resolved FIX: hold the resolved value; do not fit",
         "rationale": [
-          "REVIEW: single applicable candidate 0.00531 m2 (rubric score 0.686, method class unknown)"
+          "REVIEW: single applicable candidate 0.00531 m2 (rubric score 0.686, method class unknown)",
+          "human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+          "human evidence: Default/Chen2020 value 0.00531 ; screen sensitivity 0 (not exercised)."
         ]
       },
       "rejected": [],
+      "resolution": {
+        "evidence": "Default/Chen2020 value 0.00531 ; screen sensitivity 0 (not exercised).",
+        "original_decision": "REVIEW",
+        "reason": "Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika",
+        "rubric_version": "rubric-v6",
+        "timestamp": "2026-12-26T01:24:46+00:00"
+      },
       "review_required": false,
       "rubric_version": "rubric-v6",
       "selected": {
@@ -1463,7 +1485,7 @@
       },
       "conflict": false,
       "conflict_class": null,
-      "decision": "REVIEW",
+      "decision": "FIX",
       "evidence": {
         "document": "pybamm-26.8.0.0:chen2020-defaults",
         "locator": null,
@@ -1517,13 +1539,24 @@
       },
       "parameter": "cell_thermal_expansion_coefficient",
       "recommendation": {
-        "decision": "REVIEW",
-        "next_step": "unresolved",
+        "decision": "FIX",
+        "next_step": "human-resolved FIX: hold the resolved value; do not fit",
         "rationale": [
-          "REVIEW: single applicable candidate 1.1e-06 m.K-1 (rubric score 0.686, method class unknown)"
+          "REVIEW: single applicable candidate 1.1e-06 m.K-1 (rubric score 0.686, method class unknown)",
+          "human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+          "human evidence: Default/Chen2020 value 1.1e-06 ; screen sensitivity 0 (not exercised)."
         ]
       },
       "rejected": [],
+      "resolution": {
+        "evidence": "Default/Chen2020 value 1.1e-06 ; screen sensitivity 0 (not exercised).",
+        "original_decision": "REVIEW",
+        "reason": "Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika",
+        "rubric_version": "rubric-v6",
+        "timestamp": "2026-12-26T01:24:46+00:00"
+      },
       "review_required": false,
       "rubric_version": "rubric-v6",
       "selected": {
@@ -1680,7 +1713,7 @@
       },
       "conflict": false,
       "conflict_class": null,
-      "decision": "REVIEW",
+      "decision": "FIX",
       "evidence": {
         "document": "pybamm-26.8.0.0:chen2020-defaults",
         "locator": null,
@@ -1734,13 +1767,24 @@
       },
       "parameter": "cell_volume",
       "recommendation": {
-        "decision": "REVIEW",
-        "next_step": "unresolved",
+        "decision": "FIX",
+        "next_step": "human-resolved FIX: hold the resolved value; do not fit",
         "rationale": [
-          "REVIEW: single applicable candidate 2.42e-05 m3 (rubric score 0.686, method class unknown)"
+          "REVIEW: single applicable candidate 2.42e-05 m3 (rubric score 0.686, method class unknown)",
+          "human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+          "human evidence: Default/Chen2020 value 2.42e-05 ; screen sensitivity 0 (not exercised)."
         ]
       },
       "rejected": [],
+      "resolution": {
+        "evidence": "Default/Chen2020 value 2.42e-05 ; screen sensitivity 0 (not exercised).",
+        "original_decision": "REVIEW",
+        "reason": "Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika",
+        "rubric_version": "rubric-v6",
+        "timestamp": "2026-12-26T01:24:46+00:00"
+      },
       "review_required": false,
       "rubric_version": "rubric-v6",
       "selected": {
@@ -2330,7 +2374,7 @@
       },
       "conflict": false,
       "conflict_class": null,
-      "decision": "REVIEW",
+      "decision": "FIX",
       "evidence": {
         "document": "pybamm-26.8.0.0:chen2020-defaults",
         "locator": null,
@@ -2384,13 +2428,24 @@
       },
       "parameter": "ec_diffusivity",
       "recommendation": {
-        "decision": "REVIEW",
-        "next_step": "unresolved",
+        "decision": "FIX",
+        "next_step": "human-resolved FIX: hold the resolved value; do not fit",
         "rationale": [
-          "REVIEW: single applicable candidate 2e-18 m2.s-1 (rubric score 0.686, method class unknown)"
+          "REVIEW: single applicable candidate 2e-18 m2.s-1 (rubric score 0.686, method class unknown)",
+          "human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+          "human evidence: Default/Chen2020 value 2e-18 ; screen sensitivity 0 (not exercised)."
         ]
       },
       "rejected": [],
+      "resolution": {
+        "evidence": "Default/Chen2020 value 2e-18 ; screen sensitivity 0 (not exercised).",
+        "original_decision": "REVIEW",
+        "reason": "Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika",
+        "rubric_version": "rubric-v6",
+        "timestamp": "2026-12-26T01:24:46+00:00"
+      },
       "review_required": false,
       "rubric_version": "rubric-v6",
       "selected": {
@@ -2547,7 +2602,7 @@
       },
       "conflict": false,
       "conflict_class": null,
-      "decision": "REVIEW",
+      "decision": "FIX",
       "evidence": {
         "document": "pybamm-26.8.0.0:chen2020-defaults",
         "locator": null,
@@ -2601,13 +2656,24 @@
       },
       "parameter": "ec_initial_concentration_in_electrolyte",
       "recommendation": {
-        "decision": "REVIEW",
-        "next_step": "unresolved",
+        "decision": "FIX",
+        "next_step": "human-resolved FIX: hold the resolved value; do not fit",
         "rationale": [
-          "REVIEW: single applicable candidate 4541.0 mol.m-3 (rubric score 0.546, method class unknown)"
+          "REVIEW: single applicable candidate 4541.0 mol.m-3 (rubric score 0.546, method class unknown)",
+          "human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+          "human evidence: Default/Chen2020 value 4541.0 ; screen sensitivity 0 (not exercised)."
         ]
       },
       "rejected": [],
+      "resolution": {
+        "evidence": "Default/Chen2020 value 4541.0 ; screen sensitivity 0 (not exercised).",
+        "original_decision": "REVIEW",
+        "reason": "Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika",
+        "rubric_version": "rubric-v6",
+        "timestamp": "2026-12-26T01:24:46+00:00"
+      },
       "review_required": false,
       "rubric_version": "rubric-v6",
       "selected": {
@@ -3186,7 +3252,7 @@
       },
       "conflict": false,
       "conflict_class": null,
-      "decision": "REVIEW",
+      "decision": "USE",
       "evidence": {
         "document": "chen2020_jes_167_080534",
         "locator": "Table VII (label retained in retrieved text); Table VII. Parameter set for the Newman P2D model.",
@@ -3240,13 +3306,24 @@
       },
       "parameter": "initial_electrolyte_concentration",
       "recommendation": {
-        "decision": "REVIEW",
-        "next_step": "unresolved",
+        "decision": "USE",
+        "next_step": "human-resolved USE: adopt the resolved value",
         "rationale": [
-          "REVIEW: single applicable candidate 1000.0 mol.m-3 (rubric score 0.380, method class unknown)"
+          "REVIEW: single applicable candidate 1000.0 mol.m-3 (rubric score 0.380, method class unknown)",
+          "human resolution by bruhpika: Adopt Chen2020/LG M50 value for this exact target as baseline; conditions metadata gap in record, not a real target mismatch. Sensitive/fit-list parameter \u2014 to be refined by staged calibration (not by this resolution).",
+          "human evidence: Chen2020 LG M50 target match; selected value 1000.0  is the registry's operative value."
         ]
       },
       "rejected": [],
+      "resolution": {
+        "evidence": "Chen2020 LG M50 target match; selected value 1000.0  is the registry's operative value.",
+        "original_decision": "REVIEW",
+        "reason": "Adopt Chen2020/LG M50 value for this exact target as baseline; conditions metadata gap in record, not a real target mismatch. Sensitive/fit-list parameter \u2014 to be refined by staged calibration (not by this resolution).",
+        "resolved_decision": "USE",
+        "reviewer": "bruhpika",
+        "rubric_version": "rubric-v6",
+        "timestamp": "2026-12-26T01:24:46+00:00"
+      },
       "review_required": false,
       "rubric_version": "rubric-v6",
       "selected": {
@@ -3403,7 +3480,7 @@
       },
       "conflict": false,
       "conflict_class": null,
-      "decision": "REVIEW",
+      "decision": "FIX",
       "evidence": {
         "document": "pybamm-26.8.0.0:chen2020-defaults",
         "locator": null,
@@ -3457,13 +3534,24 @@
       },
       "parameter": "initial_sei_thickness",
       "recommendation": {
-        "decision": "REVIEW",
-        "next_step": "unresolved",
+        "decision": "FIX",
+        "next_step": "human-resolved FIX: hold the resolved value; do not fit",
         "rationale": [
-          "REVIEW: single applicable candidate 5e-09 m (rubric score 0.686, method class unknown)"
+          "REVIEW: single applicable candidate 5e-09 m (rubric score 0.686, method class unknown)",
+          "human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+          "human evidence: Default/Chen2020 value 5e-09 ; screen sensitivity 0 (not exercised)."
         ]
       },
       "rejected": [],
+      "resolution": {
+        "evidence": "Default/Chen2020 value 5e-09 ; screen sensitivity 0 (not exercised).",
+        "original_decision": "REVIEW",
+        "reason": "Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika",
+        "rubric_version": "rubric-v6",
+        "timestamp": "2026-12-26T01:24:46+00:00"
+      },
       "review_required": false,
       "rubric_version": "rubric-v6",
       "selected": {
@@ -3834,7 +3922,7 @@
       },
       "conflict": false,
       "conflict_class": null,
-      "decision": "REVIEW",
+      "decision": "FIX",
       "evidence": {
         "document": "pybamm-26.8.0.0:chen2020-defaults",
         "locator": null,
@@ -3888,13 +3976,24 @@
       },
       "parameter": "lithium_interstitial_reference_concentration",
       "recommendation": {
-        "decision": "REVIEW",
-        "next_step": "unresolved",
+        "decision": "FIX",
+        "next_step": "human-resolved FIX: hold the resolved value; do not fit",
         "rationale": [
-          "REVIEW: single applicable candidate 15.0 mol.m-3 (rubric score 0.686, method class unknown)"
+          "REVIEW: single applicable candidate 15.0 mol.m-3 (rubric score 0.686, method class unknown)",
+          "human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+          "human evidence: Default/Chen2020 value 15.0 ; screen sensitivity 0 (not exercised)."
         ]
       },
       "rejected": [],
+      "resolution": {
+        "evidence": "Default/Chen2020 value 15.0 ; screen sensitivity 0 (not exercised).",
+        "original_decision": "REVIEW",
+        "reason": "Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika",
+        "rubric_version": "rubric-v6",
+        "timestamp": "2026-12-26T01:24:46+00:00"
+      },
       "review_required": false,
       "rubric_version": "rubric-v6",
       "selected": {
@@ -4048,7 +4147,7 @@
       },
       "conflict": false,
       "conflict_class": null,
-      "decision": "REVIEW",
+      "decision": "FIX",
       "evidence": {
         "document": "chen2020_jes_167_080534",
         "locator": "section \"Electrochemical properties and parameterization\"",
@@ -4102,13 +4201,24 @@
       },
       "parameter": "lower_voltage_cutoff",
       "recommendation": {
-        "decision": "REVIEW",
-        "next_step": "unresolved",
+        "decision": "FIX",
+        "next_step": "human-resolved FIX: hold the resolved value; do not fit",
         "rationale": [
-          "REVIEW: single applicable candidate 2.5 V (rubric score 0.350, method class unknown)"
+          "REVIEW: single applicable candidate 2.5 V (rubric score 0.350, method class unknown)",
+          "human resolution by bruhpika: Fix at LG M50/Chen2020 operating-window value; target-defining, not a fit parameter.",
+          "human evidence: LG M50 operating window value 2.5 V (Chen2020)."
         ]
       },
       "rejected": [],
+      "resolution": {
+        "evidence": "LG M50 operating window value 2.5 V (Chen2020).",
+        "original_decision": "REVIEW",
+        "reason": "Fix at LG M50/Chen2020 operating-window value; target-defining, not a fit parameter.",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika",
+        "rubric_version": "rubric-v6",
+        "timestamp": "2026-12-26T01:24:46+00:00"
+      },
       "review_required": false,
       "rubric_version": "rubric-v6",
       "selected": {
@@ -4921,7 +5031,7 @@
       },
       "conflict": false,
       "conflict_class": null,
-      "decision": "REVIEW",
+      "decision": "FIX",
       "evidence": {
         "document": "chen2020_jes_167_080534",
         "locator": "Table VII (label retained in retrieved text)",
@@ -4975,14 +5085,25 @@
       },
       "parameter": "neg_charge_transfer_coefficient",
       "recommendation": {
-        "decision": "REVIEW",
-        "next_step": "unresolved",
+        "decision": "FIX",
+        "next_step": "human-resolved FIX: hold the resolved value; do not fit",
         "rationale": [
           "REVIEW (rubric rubric-v6): neg_charge_transfer_coefficient is cell/chemistry-specific and the selected candidate has no stated, matching condition for this target; a specific value cannot be transferred on unstated conditions - a human must decide.",
-          "REVIEW: single applicable candidate 0.5 dimensionless (rubric score 0.206, method class assumed)"
+          "REVIEW: single applicable candidate 0.5 dimensionless (rubric score 0.206, method class assumed)",
+          "human resolution by bruhpika: Fix at conventional assumed value 0.5; assumed, not exercised/identifiable here. Keep as assumed unless a sourced value is provided (rule 5).",
+          "human evidence: Conventional assumed transfer coefficient 0.5; no sourced alternative in registry."
         ]
       },
       "rejected": [],
+      "resolution": {
+        "evidence": "Conventional assumed transfer coefficient 0.5; no sourced alternative in registry.",
+        "original_decision": "REVIEW",
+        "reason": "Fix at conventional assumed value 0.5; assumed, not exercised/identifiable here. Keep as assumed unless a sourced value is provided (rule 5).",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika",
+        "rubric_version": "rubric-v6",
+        "timestamp": "2026-12-26T01:24:46+00:00"
+      },
       "review_required": false,
       "rubric_version": "rubric-v6",
       "selected": {
@@ -6888,7 +7009,7 @@
       },
       "conflict": false,
       "conflict_class": null,
-      "decision": "REVIEW",
+      "decision": "USE",
       "evidence": {
         "document": "chen2020_jes_167_080534",
         "locator": "Table VII (label retained in retrieved text); Table II. Geometrical measurements for the negative electrode and positive electrode from a disassembled LGM50.",
@@ -6942,14 +7063,25 @@
       },
       "parameter": "neg_initial_concentration",
       "recommendation": {
-        "decision": "REVIEW",
-        "next_step": "unresolved",
+        "decision": "USE",
+        "next_step": "human-resolved USE: adopt the resolved value",
         "rationale": [
           "REVIEW (rubric rubric-v6): neg_initial_concentration is cell/chemistry-specific and the selected candidate has no stated, matching condition for this target; a specific value cannot be transferred on unstated conditions - a human must decide.",
-          "REVIEW: single applicable candidate 29866.0 mol.m-3 (rubric score 0.414, method class calculated)"
+          "REVIEW: single applicable candidate 29866.0 mol.m-3 (rubric score 0.414, method class calculated)",
+          "human resolution by bruhpika: Adopt Chen2020/LG M50 value for this exact target as baseline; conditions metadata gap in record, not a real target mismatch. Sensitive/fit-list parameter \u2014 to be refined by staged calibration (not by this resolution).",
+          "human evidence: Chen2020 LG M50 target match; selected value 29866.0  is the registry's operative value."
         ]
       },
       "rejected": [],
+      "resolution": {
+        "evidence": "Chen2020 LG M50 target match; selected value 29866.0  is the registry's operative value.",
+        "original_decision": "REVIEW",
+        "reason": "Adopt Chen2020/LG M50 value for this exact target as baseline; conditions metadata gap in record, not a real target mismatch. Sensitive/fit-list parameter \u2014 to be refined by staged calibration (not by this resolution).",
+        "resolved_decision": "USE",
+        "reviewer": "bruhpika",
+        "rubric_version": "rubric-v6",
+        "timestamp": "2026-12-26T01:24:46+00:00"
+      },
       "review_required": false,
       "rubric_version": "rubric-v6",
       "selected": {
@@ -7138,7 +7270,7 @@
       },
       "conflict": true,
       "conflict_class": "same_source",
-      "decision": "REVIEW",
+      "decision": "USE",
       "evidence": {
         "document": "chen2020_jes_167_080534",
         "locator": "Table VII (label retained in retrieved text); Table II. Geometrical measurements for the negative electrode and positive electrode from a disassembled LGM50.",
@@ -7192,15 +7324,26 @@
       },
       "parameter": "neg_max_concentration",
       "recommendation": {
-        "decision": "REVIEW",
-        "next_step": "unresolved",
+        "decision": "USE",
+        "next_step": "human-resolved USE: adopt the resolved value",
         "rationale": [
           "CONFLICT (same source): the source's operative value is adopted because what is being parameterised is that source's model; the alternative value is preserved as a conflict with its method.",
           "adopted 33133.0 mol.m-3 (source=10.1149/1945-7111/ab9050, method class calibrated, rubric score 0.382)",
-          "REVIEW (rubric rubric-v6): neg_max_concentration is cell/chemistry-specific and the selected candidate has no stated, matching condition for this target; a specific value cannot be transferred on unstated conditions - a human must decide."
+          "REVIEW (rubric rubric-v6): neg_max_concentration is cell/chemistry-specific and the selected candidate has no stated, matching condition for this target; a specific value cannot be transferred on unstated conditions - a human must decide.",
+          "human resolution by bruhpika: Adopt Chen2020 operative (model-parameterised) value 33133 mol/m3 for LG M50 target; same-source conflict with calculated 29583 is preserved in the dossier (do not drop). Conditions metadata gap noted; value is the correct Chen2020/LG M50 operative one.",
+          "human evidence: Chen2020 (LG M50) operative neg_max_concentration=33133; alternative 29583 (calculated, same source) retained as conflict; target is LG M50."
         ]
       },
       "rejected": [],
+      "resolution": {
+        "evidence": "Chen2020 (LG M50) operative neg_max_concentration=33133; alternative 29583 (calculated, same source) retained as conflict; target is LG M50.",
+        "original_decision": "REVIEW",
+        "reason": "Adopt Chen2020 operative (model-parameterised) value 33133 mol/m3 for LG M50 target; same-source conflict with calculated 29583 is preserved in the dossier (do not drop). Conditions metadata gap noted; value is the correct Chen2020/LG M50 operative one.",
+        "resolved_decision": "USE",
+        "reviewer": "bruhpika",
+        "rubric_version": "rubric-v6",
+        "timestamp": "2026-12-26T01:24:46+00:00"
+      },
       "review_required": false,
       "rubric_version": "rubric-v6",
       "selected": {
@@ -7606,7 +7749,7 @@
       },
       "conflict": false,
       "conflict_class": null,
-      "decision": "REVIEW",
+      "decision": "FIX",
       "evidence": {
         "document": "chen2020_jes_167_080534",
         "locator": "Table VII (label retained in retrieved text); Table II. Geometrical measurements for the negative electrode and positive electrode from a disassembled LGM50.",
@@ -7668,14 +7811,25 @@
       },
       "parameter": "neg_particle_radius",
       "recommendation": {
-        "decision": "REVIEW",
-        "next_step": "unresolved",
+        "decision": "FIX",
+        "next_step": "human-resolved FIX: hold the resolved value; do not fit",
         "rationale": [
           "REVIEW (rubric rubric-v6): neg_particle_radius is cell/chemistry-specific and the selected candidate has no stated, matching condition for this target; a specific value cannot be transferred on unstated conditions - a human must decide.",
-          "REVIEW: single applicable candidate 5.86e-06 m (rubric score 0.566, method class measured)"
+          "REVIEW: single applicable candidate 5.86e-06 m (rubric score 0.566, method class measured)",
+          "human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+          "human evidence: Default/Chen2020 value 5.86e-06 ; screen sensitivity 0 (not exercised)."
         ]
       },
       "rejected": [],
+      "resolution": {
+        "evidence": "Default/Chen2020 value 5.86e-06 ; screen sensitivity 0 (not exercised).",
+        "original_decision": "REVIEW",
+        "reason": "Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika",
+        "rubric_version": "rubric-v6",
+        "timestamp": "2026-12-26T01:24:46+00:00"
+      },
       "review_required": false,
       "rubric_version": "rubric-v6",
       "selected": {
@@ -8018,7 +8172,7 @@
       },
       "conflict": false,
       "conflict_class": null,
-      "decision": "REVIEW",
+      "decision": "FIX",
       "evidence": {
         "document": "pybamm-26.8.0.0:chen2020-defaults",
         "locator": null,
@@ -8072,13 +8226,24 @@
       },
       "parameter": "negative_current_collector_conductivity",
       "recommendation": {
-        "decision": "REVIEW",
-        "next_step": "unresolved",
+        "decision": "FIX",
+        "next_step": "human-resolved FIX: hold the resolved value; do not fit",
         "rationale": [
-          "REVIEW: single applicable candidate 58411000.0 S.m-1 (rubric score 0.686, method class unknown)"
+          "REVIEW: single applicable candidate 58411000.0 S.m-1 (rubric score 0.686, method class unknown)",
+          "human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+          "human evidence: Default/Chen2020 value 58411000.0 ; screen sensitivity 0 (not exercised)."
         ]
       },
       "rejected": [],
+      "resolution": {
+        "evidence": "Default/Chen2020 value 58411000.0 ; screen sensitivity 0 (not exercised).",
+        "original_decision": "REVIEW",
+        "reason": "Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika",
+        "rubric_version": "rubric-v6",
+        "timestamp": "2026-12-26T01:24:46+00:00"
+      },
       "review_required": false,
       "rubric_version": "rubric-v6",
       "selected": {
@@ -8235,7 +8400,7 @@
       },
       "conflict": false,
       "conflict_class": null,
-      "decision": "REVIEW",
+      "decision": "FIX",
       "evidence": {
         "document": "pybamm-26.8.0.0:chen2020-defaults",
         "locator": null,
@@ -8289,13 +8454,24 @@
       },
       "parameter": "negative_current_collector_density",
       "recommendation": {
-        "decision": "REVIEW",
-        "next_step": "unresolved",
+        "decision": "FIX",
+        "next_step": "human-resolved FIX: hold the resolved value; do not fit",
         "rationale": [
-          "REVIEW: single applicable candidate 8960.0 kg.m-3 (rubric score 0.686, method class unknown)"
+          "REVIEW: single applicable candidate 8960.0 kg.m-3 (rubric score 0.686, method class unknown)",
+          "human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+          "human evidence: Default/Chen2020 value 8960.0 ; screen sensitivity 0 (not exercised)."
         ]
       },
       "rejected": [],
+      "resolution": {
+        "evidence": "Default/Chen2020 value 8960.0 ; screen sensitivity 0 (not exercised).",
+        "original_decision": "REVIEW",
+        "reason": "Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika",
+        "rubric_version": "rubric-v6",
+        "timestamp": "2026-12-26T01:24:46+00:00"
+      },
       "review_required": false,
       "rubric_version": "rubric-v6",
       "selected": {
@@ -8452,7 +8628,7 @@
       },
       "conflict": false,
       "conflict_class": null,
-      "decision": "REVIEW",
+      "decision": "FIX",
       "evidence": {
         "document": "pybamm-26.8.0.0:chen2020-defaults",
         "locator": null,
@@ -8506,13 +8682,24 @@
       },
       "parameter": "negative_current_collector_specific_heat_capacity",
       "recommendation": {
-        "decision": "REVIEW",
-        "next_step": "unresolved",
+        "decision": "FIX",
+        "next_step": "human-resolved FIX: hold the resolved value; do not fit",
         "rationale": [
-          "REVIEW: single applicable candidate 385.0 J.kg-1.K-1 (rubric score 0.686, method class unknown)"
+          "REVIEW: single applicable candidate 385.0 J.kg-1.K-1 (rubric score 0.686, method class unknown)",
+          "human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+          "human evidence: Default/Chen2020 value 385.0 ; screen sensitivity 0 (not exercised)."
         ]
       },
       "rejected": [],
+      "resolution": {
+        "evidence": "Default/Chen2020 value 385.0 ; screen sensitivity 0 (not exercised).",
+        "original_decision": "REVIEW",
+        "reason": "Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika",
+        "rubric_version": "rubric-v6",
+        "timestamp": "2026-12-26T01:24:46+00:00"
+      },
       "review_required": false,
       "rubric_version": "rubric-v6",
       "selected": {
@@ -8669,7 +8856,7 @@
       },
       "conflict": false,
       "conflict_class": null,
-      "decision": "REVIEW",
+      "decision": "FIX",
       "evidence": {
         "document": "pybamm-26.8.0.0:chen2020-defaults",
         "locator": null,
@@ -8723,13 +8910,24 @@
       },
       "parameter": "negative_current_collector_thermal_conductivity",
       "recommendation": {
-        "decision": "REVIEW",
-        "next_step": "unresolved",
+        "decision": "FIX",
+        "next_step": "human-resolved FIX: hold the resolved value; do not fit",
         "rationale": [
-          "REVIEW: single applicable candidate 401.0 W.m-1.K-1 (rubric score 0.686, method class unknown)"
+          "REVIEW: single applicable candidate 401.0 W.m-1.K-1 (rubric score 0.686, method class unknown)",
+          "human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+          "human evidence: Default/Chen2020 value 401.0 ; screen sensitivity 0 (not exercised)."
         ]
       },
       "rejected": [],
+      "resolution": {
+        "evidence": "Default/Chen2020 value 401.0 ; screen sensitivity 0 (not exercised).",
+        "original_decision": "REVIEW",
+        "reason": "Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika",
+        "rubric_version": "rubric-v6",
+        "timestamp": "2026-12-26T01:24:46+00:00"
+      },
       "review_required": false,
       "rubric_version": "rubric-v6",
       "selected": {
@@ -8886,7 +9084,7 @@
       },
       "conflict": false,
       "conflict_class": null,
-      "decision": "REVIEW",
+      "decision": "FIX",
       "evidence": {
         "document": "pybamm-26.8.0.0:chen2020-defaults",
         "locator": null,
@@ -8940,13 +9138,24 @@
       },
       "parameter": "negative_electrode_density",
       "recommendation": {
-        "decision": "REVIEW",
-        "next_step": "unresolved",
+        "decision": "FIX",
+        "next_step": "human-resolved FIX: hold the resolved value; do not fit",
         "rationale": [
-          "REVIEW: single applicable candidate 1657.0 kg.m-3 (rubric score 0.686, method class unknown)"
+          "REVIEW: single applicable candidate 1657.0 kg.m-3 (rubric score 0.686, method class unknown)",
+          "human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+          "human evidence: Default/Chen2020 value 1657.0 ; screen sensitivity 0 (not exercised)."
         ]
       },
       "rejected": [],
+      "resolution": {
+        "evidence": "Default/Chen2020 value 1657.0 ; screen sensitivity 0 (not exercised).",
+        "original_decision": "REVIEW",
+        "reason": "Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika",
+        "rubric_version": "rubric-v6",
+        "timestamp": "2026-12-26T01:24:46+00:00"
+      },
       "review_required": false,
       "rubric_version": "rubric-v6",
       "selected": {
@@ -9103,7 +9312,7 @@
       },
       "conflict": false,
       "conflict_class": null,
-      "decision": "REVIEW",
+      "decision": "FIX",
       "evidence": {
         "document": "pybamm-26.8.0.0:chen2020-defaults",
         "locator": null,
@@ -9157,13 +9366,24 @@
       },
       "parameter": "negative_electrode_double_layer_capacity",
       "recommendation": {
-        "decision": "REVIEW",
-        "next_step": "unresolved",
+        "decision": "FIX",
+        "next_step": "human-resolved FIX: hold the resolved value; do not fit",
         "rationale": [
-          "REVIEW: single applicable candidate 0.2 F.m-2 (rubric score 0.686, method class unknown)"
+          "REVIEW: single applicable candidate 0.2 F.m-2 (rubric score 0.686, method class unknown)",
+          "human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+          "human evidence: Default/Chen2020 value 0.2 ; screen sensitivity 0 (not exercised)."
         ]
       },
       "rejected": [],
+      "resolution": {
+        "evidence": "Default/Chen2020 value 0.2 ; screen sensitivity 0 (not exercised).",
+        "original_decision": "REVIEW",
+        "reason": "Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika",
+        "rubric_version": "rubric-v6",
+        "timestamp": "2026-12-26T01:24:46+00:00"
+      },
       "review_required": false,
       "rubric_version": "rubric-v6",
       "selected": {
@@ -9538,7 +9758,7 @@
       },
       "conflict": false,
       "conflict_class": null,
-      "decision": "REVIEW",
+      "decision": "FIX",
       "evidence": {
         "document": "pybamm-26.8.0.0:chen2020-defaults",
         "locator": null,
@@ -9592,13 +9812,24 @@
       },
       "parameter": "negative_electrode_specific_heat_capacity",
       "recommendation": {
-        "decision": "REVIEW",
-        "next_step": "unresolved",
+        "decision": "FIX",
+        "next_step": "human-resolved FIX: hold the resolved value; do not fit",
         "rationale": [
-          "REVIEW: single applicable candidate 700.0 J.kg-1.K-1 (rubric score 0.686, method class unknown)"
+          "REVIEW: single applicable candidate 700.0 J.kg-1.K-1 (rubric score 0.686, method class unknown)",
+          "human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+          "human evidence: Default/Chen2020 value 700.0 ; screen sensitivity 0 (not exercised)."
         ]
       },
       "rejected": [],
+      "resolution": {
+        "evidence": "Default/Chen2020 value 700.0 ; screen sensitivity 0 (not exercised).",
+        "original_decision": "REVIEW",
+        "reason": "Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika",
+        "rubric_version": "rubric-v6",
+        "timestamp": "2026-12-26T01:24:46+00:00"
+      },
       "review_required": false,
       "rubric_version": "rubric-v6",
       "selected": {
@@ -9755,7 +9986,7 @@
       },
       "conflict": false,
       "conflict_class": null,
-      "decision": "REVIEW",
+      "decision": "FIX",
       "evidence": {
         "document": "pybamm-26.8.0.0:chen2020-defaults",
         "locator": null,
@@ -9809,13 +10040,24 @@
       },
       "parameter": "negative_electrode_thermal_conductivity",
       "recommendation": {
-        "decision": "REVIEW",
-        "next_step": "unresolved",
+        "decision": "FIX",
+        "next_step": "human-resolved FIX: hold the resolved value; do not fit",
         "rationale": [
-          "REVIEW: single applicable candidate 1.7 W.m-1.K-1 (rubric score 0.686, method class unknown)"
+          "REVIEW: single applicable candidate 1.7 W.m-1.K-1 (rubric score 0.686, method class unknown)",
+          "human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+          "human evidence: Default/Chen2020 value 1.7 ; screen sensitivity 0 (not exercised)."
         ]
       },
       "rejected": [],
+      "resolution": {
+        "evidence": "Default/Chen2020 value 1.7 ; screen sensitivity 0 (not exercised).",
+        "original_decision": "REVIEW",
+        "reason": "Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika",
+        "rubric_version": "rubric-v6",
+        "timestamp": "2026-12-26T01:24:46+00:00"
+      },
       "review_required": false,
       "rubric_version": "rubric-v6",
       "selected": {
@@ -9969,7 +10211,7 @@
       },
       "conflict": false,
       "conflict_class": null,
-      "decision": "REVIEW",
+      "decision": "USE",
       "evidence": {
         "document": "chen2020_jes_167_080534",
         "locator": "section \"Electrochemical properties and parameterization\"; Table II. Geometrical measurements for the negative electrode and positive electrode from a disassembled LGM50.",
@@ -10023,13 +10265,24 @@
       },
       "parameter": "nominal_cell_capacity",
       "recommendation": {
-        "decision": "REVIEW",
-        "next_step": "unresolved",
+        "decision": "USE",
+        "next_step": "human-resolved USE: adopt the resolved value",
         "rationale": [
-          "REVIEW: single applicable candidate 5.0 A.h (rubric score 0.350, method class unknown)"
+          "REVIEW: single applicable candidate 5.0 A.h (rubric score 0.350, method class unknown)",
+          "human resolution by bruhpika: Adopt Chen2020/LG M50 value for this exact target as baseline; conditions metadata gap in record, not a real target mismatch. Sensitive/fit-list parameter \u2014 to be refined by staged calibration (not by this resolution).",
+          "human evidence: Chen2020 LG M50 target match; selected value 5.0  is the registry's operative value."
         ]
       },
       "rejected": [],
+      "resolution": {
+        "evidence": "Chen2020 LG M50 target match; selected value 5.0  is the registry's operative value.",
+        "original_decision": "REVIEW",
+        "reason": "Adopt Chen2020/LG M50 value for this exact target as baseline; conditions metadata gap in record, not a real target mismatch. Sensitive/fit-list parameter \u2014 to be refined by staged calibration (not by this resolution).",
+        "resolved_decision": "USE",
+        "reviewer": "bruhpika",
+        "rubric_version": "rubric-v6",
+        "timestamp": "2026-12-26T01:24:46+00:00"
+      },
       "review_required": false,
       "rubric_version": "rubric-v6",
       "selected": {
@@ -10627,7 +10880,7 @@
       },
       "conflict": false,
       "conflict_class": null,
-      "decision": "REVIEW",
+      "decision": "FIX",
       "evidence": {
         "document": "chen2020_jes_167_080534",
         "locator": "section \"Electrochemical properties and parameterization\"",
@@ -10681,13 +10934,24 @@
       },
       "parameter": "ocv_at_0pct_soc",
       "recommendation": {
-        "decision": "REVIEW",
-        "next_step": "unresolved",
+        "decision": "FIX",
+        "next_step": "human-resolved FIX: hold the resolved value; do not fit",
         "rationale": [
-          "REVIEW: single applicable candidate 2.5 V (rubric score 0.350, method class unknown)"
+          "REVIEW: single applicable candidate 2.5 V (rubric score 0.350, method class unknown)",
+          "human resolution by bruhpika: Fix at LG M50/Chen2020 operating-window value; target-defining, not a fit parameter.",
+          "human evidence: LG M50 operating window value 2.5 V (Chen2020)."
         ]
       },
       "rejected": [],
+      "resolution": {
+        "evidence": "LG M50 operating window value 2.5 V (Chen2020).",
+        "original_decision": "REVIEW",
+        "reason": "Fix at LG M50/Chen2020 operating-window value; target-defining, not a fit parameter.",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika",
+        "rubric_version": "rubric-v6",
+        "timestamp": "2026-12-26T01:24:46+00:00"
+      },
       "review_required": false,
       "rubric_version": "rubric-v6",
       "selected": {
@@ -10841,7 +11105,7 @@
       },
       "conflict": false,
       "conflict_class": null,
-      "decision": "REVIEW",
+      "decision": "FIX",
       "evidence": {
         "document": "chen2020_jes_167_080534",
         "locator": "section \"Electrochemical properties and parameterization\"",
@@ -10895,13 +11159,24 @@
       },
       "parameter": "ocv_at_100pct_soc",
       "recommendation": {
-        "decision": "REVIEW",
-        "next_step": "unresolved",
+        "decision": "FIX",
+        "next_step": "human-resolved FIX: hold the resolved value; do not fit",
         "rationale": [
-          "REVIEW: single applicable candidate 4.2 V (rubric score 0.350, method class unknown)"
+          "REVIEW: single applicable candidate 4.2 V (rubric score 0.350, method class unknown)",
+          "human resolution by bruhpika: Fix at LG M50/Chen2020 operating-window value; target-defining, not a fit parameter.",
+          "human evidence: LG M50 operating window value 4.2 V (Chen2020)."
         ]
       },
       "rejected": [],
+      "resolution": {
+        "evidence": "LG M50 operating window value 4.2 V (Chen2020).",
+        "original_decision": "REVIEW",
+        "reason": "Fix at LG M50/Chen2020 operating-window value; target-defining, not a fit parameter.",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika",
+        "rubric_version": "rubric-v6",
+        "timestamp": "2026-12-26T01:24:46+00:00"
+      },
       "review_required": false,
       "rubric_version": "rubric-v6",
       "selected": {
@@ -11714,7 +11989,7 @@
       },
       "conflict": false,
       "conflict_class": null,
-      "decision": "REVIEW",
+      "decision": "FIX",
       "evidence": {
         "document": "chen2020_jes_167_080534",
         "locator": "Table VII (label retained in retrieved text)",
@@ -11768,14 +12043,25 @@
       },
       "parameter": "pos_charge_transfer_coefficient",
       "recommendation": {
-        "decision": "REVIEW",
-        "next_step": "unresolved",
+        "decision": "FIX",
+        "next_step": "human-resolved FIX: hold the resolved value; do not fit",
         "rationale": [
           "REVIEW (rubric rubric-v6): pos_charge_transfer_coefficient is cell/chemistry-specific and the selected candidate has no stated, matching condition for this target; a specific value cannot be transferred on unstated conditions - a human must decide.",
-          "REVIEW: single applicable candidate 0.5 dimensionless (rubric score 0.206, method class assumed)"
+          "REVIEW: single applicable candidate 0.5 dimensionless (rubric score 0.206, method class assumed)",
+          "human resolution by bruhpika: Fix at conventional assumed value 0.5; assumed, not exercised/identifiable here. Keep as assumed unless a sourced value is provided (rule 5).",
+          "human evidence: Conventional assumed transfer coefficient 0.5; no sourced alternative in registry."
         ]
       },
       "rejected": [],
+      "resolution": {
+        "evidence": "Conventional assumed transfer coefficient 0.5; no sourced alternative in registry.",
+        "original_decision": "REVIEW",
+        "reason": "Fix at conventional assumed value 0.5; assumed, not exercised/identifiable here. Keep as assumed unless a sourced value is provided (rule 5).",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika",
+        "rubric_version": "rubric-v6",
+        "timestamp": "2026-12-26T01:24:46+00:00"
+      },
       "review_required": false,
       "rubric_version": "rubric-v6",
       "selected": {
@@ -13681,7 +13967,7 @@
       },
       "conflict": false,
       "conflict_class": null,
-      "decision": "REVIEW",
+      "decision": "USE",
       "evidence": {
         "document": "chen2020_jes_167_080534",
         "locator": "Table VII (label retained in retrieved text); Table II. Geometrical measurements for the negative electrode and positive electrode from a disassembled LGM50.",
@@ -13735,14 +14021,25 @@
       },
       "parameter": "pos_initial_concentration",
       "recommendation": {
-        "decision": "REVIEW",
-        "next_step": "unresolved",
+        "decision": "USE",
+        "next_step": "human-resolved USE: adopt the resolved value",
         "rationale": [
           "REVIEW (rubric rubric-v6): pos_initial_concentration is cell/chemistry-specific and the selected candidate has no stated, matching condition for this target; a specific value cannot be transferred on unstated conditions - a human must decide.",
-          "REVIEW: single applicable candidate 17038.0 mol.m-3 (rubric score 0.390, method class calculated)"
+          "REVIEW: single applicable candidate 17038.0 mol.m-3 (rubric score 0.390, method class calculated)",
+          "human resolution by bruhpika: Adopt Chen2020/LG M50 value for this exact target as baseline; conditions metadata gap in record, not a real target mismatch. Sensitive/fit-list parameter \u2014 to be refined by staged calibration (not by this resolution).",
+          "human evidence: Chen2020 LG M50 target match; selected value 17038.0  is the registry's operative value."
         ]
       },
       "rejected": [],
+      "resolution": {
+        "evidence": "Chen2020 LG M50 target match; selected value 17038.0  is the registry's operative value.",
+        "original_decision": "REVIEW",
+        "reason": "Adopt Chen2020/LG M50 value for this exact target as baseline; conditions metadata gap in record, not a real target mismatch. Sensitive/fit-list parameter \u2014 to be refined by staged calibration (not by this resolution).",
+        "resolved_decision": "USE",
+        "reviewer": "bruhpika",
+        "rubric_version": "rubric-v6",
+        "timestamp": "2026-12-26T01:24:46+00:00"
+      },
       "review_required": false,
       "rubric_version": "rubric-v6",
       "selected": {
@@ -14398,7 +14695,7 @@
       },
       "conflict": false,
       "conflict_class": null,
-      "decision": "REVIEW",
+      "decision": "FIX",
       "evidence": {
         "document": "chen2020_jes_167_080534",
         "locator": "Table VII (label retained in retrieved text); Table II. Geometrical measurements for the negative electrode and positive electrode from a disassembled LGM50.",
@@ -14460,14 +14757,25 @@
       },
       "parameter": "pos_particle_radius",
       "recommendation": {
-        "decision": "REVIEW",
-        "next_step": "unresolved",
+        "decision": "FIX",
+        "next_step": "human-resolved FIX: hold the resolved value; do not fit",
         "rationale": [
           "REVIEW (rubric rubric-v6): pos_particle_radius is cell/chemistry-specific and the selected candidate has no stated, matching condition for this target; a specific value cannot be transferred on unstated conditions - a human must decide.",
-          "REVIEW: single applicable candidate 5.22e-06 m (rubric score 0.566, method class measured)"
+          "REVIEW: single applicable candidate 5.22e-06 m (rubric score 0.566, method class measured)",
+          "human resolution by bruhpika: Fix at measured/Chen2020 LG M50 value; measurable geometry/material property \u2014 do not fit (professor's staged method / fix geometry). Conditions metadata gap noted.",
+          "human evidence: Chen2020 LG M50 value 5.22e-06 ; measurable property."
         ]
       },
       "rejected": [],
+      "resolution": {
+        "evidence": "Chen2020 LG M50 value 5.22e-06 ; measurable property.",
+        "original_decision": "REVIEW",
+        "reason": "Fix at measured/Chen2020 LG M50 value; measurable geometry/material property \u2014 do not fit (professor's staged method / fix geometry). Conditions metadata gap noted.",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika",
+        "rubric_version": "rubric-v6",
+        "timestamp": "2026-12-26T01:24:46+00:00"
+      },
       "review_required": false,
       "rubric_version": "rubric-v6",
       "selected": {
@@ -14810,7 +15118,7 @@
       },
       "conflict": false,
       "conflict_class": null,
-      "decision": "REVIEW",
+      "decision": "FIX",
       "evidence": {
         "document": "pybamm-26.8.0.0:chen2020-defaults",
         "locator": null,
@@ -14864,13 +15172,24 @@
       },
       "parameter": "positive_current_collector_conductivity",
       "recommendation": {
-        "decision": "REVIEW",
-        "next_step": "unresolved",
+        "decision": "FIX",
+        "next_step": "human-resolved FIX: hold the resolved value; do not fit",
         "rationale": [
-          "REVIEW: single applicable candidate 36914000.0 S.m-1 (rubric score 0.686, method class unknown)"
+          "REVIEW: single applicable candidate 36914000.0 S.m-1 (rubric score 0.686, method class unknown)",
+          "human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+          "human evidence: Default/Chen2020 value 36914000.0 ; screen sensitivity 0 (not exercised)."
         ]
       },
       "rejected": [],
+      "resolution": {
+        "evidence": "Default/Chen2020 value 36914000.0 ; screen sensitivity 0 (not exercised).",
+        "original_decision": "REVIEW",
+        "reason": "Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika",
+        "rubric_version": "rubric-v6",
+        "timestamp": "2026-12-26T01:24:46+00:00"
+      },
       "review_required": false,
       "rubric_version": "rubric-v6",
       "selected": {
@@ -15027,7 +15346,7 @@
       },
       "conflict": false,
       "conflict_class": null,
-      "decision": "REVIEW",
+      "decision": "FIX",
       "evidence": {
         "document": "pybamm-26.8.0.0:chen2020-defaults",
         "locator": null,
@@ -15081,13 +15400,24 @@
       },
       "parameter": "positive_current_collector_density",
       "recommendation": {
-        "decision": "REVIEW",
-        "next_step": "unresolved",
+        "decision": "FIX",
+        "next_step": "human-resolved FIX: hold the resolved value; do not fit",
         "rationale": [
-          "REVIEW: single applicable candidate 2700.0 kg.m-3 (rubric score 0.686, method class unknown)"
+          "REVIEW: single applicable candidate 2700.0 kg.m-3 (rubric score 0.686, method class unknown)",
+          "human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+          "human evidence: Default/Chen2020 value 2700.0 ; screen sensitivity 0 (not exercised)."
         ]
       },
       "rejected": [],
+      "resolution": {
+        "evidence": "Default/Chen2020 value 2700.0 ; screen sensitivity 0 (not exercised).",
+        "original_decision": "REVIEW",
+        "reason": "Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika",
+        "rubric_version": "rubric-v6",
+        "timestamp": "2026-12-26T01:24:46+00:00"
+      },
       "review_required": false,
       "rubric_version": "rubric-v6",
       "selected": {
@@ -15244,7 +15574,7 @@
       },
       "conflict": false,
       "conflict_class": null,
-      "decision": "REVIEW",
+      "decision": "FIX",
       "evidence": {
         "document": "pybamm-26.8.0.0:chen2020-defaults",
         "locator": null,
@@ -15298,13 +15628,24 @@
       },
       "parameter": "positive_current_collector_specific_heat_capacity",
       "recommendation": {
-        "decision": "REVIEW",
-        "next_step": "unresolved",
+        "decision": "FIX",
+        "next_step": "human-resolved FIX: hold the resolved value; do not fit",
         "rationale": [
-          "REVIEW: single applicable candidate 897.0 J.kg-1.K-1 (rubric score 0.686, method class unknown)"
+          "REVIEW: single applicable candidate 897.0 J.kg-1.K-1 (rubric score 0.686, method class unknown)",
+          "human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+          "human evidence: Default/Chen2020 value 897.0 ; screen sensitivity 0 (not exercised)."
         ]
       },
       "rejected": [],
+      "resolution": {
+        "evidence": "Default/Chen2020 value 897.0 ; screen sensitivity 0 (not exercised).",
+        "original_decision": "REVIEW",
+        "reason": "Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika",
+        "rubric_version": "rubric-v6",
+        "timestamp": "2026-12-26T01:24:46+00:00"
+      },
       "review_required": false,
       "rubric_version": "rubric-v6",
       "selected": {
@@ -15461,7 +15802,7 @@
       },
       "conflict": false,
       "conflict_class": null,
-      "decision": "REVIEW",
+      "decision": "FIX",
       "evidence": {
         "document": "pybamm-26.8.0.0:chen2020-defaults",
         "locator": null,
@@ -15515,13 +15856,24 @@
       },
       "parameter": "positive_current_collector_thermal_conductivity",
       "recommendation": {
-        "decision": "REVIEW",
-        "next_step": "unresolved",
+        "decision": "FIX",
+        "next_step": "human-resolved FIX: hold the resolved value; do not fit",
         "rationale": [
-          "REVIEW: single applicable candidate 237.0 W.m-1.K-1 (rubric score 0.686, method class unknown)"
+          "REVIEW: single applicable candidate 237.0 W.m-1.K-1 (rubric score 0.686, method class unknown)",
+          "human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+          "human evidence: Default/Chen2020 value 237.0 ; screen sensitivity 0 (not exercised)."
         ]
       },
       "rejected": [],
+      "resolution": {
+        "evidence": "Default/Chen2020 value 237.0 ; screen sensitivity 0 (not exercised).",
+        "original_decision": "REVIEW",
+        "reason": "Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika",
+        "rubric_version": "rubric-v6",
+        "timestamp": "2026-12-26T01:24:46+00:00"
+      },
       "review_required": false,
       "rubric_version": "rubric-v6",
       "selected": {
@@ -15678,7 +16030,7 @@
       },
       "conflict": false,
       "conflict_class": null,
-      "decision": "REVIEW",
+      "decision": "FIX",
       "evidence": {
         "document": "pybamm-26.8.0.0:chen2020-defaults",
         "locator": null,
@@ -15732,13 +16084,24 @@
       },
       "parameter": "positive_electrode_density",
       "recommendation": {
-        "decision": "REVIEW",
-        "next_step": "unresolved",
+        "decision": "FIX",
+        "next_step": "human-resolved FIX: hold the resolved value; do not fit",
         "rationale": [
-          "REVIEW: single applicable candidate 3262.0 kg.m-3 (rubric score 0.686, method class unknown)"
+          "REVIEW: single applicable candidate 3262.0 kg.m-3 (rubric score 0.686, method class unknown)",
+          "human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+          "human evidence: Default/Chen2020 value 3262.0 ; screen sensitivity 0 (not exercised)."
         ]
       },
       "rejected": [],
+      "resolution": {
+        "evidence": "Default/Chen2020 value 3262.0 ; screen sensitivity 0 (not exercised).",
+        "original_decision": "REVIEW",
+        "reason": "Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika",
+        "rubric_version": "rubric-v6",
+        "timestamp": "2026-12-26T01:24:46+00:00"
+      },
       "review_required": false,
       "rubric_version": "rubric-v6",
       "selected": {
@@ -15895,7 +16258,7 @@
       },
       "conflict": false,
       "conflict_class": null,
-      "decision": "REVIEW",
+      "decision": "FIX",
       "evidence": {
         "document": "pybamm-26.8.0.0:chen2020-defaults",
         "locator": null,
@@ -15949,13 +16312,24 @@
       },
       "parameter": "positive_electrode_double_layer_capacity",
       "recommendation": {
-        "decision": "REVIEW",
-        "next_step": "unresolved",
+        "decision": "FIX",
+        "next_step": "human-resolved FIX: hold the resolved value; do not fit",
         "rationale": [
-          "REVIEW: single applicable candidate 0.2 F.m-2 (rubric score 0.686, method class unknown)"
+          "REVIEW: single applicable candidate 0.2 F.m-2 (rubric score 0.686, method class unknown)",
+          "human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+          "human evidence: Default/Chen2020 value 0.2 ; screen sensitivity 0 (not exercised)."
         ]
       },
       "rejected": [],
+      "resolution": {
+        "evidence": "Default/Chen2020 value 0.2 ; screen sensitivity 0 (not exercised).",
+        "original_decision": "REVIEW",
+        "reason": "Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika",
+        "rubric_version": "rubric-v6",
+        "timestamp": "2026-12-26T01:24:46+00:00"
+      },
       "review_required": false,
       "rubric_version": "rubric-v6",
       "selected": {
@@ -16330,7 +16704,7 @@
       },
       "conflict": false,
       "conflict_class": null,
-      "decision": "REVIEW",
+      "decision": "FIX",
       "evidence": {
         "document": "pybamm-26.8.0.0:chen2020-defaults",
         "locator": null,
@@ -16384,13 +16758,24 @@
       },
       "parameter": "positive_electrode_specific_heat_capacity",
       "recommendation": {
-        "decision": "REVIEW",
-        "next_step": "unresolved",
+        "decision": "FIX",
+        "next_step": "human-resolved FIX: hold the resolved value; do not fit",
         "rationale": [
-          "REVIEW: single applicable candidate 700.0 J.kg-1.K-1 (rubric score 0.686, method class unknown)"
+          "REVIEW: single applicable candidate 700.0 J.kg-1.K-1 (rubric score 0.686, method class unknown)",
+          "human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+          "human evidence: Default/Chen2020 value 700.0 ; screen sensitivity 0 (not exercised)."
         ]
       },
       "rejected": [],
+      "resolution": {
+        "evidence": "Default/Chen2020 value 700.0 ; screen sensitivity 0 (not exercised).",
+        "original_decision": "REVIEW",
+        "reason": "Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika",
+        "rubric_version": "rubric-v6",
+        "timestamp": "2026-12-26T01:24:46+00:00"
+      },
       "review_required": false,
       "rubric_version": "rubric-v6",
       "selected": {
@@ -16547,7 +16932,7 @@
       },
       "conflict": false,
       "conflict_class": null,
-      "decision": "REVIEW",
+      "decision": "FIX",
       "evidence": {
         "document": "pybamm-26.8.0.0:chen2020-defaults",
         "locator": null,
@@ -16601,13 +16986,24 @@
       },
       "parameter": "positive_electrode_thermal_conductivity",
       "recommendation": {
-        "decision": "REVIEW",
-        "next_step": "unresolved",
+        "decision": "FIX",
+        "next_step": "human-resolved FIX: hold the resolved value; do not fit",
         "rationale": [
-          "REVIEW: single applicable candidate 2.1 W.m-1.K-1 (rubric score 0.686, method class unknown)"
+          "REVIEW: single applicable candidate 2.1 W.m-1.K-1 (rubric score 0.686, method class unknown)",
+          "human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+          "human evidence: Default/Chen2020 value 2.1 ; screen sensitivity 0 (not exercised)."
         ]
       },
       "rejected": [],
+      "resolution": {
+        "evidence": "Default/Chen2020 value 2.1 ; screen sensitivity 0 (not exercised).",
+        "original_decision": "REVIEW",
+        "reason": "Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika",
+        "rubric_version": "rubric-v6",
+        "timestamp": "2026-12-26T01:24:46+00:00"
+      },
       "review_required": false,
       "rubric_version": "rubric-v6",
       "selected": {
@@ -16764,7 +17160,7 @@
       },
       "conflict": false,
       "conflict_class": null,
-      "decision": "REVIEW",
+      "decision": "FIX",
       "evidence": {
         "document": "pybamm-26.8.0.0:chen2020-defaults",
         "locator": null,
@@ -16818,13 +17214,24 @@
       },
       "parameter": "ratio_of_lithium_moles_to_sei_moles",
       "recommendation": {
-        "decision": "REVIEW",
-        "next_step": "unresolved",
+        "decision": "FIX",
+        "next_step": "human-resolved FIX: hold the resolved value; do not fit",
         "rationale": [
-          "REVIEW: single applicable candidate 2.0 dimensionless (rubric score 0.686, method class unknown)"
+          "REVIEW: single applicable candidate 2.0 dimensionless (rubric score 0.686, method class unknown)",
+          "human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+          "human evidence: Default/Chen2020 value 2.0 ; screen sensitivity 0 (not exercised)."
         ]
       },
       "rejected": [],
+      "resolution": {
+        "evidence": "Default/Chen2020 value 2.0 ; screen sensitivity 0 (not exercised).",
+        "original_decision": "REVIEW",
+        "reason": "Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika",
+        "rubric_version": "rubric-v6",
+        "timestamp": "2026-12-26T01:24:46+00:00"
+      },
       "review_required": false,
       "rubric_version": "rubric-v6",
       "selected": {
@@ -17197,7 +17604,7 @@
       },
       "conflict": false,
       "conflict_class": null,
-      "decision": "REVIEW",
+      "decision": "FIX",
       "evidence": {
         "document": "pybamm-26.8.0.0:chen2020-defaults",
         "locator": null,
@@ -17251,13 +17658,24 @@
       },
       "parameter": "sei_electron_conductivity",
       "recommendation": {
-        "decision": "REVIEW",
-        "next_step": "unresolved",
+        "decision": "FIX",
+        "next_step": "human-resolved FIX: hold the resolved value; do not fit",
         "rationale": [
-          "REVIEW: single applicable candidate 8.95e-14 S.m-1 (rubric score 0.686, method class unknown)"
+          "REVIEW: single applicable candidate 8.95e-14 S.m-1 (rubric score 0.686, method class unknown)",
+          "human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+          "human evidence: Default/Chen2020 value 8.95e-14 ; screen sensitivity 0 (not exercised)."
         ]
       },
       "rejected": [],
+      "resolution": {
+        "evidence": "Default/Chen2020 value 8.95e-14 ; screen sensitivity 0 (not exercised).",
+        "original_decision": "REVIEW",
+        "reason": "Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika",
+        "rubric_version": "rubric-v6",
+        "timestamp": "2026-12-26T01:24:46+00:00"
+      },
       "review_required": false,
       "rubric_version": "rubric-v6",
       "selected": {
@@ -17414,7 +17832,7 @@
       },
       "conflict": false,
       "conflict_class": null,
-      "decision": "REVIEW",
+      "decision": "FIX",
       "evidence": {
         "document": "pybamm-26.8.0.0:chen2020-defaults",
         "locator": null,
@@ -17468,13 +17886,24 @@
       },
       "parameter": "sei_growth_activation_energy",
       "recommendation": {
-        "decision": "REVIEW",
-        "next_step": "unresolved",
+        "decision": "FIX",
+        "next_step": "human-resolved FIX: hold the resolved value; do not fit",
         "rationale": [
-          "REVIEW: single applicable candidate 0.0 J.mol-1 (rubric score 0.686, method class unknown)"
+          "REVIEW: single applicable candidate 0.0 J.mol-1 (rubric score 0.686, method class unknown)",
+          "human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+          "human evidence: Default/Chen2020 value 0.0 ; screen sensitivity 0 (not exercised)."
         ]
       },
       "rejected": [],
+      "resolution": {
+        "evidence": "Default/Chen2020 value 0.0 ; screen sensitivity 0 (not exercised).",
+        "original_decision": "REVIEW",
+        "reason": "Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika",
+        "rubric_version": "rubric-v6",
+        "timestamp": "2026-12-26T01:24:46+00:00"
+      },
       "review_required": false,
       "rubric_version": "rubric-v6",
       "selected": {
@@ -17631,7 +18060,7 @@
       },
       "conflict": false,
       "conflict_class": null,
-      "decision": "REVIEW",
+      "decision": "FIX",
       "evidence": {
         "document": "pybamm-26.8.0.0:chen2020-defaults",
         "locator": null,
@@ -17685,13 +18114,24 @@
       },
       "parameter": "sei_kinetic_rate_constant",
       "recommendation": {
-        "decision": "REVIEW",
-        "next_step": "unresolved",
+        "decision": "FIX",
+        "next_step": "human-resolved FIX: hold the resolved value; do not fit",
         "rationale": [
-          "REVIEW: single applicable candidate 1e-12 m.s-1 (rubric score 0.686, method class unknown)"
+          "REVIEW: single applicable candidate 1e-12 m.s-1 (rubric score 0.686, method class unknown)",
+          "human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+          "human evidence: Default/Chen2020 value 1e-12 ; screen sensitivity 0 (not exercised)."
         ]
       },
       "rejected": [],
+      "resolution": {
+        "evidence": "Default/Chen2020 value 1e-12 ; screen sensitivity 0 (not exercised).",
+        "original_decision": "REVIEW",
+        "reason": "Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika",
+        "rubric_version": "rubric-v6",
+        "timestamp": "2026-12-26T01:24:46+00:00"
+      },
       "review_required": false,
       "rubric_version": "rubric-v6",
       "selected": {
@@ -17848,7 +18288,7 @@
       },
       "conflict": false,
       "conflict_class": null,
-      "decision": "REVIEW",
+      "decision": "FIX",
       "evidence": {
         "document": "pybamm-26.8.0.0:chen2020-defaults",
         "locator": null,
@@ -17902,13 +18342,24 @@
       },
       "parameter": "sei_lithium_interstitial_diffusivity",
       "recommendation": {
-        "decision": "REVIEW",
-        "next_step": "unresolved",
+        "decision": "FIX",
+        "next_step": "human-resolved FIX: hold the resolved value; do not fit",
         "rationale": [
-          "REVIEW: single applicable candidate 1e-20 m2.s-1 (rubric score 0.686, method class unknown)"
+          "REVIEW: single applicable candidate 1e-20 m2.s-1 (rubric score 0.686, method class unknown)",
+          "human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+          "human evidence: Default/Chen2020 value 1e-20 ; screen sensitivity 0 (not exercised)."
         ]
       },
       "rejected": [],
+      "resolution": {
+        "evidence": "Default/Chen2020 value 1e-20 ; screen sensitivity 0 (not exercised).",
+        "original_decision": "REVIEW",
+        "reason": "Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika",
+        "rubric_version": "rubric-v6",
+        "timestamp": "2026-12-26T01:24:46+00:00"
+      },
       "review_required": false,
       "rubric_version": "rubric-v6",
       "selected": {
@@ -18065,7 +18516,7 @@
       },
       "conflict": false,
       "conflict_class": null,
-      "decision": "REVIEW",
+      "decision": "FIX",
       "evidence": {
         "document": "pybamm-26.8.0.0:chen2020-defaults",
         "locator": null,
@@ -18119,13 +18570,24 @@
       },
       "parameter": "sei_open_circuit_potential",
       "recommendation": {
-        "decision": "REVIEW",
-        "next_step": "unresolved",
+        "decision": "FIX",
+        "next_step": "human-resolved FIX: hold the resolved value; do not fit",
         "rationale": [
-          "REVIEW: single applicable candidate 0.4 V (rubric score 0.686, method class unknown)"
+          "REVIEW: single applicable candidate 0.4 V (rubric score 0.686, method class unknown)",
+          "human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+          "human evidence: Default/Chen2020 value 0.4 ; screen sensitivity 0 (not exercised)."
         ]
       },
       "rejected": [],
+      "resolution": {
+        "evidence": "Default/Chen2020 value 0.4 ; screen sensitivity 0 (not exercised).",
+        "original_decision": "REVIEW",
+        "reason": "Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika",
+        "rubric_version": "rubric-v6",
+        "timestamp": "2026-12-26T01:24:46+00:00"
+      },
       "review_required": false,
       "rubric_version": "rubric-v6",
       "selected": {
@@ -18282,7 +18744,7 @@
       },
       "conflict": false,
       "conflict_class": null,
-      "decision": "REVIEW",
+      "decision": "FIX",
       "evidence": {
         "document": "pybamm-26.8.0.0:chen2020-defaults",
         "locator": null,
@@ -18336,13 +18798,24 @@
       },
       "parameter": "sei_partial_molar_volume",
       "recommendation": {
-        "decision": "REVIEW",
-        "next_step": "unresolved",
+        "decision": "FIX",
+        "next_step": "human-resolved FIX: hold the resolved value; do not fit",
         "rationale": [
-          "REVIEW: single applicable candidate 9.585e-05 m3.mol-1 (rubric score 0.686, method class unknown)"
+          "REVIEW: single applicable candidate 9.585e-05 m3.mol-1 (rubric score 0.686, method class unknown)",
+          "human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+          "human evidence: Default/Chen2020 value 9.585e-05 ; screen sensitivity 0 (not exercised)."
         ]
       },
       "rejected": [],
+      "resolution": {
+        "evidence": "Default/Chen2020 value 9.585e-05 ; screen sensitivity 0 (not exercised).",
+        "original_decision": "REVIEW",
+        "reason": "Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika",
+        "rubric_version": "rubric-v6",
+        "timestamp": "2026-12-26T01:24:46+00:00"
+      },
       "review_required": false,
       "rubric_version": "rubric-v6",
       "selected": {
@@ -18499,7 +18972,7 @@
       },
       "conflict": false,
       "conflict_class": null,
-      "decision": "REVIEW",
+      "decision": "FIX",
       "evidence": {
         "document": "pybamm-26.8.0.0:chen2020-defaults",
         "locator": null,
@@ -18553,13 +19026,24 @@
       },
       "parameter": "sei_reaction_exchange_current_density",
       "recommendation": {
-        "decision": "REVIEW",
-        "next_step": "unresolved",
+        "decision": "FIX",
+        "next_step": "human-resolved FIX: hold the resolved value; do not fit",
         "rationale": [
-          "REVIEW: single applicable candidate 1.5e-07 A.m-2 (rubric score 0.686, method class unknown)"
+          "REVIEW: single applicable candidate 1.5e-07 A.m-2 (rubric score 0.686, method class unknown)",
+          "human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+          "human evidence: Default/Chen2020 value 1.5e-07 ; screen sensitivity 0 (not exercised)."
         ]
       },
       "rejected": [],
+      "resolution": {
+        "evidence": "Default/Chen2020 value 1.5e-07 ; screen sensitivity 0 (not exercised).",
+        "original_decision": "REVIEW",
+        "reason": "Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika",
+        "rubric_version": "rubric-v6",
+        "timestamp": "2026-12-26T01:24:46+00:00"
+      },
       "review_required": false,
       "rubric_version": "rubric-v6",
       "selected": {
@@ -18716,7 +19200,7 @@
       },
       "conflict": false,
       "conflict_class": null,
-      "decision": "REVIEW",
+      "decision": "FIX",
       "evidence": {
         "document": "pybamm-26.8.0.0:chen2020-defaults",
         "locator": null,
@@ -18770,13 +19254,24 @@
       },
       "parameter": "sei_resistivity",
       "recommendation": {
-        "decision": "REVIEW",
-        "next_step": "unresolved",
+        "decision": "FIX",
+        "next_step": "human-resolved FIX: hold the resolved value; do not fit",
         "rationale": [
-          "REVIEW: single applicable candidate 200000.0 Ohm.m (rubric score 0.686, method class unknown)"
+          "REVIEW: single applicable candidate 200000.0 Ohm.m (rubric score 0.686, method class unknown)",
+          "human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+          "human evidence: Default/Chen2020 value 200000.0 ; screen sensitivity 0 (not exercised)."
         ]
       },
       "rejected": [],
+      "resolution": {
+        "evidence": "Default/Chen2020 value 200000.0 ; screen sensitivity 0 (not exercised).",
+        "original_decision": "REVIEW",
+        "reason": "Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika",
+        "rubric_version": "rubric-v6",
+        "timestamp": "2026-12-26T01:24:46+00:00"
+      },
       "review_required": false,
       "rubric_version": "rubric-v6",
       "selected": {
@@ -18933,7 +19428,7 @@
       },
       "conflict": false,
       "conflict_class": null,
-      "decision": "REVIEW",
+      "decision": "FIX",
       "evidence": {
         "document": "pybamm-26.8.0.0:chen2020-defaults",
         "locator": null,
@@ -18987,13 +19482,24 @@
       },
       "parameter": "sei_solvent_diffusivity",
       "recommendation": {
-        "decision": "REVIEW",
-        "next_step": "unresolved",
+        "decision": "FIX",
+        "next_step": "human-resolved FIX: hold the resolved value; do not fit",
         "rationale": [
-          "REVIEW: single applicable candidate 2.5e-22 m2.s-1 (rubric score 0.686, method class unknown)"
+          "REVIEW: single applicable candidate 2.5e-22 m2.s-1 (rubric score 0.686, method class unknown)",
+          "human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+          "human evidence: Default/Chen2020 value 2.5e-22 ; screen sensitivity 0 (not exercised)."
         ]
       },
       "rejected": [],
+      "resolution": {
+        "evidence": "Default/Chen2020 value 2.5e-22 ; screen sensitivity 0 (not exercised).",
+        "original_decision": "REVIEW",
+        "reason": "Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika",
+        "rubric_version": "rubric-v6",
+        "timestamp": "2026-12-26T01:24:46+00:00"
+      },
       "review_required": false,
       "rubric_version": "rubric-v6",
       "selected": {
@@ -19400,7 +19906,7 @@
       },
       "conflict": false,
       "conflict_class": null,
-      "decision": "REVIEW",
+      "decision": "FIX",
       "evidence": {
         "document": "pybamm-26.8.0.0:chen2020-defaults",
         "locator": null,
@@ -19454,13 +19960,24 @@
       },
       "parameter": "separator_density",
       "recommendation": {
-        "decision": "REVIEW",
-        "next_step": "unresolved",
+        "decision": "FIX",
+        "next_step": "human-resolved FIX: hold the resolved value; do not fit",
         "rationale": [
-          "REVIEW: single applicable candidate 397.0 kg.m-3 (rubric score 0.686, method class unknown)"
+          "REVIEW: single applicable candidate 397.0 kg.m-3 (rubric score 0.686, method class unknown)",
+          "human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+          "human evidence: Default/Chen2020 value 397.0 ; screen sensitivity 0 (not exercised)."
         ]
       },
       "rejected": [],
+      "resolution": {
+        "evidence": "Default/Chen2020 value 397.0 ; screen sensitivity 0 (not exercised).",
+        "original_decision": "REVIEW",
+        "reason": "Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika",
+        "rubric_version": "rubric-v6",
+        "timestamp": "2026-12-26T01:24:46+00:00"
+      },
       "review_required": false,
       "rubric_version": "rubric-v6",
       "selected": {
@@ -19614,7 +20131,7 @@
       },
       "conflict": false,
       "conflict_class": null,
-      "decision": "REVIEW",
+      "decision": "FIX",
       "evidence": {
         "document": "chen2020_jes_167_080534",
         "locator": "Table VII (label retained in retrieved text); Table II. Geometrical measurements for the negative electrode and positive electrode from a disassembled LGM50.",
@@ -19676,13 +20193,24 @@
       },
       "parameter": "separator_porosity",
       "recommendation": {
-        "decision": "REVIEW",
-        "next_step": "unresolved",
+        "decision": "FIX",
+        "next_step": "human-resolved FIX: hold the resolved value; do not fit",
         "rationale": [
-          "REVIEW: single applicable candidate 0.47 dimensionless (rubric score 0.350, method class unknown)"
+          "REVIEW: single applicable candidate 0.47 dimensionless (rubric score 0.350, method class unknown)",
+          "human resolution by bruhpika: Fix at measured/Chen2020 LG M50 value; measurable geometry/material property \u2014 do not fit (professor's staged method / fix geometry). Conditions metadata gap noted.",
+          "human evidence: Chen2020 LG M50 value 0.47 ; measurable property."
         ]
       },
       "rejected": [],
+      "resolution": {
+        "evidence": "Chen2020 LG M50 value 0.47 ; measurable property.",
+        "original_decision": "REVIEW",
+        "reason": "Fix at measured/Chen2020 LG M50 value; measurable geometry/material property \u2014 do not fit (professor's staged method / fix geometry). Conditions metadata gap noted.",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika",
+        "rubric_version": "rubric-v6",
+        "timestamp": "2026-12-26T01:24:46+00:00"
+      },
       "review_required": false,
       "rubric_version": "rubric-v6",
       "selected": {
@@ -19839,7 +20367,7 @@
       },
       "conflict": false,
       "conflict_class": null,
-      "decision": "REVIEW",
+      "decision": "FIX",
       "evidence": {
         "document": "pybamm-26.8.0.0:chen2020-defaults",
         "locator": null,
@@ -19893,13 +20421,24 @@
       },
       "parameter": "separator_specific_heat_capacity",
       "recommendation": {
-        "decision": "REVIEW",
-        "next_step": "unresolved",
+        "decision": "FIX",
+        "next_step": "human-resolved FIX: hold the resolved value; do not fit",
         "rationale": [
-          "REVIEW: single applicable candidate 700.0 J.kg-1.K-1 (rubric score 0.686, method class unknown)"
+          "REVIEW: single applicable candidate 700.0 J.kg-1.K-1 (rubric score 0.686, method class unknown)",
+          "human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+          "human evidence: Default/Chen2020 value 700.0 ; screen sensitivity 0 (not exercised)."
         ]
       },
       "rejected": [],
+      "resolution": {
+        "evidence": "Default/Chen2020 value 700.0 ; screen sensitivity 0 (not exercised).",
+        "original_decision": "REVIEW",
+        "reason": "Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika",
+        "rubric_version": "rubric-v6",
+        "timestamp": "2026-12-26T01:24:46+00:00"
+      },
       "review_required": false,
       "rubric_version": "rubric-v6",
       "selected": {
@@ -20056,7 +20595,7 @@
       },
       "conflict": false,
       "conflict_class": null,
-      "decision": "REVIEW",
+      "decision": "FIX",
       "evidence": {
         "document": "pybamm-26.8.0.0:chen2020-defaults",
         "locator": null,
@@ -20110,13 +20649,24 @@
       },
       "parameter": "separator_thermal_conductivity",
       "recommendation": {
-        "decision": "REVIEW",
-        "next_step": "unresolved",
+        "decision": "FIX",
+        "next_step": "human-resolved FIX: hold the resolved value; do not fit",
         "rationale": [
-          "REVIEW: single applicable candidate 0.16 W.m-1.K-1 (rubric score 0.686, method class unknown)"
+          "REVIEW: single applicable candidate 0.16 W.m-1.K-1 (rubric score 0.686, method class unknown)",
+          "human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+          "human evidence: Default/Chen2020 value 0.16 ; screen sensitivity 0 (not exercised)."
         ]
       },
       "rejected": [],
+      "resolution": {
+        "evidence": "Default/Chen2020 value 0.16 ; screen sensitivity 0 (not exercised).",
+        "original_decision": "REVIEW",
+        "reason": "Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika",
+        "rubric_version": "rubric-v6",
+        "timestamp": "2026-12-26T01:24:46+00:00"
+      },
       "review_required": false,
       "rubric_version": "rubric-v6",
       "selected": {
@@ -20710,7 +21260,7 @@
       },
       "conflict": false,
       "conflict_class": null,
-      "decision": "REVIEW",
+      "decision": "FIX",
       "evidence": {
         "document": "pybamm-26.8.0.0:chen2020-defaults",
         "locator": null,
@@ -20764,13 +21314,24 @@
       },
       "parameter": "total_heat_transfer_coefficient",
       "recommendation": {
-        "decision": "REVIEW",
-        "next_step": "unresolved",
+        "decision": "FIX",
+        "next_step": "human-resolved FIX: hold the resolved value; do not fit",
         "rationale": [
-          "REVIEW: single applicable candidate 10.0 W.m-2.K-1 (rubric score 0.686, method class unknown)"
+          "REVIEW: single applicable candidate 10.0 W.m-2.K-1 (rubric score 0.686, method class unknown)",
+          "human resolution by bruhpika: Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+          "human evidence: Default/Chen2020 value 10.0 ; screen sensitivity 0 (not exercised)."
         ]
       },
       "rejected": [],
+      "resolution": {
+        "evidence": "Default/Chen2020 value 10.0 ; screen sensitivity 0 (not exercised).",
+        "original_decision": "REVIEW",
+        "reason": "Fix at Chen2020/PyBaMM-default value; zero-sensitivity / not exercised by the default DFN configuration. Provenance unresolved in registry \u2014 holding the default is harmless here; re-review if SEI/thermal/aging options are enabled.",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika",
+        "rubric_version": "rubric-v6",
+        "timestamp": "2026-12-26T01:24:46+00:00"
+      },
       "review_required": false,
       "rubric_version": "rubric-v6",
       "selected": {
@@ -20924,7 +21485,7 @@
       },
       "conflict": false,
       "conflict_class": null,
-      "decision": "REVIEW",
+      "decision": "FIX",
       "evidence": {
         "document": "chen2020_jes_167_080534",
         "locator": "section \"Electrochemical properties and parameterization\"",
@@ -20978,13 +21539,24 @@
       },
       "parameter": "upper_voltage_cutoff",
       "recommendation": {
-        "decision": "REVIEW",
-        "next_step": "unresolved",
+        "decision": "FIX",
+        "next_step": "human-resolved FIX: hold the resolved value; do not fit",
         "rationale": [
-          "REVIEW: single applicable candidate 4.2 V (rubric score 0.350, method class unknown)"
+          "REVIEW: single applicable candidate 4.2 V (rubric score 0.350, method class unknown)",
+          "human resolution by bruhpika: Fix at LG M50/Chen2020 operating-window value; target-defining, not a fit parameter.",
+          "human evidence: LG M50 operating window value 4.2 V (Chen2020)."
         ]
       },
       "rejected": [],
+      "resolution": {
+        "evidence": "LG M50 operating window value 4.2 V (Chen2020).",
+        "original_decision": "REVIEW",
+        "reason": "Fix at LG M50/Chen2020 operating-window value; target-defining, not a fit parameter.",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika",
+        "rubric_version": "rubric-v6",
+        "timestamp": "2026-12-26T01:24:46+00:00"
+      },
       "review_required": false,
       "rubric_version": "rubric-v6",
       "selected": {
@@ -21007,9 +21579,8 @@
     "cross_source_conflicts": 0,
     "decisions": {
       "CALIBRATE": 14,
-      "FIX": 26,
-      "REVIEW": 52,
-      "USE": 4
+      "FIX": 73,
+      "USE": 9
     },
     "n_conflicts": 7,
     "n_parameters": 96,

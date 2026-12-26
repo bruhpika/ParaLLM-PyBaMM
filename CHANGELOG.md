@@ -43,13 +43,20 @@ Work committed after the v0.2 beta release is recorded here.
   professor's staged method / COBRAPRO), recorded as a `fix_override` rule —
   for the LG M50 target this moves the matrix to 19 CALIBRATE / 73 FIX /
   4 not_assessed, with no geometry or ambient temperature in the fit list.
+  All 52 `REVIEW` dossiers were then resolved by the owner
+  (`results/sensitivity/assembly_lgm50/resolution.json`, reviewer `bruhpika`):
+  5 sensitive parameters → `USE` at the Chen2020 operative baseline
+  (`neg_max_concentration` adopts 33133 with the 29583 conflict preserved),
+  47 → `FIX`; final decisions **9 USE / 73 FIX / 14 CALIBRATE / 0 REVIEW**.
+  `apply_resolutions` now updates `recommendation.next_step` for resolved
+  dossiers (no longer "unresolved") + test.
   No registry value is written — decision support only; export still needs
-  gate approval.
-- Docs: `docs/SENSITIVITY_STUDY.md` (screen, staged fit, join, engineering
-  findings, limitations) with a navigation entry; tests
+  gate approval (pending gate: 82 unapproved entries; export empty).
+- Docs: `docs/SENSITIVITY_STUDY.md` (screen, staged fit, join, resolutions,
+  engineering findings, limitations) with a navigation entry; tests
   `tests/unit/test_sensitivity.py`, `tests/integration/test_sensitivity_screen.py`,
-  `tests/integration/test_staged_fit.py` (ecosystem-gated), and 8 added
-  observability-join tests.
+  `tests/integration/test_staged_fit.py` (ecosystem-gated), 8 added
+  observability-join tests and resolution next_step tests.
 
 ### V2.6 closed-loop bounded demo under owner override (2026-12-21)
 

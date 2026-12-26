@@ -10,7 +10,7 @@
     "path": null,
     "sha256": null
   },
-  "generated": "2026-12-24T15:35:39.389163+00:00",
+  "generated": "2026-12-26T01:25:21.417459+00:00",
   "n_exported": 0,
   "note": "Every dossier field traces to a verified quote or carries an explicit status flag (see report.json 'traceability'). The PyBaMM export contains only human-approved parameters (decision D6); with no gate file it is empty by design.",
   "observability": {
@@ -161,10 +161,375 @@
     "sha256": "b0d06f0c9fb665b9a9c9a9355ad89ae76fd6829f8e9d0b0ca79cd060ca249ec6"
   },
   "resolutions": {
-    "decisions": [],
-    "n_resolved": 0,
-    "path": null,
-    "sha256": null
+    "decisions": [
+      {
+        "binding_sha256": "0f89c53fd7a8d12224c53c11c1a9722f13fb596a5d2d709fa022220469b68ed3",
+        "original_decision": "REVIEW",
+        "parameter": "bulk_solvent_concentration",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika"
+      },
+      {
+        "binding_sha256": "2153d7fd84269f0fceb4e431187fa1e98a2cc037b41ec8abcf6b78705444bbd7",
+        "original_decision": "REVIEW",
+        "parameter": "cell_cooling_surface_area",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika"
+      },
+      {
+        "binding_sha256": "586c51a5280c396fc8b5ea4c022a0a63eaa3bbc9b0da486b020716f6048e92fb",
+        "original_decision": "REVIEW",
+        "parameter": "cell_thermal_expansion_coefficient",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika"
+      },
+      {
+        "binding_sha256": "4d8642596c134d356361d20553dbb6b13a613cf73b5167f043849f76f1499683",
+        "original_decision": "REVIEW",
+        "parameter": "cell_volume",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika"
+      },
+      {
+        "binding_sha256": "bb2c7d41596446f222b242b219cbdfcd9bff7feeab8b61e4e78fd972d17587de",
+        "original_decision": "REVIEW",
+        "parameter": "ec_diffusivity",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika"
+      },
+      {
+        "binding_sha256": "f94bbbc08413932debda83bf3a79c07e8f662695cfca42e7cdf10020f71ffa78",
+        "original_decision": "REVIEW",
+        "parameter": "ec_initial_concentration_in_electrolyte",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika"
+      },
+      {
+        "binding_sha256": "9565800c0feac2e48e456e818aafab1afc708974383334e1779e54c7b040f109",
+        "original_decision": "REVIEW",
+        "parameter": "initial_electrolyte_concentration",
+        "resolved_decision": "USE",
+        "reviewer": "bruhpika"
+      },
+      {
+        "binding_sha256": "2da1542a78c414235990d94d0ad821fcc8e385293584589221d4472c33a8ecca",
+        "original_decision": "REVIEW",
+        "parameter": "initial_sei_thickness",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika"
+      },
+      {
+        "binding_sha256": "d66498565a9c4a5677663210ad7bfb3798bb48f0e33a52bf83f1c4323afd6a64",
+        "original_decision": "REVIEW",
+        "parameter": "lithium_interstitial_reference_concentration",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika"
+      },
+      {
+        "binding_sha256": "511b14c23d63c8103b16819d9b4045b616e0b3687f8aacbf3bada481fc70073f",
+        "original_decision": "REVIEW",
+        "parameter": "lower_voltage_cutoff",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika"
+      },
+      {
+        "binding_sha256": "01896e33bd58f508f6a7dcd18a2a2afd907645454b1af4c62bcf7c4d372bebf0",
+        "original_decision": "REVIEW",
+        "parameter": "neg_charge_transfer_coefficient",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika"
+      },
+      {
+        "binding_sha256": "d20fb0ffa303919501ab4854a58fd00fe53864d1f7c14ec1e285be89bba5a071",
+        "original_decision": "REVIEW",
+        "parameter": "neg_initial_concentration",
+        "resolved_decision": "USE",
+        "reviewer": "bruhpika"
+      },
+      {
+        "binding_sha256": "47f46aba57c47f0cfed5fc1735fd2f540306b3070f414567b90ff47ba6f0f20a",
+        "original_decision": "REVIEW",
+        "parameter": "neg_max_concentration",
+        "resolved_decision": "USE",
+        "reviewer": "bruhpika"
+      },
+      {
+        "binding_sha256": "2ea2e8f85c8ac388702c26adcee0f6c0025f07c40a21515a30cfe9089d8de94d",
+        "original_decision": "REVIEW",
+        "parameter": "neg_particle_radius",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika"
+      },
+      {
+        "binding_sha256": "8dee041e8bc0307274c4164758f3d470499917006af8c661816fa2dda84136fd",
+        "original_decision": "REVIEW",
+        "parameter": "negative_current_collector_conductivity",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika"
+      },
+      {
+        "binding_sha256": "952b6d636e145d46f851740249f9453a724e7df6f4c13ed9702e23e0aa2f29df",
+        "original_decision": "REVIEW",
+        "parameter": "negative_current_collector_density",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika"
+      },
+      {
+        "binding_sha256": "1674413ddc193269ca02b037d33d3be380ff1b09c723ee5eeab5b896828949e9",
+        "original_decision": "REVIEW",
+        "parameter": "negative_current_collector_specific_heat_capacity",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika"
+      },
+      {
+        "binding_sha256": "d4db907862cf0244ab94ea13f501db76a76c74f35d03b87e50377712f7f4a4e1",
+        "original_decision": "REVIEW",
+        "parameter": "negative_current_collector_thermal_conductivity",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika"
+      },
+      {
+        "binding_sha256": "22ad91ab6037b7ddc90af56fe5e65758f44bca74fc314af729961595524274a1",
+        "original_decision": "REVIEW",
+        "parameter": "negative_electrode_density",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika"
+      },
+      {
+        "binding_sha256": "4900faeb1facc5cb68a6a16e2a990eae8fd94252ae1a51e5d43a235114bf4e2a",
+        "original_decision": "REVIEW",
+        "parameter": "negative_electrode_double_layer_capacity",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika"
+      },
+      {
+        "binding_sha256": "ec0750103f1d7f730d91ba0601e262f9c33a1cc3af2c7606c59bea188dc3e833",
+        "original_decision": "REVIEW",
+        "parameter": "negative_electrode_specific_heat_capacity",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika"
+      },
+      {
+        "binding_sha256": "9fde51f67879a9a3cddd846df1c778fde0a7df1e7d65dde0cb1926bcca0b8648",
+        "original_decision": "REVIEW",
+        "parameter": "negative_electrode_thermal_conductivity",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika"
+      },
+      {
+        "binding_sha256": "decc6e298516b8d81a9c5a5c28c7bf058dd8253ca00b718978fbceeb489c0432",
+        "original_decision": "REVIEW",
+        "parameter": "nominal_cell_capacity",
+        "resolved_decision": "USE",
+        "reviewer": "bruhpika"
+      },
+      {
+        "binding_sha256": "bbad7d5b500f74897efb3f4d23270a8e37423f31b9c7a2aee15ae5cb519e9caa",
+        "original_decision": "REVIEW",
+        "parameter": "ocv_at_0pct_soc",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika"
+      },
+      {
+        "binding_sha256": "ccb73ad8883ed3ee64efd1b128958e3d8935e14279931214ab5c1b77ba90dfdd",
+        "original_decision": "REVIEW",
+        "parameter": "ocv_at_100pct_soc",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika"
+      },
+      {
+        "binding_sha256": "7621dabdd98ad900091eb176056b7d1f93cb948b5394cf661e8d4af66f24c706",
+        "original_decision": "REVIEW",
+        "parameter": "pos_charge_transfer_coefficient",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika"
+      },
+      {
+        "binding_sha256": "ddd12d85db98041d52ee46e891b005631831fbfc7f615376cbadf8a0cbdb00c2",
+        "original_decision": "REVIEW",
+        "parameter": "pos_initial_concentration",
+        "resolved_decision": "USE",
+        "reviewer": "bruhpika"
+      },
+      {
+        "binding_sha256": "a49e94cc175321d20bed4810f6ebe1350d6ef09db6c8e0efa28eb8e799d00a4a",
+        "original_decision": "REVIEW",
+        "parameter": "pos_particle_radius",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika"
+      },
+      {
+        "binding_sha256": "c0c32890236160608e47faebf825859c3764ba4df4be97017ce4846cf32efa4c",
+        "original_decision": "REVIEW",
+        "parameter": "positive_current_collector_conductivity",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika"
+      },
+      {
+        "binding_sha256": "2183aeca6702ce9d3fb42eba0bdeb9bb4db6062ae0cd4c31470468d86b7164fd",
+        "original_decision": "REVIEW",
+        "parameter": "positive_current_collector_density",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika"
+      },
+      {
+        "binding_sha256": "62bfb7c2d81c390b5ca358aa68c74bdab758cc1e3ead0165ce6983eec97a6d50",
+        "original_decision": "REVIEW",
+        "parameter": "positive_current_collector_specific_heat_capacity",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika"
+      },
+      {
+        "binding_sha256": "f45673f2c71c5940b87dfa0bb089ee251ce2395acf4b8a56ef37f9a5b9d44c8b",
+        "original_decision": "REVIEW",
+        "parameter": "positive_current_collector_thermal_conductivity",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika"
+      },
+      {
+        "binding_sha256": "6ca5755a06f32aca4353ff4219ef0fc6920ecf0cd8115d529bf736313ff89505",
+        "original_decision": "REVIEW",
+        "parameter": "positive_electrode_density",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika"
+      },
+      {
+        "binding_sha256": "30f8359731ae598d10dfee2b2092a79b13ea457828850f426632a765506ab5f5",
+        "original_decision": "REVIEW",
+        "parameter": "positive_electrode_double_layer_capacity",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika"
+      },
+      {
+        "binding_sha256": "96c43f9048091bd62173c699ba91e9473f98491fe632a7da48bf5ff4d9470576",
+        "original_decision": "REVIEW",
+        "parameter": "positive_electrode_specific_heat_capacity",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika"
+      },
+      {
+        "binding_sha256": "0d55150864e55f37268543f65de1e040c8214c1f2257e71e3b31eb737b1cc530",
+        "original_decision": "REVIEW",
+        "parameter": "positive_electrode_thermal_conductivity",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika"
+      },
+      {
+        "binding_sha256": "952307299a818f317d4542d0eb200acf4330481f7cc54839e2a3a03eb7fed8b6",
+        "original_decision": "REVIEW",
+        "parameter": "ratio_of_lithium_moles_to_sei_moles",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika"
+      },
+      {
+        "binding_sha256": "165402ee150eb77009c56098a1b4de451050b2f9bd8675f4e46503411fbc276f",
+        "original_decision": "REVIEW",
+        "parameter": "sei_electron_conductivity",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika"
+      },
+      {
+        "binding_sha256": "e70a53c32c9439ec5fa138b3f8bfb6f3776bfe9a9c67dac22bce4146b027be0f",
+        "original_decision": "REVIEW",
+        "parameter": "sei_growth_activation_energy",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika"
+      },
+      {
+        "binding_sha256": "3c82a321abe76642a204d05fc576b918558d784ab0e1cc4755e8122061e809b2",
+        "original_decision": "REVIEW",
+        "parameter": "sei_kinetic_rate_constant",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika"
+      },
+      {
+        "binding_sha256": "bf7c396beefc7082774f5398b0190ea5b0fa49b7d92f01c5e9cc3170e92f9c89",
+        "original_decision": "REVIEW",
+        "parameter": "sei_lithium_interstitial_diffusivity",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika"
+      },
+      {
+        "binding_sha256": "851753d201a98ffb6bc510b3aeac4b918981edf2489db68524adee79330e880c",
+        "original_decision": "REVIEW",
+        "parameter": "sei_open_circuit_potential",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika"
+      },
+      {
+        "binding_sha256": "6db65aff083c3fcc93607bf9e5a8698b624efeef5318caf411b239e97da8351f",
+        "original_decision": "REVIEW",
+        "parameter": "sei_partial_molar_volume",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika"
+      },
+      {
+        "binding_sha256": "bbecf99093a1afd5bee0376376bd965478bf75b6a0d0deb4f9d0db98e11d27cf",
+        "original_decision": "REVIEW",
+        "parameter": "sei_reaction_exchange_current_density",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika"
+      },
+      {
+        "binding_sha256": "ccc19bc3b60ea41fab8c4970c60affeaa3f60b14ee893f9101705e8670ded33a",
+        "original_decision": "REVIEW",
+        "parameter": "sei_resistivity",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika"
+      },
+      {
+        "binding_sha256": "b6c219e754b61af62192b7090836cfaf4d5e58970f81e118e0d1a6d9f883b7e8",
+        "original_decision": "REVIEW",
+        "parameter": "sei_solvent_diffusivity",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika"
+      },
+      {
+        "binding_sha256": "7314624c7472f65a5991131c8ac930f50d1aa8e7afb6bd81222c609103a3a599",
+        "original_decision": "REVIEW",
+        "parameter": "separator_density",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika"
+      },
+      {
+        "binding_sha256": "9fee668df65c4d4dfc6231e93418caac64a487ac7c82ca535e94b3ffacb55aaa",
+        "original_decision": "REVIEW",
+        "parameter": "separator_porosity",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika"
+      },
+      {
+        "binding_sha256": "5a6c9221b7fd75eebe5903e04b8e3d8c42bbab2c4e3fad24b2ff13a99cc94ffc",
+        "original_decision": "REVIEW",
+        "parameter": "separator_specific_heat_capacity",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika"
+      },
+      {
+        "binding_sha256": "9f9eeceea0813b06b6454f9cf0f1fbd7a393053f6407b487aefc39ae60045047",
+        "original_decision": "REVIEW",
+        "parameter": "separator_thermal_conductivity",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika"
+      },
+      {
+        "binding_sha256": "1f2b5d5d4f7d9db8b7b0b0928d53badd73f3b1c7298cb7063df68d09c153f6ec",
+        "original_decision": "REVIEW",
+        "parameter": "total_heat_transfer_coefficient",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika"
+      },
+      {
+        "binding_sha256": "1101f7bbfdd1f9f2439f806066b7aceeafb532df754328bcea37eab78f8a8736",
+        "original_decision": "REVIEW",
+        "parameter": "upper_voltage_cutoff",
+        "resolved_decision": "FIX",
+        "reviewer": "bruhpika"
+      }
+    ],
+    "n_resolved": 52,
+    "path": "/home/bruhpika/Projects/Parameters/results/sensitivity/assembly_lgm50/resolution.json",
+    "sha256": "1cdd20814feb5d204532524212b3f375774d55fc923d6bfd048030d7911d6682"
   },
   "rubric_version": "rubric-v6",
   "target": {

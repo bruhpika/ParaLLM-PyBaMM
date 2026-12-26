@@ -95,6 +95,8 @@ def test_resolution_enables_export_with_recorded_reason(tmp_path, capsys):
     resolved = next(d for d in report["parameters"] if d["parameter"] == dossier["parameter"])
     assert resolved["decision"] == "USE"
     assert resolved["resolution"]["reason"] == "SYNTHETIC reason: cell-specific value accepted"
+    assert resolved["recommendation"]["next_step"] != "unresolved"
+    assert "human-resolved USE" in resolved["recommendation"]["next_step"]
 
     # Approve the resolved dossier through a labelled synthetic gate.
     from pybamm_closed_loop.assembly.gate import binding_sha256
@@ -141,3 +143,44 @@ def _assemble_from_resolution(tmp_path: Path, resolution: Path) -> Path:
                  "--registry", str(REGISTRY), "--out", str(directory),
                  "--resolution", str(resolution)]) == 0
     return directory
+
+
+def test_apply_resolutions_updates_next_step_for_use_and_fix():
+    """A resolved dossier must not keep the unresolved human-review next step."""
+    from pybamm_closed_loop.assembly.resolution import (
+        apply_resolutions,
+        make_resolution_record,
+    )
+
+    dossier = {
+        "parameter": "assumed_param",
+        "decision": "REVIEW",
+        "rubric_version": "rubric-v6",
+        "selected": {},
+        "evidence": {},
+        "recommendation": {
+            "decision": "REVIEW",
+            "next_step": "unresolved",
+            "rationale": [],
+        },
+    }
+    for decision, prefix in (
+        ("USE", "human-resolved USE"),
+        ("FIX", "human-resolved FIX"),
+    ):
+        record = make_resolution_record(
+            dossier,
+            decision=decision,
+            reason="SYNTHETIC reason",
+            evidence="SYNTHETIC evidence",
+            reviewer="SYNTHETIC-OWNER",
+        )
+        out, applied = apply_resolutions(
+            [dossier],
+            {"resolution_version": 1, "decisions": [record]},
+        )
+        assert len(applied) == 1
+        assert out[0]["decision"] == decision
+        assert out[0]["recommendation"]["decision"] == decision
+        assert out[0]["recommendation"]["next_step"].startswith(prefix)
+        assert "unresolved" not in out[0]["recommendation"]["next_step"]

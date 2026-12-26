@@ -150,6 +150,11 @@ def apply_resolutions(
         record = next(r for r in items if str(r.get("parameter")) == resolution.parameter)
         d["decision"] = resolution.resolved_decision
         d["recommendation"]["decision"] = resolution.resolved_decision
+        d["recommendation"]["next_step"] = (
+            "human-resolved USE: adopt the resolved value"
+            if resolution.resolved_decision == "USE"
+            else "human-resolved FIX: hold the resolved value; do not fit"
+        )
         d["recommendation"]["rationale"] = list(d["recommendation"].get("rationale") or []) + [
             f"human resolution by {resolution.reviewer}: {record['reason']}",
             f"human evidence: {record['evidence']}",

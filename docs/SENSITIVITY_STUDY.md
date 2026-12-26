@@ -301,7 +301,7 @@ and both volume fractions → `OBSERVABLE`), and assesses 85 parameters P2 left
 `not_assessed`. Zero-sensitivity parameters are labelled *"not exercised by
 this model configuration"* rather than presented as physically insensitive.
 
-###7.1 Fix overrides — observable ≠ should-fit
+### 7.1 Fix overrides — observable ≠ should-fit
 
 `apply_fix_overrides` (CLI `--fix-overrides <canonical-id>`, repeatable)
 forces listed parameters to `FIX` **regardless of observability**: directly
@@ -312,24 +312,57 @@ first) and COBRAPRO (fix A/l/eps/R/brugg from measurement). The override is
 recorded as a `fix_override` rule in each dossier's transcript and in the
 manifest — it never writes a value (rule 10).
 
-For this run20 ids were overridden (14 were `CALIBRATE`,6 already `FIX`),
-moving the matrix from33/59 to **19 CALIBRATE /73 FIX**. The resulting fit list
-contains **no geometry and no ambient temperature** — only thermodynamic,
-kinetic and transport parameters, which is the method's intent. The dossier
-`next_step` for an observable-but-fixed parameter says *"fix at the measured
-value and do not fit"* rather than the unobservability text (honest labelling).
+For this run, 20 ids were overridden (14 were `CALIBRATE`, 6 already `FIX`),
+moving the action matrix from 33/59 to **19 CALIBRATE / 73 FIX**
+(4 `not_assessed`). The resulting fit candidates contain **no geometry and no
+ambient temperature** — only thermodynamic, kinetic and transport parameters,
+which is the method's intent. The dossier `next_step` for an
+observable-but-fixed parameter says *"fix at the measured value and do not
+fit"* rather than the unobservability text (honest labelling).
 
-**Final fit list (19 CALIBRATE):** `pos/neg_electrode_ocp`,
+**Fit candidates (19 action-`CALIBRATE`):** `pos/neg_electrode_ocp`,
 `pos/neg_max_concentration`, `pos/neg_initial_concentration`,
 `nominal_cell_capacity`, `initial_electrolyte_concentration`,
 `neg/pos_bruggeman_electrolyte`, `cation_transference_number`,
 `thermodynamic_factor`, `electrolyte_conductivity`, `electrolyte_diffusivity`,
 `pos_electrode_conductivity`, `pos_particle_diffusivity`,
-`neg/pos_exchange_current_density`. (5 of these carry `decision=REVIEW` and
-still need human resolution;4 parameters — activation energies and reaction
-rates — are outside the screen's scalar inventory and stay `not_assessed`.)
+`neg/pos_exchange_current_density`. (5 of these were `decision=REVIEW` and are
+resolved to `USE` baseline in §7.2; 14 remain `decision=CALIBRATE` for staged
+calibration; 4 parameters — activation energies and reaction rates — are
+outside the screen's scalar inventory and stay `not_assessed`.)
 
 Rule 10 / D6: this is decision **support** — the join is opt-in, every
 assessment carries its rule-firing transcript and source artifact, and no
-value is written to the registry. Enabling it for a real dossier run remains
-an explicit owner action; the exported PyBaMM set still requires gate approval.
+value is written to the registry. The exported PyBaMM set still requires gate
+approval.
+
+### 7.2 Human resolution of the 52 REVIEW dossiers
+
+All 52 `REVIEW` decisions were resolved by the owner (`reviewer: bruhpika`,
+2026-12-26) in `results/sensitivity/assembly_lgm50/resolution.json`; each
+record is bound to its dossier by `binding_sha256` and the resolution file hash
+is recorded in `manifest.json` (`resolutions.n_resolved = 52`):
+
+- **5 sensitive fit-list parameters → `USE`** at the Chen2020/LG M50 operative
+  baseline: `pos_initial_concentration`, `nominal_cell_capacity`,
+  `neg_max_concentration`, `neg_initial_concentration`,
+  `initial_electrolyte_concentration`. `neg_max_concentration` explicitly
+  adopts **33133 mol·m⁻³** (operative) and preserves the same-source
+  calculated 29583 alternative as a recorded conflict (not dropped).
+- **47 → `FIX`**: measurable geometry/material (`pos_particle_radius`,
+  `separator_porosity`), assumed charge-transfer coefficients (0.5), the LG M50
+  voltage window (2.5–4.2 V) and zero-sensitivity defaults — re-review the
+  SEI/thermal subset if those model options are enabled later.
+
+Resulting dossier decisions: **9 `USE` / 73 `FIX` / 14 `CALIBRATE` /
+0 `REVIEW`** (the 4 `not_assessed` parameters already carried `USE`). The 5
+resolved `USE` parameters remain action-`CALIBRATE` because they are
+voltage-observable: `USE` adopts the baseline now, and refinement belongs to
+the staged calibration workflow, not to this resolution. `apply_resolutions`
+now also updates `recommendation.next_step` so a resolved dossier no longer
+reports "unresolved".
+
+No registry value is written (rule 10). `gate.pending.json` holds 82 unapproved
+hash-bound entries (73 FIX + 9 USE); `pybamm_export.json` is empty and
+`blocked.json` lists all 96 parameters until a human approves the gate. The
+14 `CALIBRATE` decisions remain non-exportable until calibrated and approved.
