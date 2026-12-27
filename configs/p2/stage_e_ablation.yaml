@@ -1,0 +1,43 @@
+# Stage-E protocol ablation (synthetic, rule 7/8): compare electrolyte-transport
+# observability under CC discharges vs pulse-rest vs combined.
+run_id: stage_e_ablation
+extension_config: configs/p2/staged_fit_extension.yaml
+noise_sigma_V: 0.002
+seed: 20261226
+n_grid: 1
+max_nfev: 60
+
+designs:
+  - name: cc_baseline
+    description: "Constant-current discharges (0.5C/1C/2C) as in staged extension Stage E."
+    conditions:
+      - name: 0p5C
+        steps: ["Discharge at 0.5C for 3600 s"]
+        t_query: [0.0, 3600.0, 61]
+      - name: 1C
+        steps: ["Discharge at 1C for 1800 s"]
+        t_query: [0.0, 1800.0, 61]
+      - name: 2C
+        steps: ["Discharge at 2C for 600 s"]
+        t_query: [0.0, 600.0, 61]
+  - name: pulse_rest
+    description: "Discharge pulse + rest (excites concentration-gradient build-up/relaxation; ~10s-300s transport timescales)."
+    conditions:
+      - name: 1C_pulse_rest
+        steps: ["Discharge at 1C for 60 s", "Rest for 300 s", "Discharge at 1C for 60 s", "Rest for 300 s", "Discharge at 1C for 60 s", "Rest for 300 s"]
+        t_query: [0.0, 1080.0, 109]
+      - name: 2C_pulse_rest
+        steps: ["Discharge at 2C for 30 s", "Rest for 300 s", "Discharge at 2C for 30 s", "Rest for 300 s", "Discharge at 2C for 30 s", "Rest for 300 s"]
+        t_query: [0.0, 990.0, 100]
+  - name: combined
+    description: "CC + pulse-rest combined."
+    conditions:
+      - name: 1C
+        steps: ["Discharge at 1C for 1800 s"]
+        t_query: [0.0, 1800.0, 61]
+      - name: 2C
+        steps: ["Discharge at 2C for 600 s"]
+        t_query: [0.0, 600.0, 61]
+      - name: 1C_pulse_rest
+        steps: ["Discharge at 1C for 60 s", "Rest for 300 s", "Discharge at 1C for 60 s", "Rest for 300 s", "Discharge at 1C for 60 s", "Rest for 300 s"]
+        t_query: [0.0, 1080.0, 109]

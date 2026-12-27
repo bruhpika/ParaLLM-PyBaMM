@@ -1,0 +1,162 @@
+{
+  "schema": "pybamm_closed_loop.calibration_readiness.v1",
+  "label": "SYNTHETIC-AWARE reporting only (not identifiability/validation proof; rule 7/8)",
+  "source_label": "staged_fit_extension_eis (synthetic)",
+  "summary": {
+    "n_params": 14,
+    "n_synthetic_recovered_le_10pct": 9,
+    "n_synthetic_recovered_le_25pct": 12,
+    "n_synthetic_weak_gt_25pct": 2,
+    "n_not_evaluated": 0,
+    "n_with_data_gap_note": 14
+  },
+  "parameters": [
+    {
+      "name": "Cation transference number",
+      "status": "CALIBRATE",
+      "observability": null,
+      "stage": "staged_extension_eis",
+      "rel_error_pct": 29.1099362727927,
+      "readiness": "synthetic_weak_gt_25pct",
+      "data_gap_note": "No approved experimental calibration/validation dataset in-repo; TEC is forward-feasibility only (D-2). Synthetic recovery only (rules 7/8).",
+      "evidence_source": "staged_fit_extension_eis (synthetic)"
+    },
+    {
+      "name": "Electrolyte conductivity [S.m-1]",
+      "status": "CALIBRATE",
+      "observability": null,
+      "stage": "staged_extension_eis",
+      "rel_error_pct": 4.382741840346219,
+      "readiness": "synthetic_recovered_le_10pct",
+      "data_gap_note": "No approved experimental calibration/validation dataset in-repo; TEC is forward-feasibility only (D-2). Synthetic recovery only (rules 7/8).",
+      "evidence_source": "staged_fit_extension_eis (synthetic)"
+    },
+    {
+      "name": "Electrolyte diffusivity [m2.s-1]",
+      "status": "CALIBRATE",
+      "observability": null,
+      "stage": "staged_extension_eis",
+      "rel_error_pct": 15.135985579550065,
+      "readiness": "synthetic_recovered_le_25pct",
+      "data_gap_note": "No approved experimental calibration/validation dataset in-repo; TEC is forward-feasibility only (D-2). Synthetic recovery only (rules 7/8).",
+      "evidence_source": "staged_fit_extension_eis (synthetic)"
+    },
+    {
+      "name": "Maximum concentration in positive electrode [mol.m-3]",
+      "status": "CALIBRATE",
+      "observability": null,
+      "stage": "staged_extension_eis",
+      "rel_error_pct": 0.10815942602775643,
+      "readiness": "synthetic_recovered_le_10pct",
+      "data_gap_note": "No approved experimental calibration/validation dataset in-repo; TEC is forward-feasibility only (D-2). Synthetic recovery only (rules 7/8).",
+      "evidence_source": "staged_fit_extension_eis (synthetic)"
+    },
+    {
+      "name": "Negative electrode Bruggeman coefficient (electrolyte)",
+      "status": "CALIBRATE",
+      "observability": null,
+      "stage": "staged_extension_eis",
+      "rel_error_pct": 1.6669687052957942,
+      "readiness": "synthetic_recovered_le_10pct",
+      "data_gap_note": "No approved experimental calibration/validation dataset in-repo; TEC is forward-feasibility only (D-2). Synthetic recovery only (rules 7/8).",
+      "evidence_source": "staged_fit_extension_eis (synthetic)"
+    },
+    {
+      "name": "Negative electrode OCP [V]",
+      "status": "CALIBRATE",
+      "observability": null,
+      "stage": "staged_extension_eis",
+      "rel_error_pct": 2.140008525825843,
+      "readiness": "synthetic_recovered_le_10pct",
+      "data_gap_note": "No approved experimental calibration/validation dataset in-repo; TEC is forward-feasibility only (D-2). Synthetic recovery only (rules 7/8).",
+      "evidence_source": "staged_fit_extension_eis (synthetic)"
+    },
+    {
+      "name": "Negative electrode exchange-current density [A.m-2]",
+      "status": "CALIBRATE",
+      "observability": null,
+      "stage": "staged_extension_eis",
+      "rel_error_pct": 0.547023988722587,
+      "readiness": "synthetic_recovered_le_10pct",
+      "data_gap_note": "No approved experimental calibration/validation dataset in-repo; TEC is forward-feasibility only (D-2). Synthetic recovery only (rules 7/8).",
+      "evidence_source": "staged_fit_extension_eis (synthetic)"
+    },
+    {
+      "name": "Positive electrode Bruggeman coefficient (electrolyte)",
+      "status": "CALIBRATE",
+      "observability": null,
+      "stage": "staged_extension_eis",
+      "rel_error_pct": 13.704355156332984,
+      "readiness": "synthetic_recovered_le_25pct",
+      "data_gap_note": "No approved experimental calibration/validation dataset in-repo; TEC is forward-feasibility only (D-2). Synthetic recovery only (rules 7/8).",
+      "evidence_source": "staged_fit_extension_eis (synthetic)"
+    },
+    {
+      "name": "Positive electrode OCP [V]",
+      "status": "CALIBRATE",
+      "observability": null,
+      "stage": "staged_extension_eis",
+      "rel_error_pct": 0.050081333175097824,
+      "readiness": "synthetic_recovered_le_10pct",
+      "data_gap_note": "No approved experimental calibration/validation dataset in-repo; TEC is forward-feasibility only (D-2). Synthetic recovery only (rules 7/8).",
+      "evidence_source": "staged_fit_extension_eis (synthetic)"
+    },
+    {
+      "name": "Positive electrode conductivity [S.m-1]",
+      "status": "CALIBRATE",
+      "observability": null,
+      "stage": "staged_extension_eis",
+      "rel_error_pct": 4.01188070065038,
+      "readiness": "synthetic_recovered_le_10pct",
+      "data_gap_note": "No approved experimental calibration/validation dataset in-repo; TEC is forward-feasibility only (D-2). Synthetic recovery only (rules 7/8).",
+      "evidence_source": "staged_fit_extension_eis (synthetic)"
+    },
+    {
+      "name": "Positive electrode exchange-current density [A.m-2]",
+      "status": "CALIBRATE",
+      "observability": null,
+      "stage": "staged_extension_eis",
+      "rel_error_pct": 6.1319765616489885,
+      "readiness": "synthetic_recovered_le_10pct",
+      "data_gap_note": "No approved experimental calibration/validation dataset in-repo; TEC is forward-feasibility only (D-2). Synthetic recovery only (rules 7/8).",
+      "evidence_source": "staged_fit_extension_eis (synthetic)"
+    },
+    {
+      "name": "Positive particle diffusivity [m2.s-1]",
+      "status": "CALIBRATE",
+      "observability": null,
+      "stage": "staged_extension_eis",
+      "rel_error_pct": 3.697931667595658,
+      "readiness": "synthetic_recovered_le_10pct",
+      "data_gap_note": "No approved experimental calibration/validation dataset in-repo; TEC is forward-feasibility only (D-2). Synthetic recovery only (rules 7/8).",
+      "evidence_source": "staged_fit_extension_eis (synthetic)"
+    },
+    {
+      "name": "Separator Bruggeman coefficient (electrolyte)",
+      "status": "CALIBRATE",
+      "observability": null,
+      "stage": "staged_extension_eis",
+      "rel_error_pct": 28.03991325198738,
+      "readiness": "synthetic_weak_gt_25pct",
+      "data_gap_note": "No approved experimental calibration/validation dataset in-repo; TEC is forward-feasibility only (D-2). Synthetic recovery only (rules 7/8).",
+      "evidence_source": "staged_fit_extension_eis (synthetic)"
+    },
+    {
+      "name": "Thermodynamic factor",
+      "status": "CALIBRATE",
+      "observability": null,
+      "stage": "staged_extension_eis",
+      "rel_error_pct": 11.302615390651342,
+      "readiness": "synthetic_recovered_le_25pct",
+      "data_gap_note": "No approved experimental calibration/validation dataset in-repo; TEC is forward-feasibility only (D-2). Synthetic recovery only (rules 7/8).",
+      "evidence_source": "staged_fit_extension_eis (synthetic)"
+    }
+  ],
+  "sources": {
+    "assembly_report": "results/sensitivity/assembly_lgm50/report.json",
+    "staged_extension_report": "results/sensitivity/staged_fit_extension_eis/report.json",
+    "notes": [
+      "Gaps are factual statements from docs/D_NEG_ACTION_DECISION.md and docs/DECISION_RECORD_2026-12-13.md (D-2); no invented gaps."
+    ]
+  }
+}

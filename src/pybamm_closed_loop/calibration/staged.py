@@ -302,3 +302,128 @@ def scale_overrides_for_stage(
         "scalar_overrides": {k: float(v) for k, v in scalar.items()},
         "function_scale_factors": {k: float(v) for k, v in function.items()},
     }
+
+def profile_scale_block(
+    residual: Callable[[np.ndarray], np.ndarray],
+    *,
+    names: Sequence[str],
+    bounds_lo: Sequence[float],
+    bounds_hi: Sequence[float],
+    start_rows: Sequence[Sequence[float]],
+    fix_index: int,
+    grid: Sequence[float],
+    max_nfev: int = 100,
+) -> dict[str, Any]:
+    """1D cost profile for one scale factor (profile likelihood style).
+
+    Fixes ``names[fix_index]`` at each grid value and re-optimises the remaining
+    scale factors with the same bounded multi-start least-squares setup used by
+    :func:`fit_scale_block`. This is a deterministic, local (re-optimised)
+    profile: it can miss multimodality and must be interpreted alongside
+    correlation/conditioning (scientific rule 7), not as proof of identifiability.
+
+    Returns the global (unfixed) best fit, per-grid chi-square/delta-chi2, and
+    a simple 95% (delta_chi2 <= 3.84, 1 dof) interval estimate within the grid.
+    """
+    name_list = list(names)
+    lo = np.asarray(bounds_lo, dtype=float)
+    hi = np.asarray(bounds_hi, dtype=float)
+    grid_arr = np.asarray(list(grid), dtype=float)
+    if len(name_list) < 2:
+        raise ValueError("profile requires at least 2 parameters")
+    if not (0 <= int(fix_index) < len(name_list)):
+        raise ValueError(f"fix_index {fix_index} out of range for {len(name_list)} params")
+    if grid_arr.ndim != 1 or grid_arr.size < 2:
+        raise ValueError("grid must contain at least 2 values")
+    if np.any(~np.isfinite(grid_arr)):
+        raise ValueError("grid values must be finite")
+
+    global_fit = fit_scale_block(
+        residual,
+        names=name_list,
+        bounds_lo=lo,
+        bounds_hi=hi,
+        start_rows=start_rows,
+        max_nfev=max_nfev,
+    )
+    global_chi2 = float(global_fit["best"]["chi_square"])
+
+    free_idx = [i for i in range(len(name_list)) if i != int(fix_index)]
+    free_names = [name_list[i] for i in free_idx]
+    free_lo = lo[free_idx]
+    free_hi = hi[free_idx]
+    free_starts = []
+    for row in start_rows:
+        r = np.asarray(row, dtype=float)
+        free_starts.append([float(r[i]) for i in free_idx])
+    # warm start from global best (projected)
+    gbest = np.asarray(global_fit["estimate_vector"], dtype=float)
+    free_starts.insert(0, [float(gbest[i]) for i in free_idx])
+
+    profile_rows = []
+    for fixed_value in grid_arr:
+        fv = float(fixed_value)
+
+        def fixed_residual(x_free: np.ndarray, _fv: float = fv) -> np.ndarray:
+            x_full = np.empty(len(name_list), dtype=float)
+            x_full[free_idx] = np.asarray(x_free, dtype=float)
+            x_full[int(fix_index)] = _fv
+            return np.asarray(residual(x_full), dtype=float).reshape(-1)
+
+        try:
+            fit = fit_scale_block(
+                fixed_residual,
+                names=free_names,
+                bounds_lo=free_lo,
+                bounds_hi=free_hi,
+                start_rows=free_starts,
+                max_nfev=max_nfev,
+            )
+            chi2 = float(fit["best"]["chi_square"])
+            best_free = dict(zip(free_names, fit["estimate_vector"], strict=True))
+            success = bool(fit["best"]["success"])
+        except Exception as exc:  # noqa: BLE001 - profile point may fail; record it
+            chi2 = float("nan")
+            best_free = {}
+            success = False
+            fit = {"best": {"message": str(exc)}}
+        delta = float(chi2 - global_chi2) if np.isfinite(chi2) else float("nan")
+        profile_rows.append(
+            {
+                "fixed_value": fv,
+                "chi_square": chi2,
+                "delta_chi2": delta,
+                "success": success,
+                "best_free_scales": best_free,
+                "message": str(fit["best"].get("message", "")),
+            }
+        )
+
+    threshold = 3.84  # 95% for 1 dof
+    within = [r["fixed_value"] for r in profile_rows if np.isfinite(r["delta_chi2"]) and r["delta_chi2"] <= threshold]
+    interval = [float(min(within)), float(max(within))] if within else None
+    finite_deltas = [r["delta_chi2"] for r in profile_rows if np.isfinite(r["delta_chi2"])]
+    max_delta = float(max(finite_deltas)) if finite_deltas else float("nan")
+    if not within:
+        ident_class = "unbounded_or_flat"
+    elif interval is not None and interval[0] <= float(grid_arr.min()) and interval[1] >= float(grid_arr.max()):
+        ident_class = "flat_over_grid"
+    elif interval is not None and (interval[0] <= float(grid_arr.min()) or interval[1] >= float(grid_arr.max())):
+        ident_class = "one_sided"
+    else:
+        ident_class = "bounded"
+
+    return {
+        "parameter": name_list[int(fix_index)],
+        "fix_index": int(fix_index),
+        "grid": [float(x) for x in grid_arr],
+        "threshold_delta_chi2_95pct_1dof": threshold,
+        "global_best_chi_square": global_chi2,
+        "global_best_scales": dict(global_fit["estimate_scales"]),
+        "profile": profile_rows,
+        "ci95_interval_within_grid": interval,
+        "max_delta_chi2": max_delta,
+        "identifiability_class": ident_class,
+        "note": "Local 1D re-optimised cost profile (not proof of identifiability; rule 7).",
+    }
+

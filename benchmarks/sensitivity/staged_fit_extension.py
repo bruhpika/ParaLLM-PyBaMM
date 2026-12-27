@@ -1114,6 +1114,59 @@ def run(config_path: Path, out_root: Path) -> tuple[dict[str, Any], Path]:
     return payload, out_root
 
 
+def aggregate_multiseed_reports(reports: list[dict[str, Any]]) -> dict[str, Any]:
+    """Aggregate N per-seed staged-extension reports (pure, no I/O/PyBaMM)."""
+    if not reports:
+        raise ValueError("reports must not be empty")
+    names = list(reports[0].get("truth_scale_factors", {}).keys())
+    param_rows = []
+    for name in names:
+        errs = []
+        for rep in reports:
+            rec = rep.get("calibrate_recovery", {}).get(name, {})
+            if "rel_error_pct" in rec:
+                errs.append(float(rec["rel_error_pct"]))
+        param_rows.append({
+            "name": name,
+            "n": len(errs),
+            "rel_error_pct_mean": float(np.mean(errs)) if errs else None,
+            "rel_error_pct_std": float(np.std(errs)) if errs else None,
+            "rel_error_pct_max": float(np.max(errs)) if errs else None,
+        })
+    def _collect(path):
+        vals=[]
+        for rep in reports:
+            cur=rep
+            for k in path:
+                if not isinstance(cur, dict) or k not in cur: cur=None; break
+                cur=cur[k]
+            if cur is not None:
+                try: vals.append(float(cur))
+                except (TypeError,ValueError): pass
+        return vals
+    held = _collect(["stages","stage_g_held_out","arms","staged","mean_rmse_V"])
+    d_corr = _collect(["stages","stage_d_kinetics","fit","jacobian","max_abs_offdiag_correlation"])
+    d_cond = _collect(["stages","stage_d_kinetics","fit","jacobian","condition_number"])
+    n10 = sum(1 for r in param_rows if r["rel_error_pct_mean"] is not None and r["rel_error_pct_mean"] <= 10.0)
+    n25 = sum(1 for r in param_rows if r["rel_error_pct_mean"] is not None and r["rel_error_pct_mean"] <= 25.0)
+    return {
+        "schema": "pybamm_closed_loop.staged_fit_multiseed.v1",
+        "label": "SYNTHETIC multiseed aggregate (rule 7/8; not identifiability/validation proof)",
+        "n_seeds": len(reports),
+        "seeds": [r.get("config",{}).get("seed") for r in reports],
+        "summary": {
+            "n_params": len(param_rows),
+            "n_mean_within_10pct": n10,
+            "n_mean_within_25pct": n25,
+            "held_out_staged_mean_rmse_V_mean": float(np.mean(held)) if held else None,
+            "held_out_staged_mean_rmse_V_std": float(np.std(held)) if held else None,
+            "stage_d_max_abs_corr_mean": float(np.mean(d_corr)) if d_corr else None,
+            "stage_d_condition_number_mean": float(np.mean(d_cond)) if d_cond else None,
+        },
+        "parameters": param_rows,
+    }
+
+
 def _rel(path: Path) -> str:
     try:
         return str(path.resolve().relative_to(REPO_ROOT))

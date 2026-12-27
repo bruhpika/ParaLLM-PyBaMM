@@ -164,3 +164,61 @@ def test_fit_scale_block_recovers_linear_scales_and_reports_spread() -> None:
             residual, names=["a", "b"], bounds_lo=[0.5, 0.5], bounds_hi=[1.0, 1.0],
             start_rows=[[1.2, 0.8]], max_nfev=5,
         )
+
+
+def test_profile_scale_block_quadratic_identifies_one_param() -> None:
+    from pybamm_closed_loop.calibration.staged import profile_scale_block
+
+    # residual = sqrt weights * (x - truth); chi2 min at truth, profile parabolic
+    truth = np.array([1.1, 0.9])
+    names = ["a", "b"]
+
+    def residual(x):
+        return (np.asarray(x) - truth) * 10.0
+
+    out = profile_scale_block(
+        residual,
+        names=names,
+        bounds_lo=[0.5, 0.5],
+        bounds_hi=[1.5, 1.5],
+        start_rows=[[1.0, 1.0], [0.8, 1.2]],
+        fix_index=0,
+        grid=np.linspace(0.8, 1.4, 13),
+        max_nfev=50,
+    )
+    assert out["parameter"] == "a"
+    assert out["identifiability_class"] == "bounded"
+    assert out["ci95_interval_within_grid"] is not None
+    lo, hi = out["ci95_interval_within_grid"]
+    assert lo <= 1.1 <= hi
+    # minimum near truth
+    best = min(out["profile"], key=lambda r: r["chi_square"])
+    assert abs(best["fixed_value"] - 1.1) < 0.15
+
+def test_aggregate_multiseed_reports_mean_std() -> None:
+    import importlib.util, sys
+    from pathlib import Path as _P
+    path = _P(__file__).resolve().parents[2] / "benchmarks" / "sensitivity" / "staged_fit_extension.py"
+    spec = importlib.util.spec_from_file_location("staged_fit_extension", path)
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = mod
+    spec.loader.exec_module(mod)
+    aggregate_multiseed_reports = mod.aggregate_multiseed_reports
+    # minimal synthetic report shape
+    def mk(seed, errs, rmse, corr, cond):
+        return {
+            "config": {"seed": seed},
+            "truth_scale_factors": {"a": 1.0, "b": 1.0},
+            "calibrate_recovery": {"a": {"rel_error_pct": errs[0]}, "b": {"rel_error_pct": errs[1]}},
+            "stages": {
+                "stage_g_held_out": {"arms": {"staged": {"mean_rmse_V": rmse}}},
+                "stage_d_kinetics": {"fit": {"jacobian": {"max_abs_offdiag_correlation": corr, "condition_number": cond}}},
+            },
+        }
+    out = aggregate_multiseed_reports([mk(1,[2.0,20.0],0.002,0.6,10.0), mk(2,[4.0,30.0],0.004,0.8,12.0)])
+    assert out["n_seeds"] == 2
+    assert out["summary"]["n_mean_within_10pct"] == 1
+    assert out["summary"]["n_mean_within_25pct"] == 2
+    rows = {r["name"]: r for r in out["parameters"]}
+    assert abs(rows["a"]["rel_error_pct_mean"] - 3.0) < 1e-9
+    assert abs(rows["b"]["rel_error_pct_std"] - 5.0) < 1e-9

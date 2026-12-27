@@ -1,0 +1,10 @@
+# 1D cost profiles for weakly-pinned CALIBRATE params (synthetic, rule 7/8).
+# Uses staged-extension residuals/bounds; re-optimises remaining params per grid point.
+run_id: profiles_weak_params
+extension_config: configs/p2/staged_fit_extension.yaml
+n_grid: 9
+max_nfev: 30
+stage_e_targets:
+  - Cation transference number
+  - Separator Bruggeman coefficient (electrolyte)
+  - Positive electrode Bruggeman coefficient (electrolyte)

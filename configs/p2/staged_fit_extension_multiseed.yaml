@@ -1,0 +1,4 @@
+# Multiseed stability for staged extension (EIS+3C), synthetic (rule 7/8).
+run_id: staged_fit_extension_multiseed
+base_config: configs/p2/staged_fit_extension.yaml
+seeds: [20261226, 20261227, 20261228, 20261229, 20261230]
