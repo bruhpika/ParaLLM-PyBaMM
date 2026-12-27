@@ -105,12 +105,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
+          RESEARCH_MODE: ${{ env.RESEARCH_MODE }}
         run: |
           set -euo pipefail
           OPEN_COUNT="$(gh pr list --repo "$REPO" --state open --json number,headRefName,headRepositoryOwner,isCrossRepository --jq '[.[] | select(.isCrossRepository == false and (.headRefName | startswith("nightly/agent-")))] | length')"
           echo "open_count=$OPEN_COUNT" >> "$GITHUB_OUTPUT"
-          if [ "$OPEN_COUNT" != "0" ]; then
+          if [ "$OPEN_COUNT" != "0" ] && [ "${RESEARCH_MODE}" != "true" ]; then
             echo "Found $OPEN_COUNT open same-repo nightly/agent-* PR(s); skipping run." >> "$GITHUB_STEP_SUMMARY"
+          elif [ "$OPEN_COUNT" != "0" ] && [ "${RESEARCH_MODE}" = "true" ]; then
+            echo "Found $OPEN_COUNT open same-repo nightly/agent-* PR(s); continuing because research_mode=true (owner-approved exception)." >> "$GITHUB_STEP_SUMMARY"
+            echo "open_count=0" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Select task
