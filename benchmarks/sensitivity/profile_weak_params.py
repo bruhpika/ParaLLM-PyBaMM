@@ -91,50 +91,58 @@ def main(argv: list[str] | None = None) -> int:
 
     profiles = []
 
-    # --- Stage E electrolyte transport (4 params) ---
-    stage_e = dict(ext_cfg["stage_e_electrolyte_transport"])
-    e_names = list(stage_e["parameters"])
-    e_lo, e_hi = ext.resolve_bounds_scale(stage_e["bounds_scale"], e_names)
-    e_starts = stage_e["multi_start"][:2]  # trimmed for profile speed; global-best warm start added by helper
-    # stage E truth includes B..D truth + its own (progressive truth as in extension)
-    stage_e_truth = {n: truth[n] for n in e_names}
-    # hold B-D at declared truth to isolate Stage E profile shape (documented choice)
     b_names = list(ext_cfg["stage_b_thermodynamics"]["parameters"])
     c_pos = str(ext_cfg["stage_c_particle_transport"]["positive_parameter"])
     d_names = list(ext_cfg["stage_d_kinetics"]["parameters"])
-    prior_scales = {**{n: truth[n] for n in b_names}, c_pos: truth[c_pos], **{n: truth[n] for n in d_names}}
+    e_names_all = list(ext_cfg["stage_e_electrolyte_transport"]["parameters"])
+    prior_bcd = {**{n: truth[n] for n in b_names}, c_pos: truth[c_pos], **{n: truth[n] for n in d_names}}
 
-    e_data = ext._make_condition_data(ctx, ext_cfg, {**prior_scales, **stage_e_truth}, list(stage_e["conditions"]), prefix="profile_stage_e")
+    def build_trace_stage(stage_key: str, prior_scales: dict[str, float], prefix: str):
+        stage = dict(ext_cfg[stage_key])
+        names = list(stage["parameters"])
+        lo_b, hi_b = ext.resolve_bounds_scale(stage["bounds_scale"], names)
+        starts = stage["multi_start"][:2]
+        stage_truth = {n: truth[n] for n in names}
+        data = ext._make_condition_data(ctx, ext_cfg, {**prior_scales, **stage_truth}, list(stage["conditions"]), prefix=prefix)
+        def residual(vec: np.ndarray) -> np.ndarray:
+            scales = {**prior_scales, **dict(zip(names, vec, strict=True))}
+            chunks = []
+            for item in data:
+                pred = ext.run_trace(ctx, ext_cfg, scales, item["steps"], item["t_query"])
+                chunks.append((pred - item["voltage_V"]) / sigma)
+            return np.concatenate(chunks)
+        return names, lo_b, hi_b, starts, residual, prior_scales
 
-    def e_residual(vec: np.ndarray) -> np.ndarray:
-        scales = {**prior_scales, **dict(zip(e_names, vec, strict=True))}
-        chunks = []
-        for item in e_data:
-            pred = ext.run_trace(ctx, ext_cfg, scales, item["steps"], item["t_query"])
-            chunks.append((pred - item["voltage_V"]) / sigma)
-        return np.concatenate(chunks)
+    # Stage E
+    e_names, e_lo, e_hi, e_starts, e_residual, e_prior = build_trace_stage("stage_e_electrolyte_transport", prior_bcd, "profile_stage_e")
+    # Stage F (prior includes E at truth)
+    f_prior = {**prior_bcd, **{n: truth[n] for n in e_names_all}}
+    f_names, f_lo, f_hi, f_starts, f_residual, f_prior_used = build_trace_stage("stage_f_microstructure", f_prior, "profile_stage_f")
 
-    for target in cfg["stage_e_targets"]:
-        idx = e_names.index(target)
-        grid = np.linspace(float(e_lo[idx]), float(e_hi[idx]), n_grid)
+    stage_map = {
+        "stage_e_electrolyte_transport": (e_names, e_lo, e_hi, e_starts, e_residual, e_prior),
+        "stage_f_microstructure": (f_names, f_lo, f_hi, f_starts, f_residual, f_prior_used),
+    }
+
+    for target in cfg.get("stage_e_targets", []):
+        # find which stage contains target
+        found = None
+        for sk, (names, lo_b, hi_b, starts, residual, prior_scales) in stage_map.items():
+            if target in names:
+                found = (sk, names, lo_b, hi_b, starts, residual, prior_scales)
+                break
+        if found is None:
+            print(f"SKIP unknown target {target}")
+            continue
+        sk, names, lo_b, hi_b, starts, residual, prior_scales = found
+        idx = names.index(target)
+        grid = np.linspace(float(lo_b[idx]), float(hi_b[idx]), n_grid)
         t1 = time.perf_counter()
-        prof = profile_scale_block(
-            e_residual,
-            names=e_names,
-            bounds_lo=e_lo,
-            bounds_hi=e_hi,
-            start_rows=e_starts,
-            fix_index=idx,
-            grid=grid,
-            max_nfev=max_nfev,
-        )
-        prof["stage"] = "stage_e_electrolyte_transport"
+        prof = profile_scale_block(residual, names=names, bounds_lo=lo_b, bounds_hi=hi_b, start_rows=starts, fix_index=idx, grid=grid, max_nfev=max_nfev)
+        prof["stage"] = sk
         prof["runtime_s"] = time.perf_counter() - t1
         prof["prior_scales_held_fixed"] = {k: float(v) for k, v in prior_scales.items()}
-        prof["note"] = (
-            "Local 1D re-optimised cost profile (not proof of identifiability; rule 7). "
-            "Earlier stages (B-D) held at declared truth to isolate Stage E shape."
-        )
+        prof["note"] = "Local 1D re-optimised cost profile (not proof of identifiability; rule 7). Earlier stages held at declared truth to isolate stage shape."
         profiles.append(prof)
         print(f"profiled {target}: {prof['identifiability_class']} interval={prof['ci95_interval_within_grid']} ({prof['runtime_s']:.1f}s)")
 
