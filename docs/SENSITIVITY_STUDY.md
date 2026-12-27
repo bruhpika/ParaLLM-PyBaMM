@@ -616,3 +616,47 @@ separator spread 1.35) and Stage E still shows |corr| 0.923 — so the workflow
 is improved but not “identified”. The D_neg negative control is unchanged in
 meaning (still absorbs D_pos offset when fitted alone). No parameter is
 persisted; no registry/dossier decision changes.
+
+## 12. Follow-up diagnostics (P1b, SYNTHETIC, 2026-12-27)
+
+Artifacts (all synthetic, rules 7/8; no registry/dossier/gate writes):
+- `results/sensitivity/profiles_weak_params/` (1D re-optimised cost profiles, lean: n_grid=5, max_nfev=15)
+- `results/sensitivity/stage_e_ablation/` (CC vs pulse-rest vs combined)
+- `results/sensitivity/staged_fit_extension_multiseed_2seed/` (N=2 seeds; small stability check)
+- `results/sensitivity/calibration_readiness.{json,md}` (reporting join)
+
+### 12.1 1D cost profiles (weak params + negative control)
+
+Profiled by fixing one scale on a grid and re-optimising remaining stage scales (same residual/bounds; earlier stages held at declared truth). Δχ² threshold 3.84 (95%, 1 dof).
+
+| parameter | stage | class | 95% interval (grid) | max Δχ² |
+|---|---|---|---:|---:|
+| Cation transference number | stage E | bounded (wide) | [0.875, 1.25] | 40.1 |
+| Separator Bruggeman coefficient (electrolyte) | stage F | one_sided | [0.5, 1.625] | 11.7 |
+| Negative particle diffusivity [m2.s-1] (negative control) | stage C | unbounded_or_flat | none | 720.7 |
+| Positive particle diffusivity [m2.s-1] | stage C | unbounded_or_flat (coarse) | none | 249.4 |
+
+**Reading:** cation transference shows a minimum but a wide interval (weakly pinned, consistent with 29% single-seed error). Separator Bruggeman is one-sided on this grid. D_neg is flat/unbounded as expected (negative control — not identifiable from this GITT observable). D_pos appears flat on this *coarse* 2-parameter profile setup (n_grid=5,max_nfev=15, D_neg re-fit) which conflicts with the staged extension's 1D D_pos recovery; treat the D_pos profile as a coarse-setup artifact, not a reversal of §9. Coarse diagnostic only.
+
+### 12.2 Stage-E protocol ablation (CC vs pulse-rest)
+
+Same 4 electrolyte-transport params, same bounds/starts/noise; earlier stages held at truth.
+
+| design | max err % | mean err % | max|corr| | cond |
+|---|---:|---:|---:|---:|
+| cc_baseline (0.5/1/2C) | 10.19 | 4.94 | 0.963 | 62.4 |
+| pulse_rest (1C/2C pulse+rest) | **2.89** | **2.30** | 0.957 | **41.4** |
+| combined | 5.10 | 2.38 | 0.962 | 62.6 |
+
+**Reading:** pulse-rest improves Stage-E recovery/conditioning on this synthetic diagnostic (consistent with transport-timescale excitation). This is a protocol-design signal, not a validation claim; not auto-applied to the extension config.
+
+### 12.3 Multiseed stability (N=2, small)
+
+Two seeds (`20261226`,`20261227`) of the full EIS+3C staged extension. **Small N — indicative only.**
+
+- mean within 10%: 6/14; mean within 25%: 10/14 (single-seed P1 was 9/14 and 12/14).
+- Stage D remains separated: |corr| mean 0.651, cond mean 8.2 (neg j0 1.84%±1.29%; pos j0 16.65%±10.52%).
+- Unstable/weak across seeds (mean% ± std%): cation transference 51.5±22.4, separator Bruggeman 41.3±13.3, thermodynamic factor 39.0±27.7, electrolyte diffusivity 29.4±14.2, pos particle diffusivity 19.4±15.7.
+- Stable: c_max 0.14±0.03, pos OCP 0.03±0.02, neg OCP 1.77±0.37, neg Bruggeman 5.28±3.61.
+
+**Reading:** the single-seed P1 improvement is real for Stage D separation, but several Stage E/F/C parameters are **noise/initialization-sensitive** across seeds; the single-run point estimates overstate confidence. This reinforces rule 7 (no identifiability claim) and motivates pulse-rest / wider protocol / profile-likelihood reporting over point estimates.

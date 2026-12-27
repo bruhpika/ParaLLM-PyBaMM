@@ -1,0 +1,9 @@
+{
+  "run_id": "stage_e_ablation",
+  "files": [
+    "report.json",
+    "summary.md",
+    "manifest.json"
+  ],
+  "runtime_s": 445.1879385960001
+}

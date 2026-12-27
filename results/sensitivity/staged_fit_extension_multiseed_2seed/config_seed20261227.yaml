@@ -1,0 +1,215 @@
+run_id: staged_fit_extension_eis_seed20261227
+parameter_set: Chen2020
+model_name: DFN
+noise_sigma_V: 0.002
+seed: 20261227
+assembly_report: results/sensitivity/assembly_lgm50/report.json
+not_assessed_ids:
+- neg_activation_energy
+- pos_activation_energy
+- neg_reaction_rate
+- pos_reaction_rate
+truth_scale_factors:
+  Maximum concentration in positive electrode [mol.m-3]: 0.95
+  Positive electrode OCP [V]: 1.02
+  Negative electrode OCP [V]: 1.05
+  Positive particle diffusivity [m2.s-1]: 1.1
+  Positive electrode exchange-current density [A.m-2]: 1.2
+  Negative electrode exchange-current density [A.m-2]: 0.85
+  Electrolyte diffusivity [m2.s-1]: 1.25
+  Electrolyte conductivity [S.m-1]: 0.8
+  Cation transference number: 1.15
+  Thermodynamic factor: 1.2
+  Negative electrode Bruggeman coefficient (electrolyte): 1.2
+  Positive electrode Bruggeman coefficient (electrolyte): 0.9
+  Separator Bruggeman coefficient (electrolyte): 1.1
+  Positive electrode conductivity [S.m-1]: 0.75
+stage_b_thermodynamics:
+  parameters:
+  - Maximum concentration in positive electrode [mol.m-3]
+  - Positive electrode OCP [V]
+  - Negative electrode OCP [V]
+  conditions:
+  - name: C20_thermo
+    steps:
+    - Discharge at C/20 for 43200 s
+    t_query:
+    - 0.0
+    - 43200.0
+    - 145
+  bounds_scale:
+    Maximum concentration in positive electrode [mol.m-3]:
+    - 0.7
+    - 1.3
+    Positive electrode OCP [V]:
+    - 0.8
+    - 1.2
+    Negative electrode OCP [V]:
+    - 0.8
+    - 1.2
+  multi_start:
+  - - 1.0
+    - 1.0
+    - 1.0
+  - - 0.95
+    - 1.02
+    - 1.04
+  - - 1.05
+    - 0.98
+    - 0.97
+  max_nfev: 60
+stage_c_particle_transport:
+  positive_parameter: Positive particle diffusivity [m2.s-1]
+  negative_control_parameter: Negative particle diffusivity [m2.s-1]
+  gitt:
+    current_A: 1.0
+    pulse_duration_s: 120.0
+    rest_duration_s: 180.0
+    n_pulses: 5
+    period_s: 30.0
+    initial_soc: 0.2
+  scale_bounds:
+  - 0.1
+  - 10.0
+  multi_start:
+  - - 1.0
+  - - 0.5
+  - - 2.0
+  max_nfev: 100
+stage_d_kinetics:
+  mode: eis_plus_trace
+  parameters:
+  - Positive electrode exchange-current density [A.m-2]
+  - Negative electrode exchange-current density [A.m-2]
+  conditions:
+  - name: 3C_kinetics
+    steps:
+    - Discharge at 3C for 90 s
+    t_query:
+    - 0.0
+    - 90.0
+    - 61
+  eis:
+    frequencies_Hz:
+    - 0.01
+    - 10000.0
+    - 40
+    initial_soc: 0.5
+    noise_sigma_Z_Ohm: 0.0001
+  bounds_scale:
+  - 0.5
+  - 2.0
+  multi_start:
+  - - 1.0
+    - 1.0
+  - - 1.1
+    - 0.9
+  - - 0.9
+    - 1.1
+  max_nfev: 60
+stage_e_electrolyte_transport:
+  parameters:
+  - Electrolyte diffusivity [m2.s-1]
+  - Electrolyte conductivity [S.m-1]
+  - Cation transference number
+  - Thermodynamic factor
+  conditions:
+  - name: 0p5C_electrolyte
+    steps:
+    - Discharge at 0.5C for 600 s
+    t_query:
+    - 0.0
+    - 600.0
+    - 31
+  - name: 1C_electrolyte
+    steps:
+    - Discharge at 1C for 300 s
+    t_query:
+    - 0.0
+    - 300.0
+    - 31
+  - name: 2C_electrolyte
+    steps:
+    - Discharge at 2C for 200 s
+    t_query:
+    - 0.0
+    - 200.0
+    - 31
+  bounds_scale:
+  - 0.5
+  - 2.0
+  multi_start:
+  - - 1.0
+    - 1.0
+    - 1.0
+    - 1.0
+  - - 1.1
+    - 0.9
+    - 1.05
+    - 1.1
+  max_nfev: 40
+stage_f_microstructure:
+  parameters:
+  - Negative electrode Bruggeman coefficient (electrolyte)
+  - Positive electrode Bruggeman coefficient (electrolyte)
+  - Separator Bruggeman coefficient (electrolyte)
+  - Positive electrode conductivity [S.m-1]
+  conditions:
+  - name: 0p5C_microstructure
+    steps:
+    - Discharge at 0.5C for 600 s
+    t_query:
+    - 0.0
+    - 600.0
+    - 31
+  - name: 1C_microstructure
+    steps:
+    - Discharge at 1C for 300 s
+    t_query:
+    - 0.0
+    - 300.0
+    - 31
+  - name: 2C_microstructure
+    steps:
+    - Discharge at 2C for 200 s
+    t_query:
+    - 0.0
+    - 200.0
+    - 31
+  bounds_scale:
+  - 0.5
+  - 2.0
+  multi_start:
+  - - 1.0
+    - 1.0
+    - 1.0
+    - 1.0
+  - - 1.1
+    - 0.95
+    - 1.05
+    - 0.8
+  max_nfev: 40
+stage_g_held_out:
+  held_out:
+  - name: 0.5C
+    steps:
+    - Discharge at 0.5C for 1200 s
+    t_query:
+    - 0.0
+    - 1200.0
+    - 61
+  - name: 1C
+    steps:
+    - Discharge at 1C for 600 s
+    t_query:
+    - 0.0
+    - 600.0
+    - 61
+  - name: 2C
+    steps:
+    - Discharge at 2C for 300 s
+    t_query:
+    - 0.0
+    - 300.0
+    - 61
+  tolerance: 0.99

@@ -1,0 +1,9 @@
+{
+  "run_id": "staged_fit_extension_multiseed_2seed",
+  "files": [
+    "report.json",
+    "summary.md",
+    "manifest.json"
+  ],
+  "runtime_s": 951.2773225929996
+}

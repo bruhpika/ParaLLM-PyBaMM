@@ -1,0 +1,615 @@
+{
+  "schema": "pybamm_closed_loop.stage_e_ablation.v1",
+  "run_id": "stage_e_ablation",
+  "label": "SYNTHETIC \u2014 Stage E protocol ablation (rule 7/8; not identifiability/validation proof)",
+  "config_path": "configs/p2/stage_e_ablation.yaml",
+  "config_sha256": "99074cac376411abc6698e24b93d185d5031dafe28258df4c3441066463465a8",
+  "extension_config": "configs/p2/staged_fit_extension.yaml",
+  "parameters": [
+    "Electrolyte diffusivity [m2.s-1]",
+    "Electrolyte conductivity [S.m-1]",
+    "Cation transference number",
+    "Thermodynamic factor"
+  ],
+  "prior_scales_held_fixed": {
+    "Maximum concentration in positive electrode [mol.m-3]": 0.95,
+    "Positive electrode OCP [V]": 1.02,
+    "Negative electrode OCP [V]": 1.05,
+    "Positive particle diffusivity [m2.s-1]": 1.1,
+    "Positive electrode exchange-current density [A.m-2]": 1.2,
+    "Negative electrode exchange-current density [A.m-2]": 0.85
+  },
+  "designs": [
+    {
+      "design": "cc_baseline",
+      "description": "Constant-current discharges (0.5C/1C/2C) as in staged extension Stage E.",
+      "n_conditions": 3,
+      "conditions": [
+        "0p5C",
+        "1C",
+        "2C"
+      ],
+      "estimate_scales": {
+        "Electrolyte diffusivity [m2.s-1]": 1.2163374922765664,
+        "Electrolyte conductivity [S.m-1]": 0.7977184339829044,
+        "Cation transference number": 1.267202586424449,
+        "Thermodynamic factor": 1.2790970704254632
+      },
+      "recovery": {
+        "Electrolyte diffusivity [m2.s-1]": {
+          "truth_scale": 1.25,
+          "estimate_scale": 1.2163374922765664,
+          "rel_error_pct": 2.693000617874688
+        },
+        "Electrolyte conductivity [S.m-1]": {
+          "truth_scale": 0.8,
+          "estimate_scale": 0.7977184339829044,
+          "rel_error_pct": 0.2851957521369519
+        },
+        "Cation transference number": {
+          "truth_scale": 1.15,
+          "estimate_scale": 1.267202586424449,
+          "rel_error_pct": 10.191529254299917
+        },
+        "Thermodynamic factor": {
+          "truth_scale": 1.2,
+          "estimate_scale": 1.2790970704254632,
+          "rel_error_pct": 6.591422535455268
+        }
+      },
+      "max_abs_correlation": 0.9633746055576916,
+      "condition_number": 62.43426939616052,
+      "runtime_s": 128.45847108399994,
+      "fit": {
+        "parameters": [
+          "Electrolyte diffusivity [m2.s-1]",
+          "Electrolyte conductivity [S.m-1]",
+          "Cation transference number",
+          "Thermodynamic factor"
+        ],
+        "start_rows": [
+          [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            1.1,
+            0.9,
+            1.05,
+            1.1
+          ]
+        ],
+        "max_nfev": 60,
+        "best_start_index": 0,
+        "best": {
+          "start_scales": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "estimate_scales": [
+            1.2163374922765664,
+            0.7977184339829044,
+            1.267202586424449,
+            1.2790970704254632
+          ],
+          "chi_square": 184.00237929959624,
+          "nfev": 19,
+          "success": true,
+          "status": 3,
+          "message": "`xtol` termination condition is satisfied."
+        },
+        "estimate_scales": {
+          "Electrolyte diffusivity [m2.s-1]": 1.2163374922765664,
+          "Electrolyte conductivity [S.m-1]": 0.7977184339829044,
+          "Cation transference number": 1.267202586424449,
+          "Thermodynamic factor": 1.2790970704254632
+        },
+        "estimate_vector": [
+          1.2163374922765664,
+          0.7977184339829044,
+          1.267202586424449,
+          1.2790970704254632
+        ],
+        "all_start_estimates": [
+          [
+            1.2163374922765664,
+            0.7977184339829044,
+            1.267202586424449,
+            1.2790970704254632
+          ],
+          [
+            1.2286844005041901,
+            0.8093527067895774,
+            1.2439668893545148,
+            1.286440083470814
+          ]
+        ],
+        "multi_start_spread_ratio": {
+          "Electrolyte diffusivity [m2.s-1]": 1.0101508901156329,
+          "Electrolyte conductivity [S.m-1]": 1.0145844351979991,
+          "Cation transference number": 1.0186787102364043,
+          "Thermodynamic factor": 1.0057407785657022
+        },
+        "runs": [
+          {
+            "start_scales": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "estimate_scales": [
+              1.2163374922765664,
+              0.7977184339829044,
+              1.267202586424449,
+              1.2790970704254632
+            ],
+            "chi_square": 184.00237929959624,
+            "nfev": 19,
+            "success": true,
+            "status": 3,
+            "message": "`xtol` termination condition is satisfied."
+          },
+          {
+            "start_scales": [
+              1.1,
+              0.9,
+              1.05,
+              1.1
+            ],
+            "estimate_scales": [
+              1.2286844005041901,
+              0.8093527067895774,
+              1.2439668893545148,
+              1.286440083470814
+            ],
+            "chi_square": 184.0549154608446,
+            "nfev": 19,
+            "success": true,
+            "status": 3,
+            "message": "`xtol` termination condition is satisfied."
+          }
+        ],
+        "jacobian": {
+          "jacobian_shape": [
+            183,
+            4
+          ],
+          "singular_values": [
+            451.3037087088825,
+            59.27921749532729,
+            18.38337996135387,
+            7.2284614375039995
+          ],
+          "rank": 4,
+          "condition_number": 62.43426939616052,
+          "parameter_correlation_matrix": [
+            [
+              1.0,
+              0.3639419803851541,
+              -0.9633746055576877,
+              -0.5770743879172764
+            ],
+            [
+              0.3639419803851294,
+              1.0,
+              -0.34647652681270713,
+              0.3382939774900933
+            ],
+            [
+              -0.9633746055576916,
+              -0.3464765268127325,
+              1.0,
+              0.7085915114310288
+            ],
+            [
+              -0.5770743879172988,
+              0.3382939774900677,
+              0.7085915114310497,
+              1.0
+            ]
+          ],
+          "max_abs_offdiag_correlation": 0.9633746055576916
+        }
+      }
+    },
+    {
+      "design": "pulse_rest",
+      "description": "Discharge pulse + rest (excites concentration-gradient build-up/relaxation; ~10s-300s transport timescales).",
+      "n_conditions": 2,
+      "conditions": [
+        "1C_pulse_rest",
+        "2C_pulse_rest"
+      ],
+      "estimate_scales": {
+        "Electrolyte diffusivity [m2.s-1]": 1.2138454769198772,
+        "Electrolyte conductivity [S.m-1]": 0.805936960127275,
+        "Cation transference number": 1.117824492386092,
+        "Thermodynamic factor": 1.1670018000382973
+      },
+      "recovery": {
+        "Electrolyte diffusivity [m2.s-1]": {
+          "truth_scale": 1.25,
+          "estimate_scale": 1.2138454769198772,
+          "rel_error_pct": 2.8923618464098233
+        },
+        "Electrolyte conductivity [S.m-1]": {
+          "truth_scale": 0.8,
+          "estimate_scale": 0.805936960127275,
+          "rel_error_pct": 0.7421200159093699
+        },
+        "Cation transference number": {
+          "truth_scale": 1.15,
+          "estimate_scale": 1.117824492386092,
+          "rel_error_pct": 2.7978702272963356
+        },
+        "Thermodynamic factor": {
+          "truth_scale": 1.2,
+          "estimate_scale": 1.1670018000382973,
+          "rel_error_pct": 2.749849996808551
+        }
+      },
+      "max_abs_correlation": 0.9574728201766459,
+      "condition_number": 41.41402498617515,
+      "runtime_s": 102.10384460700061,
+      "fit": {
+        "parameters": [
+          "Electrolyte diffusivity [m2.s-1]",
+          "Electrolyte conductivity [S.m-1]",
+          "Cation transference number",
+          "Thermodynamic factor"
+        ],
+        "start_rows": [
+          [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            1.1,
+            0.9,
+            1.05,
+            1.1
+          ]
+        ],
+        "max_nfev": 60,
+        "best_start_index": 1,
+        "best": {
+          "start_scales": [
+            1.1,
+            0.9,
+            1.05,
+            1.1
+          ],
+          "estimate_scales": [
+            1.2138454769198772,
+            0.805936960127275,
+            1.117824492386092,
+            1.1670018000382973
+          ],
+          "chi_square": 202.27092444952422,
+          "nfev": 20,
+          "success": true,
+          "status": 3,
+          "message": "`xtol` termination condition is satisfied."
+        },
+        "estimate_scales": {
+          "Electrolyte diffusivity [m2.s-1]": 1.2138454769198772,
+          "Electrolyte conductivity [S.m-1]": 0.805936960127275,
+          "Cation transference number": 1.117824492386092,
+          "Thermodynamic factor": 1.1670018000382973
+        },
+        "estimate_vector": [
+          1.2138454769198772,
+          0.805936960127275,
+          1.117824492386092,
+          1.1670018000382973
+        ],
+        "all_start_estimates": [
+          [
+            1.226161633963802,
+            0.8090929905959894,
+            1.0340808154598171,
+            1.1091397321407541
+          ],
+          [
+            1.2138454769198772,
+            0.805936960127275,
+            1.117824492386092,
+            1.1670018000382973
+          ]
+        ],
+        "multi_start_spread_ratio": {
+          "Electrolyte diffusivity [m2.s-1]": 1.0101463961254582,
+          "Electrolyte conductivity [S.m-1]": 1.0039159768379602,
+          "Cation transference number": 1.080983686839831,
+          "Thermodynamic factor": 1.0521684204621031
+        },
+        "runs": [
+          {
+            "start_scales": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "estimate_scales": [
+              1.226161633963802,
+              0.8090929905959894,
+              1.0340808154598171,
+              1.1091397321407541
+            ],
+            "chi_square": 202.74504811258964,
+            "nfev": 18,
+            "success": true,
+            "status": 3,
+            "message": "`xtol` termination condition is satisfied."
+          },
+          {
+            "start_scales": [
+              1.1,
+              0.9,
+              1.05,
+              1.1
+            ],
+            "estimate_scales": [
+              1.2138454769198772,
+              0.805936960127275,
+              1.117824492386092,
+              1.1670018000382973
+            ],
+            "chi_square": 202.27092444952422,
+            "nfev": 20,
+            "success": true,
+            "status": 3,
+            "message": "`xtol` termination condition is satisfied."
+          }
+        ],
+        "jacobian": {
+          "jacobian_shape": [
+            209,
+            4
+          ],
+          "singular_values": [
+            113.15206847697372,
+            49.3991949937297,
+            12.513047493415671,
+            2.732216163841747
+          ],
+          "rank": 4,
+          "condition_number": 41.41402498617515,
+          "parameter_correlation_matrix": [
+            [
+              1.0,
+              0.6713808288277681,
+              -0.31083216444105344,
+              -0.050346292971878835
+            ],
+            [
+              0.6713808288277672,
+              1.0,
+              -0.18406141050387603,
+              0.06239011541783674
+            ],
+            [
+              -0.31083216444106293,
+              -0.18406141050388417,
+              1.0,
+              0.957472820176643
+            ],
+            [
+              -0.05034629297188878,
+              0.06239011541782853,
+              0.9574728201766459,
+              1.0
+            ]
+          ],
+          "max_abs_offdiag_correlation": 0.9574728201766459
+        }
+      }
+    },
+    {
+      "design": "combined",
+      "description": "CC + pulse-rest combined.",
+      "n_conditions": 3,
+      "conditions": [
+        "1C",
+        "2C",
+        "1C_pulse_rest"
+      ],
+      "estimate_scales": {
+        "Electrolyte diffusivity [m2.s-1]": 1.248261254575981,
+        "Electrolyte conductivity [S.m-1]": 0.8408087920169537,
+        "Cation transference number": 1.1209354719677336,
+        "Thermodynamic factor": 1.221178416391669
+      },
+      "recovery": {
+        "Electrolyte diffusivity [m2.s-1]": {
+          "truth_scale": 1.25,
+          "estimate_scale": 1.248261254575981,
+          "rel_error_pct": 0.1390996339215178
+        },
+        "Electrolyte conductivity [S.m-1]": {
+          "truth_scale": 0.8,
+          "estimate_scale": 0.8408087920169537,
+          "rel_error_pct": 5.101099002119206
+        },
+        "Cation transference number": {
+          "truth_scale": 1.15,
+          "estimate_scale": 1.1209354719677336,
+          "rel_error_pct": 2.5273502636753338
+        },
+        "Thermodynamic factor": {
+          "truth_scale": 1.2,
+          "estimate_scale": 1.221178416391669,
+          "rel_error_pct": 1.7648680326390886
+        }
+      },
+      "max_abs_correlation": 0.9618626073650304,
+      "condition_number": 62.61488382835167,
+      "runtime_s": 213.56052330199964,
+      "fit": {
+        "parameters": [
+          "Electrolyte diffusivity [m2.s-1]",
+          "Electrolyte conductivity [S.m-1]",
+          "Cation transference number",
+          "Thermodynamic factor"
+        ],
+        "start_rows": [
+          [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            1.1,
+            0.9,
+            1.05,
+            1.1
+          ]
+        ],
+        "max_nfev": 60,
+        "best_start_index": 0,
+        "best": {
+          "start_scales": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "estimate_scales": [
+            1.248261254575981,
+            0.8408087920169537,
+            1.1209354719677336,
+            1.221178416391669
+          ],
+          "chi_square": 265.7506875017549,
+          "nfev": 25,
+          "success": true,
+          "status": 2,
+          "message": "`ftol` termination condition is satisfied."
+        },
+        "estimate_scales": {
+          "Electrolyte diffusivity [m2.s-1]": 1.248261254575981,
+          "Electrolyte conductivity [S.m-1]": 0.8408087920169537,
+          "Cation transference number": 1.1209354719677336,
+          "Thermodynamic factor": 1.221178416391669
+        },
+        "estimate_vector": [
+          1.248261254575981,
+          0.8408087920169537,
+          1.1209354719677336,
+          1.221178416391669
+        ],
+        "all_start_estimates": [
+          [
+            1.248261254575981,
+            0.8408087920169537,
+            1.1209354719677336,
+            1.221178416391669
+          ],
+          [
+            1.225397885277018,
+            0.840685609531868,
+            1.1878241789321005,
+            1.2658482191634863
+          ]
+        ],
+        "multi_start_spread_ratio": {
+          "Electrolyte diffusivity [m2.s-1]": 1.0186579147668386,
+          "Electrolyte conductivity [S.m-1]": 1.0001465262206097,
+          "Cation transference number": 1.0596722189966457,
+          "Thermodynamic factor": 1.0365792599772663
+        },
+        "runs": [
+          {
+            "start_scales": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "estimate_scales": [
+              1.248261254575981,
+              0.8408087920169537,
+              1.1209354719677336,
+              1.221178416391669
+            ],
+            "chi_square": 265.7506875017549,
+            "nfev": 25,
+            "success": true,
+            "status": 2,
+            "message": "`ftol` termination condition is satisfied."
+          },
+          {
+            "start_scales": [
+              1.1,
+              0.9,
+              1.05,
+              1.1
+            ],
+            "estimate_scales": [
+              1.225397885277018,
+              0.840685609531868,
+              1.1878241789321005,
+              1.2658482191634863
+            ],
+            "chi_square": 266.0500137975956,
+            "nfev": 25,
+            "success": true,
+            "status": 4,
+            "message": "Both `ftol` and `xtol` termination conditions are satisfied."
+          }
+        ],
+        "jacobian": {
+          "jacobian_shape": [
+            231,
+            4
+          ],
+          "singular_values": [
+            447.3911815013075,
+            63.8914959404517,
+            22.09585232676499,
+            7.145125154711718
+          ],
+          "rank": 4,
+          "condition_number": 62.61488382835167,
+          "parameter_correlation_matrix": [
+            [
+              1.0,
+              0.49422225282240095,
+              -0.9618626073650304,
+              -0.6286757409252735
+            ],
+            [
+              0.494222252822407,
+              1.0,
+              -0.4595743463161969,
+              0.11607261840753723
+            ],
+            [
+              -0.9618626073650257,
+              -0.45957434631618843,
+              1.0,
+              0.7764912901572687
+            ],
+            [
+              -0.6286757409252607,
+              0.11607261840754804,
+              0.7764912901572592,
+              1.0
+            ]
+          ],
+          "max_abs_offdiag_correlation": 0.9618626073650304
+        }
+      }
+    }
+  ],
+  "runtime_s": 445.1879385960001
+}

@@ -8,6 +8,13 @@ documented with provenance.
 
 ## [Unreleased]
 
+### P1b identifiability follow-ups — profiles / Stage-E ablation / multiseed (synthetic, 2026-12-27)
+
+- Added 1D re-optimised cost-profile helper (`calibration/staged.profile_scale_block`) + lean profile benchmark (`results/sensitivity/profiles_weak_params/`): cation transference bounded-but-wide [0.875,1.25], separator Bruggeman one-sided [0.5,1.625], D_neg unbounded/flat (negative control, expected); D_pos flat on this coarse 2-param profile setup (coarse artifact, not a reversal of §9).
+- Added Stage-E protocol ablation (`results/sensitivity/stage_e_ablation/`): pulse-rest beats CC baseline on synthetic diagnostic (max err 2.89% vs 10.19%, cond 41.4 vs 62.4); combined middle. Protocol-design signal only, not auto-applied.
+- Added multiseed aggregation + 2-seed stability check (`results/sensitivity/staged_fit_extension_multiseed_2seed/`, N=2 indicative): Stage D separation stable (|corr| mean 0.651, neg j0 1.84%±1.29%) but several Stage E/F/C params swing across seeds (cation transference 51.5±22.4%, separator Bruggeman 41.3±13.3%, thermodynamic factor 39.0±27.7%), showing single-seed point estimates overstate confidence (rule 7).
+- Added calibration-readiness report (`results/sensitivity/calibration_readiness.{json,md}`, reporting-only). No registry/dossier/gate writes; synthetic only (rules 7/8).
+
 ### Staged extension P1 — EIS+3C kinetics stage (synthetic, 2026-12-26)
 
 - Re-ran the 14-parameter staged extension with Stage D = EIS+3C (the §10-selected

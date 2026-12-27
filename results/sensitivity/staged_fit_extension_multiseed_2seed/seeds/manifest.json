@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "run_id": "staged_fit_extension_eis_seed20261227",
+  "status": "synthetic_staged_fit_method_check_only",
+  "scientific_note": "Staged synthetic recovery is a workflow/method check under the generating model's assumptions. It is NOT experimental validation and does NOT prove parameter identifiability (rules 7 and 8). All 14 LG M50 CALIBRATE parameters are covered; no registry value or dossier decision is written or changed (rule 10).",
+  "inputs": {
+    "config": {
+      "path": "results/sensitivity/staged_fit_extension_multiseed_2seed/config_seed20261227.yaml",
+      "sha256": "d915fbafc985b0463c6a3fbd6654d153f5f955dfe9ebca682b77fda7ceecdad3"
+    },
+    "assembly_report": {
+      "path": "results/sensitivity/assembly_lgm50/report.json",
+      "sha256": "0cc757540634bfe9da4fec2857732bdecf06037ce31750f07915b3c1d913ba26"
+    }
+  },
+  "outputs": {
+    "report.json": "c344032533e225cb52a8937f3ec1cb24edb4267aacfc8fbddce984422bf7bdb1",
+    "summary.md": "457141df4b6a905c96c678496b9e5c55fa488d54eea008141dbcbc5cf9510c60"
+  },
+  "scope_flags": {
+    "synthetic_only": true,
+    "experimental_validation_claimed": false,
+    "identifiability_proven": false,
+    "registry_values_written": false,
+    "dossier_decisions_changed": false,
+    "all_14_calibrate_covered": true
+  }
+}
