@@ -516,8 +516,9 @@ def run_kinetics_stage(
     stage_truth_scales: Mapping[str, float],
     prior_estimate_scales: Mapping[str, float],
 ) -> dict[str, Any]:
-    """Kinetics (j0 pair): EIS+trace by default, with trace-only ablation."""
-    mode = str(stage_cfg.get("mode", "eis_plus_trace"))
+    """Kinetics (j0 pair): EIS+trace when configured, else trace-only."""
+    default_mode = "eis_plus_trace" if stage_cfg.get("eis") else "trace_3c"
+    mode = str(stage_cfg.get("mode", default_mode))
     if mode not in ("eis_plus_trace", "trace_3c"):
         raise ValueError(f"stage_d mode must be eis_plus_trace or trace_3c, got {mode!r}")
     t0 = time.perf_counter()

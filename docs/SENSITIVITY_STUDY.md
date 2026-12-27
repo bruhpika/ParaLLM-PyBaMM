@@ -547,7 +547,7 @@ Benchmark: `benchmarks/sensitivity/kinetics_eis.py`
 (config `configs/p2/kinetics_eis.yaml`; artifacts
 `results/sensitivity/kinetics_eis/{report.json,summary.md,manifest.json}`;
 helpers `src/pybamm_closed_loop/calibration/kinetics.py`; tests
-`tests/unit/test_kinetics_eis.py`, `tests/integration/test_kinetics_eis.py`).
+`tests/unit/test_kinetics_eis.py`, `tests/integration/test_kinetics_eis_smoke.py`).
 
 **Motivation.** Stage D of the staged extension (§9) fitted the positive and
 negative exchange-current-density scales from a single short 3C discharge and
