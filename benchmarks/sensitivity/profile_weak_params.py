@@ -101,7 +101,7 @@ def main(argv: list[str] | None = None) -> int:
         stage = dict(ext_cfg[stage_key])
         names = list(stage["parameters"])
         lo_b, hi_b = ext.resolve_bounds_scale(stage["bounds_scale"], names)
-        starts = stage["multi_start"][:2]
+        starts = stage["multi_start"][:1]
         stage_truth = {n: truth[n] for n in names}
         data = ext._make_condition_data(ctx, ext_cfg, {**prior_scales, **stage_truth}, list(stage["conditions"]), prefix=prefix)
         def residual(vec: np.ndarray) -> np.ndarray:
@@ -152,7 +152,7 @@ def main(argv: list[str] | None = None) -> int:
     pos_name = str(stage_c["positive_parameter"])
     gitt = dict(stage_c["gitt"])
     scale_bounds = [float(v) for v in stage_c["scale_bounds"]]
-    starts = stage_c["multi_start"][:2]
+    starts = stage_c["multi_start"][:1]
     # truth data as extension: B truth + D_pos truth, D_neg nominal
     c_truth = {**{n: truth[n] for n in b_names}, pos_name: truth[pos_name], neg_name: 1.0}
     truth_result = ext.run_gitt(ctx, ext_cfg, c_truth, gitt)
