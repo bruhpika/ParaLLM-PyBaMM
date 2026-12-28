@@ -12,6 +12,13 @@ inside `pybamm_engine/`.
     proof of parameter identifiability** (scientific rule 7). Synthetic
     recovery is a method check, not experimental validation (scientific rule 8).
 
+!!! note "Status reconciliation (2026-12-28)"
+    The owner decided **option C (conditional `CALIBRATE`, 2026-11-27)** on
+    `neg_particle_diffusivity`, but its four prerequisites are pending. Under
+    rule 10 no dossier, registry or gate write was made: the committed
+    `results/sensitivity/assembly_lgm50/report.json` records `FIX` /
+    `UNOBSERVABLE`. See `docs/D_NEG_ACTION_DECISION.md`.
+
 ## Verified PyBaMM 26.8.0.0 API signatures
 
 Recorded live via `inspect.signature` and reproduced into benchmark manifests by
@@ -155,9 +162,10 @@ Results (PyBaMM 26.8.0.0, Chen2020, DFN, `rel_perturbation = 0.02`,
   mean |S| = 0.05 (the GITT pulse drop and slope). The flip is a
   **classification flip driven by feature sensitivity, not by added
   precision**.
-- The **dossier action is unchanged** (`MEASURE`): a local single-parameter FIM
-  is not an identifiability proof (rule 7), and changing the action needs owner
-  approval (rule 10).
+- The **dossier action is unchanged**: a local single-parameter FIM is not an
+  identifiability proof (rule 7), and changing the action needs owner approval
+  (rule 10). At the time of this study the action was `MEASURE`; see the
+  2026-12-28 status note below for the current committed record.
 - The committed voltage-only baseline is reproduced **exactly** (Δ = 0.0 at
   0.5C/1C/2C), validating the study device and the comparison.
 
@@ -234,8 +242,10 @@ Honest reading (post unit correction):
   far from the 5 % rule. **A §2.7 dataset bounds `D_neg`, it does not pin it.**
 - This is still a **local** three-parameter FIM on **synthetic** curves with
   i.i.d. noise. It is not global identifiability (rule 7), not experimental
-  validation (rule 8), and not a calibration recommendation. The dossier action
-  remains `MEASURE` pending owner review (rule 10).
+  validation (rule 8), and not a calibration recommendation. No dossier action
+  was changed by this study (rule 10); the current committed record is `FIX` /
+  `UNOBSERVABLE` under decision C with prerequisites pending (status note
+  above).
 
 Two deliverables follow from this result and are committed with it:
 
@@ -244,7 +254,8 @@ Two deliverables follow from this result and are committed with it:
   features and acceptance criteria for the T6 dataset search;
 - the **owner decision package** for the `MEASURE` vs `CALIBRATE` action
   (`docs/D_NEG_ACTION_DECISION.md`) — options, evidence and what each would
-  change, with no decision taken here (rule 10).
+  change; no decision was taken in this document (rule 10), and the owner
+  subsequently chose option C (conditional `CALIBRATE`).
 
 A third, synthetic-only deliverable dry-runs the identification machinery the
 decision package's gates 2/3 require: joint least-squares recovery of the three

@@ -83,7 +83,11 @@ negative / NMC positive ("graphite_LGM50"/"nmc_LGM50" data), voltage window
 ### 2.7 GITT-D specification for the negative diffusivity (2026-11-27)
 
 `Negative particle diffusivity [m2.s-1]` is documented `UNOBSERVABLE` from
-voltage-only ≤2C and is therefore actioned `MEASURE`. The v0.3 observable
+voltage-only ≤2C (the P2 basis for the historical `MEASURE` action). Owner
+decision C (conditional `CALIBRATE`) stands with its four prerequisites
+pending, so under rule 10 the committed assembly dossier currently records
+`FIX` / `UNOBSERVABLE`, not `CALIBRATE` (`docs/D_NEG_ACTION_DECISION.md`).
+The v0.3 observable
 diagnostics (`results/observables/diffusivity_multi_observable_fim.{json,md}`,
 `results/observables/joint_diffusivity_fim.{json,md}`, all **SYNTHETIC**)
 specify what a measurement must look like to make it locally observable. This

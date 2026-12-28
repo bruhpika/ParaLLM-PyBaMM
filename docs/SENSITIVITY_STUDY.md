@@ -639,9 +639,12 @@ same residual/bounds; earlier stages held at declared truth). Δχ² threshold
 | Positive particle diffusivity [m2.s-1] | stage C | unresolved_no_within_threshold_point (coarse) | none | 249.4 |
 
 The committed `profiles_weak_params/report.json` still carries the older
-`unbounded_or_flat` label for the two D_neg/D_pos rows: `profile_scale_block`
-currently assigns that label to *any* grid with no within-threshold point, and
-the result JSON is deliberately not rewritten here (classifier fix pending).
+`unbounded_or_flat` label for the two D_neg/D_pos rows: the raw result JSON is
+deliberately not rewritten here. `calibration/staged.py::profile_scale_block`
+now distinguishes `unresolved_grid_misses_ci`,
+`unresolved_no_converged_points` and `unbounded_or_flat` (fixed 2026-12-28
+with unit tests), so the table above uses the corrected classification; any
+re-run would emit the `unresolved_*` label rather than claiming flatness.
 
 **Reading:** cation transference shows a minimum but a wide interval (weakly pinned, consistent with 29% single-seed error). Separator Bruggeman is one-sided on this grid. **D_neg (max Δχ² 720.7) and D_pos (249.4) have no grid point inside the 95 % region, so their intervals are unresolved** — these are coarse, non-converged diagnostics, **not proofs of flatness or unboundedness**. Across the four profiles only 8/20 grid points report `success: true` (Stage E and F each 1/5, hitting `max_nfev`), and the Stage C grids (0.1–10.0) miss the global optimum near scale 1.13/1.14. Additional caveat: although `profile_scale_block` is passed two scale names for each Stage C profile, the residuals hold the companion diffusivity fixed (D_pos at its declared truth in `dneg_residual`; D_neg at nominal 1.0 in `dpos_residual`), so the second free parameter was **not re-optimised** and the Δχ² curves are conditional on it. Neither row should be read as a reversal of §9's D_pos recovery; both need a finer grid, converged `max_nfev`, and genuine companion re-optimisation before any flat/unbounded claim.
 
@@ -734,9 +737,10 @@ flags (`synthetic_only: true`, `experimental_validation_claimed: false`,
 `identifiability_proven: false`, `registry_values_written: false`,
 `dossier_decisions_changed: false`).
 
-**Gating consequence:** P1c-T2 (5-seed `mesh_60` staged fit, config
+**Gating consequence (as of T1):** P1c-T2 (5-seed `mesh_60` staged fit, config
 `configs/p2/staged_fit_extension_multiseed_mesh60.yaml` declared but **NOT
-run**) remains **GATED on prerequisite P2 not met**.
+run**) was **GATED on prerequisite P2 not met**. T1b and T1c below resolve P2;
+see the final consequence at the end of §12.5 for the current status.
 
 Supporting engineering fixes landed with T1: `compute_eis(..., var_pts=...)`
 mesh plumbing; partial-`var_pts` merge with `model.default_var_pts` in the

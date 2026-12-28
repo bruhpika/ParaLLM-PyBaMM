@@ -7,6 +7,19 @@ was enacted. Anything not enactable without owner credentials is marked
 **BLOCKED (owner action)**. The owner can overturn any decision here; the
 record exists so that each choice is auditable and reversible.
 
+> **Status reconciliation (2026-12-28).** This is a dated decision record; the
+> statements below describe the 2026-12-13 state. Since then: (1) under the
+> owner's explicit 2026-12-21 override, a bounded, auditable SYNTHETIC V2.6
+> workflow demo landed (`results/v2/closed_loop_demo/`) — V2.5 remains
+> **formally closed with its exit criterion unmet** and V2.6 remains
+> **hard-gated (D9)**; this is not scientific validation. (2) D-5's "keep
+> `MEASURE`" wording describes the dossier at that date; owner decision C
+> (conditional `CALIBRATE`) stands with its four prerequisites pending, and the
+> committed `results/sensitivity/assembly_lgm50/report.json` records
+> `neg_particle_diffusivity` as `FIX` / `UNOBSERVABLE` (rule 10;
+> `docs/D_NEG_ACTION_DECISION.md`).
+> `TODO.md` is fully closed (2026-12-28).
+
 ## D-1. PyPI release version: `0.2.0b2` (not `0.2.0`)
 
 - **Options:** publish as `0.2.0` (final) · publish as `0.2.0b2` · hold.

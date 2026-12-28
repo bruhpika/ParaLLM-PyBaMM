@@ -183,9 +183,9 @@ Every benchmark number in this file and under `results/` was produced while the
 its segment index) is no longer tracked: it is copyrighted third-party
 material, fetched locally instead. To reproduce the numbers:
 
-1. Fill the verified publisher-PDF sha256 in `docs/DATA_PROVENANCE.md` on the
-   `Chen2020 article PDF sha256:` line. It is currently `TODO (owner to fill)`;
-   no PDF hash was recorded in the repository, so none was invented.
+1. Use the verified publisher-PDF sha256 recorded in `docs/DATA_PROVENANCE.md`
+   on the `Chen2020 article PDF sha256:` line (previously `TODO (owner to fill)`;
+   the hash is now recorded, none was invented).
 2. Obtain the publisher PDF yourself (DOI `10.1149/1945-7111/ab9050`) and run:
 
    ```bash

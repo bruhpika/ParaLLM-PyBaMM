@@ -42,4 +42,21 @@ the owner's 2026-12-21 override — a software/workflow audit only, not
 scientific validation. See the
 [V2.5 closure record](issues/V2.5_exit_criterion_not_met.md).
 
+## Current records
+
+- [Sensitivity study](SENSITIVITY_STUDY.md) — §7.3 documents the first
+  human-approved LG M50 export (82 values: 9 `USE` + 73 `FIX`; 14 `CALIBRATE`
+  excluded) and §12.5 documents the exact-protocol convergence gate:
+  default mesh unconverged, pre-declared `rp_480` mesh `MESH_CONVERGED`
+  (13/13 pass, EIS mesh-only), prerequisite P2 met, and T2 five-seed fit
+  **not yet run**. All synthetic diagnostics; no identifiability or
+  experimental validation claimed.
+- [Diffusivity action decision](D_NEG_ACTION_DECISION.md) — owner decision C
+  (conditional `CALIBRATE`) stands with its four prerequisites pending; under
+  rule 10 the committed `results/sensitivity/assembly_lgm50/report.json`
+  records `FIX` / `UNOBSERVABLE`, unchanged.
+- [Roadmap v0.2](ROADMAP_V0.2.md) and
+  [V2 execution plan](V2_EXECUTION_PLAN.md) — milestone status and D9 hard-gate
+  context, including the recorded 2026-12-21 owner override.
+
 <div class="pl-next">next: parallm doctor</div>

@@ -25,7 +25,16 @@ Automated assembly from papers remains incomplete: the pipeline is proven end
 to end only on a **synthetic fixture** (extract → validate → review → promote →
 assemble → approve → export → load in PyBaMM). On real papers the offline
 extractor still abstains on the Laue 2021 PDF rather than producing trustworthy
-values.
+values. The first human-approved LG M50 export (82 values: 9 `USE` + 73 `FIX`;
+14 `CALIBRATE` excluded) is an approved baseline, not a calibrated or validated
+parameter set (`docs/SENSITIVITY_STUDY.md` §7.3). The P1c exact-protocol
+convergence gate found the default mesh unconverged and confirmed the
+pre-declared `rp_480` mesh `MESH_CONVERGED` (13/13 pass, EIS mesh-only,
+synthetic); prerequisite P2 is met, while the T2 five-seed fit is **not yet
+run** (`docs/SENSITIVITY_STUDY.md` §12.5). Owner decision C on
+`neg_particle_diffusivity` (conditional `CALIBRATE`) stands with prerequisites
+pending, so the committed dossier records `FIX` / `UNOBSERVABLE` under rule 10
+(`docs/D_NEG_ACTION_DECISION.md`).
 
 PARALLM is a closed-loop research framework for parameterizing physics-based
 lithium-ion battery models built on [PyBaMM](https://pybamm.org). Its unit of
@@ -321,8 +330,10 @@ positive beats baseline 15/18 and negative does not 18/18 — also **SYNTHETIC**
   aggregates are public.
 - The v4 scorer (protocol-context fix) and the fixture's chemistry gold labels
   were **revised after the first results were seen** — v4 was not pre-registered.
-- V2.5 is **closed with the exit criterion unmet**; V2.6 remains hard-gated.
-  See `docs/issues/V2.5_exit_criterion_not_met.md`.
+- V2.5 is **closed with the exit criterion unmet**; V2.6 remains hard-gated
+  (D9), with a bounded SYNTHETIC workflow audit demo landed under the recorded
+  2026-12-21 owner override — not scientific validation. See
+  `docs/issues/V2.5_exit_criterion_not_met.md`.
 - Observability covers **only the protocols recorded in `results/p2/`**
   (0.5C/1C/2C discharge; 1C and 0.5C+1C+2C synthetic fits). Other parameters are
   explicitly `not_assessed`, never silently fitted.

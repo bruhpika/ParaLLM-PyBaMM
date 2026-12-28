@@ -74,6 +74,7 @@ nav:
       - Roadmap v0.2: ROADMAP_V0.2.md
       - V2 execution plan: V2_EXECUTION_PLAN.md
       - V2 private v4 benchmark: V2_PRIVATE_V4_BENCHMARK.md
+      - V0.3 unstall plan (research proposal): V0.3_UNSTALL_PLAN.md
       - CLI release checklist: CLI_RELEASE_CHECKLIST.md
 markdown_extensions:
   - admonition

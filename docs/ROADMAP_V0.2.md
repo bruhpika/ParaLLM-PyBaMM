@@ -241,11 +241,13 @@ decisions as the dossier (V2.2), then make them scientifically meaningful
 
 ### 4.2 The closed loop is gated on V2.1–V2.5 (hard gate)
 
-**V2.6 may not start** until V2.1, V2.2, V2.3 and V2.4 have all met their exit
-criteria, the synthetic validation is stable across repeats, the dossier
-has been reviewed by the scientific decision-maker on a real parameter set,
-**and the V2.5 evidence-layer exit criterion has been met** (owner decision
-2026-11-22: held until the V2.5 exit criterion closes).
+**D9 hard gate: V2.6 may not start** until V2.1, V2.2, V2.3 and V2.4 have all
+met their exit criteria, the synthetic validation is stable across repeats, the
+dossier has been reviewed by the scientific decision-maker on a real parameter
+set, **and the V2.5 evidence-layer exit criterion has been met** (owner decision
+2026-11-22: held until the V2.5 exit criterion closes). A bounded SYNTHETIC
+workflow audit demo was later landed under the recorded 2026-12-21 owner
+override (see below); the gate itself stays shut and V2.5 stays closed-unmet.
 
 **Gate status (2026-12-13):** V2.1 ✅ (agreement 0.958 against
 **owner-reviewed** labels, 2026-11-20), V2.3 ✅ (P2 finding reproduced in the
@@ -298,6 +300,10 @@ prevent.
 - Starting the closed loop before V2.1–V2.5 are reliable (D9).
 
 ## 7. TODO (carried into the queue, not v0.2 scope)
+
+*Queue status (2026-12-28): `TODO.md` itself is fully closed; the entries below
+are retained as the historical v0.2-out-of-scope queue with their current
+statuses (open scientific/owner blockers remain open).*
 
 1. **Multi-chemistry coverage (LFP/graphite, NMC811, Li-metal)** — needs its own
    parameter sets + applicability rules; highest-value v0.3 item. **Implemented
@@ -385,9 +391,10 @@ prevent.
    experimental GITT dataset (`docs/EXPERIMENTAL_DATA_REQUIREMENTS.md` §2.7)
    and the owner decision package for `MEASURE` vs `CALIBRATE`
    (`docs/D_NEG_ACTION_DECISION.md`). **Owner decision (2026-11-27): option C —
-   conditional `CALIBRATE`**; the action stays `MEASURE` until a §2.7 dataset,
-   a synthetic joint recovery, a closed profile likelihood and a pre-declared
-   data split are all recorded. Those prerequisites remain pending, so the
+   conditional `CALIBRATE`**; at that date the action was `MEASURE` and was to
+   stay unchanged until a §2.7 dataset, a synthetic joint recovery, a
+   closed profile likelihood and a pre-declared data split are all recorded.
+   Those prerequisites remain pending, so the
    deterministic observability join is unchanged and no dossier write occurs
    (AGENTS.md rule 10): `results/sensitivity/assembly_lgm50/report.json`
    records `neg_particle_diffusivity` as decision `FIX`, identifiability

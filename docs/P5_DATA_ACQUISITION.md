@@ -29,10 +29,16 @@ standardized charge (CC-CV, documented), then galvanostatic **discharge at
 0.5C / 1C / 2C** (and a low-rate C/20–C/30 OCV reference) over 2.5–4.2 V, with
 rest/relaxation recorded, time-synchronized V/I/T, documented cell history and a
 clear license permitting research use. Calibration and validation subsets must be
-disjoint (rule 9). For `neg_particle_diffusivity` (action `MEASURE`), the
-dataset should additionally contain a **low-SOC GITT / pulse-relaxation block**
-matching `docs/EXPERIMENTAL_DATA_REQUIREMENTS.md` §2.7 (20 % SOC start, 0.2C,
-120 s pulse / 180 s rest × 5, ≤ 1 s sampling during the pulse).
+disjoint (rule 9). For `neg_particle_diffusivity` (P2 voltage-only assessment:
+`UNOBSERVABLE`, historically actioned `MEASURE`), the dataset should
+additionally contain a **low-SOC GITT / pulse-relaxation block** matching
+`docs/EXPERIMENTAL_DATA_REQUIREMENTS.md` §2.7 (20 % SOC start, 0.2C, 120 s
+pulse / 180 s rest × 5, ≤ 1 s sampling during the pulse). Note: owner decision C
+(conditional `CALIBRATE`, 2026-11-27) stands with its four prerequisites
+pending, and under rule 10 the current committed
+`results/sensitivity/assembly_lgm50/report.json` records `FIX` /
+`UNOBSERVABLE`; no dossier change has been made
+(`docs/D_NEG_ACTION_DECISION.md`).
 
 ### Unresolved / acquisition-needed candidates
 
@@ -52,8 +58,11 @@ license verification**; the T6 deliverable is an experiment design (not a
 calibration run) — see `P5_REAL_DATA_EXPERIMENT_DESIGN.md`. The GITT block that
 would make the negative diffusivity identifiable is specified in
 `docs/EXPERIMENTAL_DATA_REQUIREMENTS.md` §2.7 (2026-11-27, model-derived), and
-the `MEASURE` vs `CALIBRATE` action for that parameter is an open owner decision
-(`docs/D_NEG_ACTION_DECISION.md`).
+the `MEASURE` vs `CALIBRATE` action was decided by the owner as **option C
+(conditional `CALIBRATE`, 2026-11-27)**; its four prerequisites are still
+pending, so no dossier/registry/gate write has been made and the committed
+`assembly_lgm50` report records `FIX` / `UNOBSERVABLE` (rule 10;
+`docs/D_NEG_ACTION_DECISION.md`).
 
 **Post-audit addition (2026-12-13):** a licence-cleared
 candidate was identified outside the repository — Brosa Planella et al. (2021),
