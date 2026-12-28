@@ -702,3 +702,181 @@ def test_multiseed_wrapper_main_no_temp_config_and_full_manifest(
         if p.is_file() and p != run_dir / "manifest.json"
     }
     assert set(outputs) == on_disk
+
+
+# ---------------------------------------------------------------------------
+# P1c-T1 follow-up: wrapper numerics_override plumbing. Deterministic; no
+# PyBaMM solve anywhere (the only PyBaMM touch is DFN().default_var_pts,
+# already exercised by the validation tests above).
+# ---------------------------------------------------------------------------
+def _converged_numerics() -> dict:
+    ext = _load_bench("staged_fit_extension")
+    return ext.validate_numerics(
+        {
+            "var_pts": {"x_n": 80, "x_s": 80, "x_p": 80, "r_n": 80, "r_p": 480},
+            "rtol": 1.0e-5,
+            "atol": 1.0e-7,
+        }
+    )
+
+
+def test_numerics_override_validates_good_and_bad_keys() -> None:
+    ext = _load_bench("staged_fit_extension")
+    good = _converged_numerics()
+
+    base = {"seed": 1, "run_id": "r"}
+    out = ext.apply_numerics_override(base, good)
+    assert out["numerics"] == good
+    assert out["seed"] == 1
+    # input config untouched (in-memory only); no config file is written
+    assert "numerics" not in base
+    # None: behaviour unchanged (no numerics injected)
+    assert "numerics" not in ext.apply_numerics_override(base, None)
+    # invalid keys are rejected loudly, never silently ignored
+    with pytest.raises(ValueError, match="unknown keys"):
+        ext.apply_numerics_override({}, {"name": "mesh_60"})
+    with pytest.raises(ValueError, match="not in the installed DFN"):
+        ext.apply_numerics_override({}, {"var_pts": {"x_typo": 20}})
+    with pytest.raises(ValueError, match="positive integer"):
+        ext.apply_numerics_override({}, {"var_pts": {"x_n": 0}})
+    with pytest.raises(ValueError, match="positive finite"):
+        ext.apply_numerics_override({}, {"rtol": 0.0})
+    with pytest.raises(ValueError, match="mapping"):
+        ext.apply_numerics_override({}, ["not", "a", "mapping"])
+
+
+def test_run_rejects_bad_numerics_override_before_any_solve(tmp_path) -> None:
+    import inspect as _inspect
+    from pathlib import Path as _P
+
+    ext = _load_bench("staged_fit_extension")
+    sig = _inspect.signature(ext.run)
+    assert "numerics_override" in sig.parameters
+    assert sig.parameters["numerics_override"].default is None
+
+    committed = (
+        _P(__file__).resolve().parents[2] / "configs" / "p2" / "staged_fit_extension.yaml"
+    )
+    out_dir = tmp_path / "out"
+    # invalid override raises at validation, before any solve or file write
+    with pytest.raises(ValueError, match="unknown keys"):
+        ext.run(committed, out_dir, numerics_override={"name": "mesh_60"})
+    assert not out_dir.exists()
+
+
+def test_multiseed_wrapper_passes_validated_numerics_to_ext_run(
+    tmp_path, monkeypatch
+) -> None:
+    """Wrapper main() with a stubbed engine: validated numerics reach ext.run."""
+    import json as _json
+    from pathlib import Path as _Path
+
+    ms = _load_bench("staged_fit_extension_multiseed")
+    ext = _load_bench("staged_fit_extension")
+    expected = _converged_numerics()
+    captured: list[dict] = []
+
+    class _StubExt:
+        SCOPE_FLAGS = dict(ext.SCOPE_FLAGS)
+        validate_numerics = staticmethod(ext.validate_numerics)
+
+        @staticmethod
+        def installed_pybamm_version() -> str:
+            return "0.0-stub"
+
+        @staticmethod
+        def run(config_path, out_root, seed_override=None, numerics_override=None):
+            # Wrapper numerics arrive validated, in memory, per seed.
+            assert seed_override is not None
+            assert numerics_override is not None
+            assert _Path(config_path).name == "staged_fit_extension.yaml"
+            captured.append({"seed": seed_override, "numerics": numerics_override})
+            out_root.mkdir(parents=True, exist_ok=True)
+            payload = _mk_report(int(seed_override), [2.0, 20.0, 30.0])
+            payload["numerics"] = {"source": "config_numerics"}
+            (out_root / "report.json").write_text(
+                _json.dumps(payload), encoding="utf-8"
+            )
+            return payload, out_root
+
+        @staticmethod
+        def aggregate_multiseed_reports(reports, *, min_seeds=None):
+            return ext.aggregate_multiseed_reports(reports, min_seeds=min_seeds)
+
+    monkeypatch.setattr(ms, "_load_ext", lambda: _StubExt)
+    wrapper_rel = "configs/p2/staged_fit_extension_multiseed_converged.yaml"
+    wrapper_path = ms.REPO / wrapper_rel
+    wrapper_cfg = ms.load_config(wrapper_path)
+    seeds, min_seeds = ms.resolve_run_plan(wrapper_cfg)
+    assert min_seeds == 5 and len(seeds) == 5
+
+    out_root = tmp_path / "sensitivity"
+    rc = ms.main(["--config", wrapper_rel, "--out", str(out_root)])
+    assert rc == 0
+
+    # every seed got the same validated override; no solve was performed
+    assert len(captured) == 5
+    assert [rec["seed"] for rec in captured] == seeds
+    for rec in captured:
+        assert rec["numerics"] == expected
+
+    run_dir = out_root / str(wrapper_cfg["run_id"])
+    # aggregate report records the effective wrapper numerics (plus base hash)
+    agg = _json.loads((run_dir / "report.json").read_text(encoding="utf-8"))
+    assert agg["wrapper_numerics"] == expected
+    assert agg["base_config_sha256"] == ms.sha256_file(
+        ms.REPO / str(wrapper_cfg["base_config"])
+    )
+    # manifest inputs record it too, alongside both committed config hashes
+    manifest = _json.loads((run_dir / "manifest.json").read_text(encoding="utf-8"))
+    assert manifest["inputs"]["wrapper_numerics"] == expected
+    assert manifest["inputs"]["wrapper_config"]["sha256"] == ms.sha256_file(
+        wrapper_path
+    )
+    assert manifest["inputs"]["base_config"]["sha256"] == ms.sha256_file(
+        ms.REPO / str(wrapper_cfg["base_config"])
+    )
+    # no per-seed config file anywhere under the output tree
+    stray = [p for p in run_dir.rglob("*") if p.suffix == ".yaml"]
+    assert stray == []
+
+
+def test_wrapper_configs_load_validate_and_resolve_run_plan() -> None:
+    from pathlib import Path as _P
+
+    ms = _load_bench("staged_fit_extension_multiseed")
+    ext = _load_bench("staged_fit_extension")
+    cfg_dir = _P(__file__).resolve().parents[2] / "configs" / "p2"
+    names = [
+        "staged_fit_extension_multiseed.yaml",
+        "staged_fit_extension_multiseed_mesh60.yaml",
+        "staged_fit_extension_multiseed_converged.yaml",
+    ]
+    for name in names:
+        cfg = ms.load_config(cfg_dir / name)
+        seeds, min_seeds = ms.resolve_run_plan(cfg)
+        assert len(seeds) == min_seeds == 5
+        assert cfg["base_config"] == "configs/p2/staged_fit_extension.yaml"
+        numerics = cfg.get("numerics")
+        if numerics is not None:
+            # unknown keys (e.g. the former `name:` key) would raise loudly
+            validated = ext.validate_numerics(numerics)
+            assert validated == numerics
+
+    # mesh60 wrapper: only allowed numerics keys remain
+    mesh60 = ms.load_config(cfg_dir / "staged_fit_extension_multiseed_mesh60.yaml")
+    assert set(mesh60["numerics"]) <= {"var_pts", "rtol", "atol"}
+    assert mesh60["numerics"]["var_pts"] == {
+        "x_n": 60, "x_s": 60, "x_p": 60, "r_n": 60, "r_p": 60,
+    }
+
+    # converged wrapper pins the P2-converged mesh verbatim (declared-only)
+    conv = ms.load_config(cfg_dir / "staged_fit_extension_multiseed_converged.yaml")
+    assert conv["run_id"] == "staged_fit_extension_multiseed_converged"
+    assert conv["min_seeds"] == 5
+    assert conv["numerics"] == _converged_numerics()
+    assert conv["classification_thresholds"] == {
+        "within_10pct": 10.0,
+        "within_25pct": 25.0,
+        "require_common_all_seeds": True,
+    }

@@ -1,9 +1,10 @@
 # Multiseed staged-extension run on the mesh_60 numerics — SYNTHETIC wrapper
-# config (rule 7/8). DECLARED ONLY in P1c-T1: this config is not executed by
-# the protocol-convergence gate; it pins the follow-up multiseed run that
-# re-runs configs/p2/staged_fit_extension.yaml at every seed below with the
-# mesh_60 mesh/solver numerics so recovery classification can be checked for
-# seed AND numerical-mesh stability.
+# config (rule 7/8). DECLARED ONLY in P1c-T1 and SUPERSEDED FOR T2 by
+# configs/p2/staged_fit_extension_multiseed_converged.yaml (the P2-converged
+# numerics): this config is not executed by the T2 gate; it pins the follow-up
+# multiseed run that re-runs configs/p2/staged_fit_extension.yaml at every
+# seed below with the mesh_60 mesh/solver numerics so recovery classification
+# can be checked for seed AND numerical-mesh stability.
 #
 # Recovery classification thresholds mirror the staged extension's declared
 # counts (within 10% / within 25%); require_common_all_seeds demands that a
@@ -14,10 +15,12 @@ base_config: configs/p2/staged_fit_extension.yaml
 seeds: [20261226, 20261227, 20261228, 20261229, 20261230]
 min_seeds: 5
 
-# Numerics applied to every run of the base config (var_pts keys verified
-# against DFN().default_var_pts at run time; rtol/atol select IDAKLUSolver).
+# Numerics applied in memory to every run of the base config. Allowed keys
+# only: var_pts, rtol, atol — validate_numerics rejects anything else (the
+# former `name: mesh_60` key here was invalid and has been removed). var_pts
+# keys are verified against DFN().default_var_pts at run time; rtol/atol
+# select IDAKLUSolver.
 numerics:
-  name: mesh_60
   var_pts: {x_n: 60, x_s: 60, x_p: 60, r_n: 60, r_p: 60}
   rtol: 1.0e-4
   atol: 1.0e-6

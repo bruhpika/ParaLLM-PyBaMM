@@ -1,0 +1,384 @@
+{
+  "config": {
+    "conditions": [
+      {
+        "kind": "trace",
+        "name": "3C_kinetics",
+        "source": "stage_d_kinetics.conditions[0]",
+        "steps": [
+          "Discharge at 3C for 90 s"
+        ],
+        "t_query": [
+          0.0,
+          90.0,
+          61
+        ]
+      },
+      {
+        "frequencies_Hz": [
+          0.01,
+          10000.0,
+          40
+        ],
+        "initial_soc": 0.5,
+        "kind": "eis",
+        "name": "EIS_stage_d",
+        "noise_sigma_Z_Ohm": 0.0001,
+        "source": "stage_d_kinetics.eis"
+      }
+    ],
+    "description": "Pre-declared r_p-only radial-mesh ladder at fixed base mesh 80 for the two weak staged-extension conditions (3C_kinetics, EIS_stage_d). Tests the verified O(1/N) convergence law dominated by r_p without relaxing any pre-declared threshold or changing any protocol field. Gate level rp_480, reference level rp_640; EIS mesh-only (EISSimulation.solve in pinned PyBaMM 26.8.0.0 has no rtol/atol). SYNTHETIC numerical verification only (rules 7/8/10); no fitting, no parameter writes.\n",
+    "gate_level": "rp_480",
+    "levels": [
+      {
+        "atol": 1e-07,
+        "name": "base_80",
+        "rtol": 1e-05,
+        "var_pts": {
+          "r_n": 80,
+          "r_p": 80,
+          "x_n": 80,
+          "x_p": 80,
+          "x_s": 80
+        }
+      },
+      {
+        "atol": 1e-07,
+        "name": "rp_160",
+        "rtol": 1e-05,
+        "var_pts": {
+          "r_n": 80,
+          "r_p": 160,
+          "x_n": 80,
+          "x_p": 80,
+          "x_s": 80
+        }
+      },
+      {
+        "atol": 1e-07,
+        "name": "rp_240",
+        "rtol": 1e-05,
+        "var_pts": {
+          "r_n": 80,
+          "r_p": 240,
+          "x_n": 80,
+          "x_p": 80,
+          "x_s": 80
+        }
+      },
+      {
+        "atol": 1e-07,
+        "name": "rp_320",
+        "rtol": 1e-05,
+        "var_pts": {
+          "r_n": 80,
+          "r_p": 320,
+          "x_n": 80,
+          "x_p": 80,
+          "x_s": 80
+        }
+      },
+      {
+        "atol": 1e-07,
+        "name": "rp_480",
+        "rtol": 1e-05,
+        "var_pts": {
+          "r_n": 80,
+          "r_p": 480,
+          "x_n": 80,
+          "x_p": 80,
+          "x_s": 80
+        }
+      },
+      {
+        "atol": 1e-07,
+        "name": "rp_640",
+        "rtol": 1e-05,
+        "var_pts": {
+          "r_n": 80,
+          "r_p": 640,
+          "x_n": 80,
+          "x_p": 80,
+          "x_s": 80
+        }
+      }
+    ],
+    "model_name": "DFN",
+    "noise_sigma_V": 0.002,
+    "noise_sigma_Z_Ohm": 0.0001,
+    "parameter_set": "Chen2020",
+    "reference_level": "rp_640",
+    "run_id": "rp_mesh_diagnostic",
+    "seed": 20261226,
+    "source_staged_config": "configs/p2/staged_fit_extension.yaml",
+    "thresholds": {
+      "eis_max_abs_Ohm": 0.0002,
+      "eis_rmse_Ohm": 5e-05,
+      "gitt_feature_max_abs_mV": 2.0,
+      "gitt_feature_rmse_mV": 0.5,
+      "trace_max_abs_mV": 2.0,
+      "trace_rmse_mV": 0.5
+    },
+    "weak_multiplier": 2.0
+  },
+  "config_path": "configs/p2/rp_mesh_diagnostic.yaml",
+  "config_sha256": "83e1a933e0f1595a5750ab6b7a2d70a534ba7f9f6bd687848ac48401a3a69d2c",
+  "description": "Pre-declared r_p-only radial-mesh ladder at fixed base mesh 80 for the two weak staged-extension conditions (3C_kinetics, EIS_stage_d). Tests the verified O(1/N) convergence law dominated by r_p without relaxing any pre-declared threshold or changing any protocol field. Gate level rp_480, reference level rp_640; EIS mesh-only (EISSimulation.solve in pinned PyBaMM 26.8.0.0 has no rtol/atol). SYNTHETIC numerical verification only (rules 7/8/10); no fitting, no parameter writes.\n",
+  "dossier_decisions_changed": false,
+  "environment": {
+    "packages": {
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "yaml": "6.0.3"
+    },
+    "pybamm_version": "26.8.0.0",
+    "python": "3.14.10"
+  },
+  "experimental_validation_claimed": false,
+  "identifiability_proven": false,
+  "label": "SYNTHETIC \u2014 forward-only mesh/solver convergence gate on the exact staged-extension protocols; model-generated clean observables with no noise and no fit; not experimental validation (scientific rules 7 and 8)",
+  "noise_sigma_V": 0.002,
+  "noise_sigma_Z_Ohm": 0.0001,
+  "registry_values_written": false,
+  "results": {
+    "3C_kinetics": {
+      "kind": "trace",
+      "levels": {
+        "base_80": {
+          "error": null,
+          "metrics": {
+            "max_abs_mV": 4.5527982319986116,
+            "n_points": 61,
+            "rmse_mV": 0.8285595707854316
+          },
+          "runtime_s": 1.0673440209993714,
+          "solver_tolerance_applied": true
+        },
+        "rp_160": {
+          "error": null,
+          "metrics": {
+            "max_abs_mV": 1.109109793878904,
+            "n_points": 61,
+            "rmse_mV": 0.2024985831054916
+          },
+          "runtime_s": 1.6010523189997912,
+          "solver_tolerance_applied": true
+        },
+        "rp_240": {
+          "error": null,
+          "metrics": {
+            "max_abs_mV": 0.45608117862094844,
+            "n_points": 61,
+            "rmse_mV": 0.08364792617321186
+          },
+          "runtime_s": 2.2785390260014537,
+          "solver_tolerance_applied": true
+        },
+        "rp_320": {
+          "error": null,
+          "metrics": {
+            "max_abs_mV": 0.2159767059626283,
+            "n_points": 61,
+            "rmse_mV": 0.040079013566920965
+          },
+          "runtime_s": 3.023108235998734,
+          "solver_tolerance_applied": true
+        },
+        "rp_480": {
+          "error": null,
+          "metrics": {
+            "max_abs_mV": 0.04610703059482191,
+            "n_points": 61,
+            "rmse_mV": 0.007831323245854819
+          },
+          "runtime_s": 4.762931082999785,
+          "solver_tolerance_applied": true
+        },
+        "rp_640": {
+          "error": null,
+          "metrics": {
+            "max_abs_mV": 0.0,
+            "n_points": 61,
+            "rmse_mV": 0.0
+          },
+          "runtime_s": 7.7920229889996335,
+          "solver_tolerance_applied": true
+        }
+      }
+    },
+    "EIS_stage_d": {
+      "kind": "eis",
+      "levels": {
+        "base_80": {
+          "error": null,
+          "metrics": {
+            "max_abs_Ohm": 0.0003767029650571034,
+            "n_frequencies": 40,
+            "rmse_Ohm": 0.0001953758496496832
+          },
+          "runtime_s": 1.3434370329996455,
+          "solver_tolerance_applied": false
+        },
+        "rp_160": {
+          "error": null,
+          "metrics": {
+            "max_abs_Ohm": 0.00017420567343982623,
+            "n_frequencies": 40,
+            "rmse_Ohm": 8.879296068324174e-05
+          },
+          "runtime_s": 1.6897401910009648,
+          "solver_tolerance_applied": false
+        },
+        "rp_240": {
+          "error": null,
+          "metrics": {
+            "max_abs_Ohm": 0.00010173343391370306,
+            "n_frequencies": 40,
+            "rmse_Ohm": 5.072169821132856e-05
+          },
+          "runtime_s": 2.068936644000132,
+          "solver_tolerance_applied": false
+        },
+        "rp_320": {
+          "error": null,
+          "metrics": {
+            "max_abs_Ohm": 6.290883090240591e-05,
+            "n_frequencies": 40,
+            "rmse_Ohm": 3.083855205572029e-05
+          },
+          "runtime_s": 2.4843153029996756,
+          "solver_tolerance_applied": false
+        },
+        "rp_480": {
+          "error": null,
+          "metrics": {
+            "max_abs_Ohm": 2.159429101797406e-05,
+            "n_frequencies": 40,
+            "rmse_Ohm": 1.0316762323929821e-05
+          },
+          "runtime_s": 3.2362947709989385,
+          "solver_tolerance_applied": false
+        },
+        "rp_640": {
+          "error": null,
+          "metrics": {
+            "max_abs_Ohm": 0.0,
+            "n_frequencies": 40,
+            "rmse_Ohm": 0.0
+          },
+          "runtime_s": 4.096774304000064,
+          "solver_tolerance_applied": false
+        }
+      }
+    }
+  },
+  "run_id": "rp_mesh_diagnostic",
+  "runtime_s": 35.44483450300049,
+  "scientific_note": "Forward-only numerical convergence gate: agreement between mesh/solver levels on the declared synthetic protocols does not prove parameter identifiability (rule 7) and is not experimental validation (rule 8). No parameter is fitted, no noise is generated, no parameter value is written and no dossier decision is changed (rule 10).",
+  "scope_flags": {
+    "dossier_decisions_changed": false,
+    "experimental_validation_claimed": false,
+    "identifiability_proven": false,
+    "registry_values_written": false,
+    "synthetic_only": true
+  },
+  "seed": 20261226,
+  "source_staged_config": "configs/p2/staged_fit_extension.yaml",
+  "synthetic_only": true,
+  "thresholds": {
+    "eis_max_abs_Ohm": 0.0002,
+    "eis_rmse_Ohm": 5e-05,
+    "gitt_feature_max_abs_mV": 2.0,
+    "gitt_feature_rmse_mV": 0.5,
+    "trace_max_abs_mV": 2.0,
+    "trace_rmse_mV": 0.5
+  },
+  "verdicts": {
+    "eis_comparison": "mesh_only",
+    "eis_solver_note": "EISSimulation.solve in the pinned PyBaMM 26.8.0.0 accepts no rtol/atol; the EIS condition is therefore compared MESH-ONLY across levels and solver_tolerance_assessed is false.",
+    "gate_converged": true,
+    "gate_level": "rp_480",
+    "gate_level_present": true,
+    "gate_verdict": "MESH_CONVERGED",
+    "mesh_60_converged": null,
+    "per_level": {
+      "base_80": {
+        "all_pass": false,
+        "conditions": {
+          "3C_kinetics": "fail",
+          "EIS_stage_d": "fail"
+        },
+        "n_error": 0,
+        "n_fail": 2,
+        "n_pass": 0,
+        "n_weak": 0
+      },
+      "rp_160": {
+        "all_pass": false,
+        "conditions": {
+          "3C_kinetics": "pass",
+          "EIS_stage_d": "weak"
+        },
+        "n_error": 0,
+        "n_fail": 0,
+        "n_pass": 1,
+        "n_weak": 1
+      },
+      "rp_240": {
+        "all_pass": false,
+        "conditions": {
+          "3C_kinetics": "pass",
+          "EIS_stage_d": "weak"
+        },
+        "n_error": 0,
+        "n_fail": 0,
+        "n_pass": 1,
+        "n_weak": 1
+      },
+      "rp_320": {
+        "all_pass": true,
+        "conditions": {
+          "3C_kinetics": "pass",
+          "EIS_stage_d": "pass"
+        },
+        "n_error": 0,
+        "n_fail": 0,
+        "n_pass": 2,
+        "n_weak": 0
+      },
+      "rp_480": {
+        "all_pass": true,
+        "conditions": {
+          "3C_kinetics": "pass",
+          "EIS_stage_d": "pass"
+        },
+        "n_error": 0,
+        "n_fail": 0,
+        "n_pass": 2,
+        "n_weak": 0
+      },
+      "rp_640": {
+        "all_pass": true,
+        "conditions": {
+          "3C_kinetics": "pass",
+          "EIS_stage_d": "pass"
+        },
+        "n_error": 0,
+        "n_fail": 0,
+        "n_pass": 2,
+        "n_weak": 0
+      }
+    },
+    "reference_level": "rp_640",
+    "solver_tolerance_assessed": false,
+    "thresholds": {
+      "eis_max_abs_Ohm": 0.0002,
+      "eis_rmse_Ohm": 5e-05,
+      "gitt_feature_max_abs_mV": 2.0,
+      "gitt_feature_rmse_mV": 0.5,
+      "trace_max_abs_mV": 2.0,
+      "trace_rmse_mV": 0.5
+    },
+    "weak_multiplier": 2.0
+  }
+}

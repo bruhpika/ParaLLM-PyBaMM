@@ -1,0 +1,106 @@
+# Pre-declared positive-particle radial (r_p) mesh diagnostic for the two
+# protocols that remained weak in T1/T1b — SYNTHETIC numerical verification only.
+#
+# WHY THIS CONFIG EXISTS (written BEFORE running the diagnostic):
+# T1 (mesh_60 gate vs mesh_80 reference) and T1b (mesh_80 gate vs mesh_120
+# fine_reference) both returned UNRESOLVED_MESH_NOT_CONVERGED with the same two
+# weak conditions: 3C_kinetics and EIS_stage_d. Equal spacing in 1/N for
+# 60 -> 80 -> 120 (1/60-1/80 = 1/80-1/120 = 1/240) aliases a genuine O(1/N)
+# spatial error into an apparently constant EIS offset; a read-only source-level
+# probe of the exact Stage-D EIS condition found RMSE(ΔZ) ~= 0.0202 Ohm *
+# |1/N_a - 1/N_b| over N=60..200, with 99% of the mesh-80->160 difference
+# coming from the positive-particle radial domain r_p. PyBaMM 26.8.0.0's
+# EISSimulation uses a direct sparse LU solve with no rtol/atol knob, so there
+# is no solver-tolerance floor.
+#
+# This diagnostic pre-declares a NON-UNIFORM-IN-1/N r_p ladder at fixed base
+# mesh 80 in all other spatial domains, with gate level rp_480 and declared
+# reference rp_640, to test whether r_p refinement resolves both weak
+# conditions. NO threshold, frequency grid, SOC, current, duration or condition
+# is changed relative to configs/p2/protocol_convergence_fine.yaml (all
+# thresholds are verbatim T1/T1b pre-declared values). EIS remains MESH-ONLY.
+# If the gate does not converge at the declared levels, the result is reported
+# honestly as UNRESOLVED_MESH_NOT_CONVERGED — no post-hoc threshold relaxation,
+# frequency trimming, or mesh cherry-picking.
+#
+# Forward-only: clean deterministic observables (no fitting, no noise, no RNG
+# consumed). Not an identifiability proof (rule 7), not experimental validation
+# (rule 8), no registry/dossier/gate writes (rule 10).
+#
+# Run from the repo root:
+#   .venv/bin/python benchmarks/sensitivity/protocol_convergence.py \
+#       --config configs/p2/rp_mesh_diagnostic.yaml --out results/sensitivity
+
+run_id: rp_mesh_diagnostic
+description: >
+  Pre-declared r_p-only radial-mesh ladder at fixed base mesh 80 for the two
+  weak staged-extension conditions (3C_kinetics, EIS_stage_d). Tests the
+  verified O(1/N) convergence law dominated by r_p without relaxing any
+  pre-declared threshold or changing any protocol field. Gate level rp_480,
+  reference level rp_640; EIS mesh-only (EISSimulation.solve in pinned PyBaMM
+  26.8.0.0 has no rtol/atol). SYNTHETIC numerical verification only (rules
+  7/8/10); no fitting, no parameter writes.
+model_name: DFN
+parameter_set: Chen2020
+source_staged_config: configs/p2/staged_fit_extension.yaml
+
+seed: 20261226
+noise_sigma_V: 0.002
+noise_sigma_Z_Ohm: 1.0e-4
+
+gate_level: rp_480
+reference_level: rp_640
+weak_multiplier: 2.0
+
+thresholds:
+  trace_rmse_mV: 0.5
+  trace_max_abs_mV: 2.0
+  gitt_feature_rmse_mV: 0.5
+  gitt_feature_max_abs_mV: 2.0
+  eis_rmse_Ohm: 5.0e-5
+  eis_max_abs_Ohm: 2.0e-4
+
+# All five geometry keys are declared explicitly at every level: PyBaMM does
+# not merge a partial var_pts dict, so only r_p varies while x_n/x_s/x_p/r_n
+# stay at 80. Solver tolerances are held fixed at 1e-5/1e-7 (EIS ignores them).
+levels:
+  - name: base_80
+    var_pts: {x_n: 80, x_s: 80, x_p: 80, r_n: 80, r_p: 80}
+    rtol: 1.0e-5
+    atol: 1.0e-7
+  - name: rp_160
+    var_pts: {x_n: 80, x_s: 80, x_p: 80, r_n: 80, r_p: 160}
+    rtol: 1.0e-5
+    atol: 1.0e-7
+  - name: rp_240
+    var_pts: {x_n: 80, x_s: 80, x_p: 80, r_n: 80, r_p: 240}
+    rtol: 1.0e-5
+    atol: 1.0e-7
+  - name: rp_320
+    var_pts: {x_n: 80, x_s: 80, x_p: 80, r_n: 80, r_p: 320}
+    rtol: 1.0e-5
+    atol: 1.0e-7
+  - name: rp_480
+    var_pts: {x_n: 80, x_s: 80, x_p: 80, r_n: 80, r_p: 480}
+    rtol: 1.0e-5
+    atol: 1.0e-7
+  - name: rp_640
+    var_pts: {x_n: 80, x_s: 80, x_p: 80, r_n: 80, r_p: 640}
+    rtol: 1.0e-5
+    atol: 1.0e-7
+
+# Copied verbatim from configs/p2/protocol_convergence_fine.yaml (the two
+# conditions that were weak in T1/T1b).
+conditions:
+  - name: 3C_kinetics
+    kind: trace
+    source: stage_d_kinetics.conditions[0]
+    steps: ["Discharge at 3C for 90 s"]
+    t_query: [0.0, 90.0, 61]
+
+  - name: EIS_stage_d
+    kind: eis
+    source: stage_d_kinetics.eis
+    frequencies_Hz: [1.0e-2, 1.0e+4, 40]   # [f_min_Hz, f_max_Hz, n] -> 40 points
+    initial_soc: 0.5
+    noise_sigma_Z_Ohm: 1.0e-4

@@ -1,0 +1,168 @@
+# Full 13-condition confirmation at the pre-declared converged r_p mesh
+# (established by configs/p2/rp_mesh_diagnostic.yaml, MESH_CONVERGED at rp_480).
+# All thresholds and all 13 conditions are verbatim T1/T1b values — no relaxation.
+# SYNTHETIC forward-only numerical verification (rules 7/8/10).
+#
+# Run from the repo root:
+#   .venv/bin/python benchmarks/sensitivity/protocol_convergence.py #       --config configs/p2/protocol_convergence_converged.yaml --out results/sensitivity
+
+run_id: protocol_convergence_converged
+description: Full 13-condition confirmation of the pre-declared converged positive-particle radial mesh
+  (x_n=x_s=x_p=r_n=80, r_p=480 gate vs r_p=640 reference) established by configs/p2/rp_mesh_diagnostic.yaml
+  (MESH_CONVERGED on the two previously weak conditions 3C_kinetics and EIS_stage_d). All 13 conditions,
+  thresholds, noise floors, weak multiplier and metadata are verbatim from T1/T1b (NO relaxation). EIS
+  mesh-only (PyBaMM 26.8.0.0 EISSimulation.solve exposes no rtol/atol). SYNTHETIC forward-only numerical
+  verification (rules 7/8/10); no fitting, no writes.
+model_name: DFN
+parameter_set: Chen2020
+source_staged_config: configs/p2/staged_fit_extension.yaml
+seed: 20261226
+noise_sigma_V: 0.002
+noise_sigma_Z_Ohm: 0.0001
+gate_level: rp_480
+reference_level: rp_640
+weak_multiplier: 2.0
+thresholds:
+  trace_rmse_mV: 0.5
+  trace_max_abs_mV: 2.0
+  gitt_feature_rmse_mV: 0.5
+  gitt_feature_max_abs_mV: 2.0
+  eis_rmse_Ohm: 5.0e-05
+  eis_max_abs_Ohm: 0.0002
+levels:
+- name: rp_480
+  var_pts:
+    x_n: 80
+    x_s: 80
+    x_p: 80
+    r_n: 80
+    r_p: 480
+  rtol: 1.0e-05
+  atol: 1.0e-07
+- name: rp_640
+  var_pts:
+    x_n: 80
+    x_s: 80
+    x_p: 80
+    r_n: 80
+    r_p: 640
+  rtol: 1.0e-05
+  atol: 1.0e-07
+conditions:
+- name: C20_thermo
+  kind: trace
+  source: stage_b_thermodynamics.conditions[0]
+  steps:
+  - Discharge at C/20 for 43200 s
+  t_query:
+  - 0.0
+  - 43200.0
+  - 145
+- name: GITT_stage_c
+  kind: gitt
+  source: stage_c_particle_transport.gitt
+  current_A: 1.0
+  pulse_duration_s: 120.0
+  rest_duration_s: 180.0
+  n_pulses: 5
+  period_s: 30.0
+  initial_soc: 0.2
+- name: 3C_kinetics
+  kind: trace
+  source: stage_d_kinetics.conditions[0]
+  steps:
+  - Discharge at 3C for 90 s
+  t_query:
+  - 0.0
+  - 90.0
+  - 61
+- name: EIS_stage_d
+  kind: eis
+  source: stage_d_kinetics.eis
+  frequencies_Hz:
+  - 0.01
+  - 10000.0
+  - 40
+  initial_soc: 0.5
+  noise_sigma_Z_Ohm: 0.0001
+- name: 0p5C_electrolyte
+  kind: trace
+  source: stage_e_electrolyte_transport.conditions[0]
+  steps:
+  - Discharge at 0.5C for 600 s
+  t_query:
+  - 0.0
+  - 600.0
+  - 31
+- name: 1C_electrolyte
+  kind: trace
+  source: stage_e_electrolyte_transport.conditions[1]
+  steps:
+  - Discharge at 1C for 300 s
+  t_query:
+  - 0.0
+  - 300.0
+  - 31
+- name: 2C_electrolyte
+  kind: trace
+  source: stage_e_electrolyte_transport.conditions[2]
+  steps:
+  - Discharge at 2C for 200 s
+  t_query:
+  - 0.0
+  - 200.0
+  - 31
+- name: 0p5C_microstructure
+  kind: trace
+  source: stage_f_microstructure.conditions[0]
+  steps:
+  - Discharge at 0.5C for 600 s
+  t_query:
+  - 0.0
+  - 600.0
+  - 31
+- name: 1C_microstructure
+  kind: trace
+  source: stage_f_microstructure.conditions[1]
+  steps:
+  - Discharge at 1C for 300 s
+  t_query:
+  - 0.0
+  - 300.0
+  - 31
+- name: 2C_microstructure
+  kind: trace
+  source: stage_f_microstructure.conditions[2]
+  steps:
+  - Discharge at 2C for 200 s
+  t_query:
+  - 0.0
+  - 200.0
+  - 31
+- name: 0.5C
+  kind: trace
+  source: stage_g_held_out.held_out[0]
+  steps:
+  - Discharge at 0.5C for 1200 s
+  t_query:
+  - 0.0
+  - 1200.0
+  - 61
+- name: 1C
+  kind: trace
+  source: stage_g_held_out.held_out[1]
+  steps:
+  - Discharge at 1C for 600 s
+  t_query:
+  - 0.0
+  - 600.0
+  - 61
+- name: 2C
+  kind: trace
+  source: stage_g_held_out.held_out[2]
+  steps:
+  - Discharge at 2C for 300 s
+  t_query:
+  - 0.0
+  - 300.0
+  - 61

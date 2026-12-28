@@ -781,26 +781,96 @@ reference to the 120-point `fine_reference` changes the `mesh_60` comparison
 honestly (10/1/2), while T1b's declared gate level `mesh_80` reproduces the
 same `3C_kinetics` + `EIS_stage_d` weak pair as T1's `mesh_60`.
 
-**Key scientific finding — EIS error is mesh-insensitive.** T1 `mesh_60` vs
-`mesh_80` gave `EIS_stage_d` RMSE **8.243e-5 Ohm** (max 1.749e-4 Ohm);
-T1b `mesh_80` vs `fine_reference` (120) gives **8.352e-5 Ohm** (max 1.737e-4
-Ohm) — essentially unchanged across 60 / 80 / 120 points. The ~8e-5 Ohm offset
-is therefore **not** a spatial-discretisation error that further mesh
-refinement will remove; with no solver tolerances exposed by
-`EISSimulation.solve` in PyBaMM 26.8.0.0 (`solver_tolerance_assessed: false`),
-its cause is **unresolved** and requires separate diagnosis, **not** blind mesh
-refinement. By contrast `3C_kinetics` RMSE decreases **0.6688 → 0.5281 mV**
+**CORRECTION (2026-12-28) — the earlier "EIS error is mesh-insensitive across
+60/80/120 points" reading was WRONG.** It was an aliasing artifact of equal
+spacing in `1/N`: `1/60 − 1/80 = 1/80 − 1/120 = 1/240`, so a genuine **O(1/N)**
+spatial error produces *identical* increments for those two pairs and masquerades
+as a constant offset. A read-only source-level diagnosis of pinned PyBaMM
+26.8.0.0 found that `EISSimulation` uses a direct sparse LU solve (`spsolve`)
+with no `rtol`/`atol` knob and linear residuals of 1e-11..1e-9 — **no
+solver-tolerance floor** exists. The exact Stage-D EIS error follows
+`RMSE(ΔZ) ≈ 0.0202 Ohm × |1/N_a − 1/N_b|` over N=60..200. Single-domain
+refinement at fixed base mesh 80 isolated **99%** of the mesh-80→160 difference
+to the positive-particle radial domain `r_p` (`r_p`: 1.229e-4 Ohm RMSE;
+`x_p`/`x_n`/`r_n`/`x_s` each ≤1.5e-6 Ohm). **Mechanism hypothesis (NOT proven):**
+FVM resolution of the thin solid-diffusion boundary layer in the positive
+particle (`D_pos = 4e-15` vs `D_neg = 3.3e-14 m²/s`); quadratic
+`BoundaryValue` extrapolation only slightly reduces the error
+(8.24e-5 → 7.31e-5 Ohm), so it is only part of the cause. The T1b verdict
+`UNRESOLVED_MESH_NOT_CONVERGED` at `mesh_80` stands as the measured gate
+outcome, but its stated *interpretation* ("not removable by further mesh
+refinement") is **superseded** by the diagnosis and by T1c below. By contrast
+`3C_kinetics` RMSE decreases **0.6688 → 0.5281 mV**
 (max 3.2334 → 2.6186 mV) as the reference increases 80 → 120, converging
 slowly toward but **not meeting** the pre-declared 0.5 mV / 2.0 mV pass
 thresholds.
 
-**Gating consequence:** P1c-T2 (5-seed `mesh_60` staged fit,
-`configs/p2/staged_fit_extension_multiseed_mesh60.yaml`) remains **GATED on
-prerequisite P2 (`UNRESOLVED_MESH_NOT_CONVERGED`)**. No threshold was relaxed,
-no post-hoc retry on a yet finer mesh is claimed, and no registry/dossier/gate
-write occurred.
+**Gating consequence (as recorded at T1b; superseded by T1c below):** P1c-T2
+(5-seed `mesh_60` staged fit,
+`configs/p2/staged_fit_extension_multiseed_mesh60.yaml`) was **GATED on
+prerequisite P2 (`UNRESOLVED_MESH_NOT_CONVERGED`)** at that point. No threshold
+was relaxed, no post-hoc retry on a yet finer mesh is claimed here, and no
+registry/dossier/gate write occurred.
 
 **Scientific limits (rules 7/8/10):** synthetic forward-only numerical check —
 mesh/solver agreement does **not** prove parameter identifiability (rule 7), is
 **not** experimental validation and uses no experimental data (rules 8/9), and
 neither writes a parameter value nor changes a dossier decision (rule 10).
+
+#### P1c-T1c (r_p radial-mesh diagnostic and full 13-condition confirmation, 2026-12-28)
+
+Pre-declared diagnostic and confirmation following the `1/N`-aliasing
+correction above. Both use `benchmarks/sensitivity/protocol_convergence.py`,
+PyBaMM 26.8.0.0 / Python 3.14.10, **all thresholds verbatim and unrelaxed**
+(trace RMSE ≤ 0.5 mV / max ≤ 2.0 mV; GITT features 0.5 / 2.0 mV; EIS 5e-5 /
+2e-4 Ohm; `weak` = ×2.0), no frequency trimmed, forward-only clean synthetic
+observables (no noise generated, no fit performed).
+
+1. **Diagnostic:** `configs/p2/rp_mesh_diagnostic.yaml` (sha256
+   `83e1a933…`, runtime 35.4 s; artifacts
+   `results/sensitivity/rp_mesh_diagnostic/{report.json,summary.md,manifest.json}`).
+   Only the two previously weak conditions (`3C_kinetics`, `EIS_stage_d`) at
+   fixed `x_n=x_s=x_p=r_n=80`, `rtol=1e-5`/`atol=1e-7`, with a
+   **non-uniform-in-`1/N`** `r_p` ladder
+   `{80, 160, 240, 320, 480 (gate), 640 (reference)}`; EIS mesh-only.
+   **Verdict: `MESH_CONVERGED` at `rp_480`.** `3C_kinetics` RMSE
+   **0.8286 mV (fail)** at `base_80` → **0.2025 mV (pass)** at `rp_160` →
+   **0.0078 mV** at `rp_480`; `EIS_stage_d` RMSE
+   **1.954e-4 Ohm (fail)** at `base_80` → **3.084e-5 Ohm (pass)** at `rp_320` →
+   **1.032e-5 Ohm** at `rp_480`.
+2. **Full 13-condition confirmation:**
+   `configs/p2/protocol_convergence_converged.yaml` (sha256 `e19d525b…`,
+   runtime 161.0 s; artifacts
+   `results/sensitivity/protocol_convergence_converged/{report.json,summary.md,manifest.json}`)
+   at the same pre-declared converged mesh (`rp_480` gate vs `rp_640`
+   reference; `{x_n,x_s,x_p,r_n:80, r_p:480}`, `rtol=1e-5`, `atol=1e-7`),
+   with all 13 conditions and thresholds verbatim from T1/T1b.
+   **Verdict: `MESH_CONVERGED` — 13/13 pass, 0 weak / 0 fail / 0 error** at
+   `rp_480` (e.g. `3C_kinetics` 0.0078 mV / 0.0461 mV max;
+   `EIS_stage_d` 1.032e-5 Ohm / 2.159e-5 Ohm max). Config sha256 and output
+   file hashes match the manifests; SYNTHETIC scope flags intact
+   (`synthetic_only: true`, `experimental_validation_claimed: false`,
+   `identifiability_proven: false`, `registry_values_written: false`,
+   `dossier_decisions_changed: false`).
+
+**EIS mesh-only caveat:** `EISSimulation.solve` in pinned PyBaMM 26.8.0.0
+exposes no `rtol`/`atol`, so the EIS condition remains a **mesh-only** comparison
+(`eis_comparison: mesh_only`, `solver_tolerance_assessed: false`). EIS
+solver-tolerance sensitivity is therefore still **unassessed** by the installed
+API; the source-level diagnosis above rules out a solver-tolerance floor for the
+direct sparse LU solve, but does not replace an API-level tolerance sweep.
+
+**Consequence — prerequisite P2 is MET** for the declared converged numerics
+`{x_n,x_s,x_p:80, r_n:80, r_p:480}`, `rtol=1e-5`, `atol=1e-7` (EIS mesh-only);
+no threshold was relaxed and no frequencies were trimmed. **T2 (5-seed
+mesh-converged staged fit) is now unblocked in principle but NOT YET RUN.**
+
+**Important qualification on prior staged-fit numbers (rules 7/8/9/10):** the
+Stage-D EIS+3C kinetics results of §11 (`|corr| 0.622`, recovery 6.13 % / 0.55
+%) used the **default mesh 20 for BOTH synthetic data generation and the fit**,
+so discretisation error cancelled at the generating truth. Those numbers remain
+**default-mesh conditional diagnostics**, not converged-DFN identifiability
+evidence: a successful synthetic fit is not proof of identifiability (rule 7)
+and synthetic parameter recovery is not experimental validation (rule 8); no
+calibration data were used as independent validation (rule 9), and no parameter
+value or dossier/gate decision was written or changed (rule 10).

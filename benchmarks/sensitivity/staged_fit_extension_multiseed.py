@@ -15,6 +15,12 @@ Provenance rules enforced by construction (P1c-T1):
   file is ever written.
 * ``min_seeds`` comes from the wrapper config (default 5) and must be >= 5;
   runs with fewer seeds are rejected before any solve starts.
+* An optional wrapper ``numerics`` block (allowed keys only: ``var_pts``,
+  ``rtol``, ``atol``) is validated via ``staged_fit_extension.validate_numerics``
+  before any solve starts and applied in memory via
+  ``ext.run(..., numerics_override=...)``; the effective block is recorded in
+  the aggregate report and the manifest inputs. Absent block = base-config
+  numerics, exactly as before.
 * The manifest records sha256 of the wrapper config, the base config and
   every output file, plus ``pybamm_version`` and the SYNTHETIC scope flags.
 
@@ -157,6 +163,13 @@ def main(argv: list[str] | None = None) -> int:
         raise ValueError("wrapper config must define base_config (configs/...)")
     base_path = _require_committed_config(base_config, "base")
 
+    # Optional wrapper numerics: validated loudly (unknown/invalid keys raise)
+    # before any solve starts, then applied in memory via numerics_override.
+    # Absent block = base-config numerics, exactly as before.
+    numerics_override = cfg.get("numerics")
+    if numerics_override is not None:
+        numerics_override = ext.validate_numerics(numerics_override)
+
     seeds, min_seeds = resolve_run_plan(cfg)
 
     run_id = str(cfg.get("run_id", "staged_fit_extension_multiseed"))
@@ -174,7 +187,12 @@ def main(argv: list[str] | None = None) -> int:
         seed_out = out_root / "seeds" / f"seed{seed}"
         print(f"[{i}/{len(seeds)}] seed={seed} ...")
         t1 = time.perf_counter()
-        payload, report_path = ext.run(base_path, seed_out, seed_override=seed)
+        run_kwargs: dict[str, Any] = {}
+        if numerics_override is not None:
+            run_kwargs["numerics_override"] = numerics_override
+        payload, report_path = ext.run(
+            base_path, seed_out, seed_override=seed, **run_kwargs
+        )
         dt = time.perf_counter() - t1
         reports.append(payload)
         per_seed.append({
@@ -195,6 +213,7 @@ def main(argv: list[str] | None = None) -> int:
     agg["base_config"] = str(cfg["base_config"])
     agg["base_config_path"] = _rel(base_path)
     agg["base_config_sha256"] = sha256_file(base_path)
+    agg["wrapper_numerics"] = numerics_override  # effective wrapper numerics (None = base config)
     agg["min_seeds"] = min_seeds
     agg["per_seed"] = per_seed
     agg["runtime_s"] = time.perf_counter() - t0
@@ -273,6 +292,7 @@ def main(argv: list[str] | None = None) -> int:
                 "sha256": sha256_file(wrapper_path),
             },
             "base_config": {"path": _rel(base_path), "sha256": sha256_file(base_path)},
+            "wrapper_numerics": numerics_override,
         },
         "outputs": outputs,
         "scope_flags": dict(ext.SCOPE_FLAGS),

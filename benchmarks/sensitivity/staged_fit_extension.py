@@ -252,6 +252,24 @@ def apply_seed_override(cfg: Mapping[str, Any], seed_override: int | None) -> di
     return out
 
 
+def apply_numerics_override(
+    cfg: Mapping[str, Any], numerics_override: Mapping[str, Any] | None
+) -> dict[str, Any]:
+    """Return a copy of ``cfg`` with an optional ``numerics`` override applied.
+
+    Used by the multiseed wrapper so wrapper-level numerics (e.g. the
+    P2-converged mesh) are applied in memory only and no config file is ever
+    written. The override is validated strictly via ``validate_numerics`` —
+    unknown or invalid keys raise loudly. ``None`` returns the config
+    unchanged (a plain copy).
+    """
+    out = dict(cfg)
+    if numerics_override is None:
+        return out
+    out["numerics"] = validate_numerics(numerics_override)
+    return out
+
+
 def sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -1136,9 +1154,16 @@ def render_summary(payload: Mapping[str, Any]) -> str:
 # main
 # ---------------------------------------------------------------------------
 def run(
-    config_path: Path, out_root: Path, seed_override: int | None = None
+    config_path: Path,
+    out_root: Path,
+    seed_override: int | None = None,
+    numerics_override: Mapping[str, Any] | None = None,
 ) -> tuple[dict[str, Any], Path]:
+    # Seed and numerics overrides are applied in memory only; no config file
+    # is ever written. numerics_override is validated loudly (unknown or
+    # invalid keys raise) before any solve starts.
     cfg = apply_seed_override(load_config(config_path), seed_override)
+    cfg = apply_numerics_override(cfg, numerics_override)
     ctx = load_assembly_context(cfg)
     t0 = time.perf_counter()
     stages: dict[str, Any] = {}

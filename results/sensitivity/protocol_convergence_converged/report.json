@@ -1,0 +1,656 @@
+{
+  "config": {
+    "conditions": [
+      {
+        "kind": "trace",
+        "name": "C20_thermo",
+        "source": "stage_b_thermodynamics.conditions[0]",
+        "steps": [
+          "Discharge at C/20 for 43200 s"
+        ],
+        "t_query": [
+          0.0,
+          43200.0,
+          145
+        ]
+      },
+      {
+        "current_A": 1.0,
+        "initial_soc": 0.2,
+        "kind": "gitt",
+        "n_pulses": 5,
+        "name": "GITT_stage_c",
+        "period_s": 30.0,
+        "pulse_duration_s": 120.0,
+        "rest_duration_s": 180.0,
+        "source": "stage_c_particle_transport.gitt"
+      },
+      {
+        "kind": "trace",
+        "name": "3C_kinetics",
+        "source": "stage_d_kinetics.conditions[0]",
+        "steps": [
+          "Discharge at 3C for 90 s"
+        ],
+        "t_query": [
+          0.0,
+          90.0,
+          61
+        ]
+      },
+      {
+        "frequencies_Hz": [
+          0.01,
+          10000.0,
+          40
+        ],
+        "initial_soc": 0.5,
+        "kind": "eis",
+        "name": "EIS_stage_d",
+        "noise_sigma_Z_Ohm": 0.0001,
+        "source": "stage_d_kinetics.eis"
+      },
+      {
+        "kind": "trace",
+        "name": "0p5C_electrolyte",
+        "source": "stage_e_electrolyte_transport.conditions[0]",
+        "steps": [
+          "Discharge at 0.5C for 600 s"
+        ],
+        "t_query": [
+          0.0,
+          600.0,
+          31
+        ]
+      },
+      {
+        "kind": "trace",
+        "name": "1C_electrolyte",
+        "source": "stage_e_electrolyte_transport.conditions[1]",
+        "steps": [
+          "Discharge at 1C for 300 s"
+        ],
+        "t_query": [
+          0.0,
+          300.0,
+          31
+        ]
+      },
+      {
+        "kind": "trace",
+        "name": "2C_electrolyte",
+        "source": "stage_e_electrolyte_transport.conditions[2]",
+        "steps": [
+          "Discharge at 2C for 200 s"
+        ],
+        "t_query": [
+          0.0,
+          200.0,
+          31
+        ]
+      },
+      {
+        "kind": "trace",
+        "name": "0p5C_microstructure",
+        "source": "stage_f_microstructure.conditions[0]",
+        "steps": [
+          "Discharge at 0.5C for 600 s"
+        ],
+        "t_query": [
+          0.0,
+          600.0,
+          31
+        ]
+      },
+      {
+        "kind": "trace",
+        "name": "1C_microstructure",
+        "source": "stage_f_microstructure.conditions[1]",
+        "steps": [
+          "Discharge at 1C for 300 s"
+        ],
+        "t_query": [
+          0.0,
+          300.0,
+          31
+        ]
+      },
+      {
+        "kind": "trace",
+        "name": "2C_microstructure",
+        "source": "stage_f_microstructure.conditions[2]",
+        "steps": [
+          "Discharge at 2C for 200 s"
+        ],
+        "t_query": [
+          0.0,
+          200.0,
+          31
+        ]
+      },
+      {
+        "kind": "trace",
+        "name": "0.5C",
+        "source": "stage_g_held_out.held_out[0]",
+        "steps": [
+          "Discharge at 0.5C for 1200 s"
+        ],
+        "t_query": [
+          0.0,
+          1200.0,
+          61
+        ]
+      },
+      {
+        "kind": "trace",
+        "name": "1C",
+        "source": "stage_g_held_out.held_out[1]",
+        "steps": [
+          "Discharge at 1C for 600 s"
+        ],
+        "t_query": [
+          0.0,
+          600.0,
+          61
+        ]
+      },
+      {
+        "kind": "trace",
+        "name": "2C",
+        "source": "stage_g_held_out.held_out[2]",
+        "steps": [
+          "Discharge at 2C for 300 s"
+        ],
+        "t_query": [
+          0.0,
+          300.0,
+          61
+        ]
+      }
+    ],
+    "description": "Full 13-condition confirmation of the pre-declared converged positive-particle radial mesh (x_n=x_s=x_p=r_n=80, r_p=480 gate vs r_p=640 reference) established by configs/p2/rp_mesh_diagnostic.yaml (MESH_CONVERGED on the two previously weak conditions 3C_kinetics and EIS_stage_d). All 13 conditions, thresholds, noise floors, weak multiplier and metadata are verbatim from T1/T1b (NO relaxation). EIS mesh-only (PyBaMM 26.8.0.0 EISSimulation.solve exposes no rtol/atol). SYNTHETIC forward-only numerical verification (rules 7/8/10); no fitting, no writes.",
+    "gate_level": "rp_480",
+    "levels": [
+      {
+        "atol": 1e-07,
+        "name": "rp_480",
+        "rtol": 1e-05,
+        "var_pts": {
+          "r_n": 80,
+          "r_p": 480,
+          "x_n": 80,
+          "x_p": 80,
+          "x_s": 80
+        }
+      },
+      {
+        "atol": 1e-07,
+        "name": "rp_640",
+        "rtol": 1e-05,
+        "var_pts": {
+          "r_n": 80,
+          "r_p": 640,
+          "x_n": 80,
+          "x_p": 80,
+          "x_s": 80
+        }
+      }
+    ],
+    "model_name": "DFN",
+    "noise_sigma_V": 0.002,
+    "noise_sigma_Z_Ohm": 0.0001,
+    "parameter_set": "Chen2020",
+    "reference_level": "rp_640",
+    "run_id": "protocol_convergence_converged",
+    "seed": 20261226,
+    "source_staged_config": "configs/p2/staged_fit_extension.yaml",
+    "thresholds": {
+      "eis_max_abs_Ohm": 0.0002,
+      "eis_rmse_Ohm": 5e-05,
+      "gitt_feature_max_abs_mV": 2.0,
+      "gitt_feature_rmse_mV": 0.5,
+      "trace_max_abs_mV": 2.0,
+      "trace_rmse_mV": 0.5
+    },
+    "weak_multiplier": 2.0
+  },
+  "config_path": "configs/p2/protocol_convergence_converged.yaml",
+  "config_sha256": "e19d525b14a94f83d228db332c2a891ab95de64abfa01474e5ec77e95d3a1353",
+  "description": "Full 13-condition confirmation of the pre-declared converged positive-particle radial mesh (x_n=x_s=x_p=r_n=80, r_p=480 gate vs r_p=640 reference) established by configs/p2/rp_mesh_diagnostic.yaml (MESH_CONVERGED on the two previously weak conditions 3C_kinetics and EIS_stage_d). All 13 conditions, thresholds, noise floors, weak multiplier and metadata are verbatim from T1/T1b (NO relaxation). EIS mesh-only (PyBaMM 26.8.0.0 EISSimulation.solve exposes no rtol/atol). SYNTHETIC forward-only numerical verification (rules 7/8/10); no fitting, no writes.",
+  "dossier_decisions_changed": false,
+  "environment": {
+    "packages": {
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "yaml": "6.0.3"
+    },
+    "pybamm_version": "26.8.0.0",
+    "python": "3.14.10"
+  },
+  "experimental_validation_claimed": false,
+  "identifiability_proven": false,
+  "label": "SYNTHETIC \u2014 forward-only mesh/solver convergence gate on the exact staged-extension protocols; model-generated clean observables with no noise and no fit; not experimental validation (scientific rules 7 and 8)",
+  "noise_sigma_V": 0.002,
+  "noise_sigma_Z_Ohm": 0.0001,
+  "registry_values_written": false,
+  "results": {
+    "0.5C": {
+      "kind": "trace",
+      "levels": {
+        "rp_480": {
+          "error": null,
+          "metrics": {
+            "max_abs_mV": 0.003394550927904305,
+            "n_points": 61,
+            "rmse_mV": 0.0012857594974823722
+          },
+          "runtime_s": 4.513257124001029,
+          "solver_tolerance_applied": true
+        },
+        "rp_640": {
+          "error": null,
+          "metrics": {
+            "max_abs_mV": 0.0,
+            "n_points": 61,
+            "rmse_mV": 0.0
+          },
+          "runtime_s": 6.860497139001382,
+          "solver_tolerance_applied": true
+        }
+      }
+    },
+    "0p5C_electrolyte": {
+      "kind": "trace",
+      "levels": {
+        "rp_480": {
+          "error": null,
+          "metrics": {
+            "max_abs_mV": 0.0028672501457549515,
+            "n_points": 31,
+            "rmse_mV": 0.001193726117176479
+          },
+          "runtime_s": 4.613644204999218,
+          "solver_tolerance_applied": true
+        },
+        "rp_640": {
+          "error": null,
+          "metrics": {
+            "max_abs_mV": 0.0,
+            "n_points": 31,
+            "rmse_mV": 0.0
+          },
+          "runtime_s": 6.922602865000954,
+          "solver_tolerance_applied": true
+        }
+      }
+    },
+    "0p5C_microstructure": {
+      "kind": "trace",
+      "levels": {
+        "rp_480": {
+          "error": null,
+          "metrics": {
+            "max_abs_mV": 0.0028672501457549515,
+            "n_points": 31,
+            "rmse_mV": 0.001193726117176479
+          },
+          "runtime_s": 4.469966227999976,
+          "solver_tolerance_applied": true
+        },
+        "rp_640": {
+          "error": null,
+          "metrics": {
+            "max_abs_mV": 0.0,
+            "n_points": 31,
+            "rmse_mV": 0.0
+          },
+          "runtime_s": 6.655037922000702,
+          "solver_tolerance_applied": true
+        }
+      }
+    },
+    "1C": {
+      "kind": "trace",
+      "levels": {
+        "rp_480": {
+          "error": null,
+          "metrics": {
+            "max_abs_mV": 0.017632076334539448,
+            "n_points": 61,
+            "rmse_mV": 0.005507019988300921
+          },
+          "runtime_s": 4.411651513999459,
+          "solver_tolerance_applied": true
+        },
+        "rp_640": {
+          "error": null,
+          "metrics": {
+            "max_abs_mV": 0.0,
+            "n_points": 61,
+            "rmse_mV": 0.0
+          },
+          "runtime_s": 6.806867732000683,
+          "solver_tolerance_applied": true
+        }
+      }
+    },
+    "1C_electrolyte": {
+      "kind": "trace",
+      "levels": {
+        "rp_480": {
+          "error": null,
+          "metrics": {
+            "max_abs_mV": 0.009921178592442459,
+            "n_points": 31,
+            "rmse_mV": 0.0030090557163752157
+          },
+          "runtime_s": 4.336482454998986,
+          "solver_tolerance_applied": true
+        },
+        "rp_640": {
+          "error": null,
+          "metrics": {
+            "max_abs_mV": 0.0,
+            "n_points": 31,
+            "rmse_mV": 0.0
+          },
+          "runtime_s": 6.905992150999737,
+          "solver_tolerance_applied": true
+        }
+      }
+    },
+    "1C_microstructure": {
+      "kind": "trace",
+      "levels": {
+        "rp_480": {
+          "error": null,
+          "metrics": {
+            "max_abs_mV": 0.009921178592442459,
+            "n_points": 31,
+            "rmse_mV": 0.0030090557163752157
+          },
+          "runtime_s": 4.423029552999651,
+          "solver_tolerance_applied": true
+        },
+        "rp_640": {
+          "error": null,
+          "metrics": {
+            "max_abs_mV": 0.0,
+            "n_points": 31,
+            "rmse_mV": 0.0
+          },
+          "runtime_s": 6.9250300000003335,
+          "solver_tolerance_applied": true
+        }
+      }
+    },
+    "2C": {
+      "kind": "trace",
+      "levels": {
+        "rp_480": {
+          "error": null,
+          "metrics": {
+            "max_abs_mV": 0.02425141415463017,
+            "n_points": 61,
+            "rmse_mV": 0.0101808285303019
+          },
+          "runtime_s": 4.470101483999315,
+          "solver_tolerance_applied": true
+        },
+        "rp_640": {
+          "error": null,
+          "metrics": {
+            "max_abs_mV": 0.0,
+            "n_points": 61,
+            "rmse_mV": 0.0
+          },
+          "runtime_s": 6.851200110000718,
+          "solver_tolerance_applied": true
+        }
+      }
+    },
+    "2C_electrolyte": {
+      "kind": "trace",
+      "levels": {
+        "rp_480": {
+          "error": null,
+          "metrics": {
+            "max_abs_mV": 0.024971957366837216,
+            "n_points": 31,
+            "rmse_mV": 0.01210311530288514
+          },
+          "runtime_s": 4.375736345000405,
+          "solver_tolerance_applied": true
+        },
+        "rp_640": {
+          "error": null,
+          "metrics": {
+            "max_abs_mV": 0.0,
+            "n_points": 31,
+            "rmse_mV": 0.0
+          },
+          "runtime_s": 6.740171650000775,
+          "solver_tolerance_applied": true
+        }
+      }
+    },
+    "2C_microstructure": {
+      "kind": "trace",
+      "levels": {
+        "rp_480": {
+          "error": null,
+          "metrics": {
+            "max_abs_mV": 0.024971957366837216,
+            "n_points": 31,
+            "rmse_mV": 0.01210311530288514
+          },
+          "runtime_s": 4.42306525299864,
+          "solver_tolerance_applied": true
+        },
+        "rp_640": {
+          "error": null,
+          "metrics": {
+            "max_abs_mV": 0.0,
+            "n_points": 31,
+            "rmse_mV": 0.0
+          },
+          "runtime_s": 6.721465073000218,
+          "solver_tolerance_applied": true
+        }
+      }
+    },
+    "3C_kinetics": {
+      "kind": "trace",
+      "levels": {
+        "rp_480": {
+          "error": null,
+          "metrics": {
+            "max_abs_mV": 0.04610703059482191,
+            "n_points": 61,
+            "rmse_mV": 0.007831323245854819
+          },
+          "runtime_s": 4.776965930999722,
+          "solver_tolerance_applied": true
+        },
+        "rp_640": {
+          "error": null,
+          "metrics": {
+            "max_abs_mV": 0.0,
+            "n_points": 61,
+            "rmse_mV": 0.0
+          },
+          "runtime_s": 7.159963722000612,
+          "solver_tolerance_applied": true
+        }
+      }
+    },
+    "C20_thermo": {
+      "kind": "trace",
+      "levels": {
+        "rp_480": {
+          "error": null,
+          "metrics": {
+            "max_abs_mV": 0.012975323989916632,
+            "n_points": 145,
+            "rmse_mV": 0.0028243745200889083
+          },
+          "runtime_s": 5.083051731000523,
+          "solver_tolerance_applied": true
+        },
+        "rp_640": {
+          "error": null,
+          "metrics": {
+            "max_abs_mV": 0.0,
+            "n_points": 145,
+            "rmse_mV": 0.0
+          },
+          "runtime_s": 8.334139122000124,
+          "solver_tolerance_applied": true
+        }
+      }
+    },
+    "EIS_stage_d": {
+      "kind": "eis",
+      "levels": {
+        "rp_480": {
+          "error": null,
+          "metrics": {
+            "max_abs_Ohm": 2.159429101797406e-05,
+            "n_frequencies": 40,
+            "rmse_Ohm": 1.0316762323929821e-05
+          },
+          "runtime_s": 3.1706404630003817,
+          "solver_tolerance_applied": false
+        },
+        "rp_640": {
+          "error": null,
+          "metrics": {
+            "max_abs_Ohm": 0.0,
+            "n_frequencies": 40,
+            "rmse_Ohm": 0.0
+          },
+          "runtime_s": 3.9209105350000755,
+          "solver_tolerance_applied": false
+        }
+      }
+    },
+    "GITT_stage_c": {
+      "kind": "gitt",
+      "levels": {
+        "rp_480": {
+          "error": null,
+          "metrics": {
+            "feature_max_abs_mV": 0.0010436995898643886,
+            "feature_rmse_mV": 0.0005947045800541857,
+            "max_abs_mV": 0.0020345266538157603,
+            "n_feature_points": 5,
+            "n_points": 60,
+            "rmse_mV": 0.0007067031593099138
+          },
+          "runtime_s": 10.70548959000007,
+          "solver_tolerance_applied": true
+        },
+        "rp_640": {
+          "error": null,
+          "metrics": {
+            "feature_max_abs_mV": 0.0,
+            "feature_rmse_mV": 0.0,
+            "max_abs_mV": 0.0,
+            "n_feature_points": 5,
+            "n_points": 60,
+            "rmse_mV": 0.0
+          },
+          "runtime_s": 16.380588050998995,
+          "solver_tolerance_applied": true
+        }
+      }
+    }
+  },
+  "run_id": "protocol_convergence_converged",
+  "runtime_s": 160.9580007830009,
+  "scientific_note": "Forward-only numerical convergence gate: agreement between mesh/solver levels on the declared synthetic protocols does not prove parameter identifiability (rule 7) and is not experimental validation (rule 8). No parameter is fitted, no noise is generated, no parameter value is written and no dossier decision is changed (rule 10).",
+  "scope_flags": {
+    "dossier_decisions_changed": false,
+    "experimental_validation_claimed": false,
+    "identifiability_proven": false,
+    "registry_values_written": false,
+    "synthetic_only": true
+  },
+  "seed": 20261226,
+  "source_staged_config": "configs/p2/staged_fit_extension.yaml",
+  "synthetic_only": true,
+  "thresholds": {
+    "eis_max_abs_Ohm": 0.0002,
+    "eis_rmse_Ohm": 5e-05,
+    "gitt_feature_max_abs_mV": 2.0,
+    "gitt_feature_rmse_mV": 0.5,
+    "trace_max_abs_mV": 2.0,
+    "trace_rmse_mV": 0.5
+  },
+  "verdicts": {
+    "eis_comparison": "mesh_only",
+    "eis_solver_note": "EISSimulation.solve in the pinned PyBaMM 26.8.0.0 accepts no rtol/atol; the EIS condition is therefore compared MESH-ONLY across levels and solver_tolerance_assessed is false.",
+    "gate_converged": true,
+    "gate_level": "rp_480",
+    "gate_level_present": true,
+    "gate_verdict": "MESH_CONVERGED",
+    "mesh_60_converged": null,
+    "per_level": {
+      "rp_480": {
+        "all_pass": true,
+        "conditions": {
+          "0.5C": "pass",
+          "0p5C_electrolyte": "pass",
+          "0p5C_microstructure": "pass",
+          "1C": "pass",
+          "1C_electrolyte": "pass",
+          "1C_microstructure": "pass",
+          "2C": "pass",
+          "2C_electrolyte": "pass",
+          "2C_microstructure": "pass",
+          "3C_kinetics": "pass",
+          "C20_thermo": "pass",
+          "EIS_stage_d": "pass",
+          "GITT_stage_c": "pass"
+        },
+        "n_error": 0,
+        "n_fail": 0,
+        "n_pass": 13,
+        "n_weak": 0
+      },
+      "rp_640": {
+        "all_pass": true,
+        "conditions": {
+          "0.5C": "pass",
+          "0p5C_electrolyte": "pass",
+          "0p5C_microstructure": "pass",
+          "1C": "pass",
+          "1C_electrolyte": "pass",
+          "1C_microstructure": "pass",
+          "2C": "pass",
+          "2C_electrolyte": "pass",
+          "2C_microstructure": "pass",
+          "3C_kinetics": "pass",
+          "C20_thermo": "pass",
+          "EIS_stage_d": "pass",
+          "GITT_stage_c": "pass"
+        },
+        "n_error": 0,
+        "n_fail": 0,
+        "n_pass": 13,
+        "n_weak": 0
+      }
+    },
+    "reference_level": "rp_640",
+    "solver_tolerance_assessed": false,
+    "thresholds": {
+      "eis_max_abs_Ohm": 0.0002,
+      "eis_rmse_Ohm": 5e-05,
+      "gitt_feature_max_abs_mV": 2.0,
+      "gitt_feature_rmse_mV": 0.5,
+      "trace_max_abs_mV": 2.0,
+      "trace_rmse_mV": 0.5
+    },
+    "weak_multiplier": 2.0
+  }
+}
