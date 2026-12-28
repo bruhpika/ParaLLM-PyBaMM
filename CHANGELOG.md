@@ -8,6 +8,35 @@ documented with provenance.
 
 ## [Unreleased]
 
+### P1c-T1b — pre-declared finer convergence gate (synthetic, 2026-12-28)
+
+- Pre-declared finer-level revision of T1 with **all 13 conditions and all
+  thresholds copied verbatim (NO relaxation)**:
+  `benchmarks/sensitivity/protocol_convergence.py --config
+  configs/p2/protocol_convergence_fine.yaml --out results/sensitivity`
+  (sha256 `f026e6c5…`;
+  `results/sensitivity/protocol_convergence_fine/{report.json,summary.md,manifest.json}`,
+  62.8 s, PyBaMM 26.8.0.0; docs `docs/SENSITIVITY_STUDY.md` §12.5). Declared
+  `gate_level: mesh_80` (80 pts, rtol 1e-5 / atol 1e-7) vs
+  `fine_reference` (120 pts, rtol=atol=1e-8). Verdict still
+  **`UNRESOLVED_MESH_NOT_CONVERGED`** (`gate_converged: false`, legacy
+  `mesh_60_converged: null`): `mesh_80` 11 pass / 2 weak / 0 fail (`3C_kinetics`
+  0.5281 mV RMSE / 2.6186 mV max; `EIS_stage_d` 8.352e-5 / 1.737e-4 Ohm — the
+  same weak pair as T1, inside ×2 bounds); `mesh_60` against the finer
+  reference 10 / 1 / 2 (`3C_kinetics` 1.1984 / 5.8529 mV and `EIS_stage_d`
+  1.633e-4 / 3.393e-4 Ohm fail); `default` 2 / 3 / 8; `fine_reference` 13/13.
+  **EIS error is mesh-insensitive** (8.243e-5 Ohm in T1 mesh_60 vs 80,
+  8.352e-5 Ohm here mesh_80 vs 120), so the ~8e-5 Ohm offset is not removable
+  by further mesh refinement; `EISSimulation.solve` exposes no rtol/atol
+  (mesh-only, `solver_tolerance_assessed: false`) and its cause requires
+  separate diagnosis. `3C_kinetics` decreases 0.6688 → 0.5281 mV toward but not
+  into the 0.5 / 2.0 mV pass thresholds. P1c-T2 (5-seed `mesh_60` fit) remains
+  **GATED** on prerequisite P2; no threshold relaxed, no finer-mesh retry
+  claimed, synthetic only (rules 7/8/10), no registry/dossier/gate writes.
+- Benchmark now supports a config-declared `gate_level` (strictly validated
+  against declared levels; default `mesh_60` and legacy
+  `mesh_60_converged` behaviour preserved when absent).
+
 ### P1c-T1 — exact-protocol convergence gate (synthetic, 2026-12-28)
 
 - Added forward-only mesh/solver convergence gate over the exact 13

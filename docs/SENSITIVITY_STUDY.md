@@ -749,3 +749,58 @@ numerical check — mesh/solver agreement does **not** prove parameter
 identifiability (rule 7), is **not** experimental validation and uses no
 experimental data (rules 8/9), and neither writes a parameter value nor changes
 a dossier decision (rule 10).
+
+#### P1c-T1b (pre-declared finer gate, 2026-12-28)
+
+Pre-declared finer-level revision of T1, written **after** T1's
+`UNRESOLVED_MESH_NOT_CONVERGED` verdict and **before** running the gate:
+`benchmarks/sensitivity/protocol_convergence.py --config
+configs/p2/protocol_convergence_fine.yaml --out results/sensitivity`
+(config sha256 `f026e6c562b…`; artifacts
+`results/sensitivity/protocol_convergence_fine/{report.json,summary.md,manifest.json}`;
+runtime 62.8 s, PyBaMM 26.8.0.0 / Python 3.14.10). **All 13 conditions and all
+thresholds are copied verbatim from T1 (NO relaxation)**: trace RMSE ≤ 0.5 mV /
+max ≤ 2.0 mV; GITT features 0.5 / 2.0 mV; EIS 5e-5 / 2e-4 Ohm; `weak` = ×2.0.
+Levels: `default`; `mesh_60` (60 pts, `rtol=1e-4`, `atol=1e-6`); `mesh_80`
+(80 pts, `rtol=1e-5`, `atol=1e-7`) = declared `gate_level`; `fine_reference`
+(120 pts, `rtol=atol=1e-8`) = reference. EIS remains **mesh-only**
+(`solver_tolerance_assessed: false`, `EISSimulation.solve` in pinned
+PyBaMM 26.8.0.0 exposes no `rtol`/`atol`).
+
+| level vs `fine_reference` | pass / weak / fail / error | notable deviations |
+|---|---|---|
+| `default` | 2 / 3 / 8 / 0 | `3C_kinetics` 8.8285 / 25.4460 mV; `EIS_stage_d` 6.741e-4 / 1.493e-3 Ohm |
+| `mesh_60` | 10 / 1 / 2 / 0 | `3C_kinetics` **1.1984 / 5.8529 mV (fail)**; `EIS_stage_d` **1.633e-4 / 3.393e-4 Ohm (fail)**; `2C` weak 0.4493 / 2.1294 mV |
+| `mesh_80` (gate) | 11 / 2 / 0 / 0 | `3C_kinetics` **0.5281 / 2.6186 mV**; `EIS_stage_d` **8.352e-5 / 1.737e-4 Ohm** (both within ×2 weak bounds 1.0 / 4.0 mV and 1e-4 / 4e-4 Ohm) |
+| `fine_reference` | 13 / 0 / 0 / 0 | pass by definition |
+
+**Gate verdict: `UNRESOLVED_MESH_NOT_CONVERGED`** (`gate_level: mesh_80`,
+`gate_converged: false`; legacy `mesh_60_converged: null`). T1's `mesh_60`
+11/2/0 was measured against T1's coarser `mesh_80` reference; changing the
+reference to the 120-point `fine_reference` changes the `mesh_60` comparison
+honestly (10/1/2), while T1b's declared gate level `mesh_80` reproduces the
+same `3C_kinetics` + `EIS_stage_d` weak pair as T1's `mesh_60`.
+
+**Key scientific finding — EIS error is mesh-insensitive.** T1 `mesh_60` vs
+`mesh_80` gave `EIS_stage_d` RMSE **8.243e-5 Ohm** (max 1.749e-4 Ohm);
+T1b `mesh_80` vs `fine_reference` (120) gives **8.352e-5 Ohm** (max 1.737e-4
+Ohm) — essentially unchanged across 60 / 80 / 120 points. The ~8e-5 Ohm offset
+is therefore **not** a spatial-discretisation error that further mesh
+refinement will remove; with no solver tolerances exposed by
+`EISSimulation.solve` in PyBaMM 26.8.0.0 (`solver_tolerance_assessed: false`),
+its cause is **unresolved** and requires separate diagnosis, **not** blind mesh
+refinement. By contrast `3C_kinetics` RMSE decreases **0.6688 → 0.5281 mV**
+(max 3.2334 → 2.6186 mV) as the reference increases 80 → 120, converging
+slowly toward but **not meeting** the pre-declared 0.5 mV / 2.0 mV pass
+thresholds.
+
+**Gating consequence:** P1c-T2 (5-seed `mesh_60` staged fit,
+`configs/p2/staged_fit_extension_multiseed_mesh60.yaml`) remains **GATED on
+prerequisite P2 (`UNRESOLVED_MESH_NOT_CONVERGED`)**. No threshold was relaxed,
+no post-hoc retry on a yet finer mesh is claimed, and no registry/dossier/gate
+write occurred.
+
+**Scientific limits (rules 7/8/10):** synthetic forward-only numerical check —
+mesh/solver agreement does **not** prove parameter identifiability (rule 7), is
+**not** experimental validation and uses no experimental data (rules 8/9), and
+neither writes a parameter value nor changes a dossier decision (rule 10).

@@ -431,3 +431,181 @@ def test_main_fails_fast_before_creating_out_dir(mod, tmp_path: Path) -> None:
     with pytest.raises(ValueError, match="outside the repository"):
         mod.main(["--config", str(tmp_path / "cfg.yaml"), "--out", str(out)])
     assert not out.exists()
+
+
+# ---------------------------------------------------------------------------
+# configurable gate_level (fine revision) + generic gate keys
+# ---------------------------------------------------------------------------
+FINE_CONFIG = REPO_ROOT / "configs" / "p2" / "protocol_convergence_fine.yaml"
+
+
+@pytest.fixture(scope="module")
+def fine_cfg(mod) -> dict[str, Any]:
+    return mod.load_config(FINE_CONFIG)
+
+
+def test_fine_config_loads_with_custom_gate_level(fine_cfg: dict[str, Any]) -> None:
+    assert fine_cfg["run_id"] == "protocol_convergence_fine"
+    assert fine_cfg["gate_level"] == "mesh_80"
+    assert fine_cfg["reference_level"] == "fine_reference"
+    names = [str(level["name"]) for level in fine_cfg["levels"]]
+    assert names == ["default", "mesh_60", "mesh_80", "fine_reference"]
+    assert fine_cfg["gate_level"] in names
+
+
+def test_fine_config_preserves_t1_thresholds_and_conditions(
+    cfg: dict[str, Any], fine_cfg: dict[str, Any]
+) -> None:
+    """No threshold relaxation and no protocol change vs the T1 gate."""
+    assert fine_cfg["thresholds"] == cfg["thresholds"]
+    assert fine_cfg["thresholds"] == _thresholds()
+    assert fine_cfg["conditions"] == cfg["conditions"]
+    assert len(fine_cfg["conditions"]) == 13
+    assert float(fine_cfg["weak_multiplier"]) == float(cfg["weak_multiplier"]) == 2.0
+    assert fine_cfg["seed"] == cfg["seed"] == 20261226
+    assert float(fine_cfg["noise_sigma_V"]) == float(cfg["noise_sigma_V"]) == 0.002
+    assert float(fine_cfg["noise_sigma_Z_Ohm"]) == float(cfg["noise_sigma_Z_Ohm"])
+    assert fine_cfg["model_name"] == cfg["model_name"] == "DFN"
+    assert fine_cfg["parameter_set"] == cfg["parameter_set"] == "Chen2020"
+    assert fine_cfg["source_staged_config"] == cfg["source_staged_config"]
+
+
+def test_fine_config_level_numerics(
+    cfg: dict[str, Any], fine_cfg: dict[str, Any]
+) -> None:
+    t1 = {str(level["name"]): level for level in cfg["levels"]}
+    fine = {str(level["name"]): level for level in fine_cfg["levels"]}
+    assert fine["default"]["var_pts"] is None
+    assert fine["default"]["rtol"] is None
+    assert fine["default"]["atol"] is None
+    # mesh_60 numerics unchanged from T1 (only its role changed).
+    assert fine["mesh_60"]["var_pts"] == t1["mesh_60"]["var_pts"]
+    assert float(fine["mesh_60"]["rtol"]) == float(t1["mesh_60"]["rtol"]) == 1.0e-4
+    assert float(fine["mesh_60"]["atol"]) == float(t1["mesh_60"]["atol"]) == 1.0e-6
+    expected_80 = {"x_n": 80, "x_s": 80, "x_p": 80, "r_n": 80, "r_p": 80}
+    expected_120 = {"x_n": 120, "x_s": 120, "x_p": 120, "r_n": 120, "r_p": 120}
+    assert fine["mesh_80"]["var_pts"] == expected_80
+    assert float(fine["mesh_80"]["rtol"]) == 1.0e-5
+    assert float(fine["mesh_80"]["atol"]) == 1.0e-7
+    assert fine["fine_reference"]["var_pts"] == expected_120
+    assert float(fine["fine_reference"]["rtol"]) == 1.0e-8
+    assert float(fine["fine_reference"]["atol"]) == 1.0e-8
+
+
+def test_custom_gate_level_accepted_when_declared(
+    mod, cfg: dict[str, Any], tmp_path: Path
+) -> None:
+    custom = copy.deepcopy(cfg)
+    custom["gate_level"] = "reference"  # names a declared level
+    path = tmp_path / "custom_gate.yaml"
+    path.write_text(yaml.safe_dump(custom), encoding="utf-8")
+    assert mod.load_config(path)["gate_level"] == "reference"
+
+    verdicts = mod.build_verdicts(custom, _results(custom, lambda c, level: "pass"))
+    assert verdicts["gate_level"] == "reference"
+    assert verdicts["gate_level_present"] is True
+    assert verdicts["gate_converged"] is True
+    assert verdicts["gate_verdict"] == "MESH_CONVERGED"
+    assert verdicts["mesh_60_converged"] is None  # legacy not assessed here
+
+
+def test_invalid_gate_level_rejected(mod, cfg: dict[str, Any], tmp_path: Path) -> None:
+    bad = copy.deepcopy(cfg)
+    bad["gate_level"] = "mesh_999"  # not among the declared levels
+    path = tmp_path / "bad_gate.yaml"
+    path.write_text(yaml.safe_dump(bad), encoding="utf-8")
+    with pytest.raises(ValueError, match="gate_level"):
+        mod.load_config(path)
+    # Fails loudly in build_verdicts too, even for hand-built configs.
+    with pytest.raises(ValueError, match="gate_level"):
+        mod.build_verdicts(bad, _results(bad, lambda c, level: "pass"))
+
+
+def test_generic_gate_keys_and_legacy_mesh_60_converged(
+    mod, cfg: dict[str, Any]
+) -> None:
+    converged = mod.build_verdicts(cfg, _results(cfg, lambda c, level: "pass"))
+    for key in ("gate_level", "gate_converged", "gate_verdict", "mesh_60_converged"):
+        assert key in converged
+    # Default (undeclared) gate level is mesh_60; legacy verdict string kept.
+    assert converged["gate_level"] == "mesh_60"
+    assert converged["gate_converged"] is True
+    assert converged["gate_verdict"] == "MESH_60_CONVERGED"
+    assert converged["mesh_60_converged"] is True
+
+    unresolved = mod.build_verdicts(cfg, _results(cfg, lambda c, level: "weak"))
+    assert unresolved["gate_converged"] is False
+    assert unresolved["gate_verdict"] == "UNRESOLVED_MESH_NOT_CONVERGED"
+    assert unresolved["mesh_60_converged"] is False
+
+
+def test_fine_gate_level_drives_verdicts(mod, fine_cfg: dict[str, Any]) -> None:
+    all_pass = mod.build_verdicts(
+        fine_cfg, _results(fine_cfg, lambda c, level: "pass")
+    )
+    assert all_pass["gate_level"] == "mesh_80"
+    assert all_pass["gate_level_present"] is True
+    assert all_pass["gate_converged"] is True
+    assert all_pass["gate_verdict"] == "MESH_CONVERGED"
+    assert all_pass["mesh_60_converged"] is None
+
+    # Weak at the legacy non-gate level must NOT fail the fine gate.
+    weak60 = mod.build_verdicts(
+        fine_cfg,
+        _results(
+            fine_cfg, lambda c, level: "weak" if level == "mesh_60" else "pass"
+        ),
+    )
+    assert weak60["gate_converged"] is True
+    assert weak60["gate_verdict"] == "MESH_CONVERGED"
+    assert weak60["mesh_60_converged"] is None
+
+    # Weak or error at the declared gate level still fails the gate.
+    weak80 = mod.build_verdicts(
+        fine_cfg,
+        _results(
+            fine_cfg, lambda c, level: "weak" if level == "mesh_80" else "pass"
+        ),
+    )
+    assert weak80["gate_converged"] is False
+    assert weak80["gate_verdict"] == "UNRESOLVED_MESH_NOT_CONVERGED"
+    assert weak80["mesh_60_converged"] is None
+
+    error80 = mod.build_verdicts(
+        fine_cfg,
+        _results(
+            fine_cfg, lambda c, level: "error" if level == "mesh_80" else "pass"
+        ),
+    )
+    assert error80["gate_converged"] is False
+    assert error80["gate_verdict"] == "UNRESOLVED_MESH_NOT_CONVERGED"
+    assert error80["mesh_60_converged"] is None
+
+
+def test_manifest_and_summary_expose_generic_gate_keys(
+    mod, cfg: dict[str, Any], tmp_path: Path
+) -> None:
+    import json  # local import: this file is append-only
+
+    results = _results(cfg, lambda c, level: "pass")
+    verdicts = mod.build_verdicts(cfg, results)
+    report = mod.assemble_report(
+        cfg,
+        config_path="configs/p2/protocol_convergence.yaml",
+        config_sha256="0" * 64,
+        results=results,
+        verdicts=verdicts,
+        environment={"python": "3.x", "pybamm_version": "26.8.0.0", "packages": {}},
+        runtime_s=0.0,
+    )
+    paths = mod.write_outputs(tmp_path / "out", report, cfg)
+    manifest = json.loads(paths["manifest"].read_text(encoding="utf-8"))
+    gate = manifest["gate"]
+    assert gate["gate_level"] == "mesh_60"
+    assert gate["gate_level_present"] is True
+    assert gate["gate_converged"] is True
+    assert gate["mesh_60_converged"] is True
+    assert gate["gate_verdict"] == "MESH_60_CONVERGED"
+    summary = paths["summary"].read_text(encoding="utf-8")
+    assert "gate_converged" in summary
+    assert "MESH_60_CONVERGED" in summary

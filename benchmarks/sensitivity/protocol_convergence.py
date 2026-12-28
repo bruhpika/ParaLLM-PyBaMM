@@ -13,10 +13,22 @@ Forward-only: clean deterministic observables are solved at every declared
 mesh/solver level and compared against the declared reference level. There is
 no fitting and no noise generation (the seed and noise floors are provenance
 metadata; no RNG is consumed). Verdicts per condition/level are pass / weak /
-fail against thresholds declared a priori in the config; the gate
-``mesh_60_converged`` is true only when every condition passes at the
-``mesh_60`` level, otherwise the gate verdict is
-``UNRESOLVED_MESH_NOT_CONVERGED``. EIS is compared MESH-ONLY:
+fail against thresholds declared a priori in the config.
+
+The gate level is the optional top-level config key ``gate_level``; it
+defaults to ``mesh_60`` when absent (so the original T1 config
+configs/p2/protocol_convergence.yaml and its committed artifact stay
+reproducible) and, when declared explicitly, must name one of the declared
+levels or loading fails loudly. Generic gate keys: ``gate_converged`` is
+true only when every condition passes at the declared gate level, and
+``gate_verdict`` is ``UNRESOLVED_MESH_NOT_CONVERGED`` when the gate does not
+converge and ``MESH_CONVERGED`` when it does — except that the legacy string
+``MESH_60_CONVERGED`` is retained when the gate level is ``mesh_60`` so the
+committed T1 verdict string is unchanged. The legacy key
+``mesh_60_converged`` is kept for backward compatibility: it equals
+``gate_converged`` if and only if the gate level is ``mesh_60``, and is
+``None`` (JSON ``null``) when any other gate level is declared, i.e. the
+``mesh_60`` gate was not assessed. EIS is compared MESH-ONLY:
 ``EISSimulation.solve`` in the pinned PyBaMM 26.8.0.0 accepts no rtol/atol,
 so ``solver_tolerance_assessed`` is recorded as false.
 
@@ -82,8 +94,14 @@ SCOPE_FLAG_KEYS = (
     "dossier_decisions_changed",
 )
 
-# The gate level: mesh_60_converged is true only if every condition passes here.
-GATE_LEVEL = "mesh_60"
+# Default gate level used when the config does not declare ``gate_level``;
+# kept as "mesh_60" so the committed T1 config (and its artifact) remains
+# reproducible. An explicitly declared ``gate_level`` must name one of the
+# declared levels (validated in load_config and again in build_verdicts); the
+# *default* is deliberately NOT validated against the level list so that a
+# config without the legacy gate level still loads and honestly reports
+# gate_level_present=false / UNRESOLVED_MESH_NOT_CONVERGED.
+DEFAULT_GATE_LEVEL = "mesh_60"
 
 EIS_SOLVER_NOTE = (
     "EISSimulation.solve in the pinned PyBaMM 26.8.0.0 accepts no rtol/atol; "
@@ -212,6 +230,10 @@ def load_config(path: Path) -> dict[str, Any]:
         raise ValueError(
             f"reference_level {raw['reference_level']!r} not in levels {names}"
         )
+    # Optional top-level gate_level: strict when declared (must name a level),
+    # defaulted to DEFAULT_GATE_LEVEL when absent or null.
+    if raw.get("gate_level") is not None and str(raw["gate_level"]) not in names:
+        raise ValueError(f"gate_level {raw['gate_level']!r} not in levels {names}")
     for level in levels:
         var_pts = level.get("var_pts")
         if var_pts is None:
@@ -282,6 +304,20 @@ def reference_level(cfg: dict[str, Any]) -> dict[str, Any]:
     raise ValueError("reference level missing")
 
 
+def gate_level_of(cfg: dict[str, Any]) -> str:
+    """Declared gate level (``DEFAULT_GATE_LEVEL`` = ``mesh_60`` if absent).
+
+    An explicit value must name one of the declared levels; that strict check
+    lives in ``load_config`` (fail fast when the config is read) and in
+    ``build_verdicts`` (fail loudly even for hand-built configs). The default
+    is not checked here because it may legitimately be missing from ``levels``
+    (e.g. the integration smoke config), which is reported honestly as
+    ``gate_level_present=false``.
+    """
+    raw = cfg.get("gate_level")
+    return DEFAULT_GATE_LEVEL if raw is None else str(raw)
+
+
 def classify_metrics(
     metrics: dict[str, float] | None,
     kind: str,
@@ -319,9 +355,26 @@ def classify_metrics(
 def build_verdicts(
     cfg: dict[str, Any], results: dict[str, Any]
 ) -> dict[str, Any]:
-    """Per-level condition verdicts plus the mesh_60 gate verdict."""
+    """Per-level condition verdicts plus the declared gate-level verdict.
+
+    The gate level is read from the optional top-level config key
+    ``gate_level`` (default ``DEFAULT_GATE_LEVEL`` = ``mesh_60``). An
+    explicitly declared gate level that does not name a declared level fails
+    loudly here as well as in ``load_config``.
+
+    Keys exposed: generic ``gate_level`` / ``gate_converged`` /
+    ``gate_verdict`` plus the legacy ``mesh_60_converged``, which equals
+    ``gate_converged`` if and only if the gate level is ``mesh_60`` and is
+    ``None`` (JSON ``null``) for any other gate level, because the ``mesh_60``
+    gate was not assessed there. Thresholds and condition definitions are
+    never modified.
+    """
     thresholds = copy.deepcopy(dict(cfg["thresholds"]))
     weak = float(cfg["weak_multiplier"])
+    gate_level = gate_level_of(cfg)
+    level_names = [str(level["name"]) for level in cfg["levels"]]
+    if cfg.get("gate_level") is not None and gate_level not in level_names:
+        raise ValueError(f"gate_level {gate_level!r} not in levels {level_names}")
     per_level: dict[str, Any] = {}
     for level in cfg["levels"]:
         level_name = str(level["name"])
@@ -342,20 +395,32 @@ def build_verdicts(
             "n_error": sum(1 for v in rows.values() if v == "error"),
             "all_pass": bool(rows) and all(v == "pass" for v in rows.values()),
         }
-    gate_row = per_level.get(GATE_LEVEL)
+    gate_row = per_level.get(gate_level)
     gate_present = gate_row is not None
-    mesh_ok = bool(gate_present and gate_row["all_pass"])
+    gate_ok = bool(gate_present and gate_row["all_pass"])
+    if not gate_ok:
+        gate_verdict = "UNRESOLVED_MESH_NOT_CONVERGED"
+    elif gate_level == DEFAULT_GATE_LEVEL:
+        # Legacy verdict string for the original mesh_60 gate (backward
+        # compatibility with the committed T1 artifact and verdict readers).
+        gate_verdict = "MESH_60_CONVERGED"
+    else:
+        gate_verdict = "MESH_CONVERGED"
+    # Legacy key: True iff the gate converged AT mesh_60; False when the gate
+    # level is mesh_60 but did not converge; None (JSON null) when a
+    # different gate level is declared, i.e. the mesh_60 gate was not
+    # assessed. Never silently reported as True for another gate level.
+    legacy_mesh_60 = gate_ok if gate_level == DEFAULT_GATE_LEVEL else None
     return {
         "thresholds": thresholds,
         "weak_multiplier": weak,
         "reference_level": str(cfg["reference_level"]),
-        "gate_level": GATE_LEVEL,
+        "gate_level": gate_level,
         "gate_level_present": gate_present,
         "per_level": per_level,
-        "mesh_60_converged": mesh_ok,
-        "gate_verdict": (
-            "MESH_60_CONVERGED" if mesh_ok else "UNRESOLVED_MESH_NOT_CONVERGED"
-        ),
+        "gate_converged": gate_ok,
+        "gate_verdict": gate_verdict,
+        "mesh_60_converged": legacy_mesh_60,
         "solver_tolerance_assessed": False,
         "eis_comparison": "mesh_only",
         "eis_solver_note": EIS_SOLVER_NOTE,
@@ -627,6 +692,21 @@ def render_summary(report: dict[str, Any]) -> str:
     cfg = report["config"]
     verdicts = report["verdicts"]
     thresholds = cfg["thresholds"]
+    # Generic gate wording; the legacy mesh_60_converged key is only named in
+    # the summary when the declared gate level actually is mesh_60 (so the
+    # prose does not hardcode mesh_60 for any other declared gate level).
+    if str(verdicts["gate_level"]) == DEFAULT_GATE_LEVEL:
+        gate_line = (
+            f"- **Gate verdict:** **{verdicts['gate_verdict']}** "
+            f"(gate_converged = {verdicts['gate_converged']}; "
+            f"mesh_60_converged = {verdicts['mesh_60_converged']})"
+        )
+    else:
+        gate_line = (
+            f"- **Gate verdict:** **{verdicts['gate_verdict']}** "
+            f"(gate_level = `{verdicts['gate_level']}`, "
+            f"gate_converged = {verdicts['gate_converged']})"
+        )
     lines = [
         f"# Protocol convergence gate — {report['run_id']}",
         "",
@@ -641,8 +721,7 @@ def render_summary(report: dict[str, Any]) -> str:
         f"{thresholds['eis_rmse_Ohm']} Ohm / max ≤ "
         f"{thresholds['eis_max_abs_Ohm']} Ohm; weak = ×"
         f"{verdicts['weak_multiplier']}",
-        f"- **Gate verdict:** **{verdicts['gate_verdict']}** "
-        f"(mesh_60_converged = {verdicts['mesh_60_converged']})",
+        gate_line,
         f"- **EIS solver tolerance assessed:** "
         f"{verdicts['solver_tolerance_assessed']} (mesh-only comparison)",
         "",
@@ -712,6 +791,7 @@ def write_outputs(
         "gate": {
             "gate_level": report["verdicts"]["gate_level"],
             "gate_level_present": report["verdicts"]["gate_level_present"],
+            "gate_converged": report["verdicts"]["gate_converged"],
             "mesh_60_converged": report["verdicts"]["mesh_60_converged"],
             "gate_verdict": report["verdicts"]["gate_verdict"],
             "solver_tolerance_assessed": report["verdicts"][
@@ -760,6 +840,8 @@ def main(argv: list[str] | None = None) -> int:
     )
     write_outputs(out_dir, report, cfg)
 
+    print(f"gate level: {verdicts['gate_level']}")
+    print(f"gate converged: {verdicts['gate_converged']}")
     print(f"gate verdict: {verdicts['gate_verdict']}")
     print(f"mesh_60_converged: {verdicts['mesh_60_converged']}")
     print(f"wrote {report_path} (runtime {report['runtime_s']:.1f} s)")

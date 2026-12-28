@@ -34,6 +34,7 @@ script, environment, provenance, and scientific limitations.
 | LG M50 assembly + resolutions + approved gate | `parallm assemble --gate gate.approved.json` (see `docs/SENSITIVITY_STUDY.md` §7) | `results/sensitivity/assembly_lgm50/` incl. `lgm50_approved_parameters.{json,py}` | Owner-approved baseline export (82 values); NOT calibrated/validated; 14 CALIBRATE excluded |
 | TEC LG M50 forward feasibility | `configs/v03/tec_feasibility.yaml` + `scripts/v03/run_tec_feasibility.py` | `results/v03/tec_feasibility/` | Simulation-only; zero fitting; feasibility, not validation |
 | P1c-T1 exact-protocol convergence gate | `configs/p2/protocol_convergence.yaml` (`85f6805b…`) + `benchmarks/sensitivity/protocol_convergence.py` | `results/sensitivity/protocol_convergence_staged_extension/` + `manifest.json` | Synthetic forward-only; `UNRESOLVED_MESH_NOT_CONVERGED`; EIS mesh-only (rules 7/8/10) |
+| P1c-T1b pre-declared finer convergence gate | `configs/p2/protocol_convergence_fine.yaml` (`f026e6c5…`) + `benchmarks/sensitivity/protocol_convergence.py` | `results/sensitivity/protocol_convergence_fine/` (`report.json`, `summary.md`, `manifest.json`) | Synthetic forward-only; `UNRESOLVED_MESH_NOT_CONVERGED` (`gate_level: mesh_80`); EIS mesh-only (rules 7/8/10) |
 
 ## Provenance rules
 
