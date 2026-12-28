@@ -1,5 +1,23 @@
 # Decision package: action for `Negative particle diffusivity [m2.s-1]`
 
+> **Status reconciliation (2026-12-28; DeepSeek audit).** Owner decision **C
+> (conditional `CALIBRATE`, 2026-11-27) stands**, but the statement below that
+> "the dossier action is unchanged (`MEASURE`)" describes the 2026-11-27 state,
+> not the current committed assembly artifact. The committed
+> `results/sensitivity/assembly_lgm50/report.json` records
+> `neg_particle_diffusivity` with `decision: FIX`, `identifiability.status:
+> UNOBSERVABLE` and `identifiability.action: FIX`, and
+> `results/sensitivity/assembly_lgm50/manifest.json` records
+> `observability.accuracy_critical: []` and `action_matrix.MEASURE: 0` (CLI
+> default `--accuracy-critical` empty). Decision C's four prerequisites
+> (§2.7-compliant licensed dataset, synthetic joint recovery on that data,
+> closed profile likelihood, pre-declared calibration/validation split) are
+> **not met**, so **no dossier, registry or gate write has been made**
+> (AGENTS.md rule 10) and the recorded `FIX` action is left untouched. This
+> note supersedes the "action stays `MEASURE`" wording in the historical
+> sections below; the dossier will not be changed until those prerequisites
+> are recorded with explicit owner approval.
+
 **Status: owner decision taken (2026-11-27) — option C, conditional
 `CALIBRATE`.** The dossier action is unchanged (`MEASURE`) until the gates at
 the end of this document are recorded (AGENTS.md rule 10). All numbers below

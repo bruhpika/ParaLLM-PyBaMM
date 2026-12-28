@@ -445,8 +445,11 @@ closure recorded 2026-12-13): frozen measurement v27 association **0.398 /
 0.067** (MiMo V2.6 Flash, all 30 items, 3 repeats) vs ≥0.5 / 0.000; this was a
 large gain over the old v25 association 0.254 / 0.044 and chemistry rose
 0.143 → 0.455, but both gates stayed open. Cell is capped by evidence
-reachability (0.333). · V2.6 **hard-gated and not started** — a closed-unmet
-V2.5 does not unlock it · V2.7 CI/packaging landed; publish pending.
+reachability (0.333). · V2.6 **hard-gated on the closed-unmet V2.5 (D9)** —
+gate still shut, but under the owner's 2026-12-21 override a bounded,
+auditable SYNTHETIC demo landed (`src/pybamm_closed_loop/closed_loop/`,
+`results/v2/closed_loop_demo/`, `parallm loop`): software/workflow audit
+only, not scientific validation · V2.7 CI/packaging landed; publish pending.
 
 **TODO carried (not v0.2 scope):** experimental dataset acquisition +
 licensing (still blocked, D4); PyPI publish (pending owner credentials/version);

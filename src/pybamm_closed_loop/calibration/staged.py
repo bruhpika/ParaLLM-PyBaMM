@@ -324,6 +324,13 @@ def profile_scale_block(
 
     Returns the global (unfixed) best fit, per-grid chi-square/delta-chi2, and
     a simple 95% (delta_chi2 <= 3.84, 1 dof) interval estimate within the grid.
+    Grid convergence quality is reported via ``n_converged_points`` (grid
+    points with a finite chi-square) and ``n_grid_points``. When no grid point
+    reaches the threshold the class is ``unresolved_grid_misses_ci`` (the cost
+    varies but the coarse grid missed the CI — not flatness) or
+    ``unresolved_no_converged_points`` (every grid fit failed);
+    ``unbounded_or_flat`` means every converged grid point sits inside the 95%
+    region (genuinely flat/unbounded on the grid).
     """
     name_list = list(names)
     lo = np.asarray(bounds_lo, dtype=float)
@@ -404,7 +411,19 @@ def profile_scale_block(
     interval = [float(min(within)), float(max(within))] if within else None
     finite_deltas = [r["delta_chi2"] for r in profile_rows if np.isfinite(r["delta_chi2"])]
     max_delta = float(max(finite_deltas)) if finite_deltas else float("nan")
-    if not within:
+    n_grid_points = len(profile_rows)
+    n_converged_points = len(finite_deltas)
+    if not finite_deltas:
+        # every grid fit failed: no finite delta to judge at all
+        ident_class = "unresolved_no_converged_points"
+    elif not within:
+        # finite deltas exist but none reaches the threshold, so the cost is
+        # varying (max_delta_chi2 > threshold) and the coarse grid simply
+        # missed the 95% region: an unresolved grid diagnostic, not flatness
+        ident_class = "unresolved_grid_misses_ci"
+    elif max_delta <= threshold:
+        # every converged grid point lies inside the 95% region:
+        # genuinely flat / unbounded within the grid
         ident_class = "unbounded_or_flat"
     elif interval is not None and interval[0] <= float(grid_arr.min()) and interval[1] >= float(grid_arr.max()):
         ident_class = "flat_over_grid"
@@ -423,6 +442,8 @@ def profile_scale_block(
         "profile": profile_rows,
         "ci95_interval_within_grid": interval,
         "max_delta_chi2": max_delta,
+        "n_grid_points": n_grid_points,
+        "n_converged_points": n_converged_points,
         "identifiability_class": ident_class,
         "note": "Local 1D re-optimised cost profile (not proof of identifiability; rule 7).",
     }

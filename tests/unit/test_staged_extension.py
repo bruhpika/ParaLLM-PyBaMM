@@ -222,3 +222,116 @@ def test_aggregate_multiseed_reports_mean_std() -> None:
     rows = {r["name"]: r for r in out["parameters"]}
     assert abs(rows["a"]["rel_error_pct_mean"] - 3.0) < 1e-9
     assert abs(rows["b"]["rel_error_pct_std"] - 5.0) < 1e-9
+
+
+def test_profile_scale_block_steep_profile_reports_grid_misses_ci() -> None:
+    from pybamm_closed_loop.calibration.staged import profile_scale_block
+
+    truth = np.array([1.1, 0.9])
+
+    def residual(x: np.ndarray) -> np.ndarray:
+        return (np.asarray(x, dtype=float) - truth) * 10.0
+
+    out = profile_scale_block(
+        residual,
+        names=["a", "b"],
+        bounds_lo=[0.5, 0.5],
+        bounds_hi=[1.5, 1.5],
+        start_rows=[[1.0, 1.0], [1.1, 0.9]],
+        fix_index=0,
+        grid=np.linspace(1.35, 1.5, 4),
+        max_nfev=50,
+    )
+    # steep cost: every grid point sits outside the 95% region, so the coarse
+    # grid missed the CI — this is an unresolved grid diagnostic, not flatness
+    assert out["identifiability_class"] == "unresolved_grid_misses_ci"
+    assert out["identifiability_class"] != "unbounded_or_flat"
+    assert out["ci95_interval_within_grid"] is None
+    assert out["max_delta_chi2"] > out["threshold_delta_chi2_95pct_1dof"]
+    assert out["n_grid_points"] == 4
+    assert out["n_converged_points"] == 4
+
+
+def test_profile_scale_block_flat_profile_reports_unbounded_or_flat() -> None:
+    from pybamm_closed_loop.calibration.staged import profile_scale_block
+
+    def residual(x: np.ndarray) -> np.ndarray:
+        # cost independent of the scales: genuinely flat over the grid
+        return np.array([1.0, -2.0])
+
+    out = profile_scale_block(
+        residual,
+        names=["a", "b"],
+        bounds_lo=[0.5, 0.5],
+        bounds_hi=[1.5, 1.5],
+        start_rows=[[1.0, 1.0], [1.1, 0.9]],
+        fix_index=0,
+        grid=np.linspace(0.8, 1.4, 7),
+        max_nfev=50,
+    )
+    assert out["identifiability_class"] == "unbounded_or_flat"
+    assert out["identifiability_class"] != "flat_over_grid"
+    assert out["max_delta_chi2"] <= out["threshold_delta_chi2_95pct_1dof"]
+    assert out["n_converged_points"] == out["n_grid_points"] == 7
+    assert out["ci95_interval_within_grid"] is not None
+
+
+def test_profile_scale_block_all_grid_fits_raise_is_unresolved() -> None:
+    from pybamm_closed_loop.calibration.staged import profile_scale_block
+
+    truth = np.array([1.1, 0.9])
+
+    def residual(x: np.ndarray) -> np.ndarray:
+        x = np.asarray(x, dtype=float)
+        # model undefined for fixed scales above 2; the bounded global fit
+        # never leaves [0.5, 1.5] while the whole grid sits above 2
+        if x[0] > 2.0:
+            raise ValueError("residual undefined for fixed scale > 2")
+        return (x - truth) * 10.0
+
+    out = profile_scale_block(
+        residual,
+        names=["a", "b"],
+        bounds_lo=[0.5, 0.5],
+        bounds_hi=[1.5, 1.5],
+        start_rows=[[1.0, 1.0], [1.1, 0.9]],
+        fix_index=0,
+        grid=[5.0, 6.0],
+        max_nfev=50,
+    )
+    assert out["identifiability_class"] == "unresolved_no_converged_points"
+    assert out["ci95_interval_within_grid"] is None
+    assert out["n_converged_points"] == 0
+    assert out["n_grid_points"] == 2
+
+
+def test_profile_scale_block_reports_grid_convergence_counts() -> None:
+    from pybamm_closed_loop.calibration.staged import profile_scale_block
+
+    truth = np.array([1.1, 0.9])
+
+    def residual(x: np.ndarray) -> np.ndarray:
+        x = np.asarray(x, dtype=float)
+        # residual undefined below 1.0: the first two grid points fail while
+        # the global fit (started at/above 1.1) stays in the defined region
+        if x[0] < 1.0:
+            raise ValueError("residual undefined for fixed scale < 1")
+        return (x - truth) * 10.0
+
+    out = profile_scale_block(
+        residual,
+        names=["a", "b"],
+        bounds_lo=[0.5, 0.5],
+        bounds_hi=[1.5, 1.5],
+        start_rows=[[1.2, 1.0], [1.1, 0.9]],
+        fix_index=0,
+        grid=[0.95, 0.98, 1.05, 1.4],
+        max_nfev=50,
+    )
+    assert out["n_grid_points"] == 4
+    assert out["n_converged_points"] == 2
+    finite_rows = [r for r in out["profile"] if np.isfinite(r["delta_chi2"])]
+    assert len(finite_rows) == 2
+    # one converged point within the CI, one far outside: interval branch intact
+    assert out["identifiability_class"] == "bounded"
+    assert out["ci95_interval_within_grid"] == pytest.approx([1.05, 1.05])

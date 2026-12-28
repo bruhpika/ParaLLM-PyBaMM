@@ -138,7 +138,7 @@ the axis on which we differ from the closest neighbour (see
 | **V2.2** dossier | **implemented (CLI + manifest + traceability check); traceability acceptance MET (96/96, 2026-11-22)** | `parallm assemble` (`cli.py`): 9-field dossiers → JSON + Markdown + approved-only PyBaMM export + reproducibility manifest; deterministic quote verification (**53/53 recorded quotes verify** against the archive); `check_traceability` flags values carried without a quote and without an explicit status flag — the 17 `LITERATURE_DERIVED` flags were closed on 2026-11-22 by backfilling verbatim quotes from the article PDF (`scripts/backfill_chen2020_quotes.py`, revision-logged, values untouched; article PDF sha256 owner-confirmed, licence verified CC BY-NC-ND 4.0 in the PDF text) |
 | **V2.3** identifiability | **implemented; acceptance met** (P2 finding reproduced in the report) | `assembly/observability.py`: recorded P2 artifacts → per-parameter observability + fit/fix/measure action matrix + decision upgrades (CALIBRATE/MEASURE); 7/96 parameters assessed (6 CALIBRATE, 1 MEASURE/FIX), 89 explicitly `not_assessed` |
 | **V2.4** synthetic end-to-end validation | **implemented; acceptance met** (prediction reproduced on 5/5 seeds) | `benchmarks/v2/run_synthetic_validation.py` + `results/v2/synthetic_validation/`: deliberate mismatch, held-out rates, positive/negative controls — held-out RMSE 4.4 ± 0.1 mV (baseline) → 1.1 ± 0.1 mV (positive control) → 4.4 ± 0.1 mV (negative control, no gain), stable across 5 seeds; labelled SYNTHETIC; figure `results/v2/synthetic_validation/heldout_rmse.png` |
-| **V2.6** closed loop | **gated — not started** (see §4.2: V2.2 pending owner item) | — |
+| **V2.6** closed loop | **hard-gated on V2.5 (D9, unmet); bounded, auditable SYNTHETIC demo landed 2026-12-21 under the owner's explicit override — software/workflow audit only, not scientific validation of the loop or parameters** (see §4.2) | `src/pybamm_closed_loop/closed_loop/`, `parallm loop`, `results/v2/closed_loop_demo/`: 5 parameters, 5 iterations, hash-chained log, 2 synthetic recalibrations, `SYNTHETIC_DEMO_APPROVER`, no registry writes |
 | **V2.7** productisation | **CI + packaging scaffolding landed; PyPI publish pending owner** (credentials + version decision) | `.github/workflows/ci.yml`: lint + test matrix on Python 3.10/3.11/3.12, ecosystem job (pybop stack on 3.12), and a package job (build sdist/wheel, install the wheel in a clean venv, smoke-test `parallm --help`). `pyproject.toml`: readme/license/classifiers/keywords added; `parallm` entry point verified from an installed wheel. CI excludes the `characterization`-tagged numeric gates (documented same-machine/same-venv baselines) and skips the private PyProBE sample when absent; pytest failures surface as check annotations. Docs site, examples gallery and the v4a mini-benchmark landed (`docs/V4A_MINI_BENCHMARK.md`) |
 
 Note the sequencing consequence: V2.1's rubric consumes the evidence produced by
@@ -343,8 +343,9 @@ prevent.
    `OBSERVABLE` (low-SOC GITT pulse drop mean |S| 0.082, sqrt(t) slope 0.100
    clear the 0.05 bar), but the corrected **true** SE reduction from adding
    GITT + EIS is only **1.007×** (3.42 % → 3.39 %): the flip is carried by the
-   per-block |S| limb, not by added precision. The dossier action stays
-   `MEASURE` pending owner review. The committed baseline reproduces exactly
+   per-block |S| limb, not by added precision. The diagnostic makes no
+   dossier write (AGENTS.md rule 10); see the owner decision below. The
+   committed baseline reproduces exactly
    (Δ = 0.0 at 0.5C/1C/2C).
    **Correction 1 (protocol):** the first run used the PyBaMM default 100% SOC,
    where the graphite OCP is flat; its "no flip" conclusion was a protocol
@@ -386,8 +387,11 @@ prevent.
    (`docs/D_NEG_ACTION_DECISION.md`). **Owner decision (2026-11-27): option C —
    conditional `CALIBRATE`**; the action stays `MEASURE` until a §2.7 dataset,
    a synthetic joint recovery, a closed profile likelihood and a pre-declared
-   data split are all recorded. The deterministic observability join is
-   unchanged and the dossier still reads `MEASURE`.
+   data split are all recorded. Those prerequisites remain pending, so the
+   deterministic observability join is unchanged and no dossier write occurs
+   (AGENTS.md rule 10): `results/sensitivity/assembly_lgm50/report.json`
+   records `neg_particle_diffusivity` as decision `FIX`, identifiability
+   `UNOBSERVABLE`, action `FIX`.
 
 ## 8. Risk register
 
@@ -422,5 +426,5 @@ names are retained only in local-only planning archives. Mapping table:
 | P4 identifiability/UQ | milestone P2 | done (v0.1) |
 | P5 experimental validation | — | **blocked** (D4) |
 | P6 literature extraction | milestones P3–P5 | done (v0.1) |
-| P7 closed loop | **V2.6** | planned |
+| P7 closed loop | **V2.6** | bounded SYNTHETIC audit demo landed under owner override (2026-12-21); V2.5 gate still unmet, not scientifically validated (§4.2) |
 | P8 fine-tuning study | **P8′ = V2.5** (evidence engineering) | replanned (D3) |

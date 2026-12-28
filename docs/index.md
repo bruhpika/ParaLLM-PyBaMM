@@ -37,7 +37,9 @@ and proposes; it never decides values.
     [Scientific limitations](SCIENTIFIC_LIMITATIONS.md).
 
 V2.5 is formally closed with the exit criterion unmet; V2.6 remains
-hard-gated and has not started. See the
+hard-gated on V2.5 (D9), but a bounded, auditable SYNTHETIC demo landed under
+the owner's 2026-12-21 override — a software/workflow audit only, not
+scientific validation. See the
 [V2.5 closure record](issues/V2.5_exit_criterion_not_met.md).
 
 <div class="pl-next">next: parallm doctor</div>

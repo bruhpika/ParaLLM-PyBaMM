@@ -159,9 +159,15 @@ v27 arm (private v4, 30 items, 3 repeats) measured condition completeness
 test-half run was performed, and no post-hoc threshold change was made.
 Consequences and caveats:
 
-- V2.6 (closed loop) remains **hard-gated and not started**; a closed-unmet
-  V2.5 does not unlock it. This is deliberate: an automated loop over an
-  unreliable condition layer would amplify errors.
+- V2.6 (closed loop) remains **hard-gated on the closed-unmet V2.5 (D9)**;
+  a closed-unmet V2.5 does not unlock it. Under the owner's explicit
+  2026-12-21 override, a bounded, auditable SYNTHETIC demo has landed
+  (`src/pybamm_closed_loop/closed_loop/`, `results/v2/closed_loop_demo/`,
+  `parallm loop`) as software/workflow audit only — 5 parameters, 5
+  iterations, 2 synthetic recalibrations, no registry writes. It is **not**
+  scientific validation of the loop or its parameters and inherits this
+  V2.5 evidence limitation: an automated loop over an unreliable condition
+  layer would amplify errors.
 - Root causes are recorded in `docs/issues/V2.5_exit_criterion_not_met.md`:
   extraction (not evidence) dominates the gap, an evidence-reachability
   ceiling caps the cell field at 0.333, and 3 repeats cannot demonstrate a
@@ -187,7 +193,9 @@ Consequences and caveats:
 No autonomous parameter invention, no fine-tuned electrochemistry LLM, no
 claims of universal identifiability, no independent experimental validation,
 and no real-data calibration in P5. P6–P8 (closed loop, fine-tuning, further
-validation) are not started.
+validation) are out of scope for this beta; the V2.6 bounded SYNTHETIC audit
+demo landed under owner override is workflow audit only, not scientific
+validation (§4e).
 ## 7. Committed artefacts still tied to older rubric versions
 
 These files are historical and were **not** regenerated during the v4/v5 fix

@@ -627,16 +627,23 @@ Artifacts (all synthetic, rules 7/8; no registry/dossier/gate writes):
 
 ### 12.1 1D cost profiles (weak params + negative control)
 
-Profiled by fixing one scale on a grid and re-optimising remaining stage scales (same residual/bounds; earlier stages held at declared truth). Δχ² threshold 3.84 (95%, 1 dof).
+Profiled by fixing one scale on a coarse lean grid (`n_grid=5`, `max_nfev=15`;
+same residual/bounds; earlier stages held at declared truth). Δχ² threshold
+3.84 (95%, 1 dof).
 
 | parameter | stage | class | 95% interval (grid) | max Δχ² |
 |---|---|---|---:|---:|
 | Cation transference number | stage E | bounded (wide) | [0.875, 1.25] | 40.1 |
 | Separator Bruggeman coefficient (electrolyte) | stage F | one_sided | [0.5, 1.625] | 11.7 |
-| Negative particle diffusivity [m2.s-1] (negative control) | stage C | unbounded_or_flat | none | 720.7 |
-| Positive particle diffusivity [m2.s-1] | stage C | unbounded_or_flat (coarse) | none | 249.4 |
+| Negative particle diffusivity [m2.s-1] (negative control) | stage C | unresolved_no_within_threshold_point | none | 720.7 |
+| Positive particle diffusivity [m2.s-1] | stage C | unresolved_no_within_threshold_point (coarse) | none | 249.4 |
 
-**Reading:** cation transference shows a minimum but a wide interval (weakly pinned, consistent with 29% single-seed error). Separator Bruggeman is one-sided on this grid. D_neg is flat/unbounded as expected (negative control — not identifiable from this GITT observable). D_pos appears flat on this *coarse* 2-parameter profile setup (n_grid=5,max_nfev=15, D_neg re-fit) which conflicts with the staged extension's 1D D_pos recovery; treat the D_pos profile as a coarse-setup artifact, not a reversal of §9. Coarse diagnostic only.
+The committed `profiles_weak_params/report.json` still carries the older
+`unbounded_or_flat` label for the two D_neg/D_pos rows: `profile_scale_block`
+currently assigns that label to *any* grid with no within-threshold point, and
+the result JSON is deliberately not rewritten here (classifier fix pending).
+
+**Reading:** cation transference shows a minimum but a wide interval (weakly pinned, consistent with 29% single-seed error). Separator Bruggeman is one-sided on this grid. **D_neg (max Δχ² 720.7) and D_pos (249.4) have no grid point inside the 95 % region, so their intervals are unresolved** — these are coarse, non-converged diagnostics, **not proofs of flatness or unboundedness**. Across the four profiles only 8/20 grid points report `success: true` (Stage E and F each 1/5, hitting `max_nfev`), and the Stage C grids (0.1–10.0) miss the global optimum near scale 1.13/1.14. Additional caveat: although `profile_scale_block` is passed two scale names for each Stage C profile, the residuals hold the companion diffusivity fixed (D_pos at its declared truth in `dneg_residual`; D_neg at nominal 1.0 in `dpos_residual`), so the second free parameter was **not re-optimised** and the Δχ² curves are conditional on it. Neither row should be read as a reversal of §9's D_pos recovery; both need a finer grid, converged `max_nfev`, and genuine companion re-optimisation before any flat/unbounded claim.
 
 ### 12.2 Stage-E protocol ablation (CC vs pulse-rest)
 
@@ -660,3 +667,28 @@ Two seeds (`20261226`,`20261227`) of the full EIS+3C staged extension. **Small N
 - Stable: c_max 0.14±0.03, pos OCP 0.03±0.02, neg OCP 1.77±0.37, neg Bruggeman 5.28±3.61.
 
 **Reading:** the single-seed P1 improvement is real for Stage D separation, but several Stage E/F/C parameters are **noise/initialization-sensitive** across seeds; the single-run point estimates overstate confidence. This reinforces rule 7 (no identifiability claim) and motivates pulse-rest / wider protocol / profile-likelihood reporting over point estimates.
+
+### 12.4 P1b artifact provenance caveats (2026-12-28 audit)
+
+- `results/sensitivity/staged_fit_extension_multiseed_2seed/report.json` records
+  `config_path: "/tmp/ms2.yaml"` (`config_sha256: 223399e2…`), which does **not**
+  match `configs/p2/staged_fit_extension_multiseed.yaml` (`d81dba80…`). Only
+  2 seeds are committed (`20261226`, `20261227`), and `20261226` reproduces the
+  single-seed P1 run (9/14 ≤10 %, 12/14 ≤25 %): effectively **1 additional
+  independent seed, not 2**, and not reproducible from the committed config.
+  The 5/14 (≤10 %) and 8/14 (≤25 %) mean common-recovery counts are therefore
+  **indicative only**.
+- `results/sensitivity/calibration_readiness.json` has `observability: null` for
+  all 14 parameters, uses single-seed errors (9/14 ≤10 %, 12/14 ≤25 % from
+  `staged_fit_extension_eis/report.json`), and has no committed driver script or
+  run manifest recording the generating command and input hashes (only the pure
+  helper `calibration/readiness.py`). It is **reporting-only** and should be
+  rebuilt with provenance and multiseed context.
+- `results/sensitivity/staged_fit_extension/` (trace-only Stage D baseline)
+  records config hash `9ee357…` in `manifest.json`, while current
+  `configs/p2/staged_fit_extension.yaml` has hash `0cdf423…`
+  (`run_id: staged_fit_extension_eis`); the historical trace-only config is
+  recoverable from git history. `results/sensitivity/staged_fit_extension_eis/report.json`
+  has `config_path: null` (its `manifest.json` records the config path and hash).
+- **All these are SYNTHETIC diagnostics (rules 7/8)**: none proves
+  identifiability or constitutes experimental validation.

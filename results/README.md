@@ -44,6 +44,13 @@ script, environment, provenance, and scientific limitations.
   expert-agreement values as validation of the current rubric.
 - Synthetic parameter recovery and forward-observable studies do not establish
   real-cell identifiability or experimental validity.
+- P1b artifacts carry provenance caveats (`docs/SENSITIVITY_STUDY.md` §12.4):
+  `staged_fit_extension_multiseed_2seed/` was generated from `/tmp/ms2.yaml`
+  (hash mismatch with the committed multiseed config; only 1 additional
+  independent seed), `calibration_readiness.json` is single-seed/reporting-only
+  with `observability: null`, and `staged_fit_extension/` reflects an older
+  config hash (`9ee357…` vs current `0cdf423…`). Treat their counts as
+  indicative synthetic diagnostics only (rules 7/8).
 - Private-v4 per-item fixture data and rows are not committed. Only aggregate
   public summaries may be cited outside the project.
 - Missing Chen2020 text/PDF data must produce an explicit abstention or failure.
