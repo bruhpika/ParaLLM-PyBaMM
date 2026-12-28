@@ -867,7 +867,8 @@ direct sparse LU solve, but does not replace an API-level tolerance sweep.
 **Consequence — prerequisite P2 is MET** for the declared converged numerics
 `{x_n,x_s,x_p:80, r_n:80, r_p:480}`, `rtol=1e-5`, `atol=1e-7` (EIS mesh-only);
 no threshold was relaxed and no frequencies were trimmed. **T2 (5-seed
-mesh-converged staged fit) is now unblocked in principle but NOT YET RUN.**
+mesh-converged staged fit) is now unblocked in principle; see the setup note
+below for its current status (in progress, no aggregate results yet).**
 
 **Important qualification on prior staged-fit numbers (rules 7/8/9/10):** the
 Stage-D EIS+3C kinetics results of §11 (`|corr| 0.622`, recovery 6.13 % / 0.55
@@ -878,3 +879,53 @@ evidence: a successful synthetic fit is not proof of identifiability (rule 7)
 and synthetic parameter recovery is not experimental validation (rule 8); no
 calibration data were used as independent validation (rule 9), and no parameter
 value or dossier/gate decision was written or changed (rule 10).
+
+#### P1c-T2 setup (stage-specific converged numerics, 2026-12-28)
+
+**OOM root cause.** Applying uniform `r_p=480` or `r_p=320` refinement to **all
+six** staged-fit stages caused `SIGKILL` (exit 137, out-of-memory) inside Stage B
+(the 43,200 s C/20 trace), which was already converged at `mesh_60`
+(0.005 mV RMSE). Peak RSS was ~3.0 GB at `r_p=480` and ~1.13 GB at `r_p=320` on
+a 15 GiB host with ~2 GiB available and no swap — memory pressure from repeated
+high-resolution Stage-B solves, not a deteriorating fit.
+
+**Pre-declared stage-specific numerics.** `configs/p2/staged_fit_extension_converged.yaml`
+assigns `mesh_60` (`{x_n,x_s,x_p,r_n,r_p:60}`, `rtol=1e-4`, `atol=1e-6`) to
+`stage_b_thermodynamics`, `stage_c_particle_transport`,
+`stage_e_electrolyte_transport`, `stage_f_microstructure` and
+`stage_g_held_out`; only `stage_d_kinetics` (3C + 40-pt EIS) uses
+`{x_n,x_s,x_p,r_n:80, r_p:320}`, `rtol=1e-5`, `atol=1e-7`. All other config
+keys are verbatim from `configs/p2/staged_fit_extension.yaml` (distinct
+`run_id` only); EIS remains **mesh-only** because `EISSimulation.solve` in
+pinned PyBaMM 26.8.0.0 exposes no `rtol`/`atol`.
+
+**Committed gate evidence (both pre-declared, thresholds verbatim, none
+relaxed, no frequencies trimmed):** T1
+(`results/sensitivity/protocol_convergence_staged_extension/`: `mesh_60` 11 pass
+/ 2 weak, with both weak conditions confined to Stage-D `3C_kinetics` +
+`EIS_stage_d`), and `configs/p2/protocol_convergence_rp320.yaml` (sha256
+`d494e96a…`; `results/sensitivity/protocol_convergence_rp320/report.json`:
+**13/13 pass `MESH_CONVERGED`** at `rp_320` vs `rp_640`, including the two
+Stage-D conditions; `eis_comparison: mesh_only`, `solver_tolerance_assessed:
+false`). T1c's `configs/p2/protocol_convergence_converged.yaml`
+(`e19d525b…`, 13/13 `MESH_CONVERGED` at `rp_480`) is the heavier alternative
+that motivated the cheaper stage-specific split.
+
+**Engineering support.** `benchmarks/sensitivity/staged_fit_extension.py` now
+supports strictly validated `numerics_by_stage`; `staged_fit_extension_multiseed.py`
+gained `--resume` with strict sha256/seed/numerics provenance checks so a
+`SIGKILL` never loses completed seeds. Wrapper
+`configs/p2/staged_fit_extension_multiseed_converged.yaml` points at the
+stage-specific base config, 5 seeds `[20261226..20261230]`, `min_seeds: 5`, and
+common-intersection recovery classification (10 % / 25 %, every seed must meet
+the threshold).
+
+**Pilot and status.** A single-seed pilot at these stage-specific numerics took
+1867.7 s (~31 min) with 1.45 GB peak RSS and 9/14 within 10 %, 13/14 within
+25 %. That pilot is **single-seed indicative only** and must **not** be cited as
+a T2 multi-seed result. **The 5-seed T2 run is IN PROGRESS with `--resume`; NO
+aggregate T2 results exist yet.** Synthetic staged method check only: a
+successful fit does not prove identifiability (rule 7), synthetic recovery is
+not experimental validation (rule 8), no calibration data are used as
+independent validation (rule 9), and no parameter value or registry/dossier/gate
+decision is written or changed (rule 10).

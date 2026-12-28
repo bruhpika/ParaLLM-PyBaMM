@@ -8,6 +8,40 @@ documented with provenance.
 
 ## [Unreleased]
 
+### P1c-T2 setup — stage-specific numerics and resume (synthetic, 2026-12-28)
+
+- **OOM root cause and fix:** uniform `r_p=480` / `r_p=320` refinement across all
+  six staged-fit stages caused `SIGKILL` (exit 137, OOM) inside Stage B (43,200 s
+  C/20 trace), already converged at `mesh_60` (0.005 mV RMSE); peak RSS ~3.0 GB
+  (`r_p=480`) and ~1.13 GB (`r_p=320`) on a 15 GiB host with ~2 GiB free and no
+  swap. Pre-declared `configs/p2/staged_fit_extension_converged.yaml` assigns
+  `mesh_60` (`{x_n,x_s,x_p,r_n,r_p:60}`, `rtol=1e-4`, `atol=1e-6`) to stages
+  B/C/E/F/G and `{x_n,x_s,x_p,r_n:80, r_p:320}`, `rtol=1e-5`, `atol=1e-7` to
+  `stage_d_kinetics` (3C + 40-pt EIS; EIS mesh-only by PyBaMM 26.8.0.0 API),
+  backed by committed `MESH_CONVERGED` gates: T1
+  (`results/sensitivity/protocol_convergence_staged_extension/`, 11 pass / 2 weak
+  at `mesh_60`, both weak confined to Stage-D 3C+EIS) and
+  `configs/p2/protocol_convergence_rp320.yaml` (sha256 `d494e96a…`,
+  `results/sensitivity/protocol_convergence_rp320/`, 13/13 pass
+  `MESH_CONVERGED` at `rp_320` vs `rp_640`). No threshold relaxed, no frequency
+  trimmed.
+- **Engineering:** `benchmarks/sensitivity/staged_fit_extension.py` supports
+  validated `numerics_by_stage`; `staged_fit_extension_multiseed.py` gained
+  `--resume` with strict sha256/seed/numerics provenance checks so a `SIGKILL`
+  never loses completed seeds. Wrapper
+  `configs/p2/staged_fit_extension_multiseed_converged.yaml` uses that base
+  config, 5 seeds `[20261226..20261230]`, `min_seeds: 5`, common-intersection
+  classification (10 % / 25 %).
+- **Status (honest, no T2 results claimed):** a single-seed pilot at these
+  numerics took 1867.7 s (~31 min), 1.45 GB peak RSS, 9/14 within 10 % and
+  13/14 within 25 % — **single-seed indicative only**, NOT the T2 multi-seed
+  result. The 5-seed T2 run is **IN PROGRESS with `--resume`; NO aggregate T2
+  results yet** (this supersedes the "NOT YET RUN" status line in the T1c entry
+  above). Synthetic method check only: no identifiability proof (rule 7), no
+  experimental validation (rule 8), no calibration data as validation (rule 9),
+  no parameter/dossier/gate writes (rule 10). Docs:
+  `docs/SENSITIVITY_STUDY.md` §12.5.
+
 ### P1c-T1c — r_p radial-mesh convergence confirmed (synthetic, 2026-12-28)
 
 - **Correction to the P1c-T1b entry below:** the earlier statement "**EIS error
