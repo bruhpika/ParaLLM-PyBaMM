@@ -43,6 +43,7 @@ import json
 import platform
 import sys
 import time
+from functools import lru_cache
 from pathlib import Path
 from typing import Any, Mapping
 
@@ -93,6 +94,163 @@ SCIENTIFIC_NOTE = (
     "or changed (rule 10)."
 )
 
+# Scope flags carried by every report this module writes (rules 7/8/10).
+SCOPE_FLAGS: dict[str, Any] = {
+    "synthetic_only": True,
+    "experimental_validation_claimed": False,
+    "identifiability_proven": False,
+    "registry_values_written": False,
+    "dossier_decisions_changed": False,
+}
+
+_NUMERICS_KEYS = frozenset({"var_pts", "rtol", "atol"})
+
+
+@lru_cache(maxsize=1)
+def dfn_default_var_pts() -> dict[str, int]:
+    """The installed PyBaMM DFN ``default_var_pts`` (verified, never assumed)."""
+    import pybamm
+
+    return dict(pybamm.lithium_ion.DFN().default_var_pts)
+
+
+def validate_numerics(numerics: Any) -> dict[str, Any]:
+    """Strictly validate an optional top-level ``numerics`` config block.
+
+    Allowed keys: ``var_pts`` (mapping checked against the installed DFN
+    ``default_var_pts``; positive integers only; no unknown keys), ``rtol`` and
+    ``atol`` (positive finite numbers). Anything else raises loudly so a typo
+    can never be silently ignored. Returns the normalised block.
+    """
+    if not isinstance(numerics, Mapping):
+        raise ValueError(
+            f"numerics must be a mapping, got {type(numerics).__name__}: {numerics!r}"
+        )
+    unknown = sorted(str(k) for k in set(numerics) - _NUMERICS_KEYS)
+    if unknown:
+        raise ValueError(
+            f"numerics has unknown keys {unknown}; allowed keys: "
+            f"{sorted(_NUMERICS_KEYS)}"
+        )
+    out: dict[str, Any] = {}
+    if "var_pts" in numerics:
+        var_pts = numerics["var_pts"]
+        if not isinstance(var_pts, Mapping):
+            raise ValueError("numerics.var_pts must be a mapping of name -> positive int")
+        if not var_pts:
+            raise ValueError("numerics.var_pts must not be empty")
+        defaults = dfn_default_var_pts()
+        cleaned: dict[str, int] = {}
+        for key, value in var_pts.items():
+            if key not in defaults:
+                raise ValueError(
+                    f"numerics.var_pts key {key!r} is not in the installed DFN "
+                    f"default_var_pts (valid keys: {sorted(defaults)})"
+                )
+            if isinstance(value, bool) or not isinstance(value, (int, np.integer)):
+                raise ValueError(
+                    f"numerics.var_pts[{key!r}] must be a positive integer, "
+                    f"got {value!r}"
+                )
+            if int(value) < 1:
+                raise ValueError(
+                    f"numerics.var_pts[{key!r}] must be a positive integer, "
+                    f"got {value!r}"
+                )
+            cleaned[str(key)] = int(value)
+        out["var_pts"] = cleaned
+    for key in ("rtol", "atol"):
+        if key in numerics:
+            value = numerics[key]
+            if isinstance(value, bool) or not isinstance(
+                value, (int, float, np.integer, np.floating)
+            ):
+                raise ValueError(
+                    f"numerics.{key} must be a positive finite number, got {value!r}"
+                )
+            value = float(value)
+            if not np.isfinite(value) or value <= 0.0:
+                raise ValueError(
+                    f"numerics.{key} must be a positive finite number, got {value!r}"
+                )
+            out[key] = value
+    return out
+
+
+def numerics_kwargs(cfg: Mapping[str, Any]) -> dict[str, Any]:
+    """Mesh/solver kwargs for ``run_voltage_trace`` / ``run_gitt_d``.
+
+    Empty when the config declares no ``numerics`` block, which preserves the
+    default PyBaMM behaviour exactly.
+    """
+    numerics = cfg.get("numerics")
+    if not numerics:
+        return {}
+    kwargs: dict[str, Any] = {}
+    if numerics.get("var_pts") is not None:
+        kwargs["var_pts"] = dict(numerics["var_pts"])
+    if numerics.get("rtol") is not None:
+        kwargs["rtol"] = float(numerics["rtol"])
+    if numerics.get("atol") is not None:
+        kwargs["atol"] = float(numerics["atol"])
+    return kwargs
+
+
+def eis_numerics_kwargs(cfg: Mapping[str, Any]) -> dict[str, Any]:
+    """EIS is mesh-only: ``var_pts`` only, never solver ``rtol``/``atol``."""
+    numerics = cfg.get("numerics")
+    if not numerics or numerics.get("var_pts") is None:
+        return {}
+    return {"var_pts": dict(numerics["var_pts"])}
+
+
+def effective_numerics(cfg: Mapping[str, Any]) -> dict[str, Any]:
+    """Record the numerics a stage actually ran with (for report/manifest)."""
+    numerics = cfg.get("numerics")
+    if numerics is None:
+        return {
+            "source": "pybamm_default",
+            "var_pts": None,
+            "rtol": None,
+            "atol": None,
+            "eis_var_pts": None,
+        }
+    var_pts = dict(numerics["var_pts"]) if numerics.get("var_pts") is not None else None
+    return {
+        "source": "config_numerics",
+        "var_pts": var_pts,
+        "rtol": numerics.get("rtol"),
+        "atol": numerics.get("atol"),
+        "eis_var_pts": dict(var_pts) if var_pts is not None else None,
+    }
+
+
+def eis_numerics_record(cfg: Mapping[str, Any]) -> dict[str, Any]:
+    """EIS effective numerics: mesh-only, solver tolerances never applied."""
+    return {
+        "var_pts": effective_numerics(cfg)["eis_var_pts"],
+        "rtol": None,
+        "atol": None,
+        "note": "EIS is mesh-only; solver rtol/atol are not applied to EIS",
+    }
+
+
+def apply_seed_override(cfg: Mapping[str, Any], seed_override: int | None) -> dict[str, Any]:
+    """Return a copy of ``cfg`` with an explicit seed override applied.
+
+    Used by the multiseed wrapper so the seed is applied in memory only and no
+    per-seed temp YAML file is ever written. ``None`` returns the config
+    unchanged (a plain copy).
+    """
+    out = dict(cfg)
+    if seed_override is None:
+        return out
+    seed = int(seed_override)
+    if seed < 0:
+        raise ValueError(f"seed_override must be a non-negative integer, got {seed!r}")
+    out["seed"] = seed
+    return out
+
 
 def sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -123,6 +281,10 @@ def load_config(path: Path) -> dict[str, Any]:
             raise ValueError(f"config {path} missing required key {key!r}")
     if float(raw["noise_sigma_V"]) < 0.0:
         raise ValueError("noise_sigma_V must be >= 0")
+    if "numerics" in raw:
+        # Optional block; validated strictly (unknown keys / bad var_pts /
+        # non-positive rtol-atol raise loudly). Absent block = default behaviour.
+        raw["numerics"] = validate_numerics(raw["numerics"])
     if not raw["truth_scale_factors"]:
         raise ValueError("truth_scale_factors must not be empty")
     for name, scale in raw["truth_scale_factors"].items():
@@ -272,6 +434,7 @@ def run_trace(ctx: Mapping[str, Any], cfg: Mapping[str, Any], scales: Mapping[st
         t_query,
         scalar_overrides=scalar,
         function_scale_factors=function,
+        **numerics_kwargs(cfg),
     )
 
 
@@ -296,6 +459,7 @@ def run_gitt(ctx: Mapping[str, Any], cfg: Mapping[str, Any], scales: Mapping[str
         period_s=float(gitt["period_s"]),
         model_name=cfg["model_name"],
         initial_soc=gitt.get("initial_soc"),
+        **numerics_kwargs(cfg),
     )
 
 
@@ -405,6 +569,7 @@ def run_trace_stage(
             inventory=ctx["inventory"],
             baseline_scalars=ctx["baseline_scalars"],
         ),
+        "numerics": effective_numerics(cfg),
         "runtime_s": time.perf_counter() - t0,
     }
 
@@ -503,6 +668,7 @@ def run_particle_transport_stage(
             inventory=ctx["inventory"],
             baseline_scalars=ctx["baseline_scalars"],
         ),
+        "numerics": effective_numerics(cfg),
         "runtime_s": time.perf_counter() - t0,
     }
 
@@ -548,7 +714,10 @@ def run_kinetics_stage(
         pv = build_scaled_parameter_values(
             cfg["parameter_set"], scalar_overrides=scalar, function_scale_factors=function
         )
-        clean = compute_eis(cfg["model_name"], pv, freqs, initial_soc=soc)
+        clean = compute_eis(
+            cfg["model_name"], pv, freqs, initial_soc=soc,
+            **eis_numerics_kwargs(cfg),
+        )
         clean_z = eis_residual_vector(clean)
         seed = noise_seed(int(cfg["seed"]), f"{stage_name}:eis")
         rng = np.random.default_rng(seed)
@@ -562,6 +731,7 @@ def run_kinetics_stage(
             "clean_z_re_Ohm": [float(x) for x in clean.z_re_Ohm],
             "clean_z_im_Ohm": [float(x) for x in clean.z_im_Ohm],
             "noisy_z": [float(x) for x in noisy_z],
+            "numerics": eis_numerics_record(cfg),
         }
 
         def eis_vec(scales: Mapping[str, float]) -> np.ndarray:
@@ -571,7 +741,12 @@ def run_kinetics_stage(
             pv_s = build_scaled_parameter_values(
                 cfg["parameter_set"], scalar_overrides=scalar_s, function_scale_factors=function_s
             )
-            return eis_residual_vector(compute_eis(cfg["model_name"], pv_s, freqs, initial_soc=soc))
+            return eis_residual_vector(
+                compute_eis(
+                    cfg["model_name"], pv_s, freqs, initial_soc=soc,
+                    **eis_numerics_kwargs(cfg),
+                )
+            )
     else:
         freqs = None
         sigma_z = None
@@ -641,6 +816,7 @@ def run_kinetics_stage(
             inventory=ctx["inventory"],
             baseline_scalars=ctx["baseline_scalars"],
         ),
+        "numerics": effective_numerics(cfg),
         "runtime_s": time.perf_counter() - t0,
     }
     return result
@@ -724,6 +900,7 @@ def run_held_out_stage(
             "adds-nothing verdicts are method checks against the declared noise "
             "floor, not experimental validation (rule 8)."
         ),
+        "numerics": effective_numerics(cfg),
         "runtime_s": time.perf_counter() - t0,
     }
 
@@ -731,6 +908,15 @@ def run_held_out_stage(
 # ---------------------------------------------------------------------------
 # summary
 # ---------------------------------------------------------------------------
+def _render_numerics_line(numerics: Mapping[str, Any] | None) -> str:
+    num = numerics or {"source": "pybamm_default", "var_pts": None, "rtol": None, "atol": None}
+    return (
+        f"- Numerics: source `{num.get('source')}`, var_pts `{num.get('var_pts')}`, "
+        f"rtol `{num.get('rtol')}`, atol `{num.get('atol')}` "
+        "(EIS uses var_pts only; solver rtol/atol are not applied to EIS)."
+    )
+
+
 def render_summary(payload: Mapping[str, Any]) -> str:
     stages = payload["stages"]
     lines = [
@@ -743,6 +929,7 @@ def render_summary(payload: Mapping[str, Any]) -> str:
         f"- Assembly report: `{payload['assembly']['report_path']}` "
         f"({payload['assembly']['n_calibrate']} `CALIBRATE` decisions verified; "
         "the config truth scale set matches exactly).",
+        _render_numerics_line(payload.get("numerics")),
         "- Stages:",
     ]
     for key in (
@@ -948,8 +1135,10 @@ def render_summary(payload: Mapping[str, Any]) -> str:
 # ---------------------------------------------------------------------------
 # main
 # ---------------------------------------------------------------------------
-def run(config_path: Path, out_root: Path) -> tuple[dict[str, Any], Path]:
-    cfg = load_config(config_path)
+def run(
+    config_path: Path, out_root: Path, seed_override: int | None = None
+) -> tuple[dict[str, Any], Path]:
+    cfg = apply_seed_override(load_config(config_path), seed_override)
     ctx = load_assembly_context(cfg)
     t0 = time.perf_counter()
     stages: dict[str, Any] = {}
@@ -1046,8 +1235,11 @@ def run(config_path: Path, out_root: Path) -> tuple[dict[str, Any], Path]:
     payload: dict[str, Any] = {
         "run_id": cfg["run_id"],
         "label": LABEL_SYNTHETIC,
+        "scope_flags": dict(SCOPE_FLAGS),
         "config": cfg,
         "config_sha256": sha256_file(config_path),
+        "seed_override": seed_override,
+        "numerics": effective_numerics(cfg),
         "assembly": {
             "report_path": str(context_rel(ctx["report_path"])),
             "report_sha256": sha256_file(ctx["report_path"]),
@@ -1091,6 +1283,8 @@ def run(config_path: Path, out_root: Path) -> tuple[dict[str, Any], Path]:
         "run_id": cfg["run_id"],
         "status": "synthetic_staged_fit_method_check_only",
         "scientific_note": SCIENTIFIC_NOTE,
+        "numerics": effective_numerics(cfg),
+        "seed_override": seed_override,
         "inputs": {
             "config": {"path": _rel(config_path), "sha256": sha256_file(config_path)},
             "assembly_report": {
@@ -1115,11 +1309,54 @@ def run(config_path: Path, out_root: Path) -> tuple[dict[str, Any], Path]:
     return payload, out_root
 
 
-def aggregate_multiseed_reports(reports: list[dict[str, Any]]) -> dict[str, Any]:
-    """Aggregate N per-seed staged-extension reports (pure, no I/O/PyBaMM)."""
+def aggregate_multiseed_reports(
+    reports: list[dict[str, Any]], *, min_seeds: int | None = None
+) -> dict[str, Any]:
+    """Aggregate N per-seed staged-extension reports (pure, no I/O/PyBaMM).
+
+    Keeps the original fields and adds common-intersection fields: parameters
+    whose rel_error_pct is within the threshold in *every* seed, per-seed
+    within-threshold counts and their mean/std/max. When ``min_seeds`` is
+    provided it is enforced: fewer reports than ``min_seeds`` raises.
+    """
     if not reports:
         raise ValueError("reports must not be empty")
+    if min_seeds is not None:
+        min_seeds = int(min_seeds)
+        if min_seeds < 1:
+            raise ValueError(f"min_seeds must be a positive integer, got {min_seeds}")
+        if len(reports) < min_seeds:
+            raise ValueError(
+                f"min_seeds={min_seeds} but only {len(reports)} report(s) provided"
+            )
     names = list(reports[0].get("truth_scale_factors", {}).keys())
+
+    def _within(rep: dict[str, Any], threshold: float) -> set[str]:
+        out: set[str] = set()
+        for name, rec in rep.get("calibrate_recovery", {}).items():
+            if not isinstance(rec, dict):
+                continue
+            err = rec.get("rel_error_pct")
+            if err is not None and float(err) <= threshold:
+                out.add(name)
+        return out
+
+    within_10 = [_within(rep, 10.0) for rep in reports]
+    within_25 = [_within(rep, 25.0) for rep in reports]
+    common_10 = sorted(set.intersection(*within_10)) if within_10 else []
+    common_25 = sorted(set.intersection(*within_25)) if within_25 else []
+    counts_10 = [len(s) for s in within_10]
+    counts_25 = [len(s) for s in within_25]
+
+    def _stats(vals: list[int]) -> dict[str, float | None]:
+        if not vals:
+            return {"mean": None, "std": None, "max": None}
+        return {
+            "mean": float(np.mean(vals)),
+            "std": float(np.std(vals)),
+            "max": float(np.max(vals)),
+        }
+
     param_rows = []
     for name in names:
         errs = []
@@ -1133,6 +1370,8 @@ def aggregate_multiseed_reports(reports: list[dict[str, Any]]) -> dict[str, Any]
             "rel_error_pct_mean": float(np.mean(errs)) if errs else None,
             "rel_error_pct_std": float(np.std(errs)) if errs else None,
             "rel_error_pct_max": float(np.max(errs)) if errs else None,
+            "n_within_10pct": sum(1 for rep in within_10 if name in rep),
+            "n_within_25pct": sum(1 for rep in within_25 if name in rep),
         })
     def _collect(path):
         vals=[]
@@ -1153,8 +1392,18 @@ def aggregate_multiseed_reports(reports: list[dict[str, Any]]) -> dict[str, Any]
     return {
         "schema": "pybamm_closed_loop.staged_fit_multiseed.v1",
         "label": "SYNTHETIC multiseed aggregate (rule 7/8; not identifiability/validation proof)",
+        "scope_flags": dict(SCOPE_FLAGS),
         "n_seeds": len(reports),
         "seeds": [r.get("config",{}).get("seed") for r in reports],
+        "min_seeds": min_seeds,
+        "n_common_within_10pct": len(common_10),
+        "n_common_within_25pct": len(common_25),
+        "common_within_10pct_names": common_10,
+        "common_within_25pct_names": common_25,
+        "per_seed_within_10pct_counts": counts_10,
+        "per_seed_within_25pct_counts": counts_25,
+        "per_seed_within_10pct_stats": _stats(counts_10),
+        "per_seed_within_25pct_stats": _stats(counts_25),
         "summary": {
             "n_params": len(param_rows),
             "n_mean_within_10pct": n10,
@@ -1184,6 +1433,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--config", required=True)
     parser.add_argument("--out", required=True)
     parser.add_argument("--force", action="store_true")
+    parser.add_argument(
+        "--seed",
+        type=int,
+        default=None,
+        help="override the config seed in memory (no config file is written)",
+    )
     args = parser.parse_args(argv)
     cfg = load_config(Path(args.config))
     out_dir = Path(args.out) / str(cfg["run_id"])
@@ -1193,7 +1448,9 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     print(f"run_id      : {cfg['run_id']}")
     print(f"pybamm      : {installed_pybamm_version()}")
-    payload, out_root = run(Path(args.config), out_dir)
+    if args.seed is not None:
+        print(f"seed        : {args.seed} (CLI override, applied in memory)")
+    payload, out_root = run(Path(args.config), out_dir, seed_override=args.seed)
     for key in (
         "stage_b_thermodynamics",
         "stage_c_particle_transport",

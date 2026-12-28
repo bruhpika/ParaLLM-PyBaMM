@@ -692,3 +692,60 @@ Two seeds (`20261226`,`20261227`) of the full EIS+3C staged extension. **Small N
   has `config_path: null` (its `manifest.json` records the config path and hash).
 - **All these are SYNTHETIC diagnostics (rules 7/8)**: none proves
   identifiability or constitutes experimental validation.
+
+### 12.5 P1c-T1: forward protocol convergence gate (synthetic, 2026-12-28)
+
+Benchmark: `benchmarks/sensitivity/protocol_convergence.py`
+(config `configs/p2/protocol_convergence.yaml`, sha256 `85f6805b…`; artifacts
+`results/sensitivity/protocol_convergence_staged_extension/{report.json,summary.md,manifest.json}`;
+runtime 32.5 s, PyBaMM 26.8.0.0 / Python 3.14.10). Forward-only gate over the
+**exact 13 staged-extension protocols** (Stage-B C/20, Stage-C GITT, Stage-D
+3C + 40-pt EIS at 50 % SOC, Stage-E/F 0.5C/1C/2C, Stage-G held-out traces)
+compared against `reference` = 80 points in every 1D domain with
+`rtol=atol=1e-8`; levels are `default` (PyBaMM default DFN mesh + solver),
+`mesh_60` (60 pts in each of `x_n,x_s,x_p,r_n,r_p`, `rtol=1e-4`, `atol=1e-6`)
+and `reference`. Noise floors (`0.002 V`, `1e-4 Ohm`) are **metadata only**:
+no noise is generated, no fit is performed. Pre-declared thresholds (**not
+relaxed**): trace RMSE ≤ 0.5 mV & max ≤ 2.0 mV; GITT feature RMSE ≤ 0.5 mV &
+max ≤ 2.0 mV; EIS RMSE ≤ 5e-5 Ohm & max ≤ 2e-4 Ohm; `weak` = ×2.0.
+
+**EIS caveat:** `EISSimulation.solve` in pinned PyBaMM 26.8.0.0 accepts no
+`rtol`/`atol`, so the EIS condition is a **mesh-only** comparison
+(`eis_comparison: mesh_only`, `solver_tolerance_assessed: false`).
+
+| level | pass / weak / fail / error | notable deviations vs `reference` |
+|---|---|---|
+| `default` | 2 / 3 / 8 / 0 | `3C_kinetics` RMSE **8.3276 mV**, max **22.8265 mV**; `2C_electrolyte` 4.0891 / 14.3618 mV; `1C` 1.6541 / 8.5260 mV; `EIS_stage_d` **6.187e-4 Ohm** / 1.408e-3 Ohm (vs 1e-4 Ohm noise floor) |
+| `mesh_60` | 11 / 2 / 0 / 0 | `3C_kinetics` **0.6688 mV** / 3.2334 mV (within ×2 weak bounds 1.0 / 4.0 mV); `EIS_stage_d` **8.243e-5 Ohm** / 1.749e-4 Ohm (within ×2 weak bounds 1e-4 / 4e-4 Ohm) |
+| `reference` | 13 / 0 / 0 / 0 | pass by definition |
+
+**Gate verdict: `UNRESOLVED_MESH_NOT_CONVERGED` (`mesh_60_converged: false`).**
+The default-mesh biases are large relative to the declared 2 mV synthetic
+noise, so **all accepted P1b staged-fit runs (§9–§12.4) were performed on a
+numerically unconverged mesh**; their error attributions must be read with that
+bias in mind. `mesh_60` clears all hard thresholds but retains two ×2-`weak`
+conditions and must **not** be described as converged; `reference` passes
+13/13 by definition. No threshold was relaxed and no retry on a finer mesh is
+claimed here.
+
+**Provenance:** `manifest.json` records the committed config path + sha256,
+output file sha256s, PyBaMM/Python versions, the SYNTHETIC label and scope
+flags (`synthetic_only: true`, `experimental_validation_claimed: false`,
+`identifiability_proven: false`, `registry_values_written: false`,
+`dossier_decisions_changed: false`).
+
+**Gating consequence:** P1c-T2 (5-seed `mesh_60` staged fit, config
+`configs/p2/staged_fit_extension_multiseed_mesh60.yaml` declared but **NOT
+run**) remains **GATED on prerequisite P2 not met**.
+
+Supporting engineering fixes landed with T1: `compute_eis(..., var_pts=...)`
+mesh plumbing; partial-`var_pts` merge with `model.default_var_pts` in the
+engine wrappers (PyBaMM 26.8.0.0 does not merge partial `var_pts`); staged-fit
+numerics propagation, a no-`/tmp`-config multiseed wrapper, and
+common-intersection aggregation.
+
+**Scientific limits (rules 7/8/10):** this is a synthetic forward-only
+numerical check — mesh/solver agreement does **not** prove parameter
+identifiability (rule 7), is **not** experimental validation and uses no
+experimental data (rules 8/9), and neither writes a parameter value nor changes
+a dossier decision (rule 10).

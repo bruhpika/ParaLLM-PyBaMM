@@ -102,8 +102,13 @@ def _numerics_kwargs(
             if int(value) != value or int(value) < 1:
                 raise ValueError(f"var_pts[{key!r}] must be a positive integer")
             cleaned[str(key)] = int(value)
-        sim_kwargs["var_pts"] = cleaned
+        # PyBaMM 26.8.0.0 BaseSimulation uses `var_pts or model.default_var_pts`
+        # (no merge), so partial overrides would raise pybamm.Mesh KeyError.
+        effective = {str(k): int(v) for k, v in defaults.items()}
+        effective.update(cleaned)
+        sim_kwargs["var_pts"] = effective
         recorded["var_pts"] = cleaned
+        recorded["var_pts_effective"] = effective
     if rtol is not None or atol is not None:
         solver_kwargs: dict[str, Any] = {}
         if rtol is not None:

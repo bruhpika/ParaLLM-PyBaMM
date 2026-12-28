@@ -312,6 +312,25 @@ def build_eis_model(model_name: str = "SPM") -> Any:
     return model_cls(options={"surface form": "differential"})
 
 
+def _clean_var_pts(model: Any, var_pts: Mapping[str, int]) -> dict[str, int]:
+    """Validate a ``var_pts`` mapping against the model's ``default_var_pts``.
+
+    Keys are checked against the model's own ``default_var_pts`` so a typo can
+    never be silently ignored; values must be integers >= 1. Raises ``KeyError``
+    for unknown keys and ``ValueError`` for non-positive/non-integer values.
+    Shared by :func:`_numerics_kwargs` and :func:`compute_eis`.
+    """
+    defaults = getattr(model, "default_var_pts", {})
+    cleaned: dict[str, int] = {}
+    for key, value in var_pts.items():
+        if key not in defaults:
+            raise KeyError(f"var_pts key {key!r} is not in the model's default_var_pts")
+        if int(value) != value or int(value) < 1:
+            raise ValueError(f"var_pts[{key!r}] must be a positive integer")
+        cleaned[str(key)] = int(value)
+    return cleaned
+
+
 def compute_eis(
     model_or_name: Any,
     parameter_values: Any,
@@ -319,11 +338,33 @@ def compute_eis(
     *,
     initial_soc: float | None = None,
     inputs: dict[str, float] | None = None,
+    var_pts: Mapping[str, int] | None = None,
 ) -> EisResult:
     """Compute EIS with ``pybamm.EISSimulation`` (verified 26.8.0.0 API).
 
     ``model_or_name`` is either a PyBaMM model instance or one of the
     verified names in ``_EIS_MODEL_NAMES``. Frequencies are in Hz.
+
+    ``var_pts`` (optional) overrides the spatial mesh, with keys validated
+    against the model's ``default_var_pts`` exactly as in
+    :func:`_numerics_kwargs`. Omitted keys are filled from the model's own
+    ``default_var_pts`` before the ``EISSimulation`` is built: introspection
+    of the pinned version shows ``BaseSimulation.__init__`` stores
+    ``var_pts or model.default_var_pts`` *verbatim* (no merge), so a partial
+    mapping would otherwise fail inside ``pybamm.Mesh`` with
+    ``KeyError: Points not given for variable ...``. Only model defaults are
+    used for the omitted keys — no mesh value is invented. ``metadata``
+    records both the requested overrides (``var_pts``) and the merged mesh
+    actually handed to PyBaMM (``var_pts_effective``). When ``var_pts is
+    None`` the EISSimulation is built exactly as before.
+
+    Mesh-only convergence limitation: the verified signature is
+    ``EISSimulation.solve(frequencies, inputs=None, initial_soc=None)`` — it
+    exposes **no** ``rtol``/``atol`` (or any other solver-tolerance argument)
+    in PyBaMM 26.8.0.0. ``var_pts`` therefore only supports *spatial mesh*
+    convergence studies; temporal/linear-solver tolerance convergence cannot
+    be varied through this API and is recorded as
+    ``metadata['eis_solver_tolerance'] = None``.
     """
     import pybamm
 
@@ -331,7 +372,15 @@ def compute_eis(
     if frequencies.size == 0 or np.any(frequencies <= 0):
         raise ValueError("frequencies_Hz must be non-empty and strictly positive")
     model = build_eis_model(model_or_name) if isinstance(model_or_name, str) else model_or_name
-    simulation = pybamm.EISSimulation(model, parameter_values)
+    cleaned_var_pts: dict[str, int] | None = None
+    effective_var_pts: dict[str, int] | None = None
+    if var_pts is not None:
+        cleaned_var_pts = _clean_var_pts(model, var_pts)
+        effective_var_pts = {str(key): int(value) for key, value in model.default_var_pts.items()}
+        effective_var_pts.update(cleaned_var_pts)
+        simulation = pybamm.EISSimulation(model, parameter_values, var_pts=effective_var_pts)
+    else:
+        simulation = pybamm.EISSimulation(model, parameter_values)
     kwargs: dict[str, Any] = {}
     if inputs is not None:
         kwargs["inputs"] = inputs
@@ -345,6 +394,13 @@ def compute_eis(
             "pybamm_version": str(pybamm.__version__),
             "surface_form": "differential",
             "initial_soc": initial_soc,
+            "var_pts": cleaned_var_pts,
+            "var_pts_effective": effective_var_pts,
+            "eis_solver_tolerance": None,
+            "eis_solver_tolerance_note": (
+                "EISSimulation.solve(frequencies, inputs=None, initial_soc=None) exposes "
+                "no rtol/atol in PyBaMM 26.8.0.0; var_pts refines the spatial mesh only"
+            ),
             "verified_signatures": verified_api_signatures(),
             "synthetic_only": True,
         }
@@ -437,18 +493,15 @@ def _numerics_kwargs(
         "atol": None,
     }
     if var_pts is not None:
+        cleaned = _clean_var_pts(model, var_pts)
+        # PyBaMM 26.8.0.0 BaseSimulation uses `var_pts or model.default_var_pts`
+        # (no merge), so partial overrides would raise pybamm.Mesh KeyError.
         defaults = getattr(model, "default_var_pts", {})
-        cleaned: dict[str, int] = {}
-        for key, value in var_pts.items():
-            if key not in defaults:
-                raise KeyError(
-                    f"var_pts key {key!r} is not in the model's default_var_pts"
-                )
-            if int(value) != value or int(value) < 1:
-                raise ValueError(f"var_pts[{key!r}] must be a positive integer")
-            cleaned[str(key)] = int(value)
-        sim_kwargs["var_pts"] = cleaned
+        effective = {str(k): int(v) for k, v in defaults.items()}
+        effective.update(cleaned)
+        sim_kwargs["var_pts"] = effective
         recorded["var_pts"] = cleaned
+        recorded["var_pts_effective"] = effective
     if rtol is not None or atol is not None:
         solver_kwargs: dict[str, Any] = {}
         if rtol is not None:

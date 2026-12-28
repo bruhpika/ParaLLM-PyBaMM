@@ -335,3 +335,370 @@ def test_profile_scale_block_reports_grid_convergence_counts() -> None:
     # one converged point within the CI, one far outside: interval branch intact
     assert out["identifiability_class"] == "bounded"
     assert out["ci95_interval_within_grid"] == pytest.approx([1.05, 1.05])
+
+
+# ---------------------------------------------------------------------------
+# P1c-T1: numerics plumbing, in-memory seed override, multiseed provenance,
+# common-intersection aggregation and scope flags. No PyBaMM solve anywhere.
+# ---------------------------------------------------------------------------
+_BENCH_MODULES: dict[str, object] = {}
+
+
+def _load_bench(name: str):
+    """Load a benchmark script as a module (cached; no main() is executed)."""
+    import importlib.util as _ilu
+    import sys as _sys
+    from pathlib import Path as _P
+
+    if name in _BENCH_MODULES:
+        return _BENCH_MODULES[name]
+    path = _P(__file__).resolve().parents[2] / "benchmarks" / "sensitivity" / f"{name}.py"
+    spec = _ilu.spec_from_file_location(name, path)
+    mod = _ilu.module_from_spec(spec)
+    assert spec.loader is not None
+    _sys.modules[spec.name] = mod
+    spec.loader.exec_module(mod)
+    _BENCH_MODULES[name] = mod
+    return mod
+
+
+def test_validate_numerics_good_block_and_absent_defaults() -> None:
+    ext = _load_bench("staged_fit_extension")
+    good = ext.validate_numerics(
+        {"var_pts": {"x_n": 40, "r_p": 60}, "rtol": 1e-6, "atol": 1e-9}
+    )
+    assert good["var_pts"] == {"x_n": 40, "r_p": 60}
+    assert good["rtol"] == pytest.approx(1e-6)
+    assert good["atol"] == pytest.approx(1e-9)
+    # keys must be present in the installed DFN default mesh (verified, not assumed)
+    assert set(good["var_pts"]) <= set(ext.dfn_default_var_pts())
+    # absent numerics block: behaviour identical to before (no kwargs at all)
+    assert ext.numerics_kwargs({}) == {}
+    assert ext.eis_numerics_kwargs({}) == {}
+    eff = ext.effective_numerics({})
+    assert eff["source"] == "pybamm_default"
+    assert eff["var_pts"] is None and eff["rtol"] is None and eff["atol"] is None
+    # present block: full kwargs for time-domain/GITT runs ...
+    full = ext.numerics_kwargs(
+        {"numerics": {"var_pts": {"x_n": 40}, "rtol": 1e-6, "atol": 1e-9}}
+    )
+    assert full == {"var_pts": {"x_n": 40}, "rtol": 1e-6, "atol": 1e-9}
+    eff2 = ext.effective_numerics({"numerics": {"rtol": 1e-6}})
+    assert eff2["source"] == "config_numerics"
+    assert eff2["rtol"] == pytest.approx(1e-6)
+    assert eff2["var_pts"] is None
+    # ... but EIS is mesh-only: rtol/atol are never passed to compute_eis
+    eis_kw = ext.eis_numerics_kwargs(
+        {"numerics": {"var_pts": {"x_n": 40}, "rtol": 1e-6, "atol": 1e-9}}
+    )
+    assert eis_kw == {"var_pts": {"x_n": 40}}
+
+
+def test_validate_numerics_rejects_bad_config_loudly() -> None:
+    ext = _load_bench("staged_fit_extension")
+    with pytest.raises(ValueError, match="unknown keys"):
+        ext.validate_numerics({"var_ptz": {"x_n": 20}})
+    with pytest.raises(ValueError, match="not in the installed DFN"):
+        ext.validate_numerics({"var_pts": {"x_typo": 20}})
+    with pytest.raises(ValueError, match="positive integer"):
+        ext.validate_numerics({"var_pts": {"x_n": 0}})
+    with pytest.raises(ValueError, match="positive integer"):
+        ext.validate_numerics({"var_pts": {"x_n": -3}})
+    with pytest.raises(ValueError, match="positive integer"):
+        ext.validate_numerics({"var_pts": {"x_n": 20.5}})
+    with pytest.raises(ValueError, match="must not be empty"):
+        ext.validate_numerics({"var_pts": {}})
+    with pytest.raises(ValueError, match="positive finite"):
+        ext.validate_numerics({"rtol": 0.0})
+    with pytest.raises(ValueError, match="positive finite"):
+        ext.validate_numerics({"atol": -1e-9})
+    with pytest.raises(ValueError, match="mapping"):
+        ext.validate_numerics("not a mapping")
+    with pytest.raises(ValueError, match="mapping"):
+        ext.validate_numerics(None)
+
+
+def test_load_config_numerics_is_optional_and_strict(tmp_path) -> None:
+    import yaml as _yaml
+    from pathlib import Path as _P
+
+    ext = _load_bench("staged_fit_extension")
+    committed = (
+        _P(__file__).resolve().parents[2] / "configs" / "p2" / "staged_fit_extension.yaml"
+    )
+    cfg = ext.load_config(committed)
+    assert "numerics" not in cfg  # absent block: identical behaviour to pre-P1c
+
+    raw = _yaml.safe_load(committed.read_text(encoding="utf-8"))
+    assert isinstance(raw, dict)
+    raw["numerics"] = {"var_pts": {"x_n": 40}, "rtol": 1e-6, "atol": 1e-9}
+    good_path = tmp_path / "good.yaml"
+    good_path.write_text(_yaml.safe_dump(raw, sort_keys=False), encoding="utf-8")
+    cfg2 = ext.load_config(good_path)
+    assert cfg2["numerics"]["var_pts"] == {"x_n": 40}
+    assert cfg2["numerics"]["rtol"] == pytest.approx(1e-6)
+
+    raw["numerics"] = {"var_pts": {"nope": 20}}
+    bad_path = tmp_path / "bad.yaml"
+    bad_path.write_text(_yaml.safe_dump(raw, sort_keys=False), encoding="utf-8")
+    with pytest.raises(ValueError, match="not in the installed DFN"):
+        ext.load_config(bad_path)
+
+
+def test_seed_override_is_in_memory_and_wrapper_writes_no_temp_config() -> None:
+    import inspect
+    from pathlib import Path as _P
+
+    ext = _load_bench("staged_fit_extension")
+    sig = inspect.signature(ext.run)
+    assert "seed_override" in sig.parameters
+    assert sig.parameters["seed_override"].default is None
+
+    base = {"seed": 7, "run_id": "r"}
+    out = ext.apply_seed_override(base, 42)
+    assert out["seed"] == 42
+    assert base["seed"] == 7  # input config untouched; no file written
+    assert ext.apply_seed_override(base, None)["seed"] == 7
+    with pytest.raises(ValueError, match="non-negative"):
+        ext.apply_seed_override(base, -1)
+
+    ms_path = (
+        _P(__file__).resolve().parents[2]
+        / "benchmarks"
+        / "sensitivity"
+        / "staged_fit_extension_multiseed.py"
+    )
+    src = ms_path.read_text(encoding="utf-8")
+    assert "config_seed" not in src  # no per-seed temp YAML creation
+    assert "tmp_cfg" not in src
+    assert "/tmp" not in src
+    assert "seed_override" in src  # seed applied in memory via ext.run
+
+
+def test_multiseed_wrapper_requires_committed_configs(tmp_path) -> None:
+    import tempfile as _tempfile
+    from pathlib import Path as _P
+
+    ms = _load_bench("staged_fit_extension_multiseed")
+    ok = ms._require_committed_config(
+        "configs/p2/staged_fit_extension_multiseed.yaml", "wrapper"
+    )
+    assert ok.is_file()
+    # in-repo but not under configs/ is rejected
+    with pytest.raises(ValueError, match="under configs/"):
+        ms._require_committed_config("pyproject.toml", "wrapper")
+    # outside the repository (e.g. a temp dir) is rejected
+    outside = tmp_path / "outside.yaml"
+    outside.write_text("run_id: x\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="inside the repository"):
+        ms._require_committed_config(outside, "wrapper")
+    # a path under the system temp dir is rejected
+    temp_cfg = _P(_tempfile.gettempdir()) / "ms2.yaml"
+    with pytest.raises((ValueError, FileNotFoundError)):
+        ms._require_committed_config(temp_cfg, "wrapper")
+    # missing config fails fast
+    with pytest.raises(FileNotFoundError):
+        ms._require_committed_config("configs/p2/does_not_exist.yaml", "wrapper")
+
+
+def _mk_report(seed: int, errs: list[float]) -> dict:
+    return {
+        "config": {"seed": seed},
+        "truth_scale_factors": {"a": 1.0, "b": 1.0, "c": 1.0},
+        "calibrate_recovery": {
+            "a": {"rel_error_pct": errs[0]},
+            "b": {"rel_error_pct": errs[1]},
+            "c": {"rel_error_pct": errs[2]},
+        },
+        "stages": {
+            "stage_g_held_out": {"arms": {"staged": {"mean_rmse_V": 0.002}}},
+            "stage_d_kinetics": {
+                "fit": {
+                    "jacobian": {
+                        "max_abs_offdiag_correlation": 0.5,
+                        "condition_number": 10.0,
+                    }
+                }
+            },
+        },
+    }
+
+
+def test_aggregate_multiseed_common_intersection_and_min_seeds() -> None:
+    ext = _load_bench("staged_fit_extension")
+    reports = [
+        _mk_report(1, [2.0, 20.0, 30.0]),  # <=10: {a}; <=25: {a,b}
+        _mk_report(2, [4.0, 30.0, 5.0]),   # <=10: {a,c}; <=25: {a,c}
+        _mk_report(3, [6.0, 24.0, 40.0]),  # <=10: {a}; <=25: {a,b}
+    ]
+    out = ext.aggregate_multiseed_reports(reports)
+    # existing fields intact
+    assert out["n_seeds"] == 3
+    assert out["summary"]["n_mean_within_10pct"] == 1
+    assert out["summary"]["n_mean_within_25pct"] == 3
+    rows = {r["name"]: r for r in out["parameters"]}
+    assert rows["a"]["rel_error_pct_mean"] == pytest.approx(4.0)
+    # new common-intersection fields
+    assert out["n_common_within_10pct"] == 1
+    assert out["common_within_10pct_names"] == ["a"]
+    assert out["n_common_within_25pct"] == 1
+    assert out["common_within_25pct_names"] == ["a"]
+    assert out["per_seed_within_10pct_counts"] == [1, 2, 1]
+    assert out["per_seed_within_25pct_counts"] == [2, 2, 2]
+    assert out["per_seed_within_10pct_stats"]["mean"] == pytest.approx(4.0 / 3.0)
+    assert out["per_seed_within_10pct_stats"]["std"] == pytest.approx(
+        float(np.std([1, 2, 1]))
+    )
+    assert out["per_seed_within_10pct_stats"]["max"] == 2
+    assert out["per_seed_within_25pct_stats"]["mean"] == pytest.approx(2.0)
+    # per-seed counts per parameter
+    assert rows["a"]["n_within_10pct"] == 3
+    assert rows["b"]["n_within_10pct"] == 0
+    assert rows["b"]["n_within_25pct"] == 2
+    assert rows["c"]["n_within_10pct"] == 1
+    assert rows["c"]["n_within_25pct"] == 1
+    # min_seeds enforcement (optional; absent = no enforcement, as before)
+    with pytest.raises(ValueError, match="min_seeds"):
+        ext.aggregate_multiseed_reports(reports, min_seeds=5)
+    ok = ext.aggregate_multiseed_reports(reports, min_seeds=3)
+    assert ok["min_seeds"] == 3
+    with pytest.raises(ValueError, match="positive"):
+        ext.aggregate_multiseed_reports(reports, min_seeds=0)
+    with pytest.raises(ValueError, match="empty"):
+        ext.aggregate_multiseed_reports([], min_seeds=1)
+
+
+def test_scope_flags_present_on_every_report() -> None:
+    from pathlib import Path as _P
+
+    ext = _load_bench("staged_fit_extension")
+    expected = {
+        "synthetic_only": True,
+        "experimental_validation_claimed": False,
+        "identifiability_proven": False,
+        "registry_values_written": False,
+        "dossier_decisions_changed": False,
+    }
+    assert ext.SCOPE_FLAGS == expected
+    out = ext.aggregate_multiseed_reports([_mk_report(1, [2.0, 20.0, 30.0])])
+    assert "SYNTHETIC" in out["label"]
+    assert out["scope_flags"] == expected
+
+    bench_dir = _P(__file__).resolve().parents[2] / "benchmarks" / "sensitivity"
+    ext_src = (bench_dir / "staged_fit_extension.py").read_text(encoding="utf-8")
+    # run() payload and aggregate both carry the scope flags
+    assert '"scope_flags": dict(SCOPE_FLAGS)' in ext_src
+    assert '"label": LABEL_SYNTHETIC' in ext_src
+    ms_src = (bench_dir / "staged_fit_extension_multiseed.py").read_text(encoding="utf-8")
+    assert "dict(ext.SCOPE_FLAGS)" in ms_src  # manifest carries the flags
+    assert '"pybamm_version"' in ms_src  # manifest records the PyBaMM version
+
+
+def test_multiseed_run_plan_enforces_min_seeds_floor() -> None:
+    ms = _load_bench("staged_fit_extension_multiseed")
+    seeds, min_seeds = ms.resolve_run_plan({"seeds": [1, 2, 3, 4, 5]})
+    assert seeds == [1, 2, 3, 4, 5]
+    assert min_seeds == 5
+    with pytest.raises(ValueError, match="must be >= 5"):
+        ms.resolve_run_plan({"min_seeds": 3, "seeds": [1, 2, 3]})
+    with pytest.raises(ValueError, match="min_seeds=5"):
+        ms.resolve_run_plan({"seeds": [1, 2]})
+    with pytest.raises(ValueError, match="non-empty"):
+        ms.resolve_run_plan({"seeds": []})
+    with pytest.raises(ValueError, match="duplicate"):
+        ms.resolve_run_plan({"seeds": [1, 1, 2, 3, 4, 5]})
+    assert ms.resolve_run_plan({"seeds": [1, 2, 3, 4, 5, 6], "min_seeds": 6}) == (
+        [1, 2, 3, 4, 5, 6],
+        6,
+    )
+
+
+def test_multiseed_wrapper_main_no_temp_config_and_full_manifest(
+    tmp_path, monkeypatch
+) -> None:
+    """Wrapper main() with a stubbed engine: in-memory seeds, full manifest."""
+    import hashlib as _hashlib
+    import json as _json
+    from pathlib import Path as _Path
+
+    ms = _load_bench("staged_fit_extension_multiseed")
+    ext = _load_bench("staged_fit_extension")
+
+    class _StubExt:
+        SCOPE_FLAGS = dict(ext.SCOPE_FLAGS)
+
+        @staticmethod
+        def installed_pybamm_version() -> str:
+            return "0.0-stub"
+
+        @staticmethod
+        def run(config_path, out_root, seed_override=None):
+            # The seed arrives in memory; no per-seed config file is involved.
+            assert seed_override is not None
+            assert _Path(config_path).name == "staged_fit_extension.yaml"
+            out_root.mkdir(parents=True, exist_ok=True)
+            payload = _mk_report(int(seed_override), [2.0, 20.0, 30.0])
+            payload["numerics"] = {"source": "pybamm_default"}
+            (out_root / "report.json").write_text(
+                _json.dumps(payload), encoding="utf-8"
+            )
+            return payload, out_root
+
+        @staticmethod
+        def aggregate_multiseed_reports(reports, *, min_seeds=None):
+            return ext.aggregate_multiseed_reports(reports, min_seeds=min_seeds)
+
+    monkeypatch.setattr(ms, "_load_ext", lambda: _StubExt)
+    wrapper_path = ms.REPO / "configs" / "p2" / "staged_fit_extension_multiseed.yaml"
+    wrapper_cfg = ms.load_config(wrapper_path)
+    seeds, min_seeds = ms.resolve_run_plan(wrapper_cfg)
+
+    out_root = tmp_path / "sensitivity"
+    rc = ms.main(
+        ["--config", "configs/p2/staged_fit_extension_multiseed.yaml",
+         "--out", str(out_root)]
+    )
+    assert rc == 0
+    run_dir = out_root / str(wrapper_cfg["run_id"])
+    assert run_dir.is_dir()
+
+    # no per-seed temp YAML config anywhere under the output tree
+    stray = [p for p in run_dir.rglob("*") if p.suffix == ".yaml"]
+    assert stray == []
+
+    # aggregate report: committed config provenance + common intersection
+    agg = _json.loads((run_dir / "report.json").read_text(encoding="utf-8"))
+    assert agg["config_sha256"] == ms.sha256_file(wrapper_path)
+    assert agg["base_config_sha256"] == ms.sha256_file(
+        ms.REPO / str(wrapper_cfg["base_config"])
+    )
+    assert agg["min_seeds"] == min_seeds == 5
+    assert agg["n_common_within_10pct"] == 1
+    assert agg["scope_flags"] == ext.SCOPE_FLAGS
+    assert "Common intersection" in (run_dir / "summary.md").read_text(encoding="utf-8")
+
+    # full manifest: both config hashes, every output file, pybamm, scope flags
+    manifest = _json.loads((run_dir / "manifest.json").read_text(encoding="utf-8"))
+    assert manifest["pybamm_version"] == "0.0-stub"
+    assert manifest["min_seeds"] == 5
+    assert manifest["seeds"] == seeds
+    assert manifest["inputs"]["wrapper_config"]["sha256"] == ms.sha256_file(
+        wrapper_path
+    )
+    assert manifest["inputs"]["base_config"]["sha256"] == ms.sha256_file(
+        ms.REPO / str(wrapper_cfg["base_config"])
+    )
+    assert manifest["scope_flags"] == ext.SCOPE_FLAGS
+    outputs = manifest["outputs"]
+    assert "report.json" in outputs and "summary.md" in outputs
+    assert f"seeds/seed{seeds[0]}/report.json" in outputs
+    assert outputs["report.json"] == _hashlib.sha256(
+        (run_dir / "report.json").read_bytes()
+    ).hexdigest()
+    # every file present (except the manifest itself) is hashed
+    on_disk = {
+        str(p.relative_to(run_dir))
+        for p in run_dir.rglob("*")
+        if p.is_file() and p != run_dir / "manifest.json"
+    }
+    assert set(outputs) == on_disk

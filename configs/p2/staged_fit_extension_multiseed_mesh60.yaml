@@ -1,0 +1,29 @@
+# Multiseed staged-extension run on the mesh_60 numerics — SYNTHETIC wrapper
+# config (rule 7/8). DECLARED ONLY in P1c-T1: this config is not executed by
+# the protocol-convergence gate; it pins the follow-up multiseed run that
+# re-runs configs/p2/staged_fit_extension.yaml at every seed below with the
+# mesh_60 mesh/solver numerics so recovery classification can be checked for
+# seed AND numerical-mesh stability.
+#
+# Recovery classification thresholds mirror the staged extension's declared
+# counts (within 10% / within 25%); require_common_all_seeds demands that a
+# parameter counts as recovered only if it meets the threshold in EVERY seed
+# (no seed-averaging away a failure).
+run_id: staged_fit_extension_multiseed_mesh60
+base_config: configs/p2/staged_fit_extension.yaml
+seeds: [20261226, 20261227, 20261228, 20261229, 20261230]
+min_seeds: 5
+
+# Numerics applied to every run of the base config (var_pts keys verified
+# against DFN().default_var_pts at run time; rtol/atol select IDAKLUSolver).
+numerics:
+  name: mesh_60
+  var_pts: {x_n: 60, x_s: 60, x_p: 60, r_n: 60, r_p: 60}
+  rtol: 1.0e-4
+  atol: 1.0e-6
+
+# Recovery classification (percent rel. error vs declared synthetic truth).
+classification_thresholds:
+  within_10pct: 10.0
+  within_25pct: 25.0
+  require_common_all_seeds: true

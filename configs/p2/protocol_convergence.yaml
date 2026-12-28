@@ -1,0 +1,165 @@
+# Forward-only mesh/solver convergence gate for the EXACT staged-extension
+# data designs — SYNTHETIC numerical verification only.
+#
+# Unlike configs/p2/convergence.yaml (the older 0.5C/1C/2C screen check), this
+# gate covers every protocol used by configs/p2/staged_fit_extension.yaml:
+# Stage-B C/20 thermodynamics, Stage-C GITT, Stage-D 3C kinetics + EIS,
+# Stage-E/F 0.5C/1C/2C multi-rate traces and Stage-G held-out traces.
+# Every step string, current, duration, frequency grid and SOC below is copied
+# verbatim from that committed staged config (verified by
+# tests/unit/test_protocol_convergence.py).
+#
+# Forward-only: clean deterministic observables are solved at each declared
+# mesh/solver level and compared against the declared reference level. No
+# fitting, no noise generated (seed and noise floors are recorded as design
+# metadata only; no RNG is consumed), no parameter value written, no dossier
+# decision changed (rules 7, 8 and 10).
+#
+# Run from the repo root after integration (the captain runs this):
+#   .venv/bin/python benchmarks/sensitivity/protocol_convergence.py \
+#       --config configs/p2/protocol_convergence.yaml --out results/sensitivity
+
+run_id: protocol_convergence_staged_extension
+description: >
+  Forward-only mesh/solver convergence gate of the exact staged-extension
+  protocols (C/20 thermo, Stage-C GITT, 3C kinetics, EIS, Stage-E/F
+  multi-rate traces, Stage-G held-out traces) on the DFN/Chen2020 model.
+  Clean synthetic observables only: pass/weak/fail thresholds are declared
+  a priori; the finest mesh + tightest solver is the reference.
+model_name: DFN
+parameter_set: Chen2020
+source_staged_config: configs/p2/staged_fit_extension.yaml
+
+# Design metadata from the staged config: recorded for provenance only.
+# No RNG is consumed here — no noise is generated and nothing is fitted.
+seed: 20261226
+noise_sigma_V: 0.002
+noise_sigma_Z_Ohm: 1.0e-4
+
+reference_level: reference
+
+# A condition/level is 'weak' when every metric is within weak_multiplier x
+# its declared threshold (but at least one exceeds the plain threshold).
+weak_multiplier: 2.0
+
+# Declared acceptance thresholds vs the reference level (immutable; copied
+# verbatim into report.json by benchmarks/sensitivity/protocol_convergence.py).
+thresholds:
+  trace_rmse_mV: 0.5
+  trace_max_abs_mV: 2.0
+  gitt_feature_rmse_mV: 0.5
+  gitt_feature_max_abs_mV: 2.0
+  eis_rmse_Ohm: 5.0e-5
+  eis_max_abs_Ohm: 2.0e-4
+
+# var_pts keys are verified against DFN().default_var_pts at run time.
+# PyBaMM's default IDAKLU solver in the pinned 26.8.0.0 is rtol=1e-4,
+# atol=1e-6 (null entries keep the installed default). EIS is mesh-only:
+# EISSimulation.solve in 26.8.0.0 accepts NO rtol/atol, so solver tolerances
+# are recorded but not assessed for the EIS condition.
+levels:
+  - name: default
+    note: "PyBaMM default DFN mesh (20,20,20,20,20) + default IDAKLU solver"
+    var_pts: null
+    rtol: null
+    atol: null
+  - name: mesh_60
+    note: "60 points in every 1D domain, rtol=1e-4/atol=1e-6 (gate level)"
+    var_pts: {x_n: 60, x_s: 60, x_p: 60, r_n: 60, r_p: 60}
+    rtol: 1.0e-4
+    atol: 1.0e-6
+  - name: reference
+    note: "reference: 80 points in every 1D domain + rtol=atol=1e-8"
+    var_pts: {x_n: 80, x_s: 80, x_p: 80, r_n: 80, r_p: 80}
+    rtol: 1.0e-8
+    atol: 1.0e-8
+
+# Exact staged-extension protocols (source field records the originating
+# block in configs/p2/staged_fit_extension.yaml; steps/t_query/gitt/eis
+# fields are verbatim copies).
+conditions:
+  # Stage B — thermodynamics at C/20.
+  - name: C20_thermo
+    kind: trace
+    source: stage_b_thermodynamics.conditions[0]
+    steps: ["Discharge at C/20 for 43200 s"]
+    t_query: [0.0, 43200.0, 145]
+
+  # Stage C — low-SOC GITT rest-relaxation protocol (same as M3).
+  - name: GITT_stage_c
+    kind: gitt
+    source: stage_c_particle_transport.gitt
+    current_A: 1.0
+    pulse_duration_s: 120.0
+    rest_duration_s: 180.0
+    n_pulses: 5
+    period_s: 30.0
+    initial_soc: 0.20
+
+  # Stage D — short 3C discharge (kinetics trace arm).
+  - name: 3C_kinetics
+    kind: trace
+    source: stage_d_kinetics.conditions[0]
+    steps: ["Discharge at 3C for 90 s"]
+    t_query: [0.0, 90.0, 61]
+
+  # Stage D — EIS at the declared 40-point log-spaced grid. MESH-ONLY
+  # comparison: EISSimulation.solve has no rtol/atol in pinned 26.8.0.0, so
+  # solver_tolerance_assessed is false for this condition.
+  - name: EIS_stage_d
+    kind: eis
+    source: stage_d_kinetics.eis
+    frequencies_Hz: [1.0e-2, 1.0e+4, 40]   # [f_min_Hz, f_max_Hz, n] -> 40 points
+    initial_soc: 0.5
+    noise_sigma_Z_Ohm: 1.0e-4
+
+  # Stage E — multi-rate discharges (electrolyte transport).
+  - name: 0p5C_electrolyte
+    kind: trace
+    source: stage_e_electrolyte_transport.conditions[0]
+    steps: ["Discharge at 0.5C for 600 s"]
+    t_query: [0.0, 600.0, 31]
+  - name: 1C_electrolyte
+    kind: trace
+    source: stage_e_electrolyte_transport.conditions[1]
+    steps: ["Discharge at 1C for 300 s"]
+    t_query: [0.0, 300.0, 31]
+  - name: 2C_electrolyte
+    kind: trace
+    source: stage_e_electrolyte_transport.conditions[2]
+    steps: ["Discharge at 2C for 200 s"]
+    t_query: [0.0, 200.0, 31]
+
+  # Stage F — multi-rate discharges (microstructure/electronic).
+  - name: 0p5C_microstructure
+    kind: trace
+    source: stage_f_microstructure.conditions[0]
+    steps: ["Discharge at 0.5C for 600 s"]
+    t_query: [0.0, 600.0, 31]
+  - name: 1C_microstructure
+    kind: trace
+    source: stage_f_microstructure.conditions[1]
+    steps: ["Discharge at 1C for 300 s"]
+    t_query: [0.0, 300.0, 31]
+  - name: 2C_microstructure
+    kind: trace
+    source: stage_f_microstructure.conditions[2]
+    steps: ["Discharge at 2C for 200 s"]
+    t_query: [0.0, 200.0, 31]
+
+  # Stage G — held-out-rate traces (names verbatim from the staged config).
+  - name: "0.5C"
+    kind: trace
+    source: stage_g_held_out.held_out[0]
+    steps: ["Discharge at 0.5C for 1200 s"]
+    t_query: [0.0, 1200.0, 61]
+  - name: "1C"
+    kind: trace
+    source: stage_g_held_out.held_out[1]
+    steps: ["Discharge at 1C for 600 s"]
+    t_query: [0.0, 600.0, 61]
+  - name: "2C"
+    kind: trace
+    source: stage_g_held_out.held_out[2]
+    steps: ["Discharge at 2C for 300 s"]
+    t_query: [0.0, 300.0, 61]

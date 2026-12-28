@@ -8,6 +8,29 @@ documented with provenance.
 
 ## [Unreleased]
 
+### P1c-T1 — exact-protocol convergence gate (synthetic, 2026-12-28)
+
+- Added forward-only mesh/solver convergence gate over the exact 13
+  staged-extension protocols (`benchmarks/sensitivity/protocol_convergence.py`,
+  `configs/p2/protocol_convergence.yaml` sha256 `85f6805b…`;
+  `results/sensitivity/protocol_convergence_staged_extension/{report.json,summary.md,manifest.json}`,
+  PyBaMM 26.8.0.0, 32.5 s; docs `docs/SENSITIVITY_STUDY.md` §12.5).
+  **Verdict `UNRESOLVED_MESH_NOT_CONVERGED` (`mesh_60_converged: false`)** at
+  the pre-declared, unrelaxed thresholds (trace/GITT RMSE ≤ 0.5 mV & max ≤
+  2.0 mV; EIS RMSE ≤ 5e-5 Ohm & max ≤ 2e-4 Ohm; weak ×2.0): `default` 2 pass /
+  3 weak / 8 fail (e.g. `3C_kinetics` 8.3276 mV RMSE / 22.8265 mV max,
+  `2C_electrolyte` 4.0891 / 14.3618 mV, `EIS_stage_d` 6.187e-4 / 1.408e-3 Ohm
+  vs the metadata-only 2 mV / 1e-4 Ohm noise floors), so all accepted P1b
+  staged-fit runs used a numerically unconverged mesh; `mesh_60` 11 pass /
+  2 weak / 0 fail (`3C_kinetics` 0.6688 / 3.2334 mV and `EIS_stage_d` 8.243e-5
+  / 1.749e-4 Ohm, within ×2 weak bounds — **not** converged); `reference`
+  13/13 pass by definition. EIS is **mesh-only** because
+  `EISSimulation.solve` in pinned 26.8.0.0 accepts no `rtol`/`atol`
+  (`solver_tolerance_assessed: false`). Clean synthetic observables only: no
+  noise generated, no fitting, no identifiability or validation claim
+  (rules 7/8/10), no finer-mesh retry claimed. P1c-T2 (5-seed `mesh_60` fit;
+  config declared, not run) remains gated on prerequisite P2 not met.
+
 ### Documentation status reconciliation and profile-classifier fix (2026-12-28)
 
 - Reconciled stale milestone/decision statements against committed artifacts (docs only; no registry, dossier, gate, parameter or results-JSON changes): V2.6 is hard-gated on V2.5's formally closed unmet criterion (D9), with a bounded auditable SYNTHETIC workflow demo landed under the recorded 2026-12-21 owner override (not scientific validation); owner decision C for `neg_particle_diffusivity` remains pending its prerequisites, so the current `assembly_lgm50` dossier still records `FIX`/`UNOBSERVABLE` (rule 10). Historical "V2.6 not started" entries below are superseded by this note. P1b provenance caveats (non-committed `/tmp` multiseed config, single-seed readiness artifact with null observability, stale baseline config hash) are indexed in `docs/SENSITIVITY_STUDY.md` §12.4.
