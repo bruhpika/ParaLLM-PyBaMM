@@ -105,6 +105,18 @@ SCOPE_FLAGS: dict[str, Any] = {
 
 _NUMERICS_KEYS = frozenset({"var_pts", "rtol", "atol"})
 
+# The six declared stage keys of this benchmark (identical to the required
+# config keys checked by ``load_config``). These are the only keys accepted in
+# an optional ``numerics_by_stage`` block.
+STAGE_KEYS: tuple[str, ...] = (
+    "stage_b_thermodynamics",
+    "stage_c_particle_transport",
+    "stage_d_kinetics",
+    "stage_e_electrolyte_transport",
+    "stage_f_microstructure",
+    "stage_g_held_out",
+)
+
 
 @lru_cache(maxsize=1)
 def dfn_default_var_pts() -> dict[str, int]:
@@ -177,13 +189,56 @@ def validate_numerics(numerics: Any) -> dict[str, Any]:
     return out
 
 
-def numerics_kwargs(cfg: Mapping[str, Any]) -> dict[str, Any]:
+def validate_numerics_by_stage(by_stage: Any) -> dict[str, dict[str, Any]]:
+    """Validate an optional ``numerics_by_stage`` config block.
+
+    Maps one of the six declared stage keys (:data:`STAGE_KEYS`) to a numerics
+    block validated by :func:`validate_numerics`. Unknown stage keys or
+    invalid blocks raise ``ValueError`` loudly so a typo can never be silently
+    ignored. Returns the normalised mapping.
+    """
+    if not isinstance(by_stage, Mapping):
+        raise ValueError(
+            "numerics_by_stage must be a mapping of stage key -> numerics block, "
+            f"got {type(by_stage).__name__}: {by_stage!r}"
+        )
+    unknown = sorted(str(k) for k in set(by_stage) - set(STAGE_KEYS))
+    if unknown:
+        raise ValueError(
+            f"numerics_by_stage has unknown stage keys {unknown}; allowed stage "
+            f"keys: {sorted(STAGE_KEYS)}"
+        )
+    return {str(key): validate_numerics(block) for key, block in by_stage.items()}
+
+
+def stage_numerics(
+    cfg: Mapping[str, Any], stage_key: str | None
+) -> dict[str, Any] | None:
+    """Numerics block in force for ``stage_key``.
+
+    ``numerics_by_stage[stage_key]`` when the config declares a per-stage
+    block for that stage, else the top-level ``numerics``, else ``None``
+    (PyBaMM defaults). ``stage_key=None`` selects the top-level block
+    directly, which is exactly the pre-``numerics_by_stage`` behaviour.
+    """
+    if stage_key is not None:
+        by_stage = cfg.get("numerics_by_stage")
+        if by_stage is not None and stage_key in by_stage:
+            return by_stage[stage_key]
+    return cfg.get("numerics")
+
+
+def numerics_kwargs(
+    cfg: Mapping[str, Any], *, stage_key: str | None = None
+) -> dict[str, Any]:
     """Mesh/solver kwargs for ``run_voltage_trace`` / ``run_gitt_d``.
 
-    Empty when the config declares no ``numerics`` block, which preserves the
-    default PyBaMM behaviour exactly.
+    Empty when the config declares no ``numerics`` block for the stage, which
+    preserves the default PyBaMM behaviour exactly. ``stage_key`` selects the
+    per-stage block via :func:`stage_numerics` (falls back to the top-level
+    ``numerics``).
     """
-    numerics = cfg.get("numerics")
+    numerics = stage_numerics(cfg, stage_key)
     if not numerics:
         return {}
     kwargs: dict[str, Any] = {}
@@ -196,39 +251,61 @@ def numerics_kwargs(cfg: Mapping[str, Any]) -> dict[str, Any]:
     return kwargs
 
 
-def eis_numerics_kwargs(cfg: Mapping[str, Any]) -> dict[str, Any]:
-    """EIS is mesh-only: ``var_pts`` only, never solver ``rtol``/``atol``."""
-    numerics = cfg.get("numerics")
+def eis_numerics_kwargs(
+    cfg: Mapping[str, Any], *, stage_key: str | None = None
+) -> dict[str, Any]:
+    """EIS is mesh-only: ``var_pts`` only, never solver ``rtol``/``atol``.
+
+    ``stage_key`` selects the per-stage block via :func:`stage_numerics`.
+    """
+    numerics = stage_numerics(cfg, stage_key)
     if not numerics or numerics.get("var_pts") is None:
         return {}
     return {"var_pts": dict(numerics["var_pts"])}
 
 
-def effective_numerics(cfg: Mapping[str, Any]) -> dict[str, Any]:
-    """Record the numerics a stage actually ran with (for report/manifest)."""
-    numerics = cfg.get("numerics")
+def effective_numerics(
+    cfg: Mapping[str, Any], *, stage_key: str | None = None
+) -> dict[str, Any]:
+    """Record the numerics a stage actually ran with (for report/manifest).
+
+    ``stage_key`` selects the per-stage block via :func:`stage_numerics` and,
+    when given, is recorded as ``stage_key`` in the returned dict so a
+    per-stage record is distinguishable from the top-level one. Without
+    ``stage_key`` the record is byte-identical to the pre-``numerics_by_stage``
+    shape.
+    """
+    numerics = stage_numerics(cfg, stage_key)
     if numerics is None:
-        return {
+        record: dict[str, Any] = {
             "source": "pybamm_default",
             "var_pts": None,
             "rtol": None,
             "atol": None,
             "eis_var_pts": None,
         }
-    var_pts = dict(numerics["var_pts"]) if numerics.get("var_pts") is not None else None
-    return {
-        "source": "config_numerics",
-        "var_pts": var_pts,
-        "rtol": numerics.get("rtol"),
-        "atol": numerics.get("atol"),
-        "eis_var_pts": dict(var_pts) if var_pts is not None else None,
-    }
+    else:
+        var_pts = (
+            dict(numerics["var_pts"]) if numerics.get("var_pts") is not None else None
+        )
+        record = {
+            "source": "config_numerics",
+            "var_pts": var_pts,
+            "rtol": numerics.get("rtol"),
+            "atol": numerics.get("atol"),
+            "eis_var_pts": dict(var_pts) if var_pts is not None else None,
+        }
+    if stage_key is not None:
+        record["stage_key"] = stage_key
+    return record
 
 
-def eis_numerics_record(cfg: Mapping[str, Any]) -> dict[str, Any]:
+def eis_numerics_record(
+    cfg: Mapping[str, Any], *, stage_key: str | None = None
+) -> dict[str, Any]:
     """EIS effective numerics: mesh-only, solver tolerances never applied."""
     return {
-        "var_pts": effective_numerics(cfg)["eis_var_pts"],
+        "var_pts": effective_numerics(cfg, stage_key=stage_key)["eis_var_pts"],
         "rtol": None,
         "atol": None,
         "note": "EIS is mesh-only; solver rtol/atol are not applied to EIS",
@@ -262,9 +339,28 @@ def apply_numerics_override(
     written. The override is validated strictly via ``validate_numerics`` —
     unknown or invalid keys raise loudly. ``None`` returns the config
     unchanged (a plain copy).
+
+    Backward compatible: a plain single-block mapping sets ``numerics`` as
+    before. A mapping containing ``"by_stage"`` instead patches
+    ``numerics_by_stage`` in memory (validated by
+    ``validate_numerics_by_stage``) and may carry an optional ``"numerics"``
+    key for the top-level block; any other key raises loudly.
     """
     out = dict(cfg)
     if numerics_override is None:
+        return out
+    if isinstance(numerics_override, Mapping) and "by_stage" in numerics_override:
+        unknown = sorted(str(k) for k in set(numerics_override) - {"by_stage", "numerics"})
+        if unknown:
+            raise ValueError(
+                f"numerics override has unknown keys {unknown}; allowed keys when "
+                "using 'by_stage': ['by_stage', 'numerics']"
+            )
+        out["numerics_by_stage"] = validate_numerics_by_stage(
+            numerics_override["by_stage"]
+        )
+        if "numerics" in numerics_override:
+            out["numerics"] = validate_numerics(numerics_override["numerics"])
         return out
     out["numerics"] = validate_numerics(numerics_override)
     return out
@@ -303,6 +399,11 @@ def load_config(path: Path) -> dict[str, Any]:
         # Optional block; validated strictly (unknown keys / bad var_pts /
         # non-positive rtol-atol raise loudly). Absent block = default behaviour.
         raw["numerics"] = validate_numerics(raw["numerics"])
+    if "numerics_by_stage" in raw:
+        # Optional per-stage blocks; validated strictly (unknown stage keys or
+        # invalid blocks raise loudly). Absent key = every stage uses the
+        # top-level numerics, byte-identical to the previous behaviour.
+        raw["numerics_by_stage"] = validate_numerics_by_stage(raw["numerics_by_stage"])
     if not raw["truth_scale_factors"]:
         raise ValueError("truth_scale_factors must not be empty")
     for name, scale in raw["truth_scale_factors"].items():
@@ -439,7 +540,8 @@ def load_assembly_context(
 # engine wrappers (all PyBaMM interaction stays in pybamm_engine)
 # ---------------------------------------------------------------------------
 def run_trace(ctx: Mapping[str, Any], cfg: Mapping[str, Any], scales: Mapping[str, float],
-              steps: list[str], t_query: np.ndarray) -> np.ndarray:
+              steps: list[str], t_query: np.ndarray, *,
+              stage_key: str | None = None) -> np.ndarray:
     scalar, function = build_scale_overrides(
         scales,
         inventory=ctx["inventory"],
@@ -452,12 +554,13 @@ def run_trace(ctx: Mapping[str, Any], cfg: Mapping[str, Any], scales: Mapping[st
         t_query,
         scalar_overrides=scalar,
         function_scale_factors=function,
-        **numerics_kwargs(cfg),
+        **numerics_kwargs(cfg, stage_key=stage_key),
     )
 
 
 def run_gitt(ctx: Mapping[str, Any], cfg: Mapping[str, Any], scales: Mapping[str, float],
-             gitt: Mapping[str, Any]):
+             gitt: Mapping[str, Any], *,
+             stage_key: str | None = None):
     scalar, function = build_scale_overrides(
         scales,
         inventory=ctx["inventory"],
@@ -477,7 +580,7 @@ def run_gitt(ctx: Mapping[str, Any], cfg: Mapping[str, Any], scales: Mapping[str
         period_s=float(gitt["period_s"]),
         model_name=cfg["model_name"],
         initial_soc=gitt.get("initial_soc"),
-        **numerics_kwargs(cfg),
+        **numerics_kwargs(cfg, stage_key=stage_key),
     )
 
 
@@ -492,13 +595,14 @@ def _make_condition_data(
     conditions: list[dict[str, Any]],
     *,
     prefix: str,
+    stage_key: str | None = None,
 ) -> list[dict[str, Any]]:
     sigma = float(cfg["noise_sigma_V"])
     rows = []
     for cond in conditions:
         t_query = parse_t_query(cond["t_query"])
         steps = list(cond["steps"])
-        clean = run_trace(ctx, cfg, scales, steps, t_query)
+        clean = run_trace(ctx, cfg, scales, steps, t_query, stage_key=stage_key)
         seed = noise_seed(int(cfg["seed"]), f"{prefix}:{cond['name']}")
         rng = np.random.default_rng(seed)
         noisy = clean + rng.normal(0.0, sigma, size=clean.shape)
@@ -548,7 +652,8 @@ def run_trace_stage(
         raise KeyError(f"stage {stage_name}: missing truth scales for {missing_truth}")
     t0 = time.perf_counter()
     data = _make_condition_data(
-        ctx, cfg, stage_truth_scales, list(stage_cfg["conditions"]), prefix=stage_name
+        ctx, cfg, stage_truth_scales, list(stage_cfg["conditions"]),
+        prefix=stage_name, stage_key=stage_name,
     )
     sigma = float(cfg["noise_sigma_V"])
 
@@ -556,7 +661,10 @@ def run_trace_stage(
         scales = {**prior_estimate_scales, **dict(zip(names, vec, strict=True))}
         chunks = []
         for item in data:
-            pred = run_trace(ctx, cfg, scales, item["steps"], item["t_query"])
+            pred = run_trace(
+                ctx, cfg, scales, item["steps"], item["t_query"],
+                stage_key=stage_name,
+            )
             chunks.append((pred - item["voltage_V"]) / sigma)
         return np.concatenate(chunks)
 
@@ -587,7 +695,7 @@ def run_trace_stage(
             inventory=ctx["inventory"],
             baseline_scalars=ctx["baseline_scalars"],
         ),
-        "numerics": effective_numerics(cfg),
+        "numerics": effective_numerics(cfg, stage_key=stage_name),
         "runtime_s": time.perf_counter() - t0,
     }
 
@@ -602,6 +710,7 @@ def run_particle_transport_stage(
 ) -> dict[str, Any]:
     """GITT rest-relaxation D_pos fit with the unobservable D_neg control."""
     t0 = time.perf_counter()
+    stage_key = "stage_c_particle_transport"
     gitt = dict(stage_cfg["gitt"])
     sigma = float(cfg["noise_sigma_V"])
     pos_name = str(stage_cfg["positive_parameter"])
@@ -610,7 +719,7 @@ def run_particle_transport_stage(
         if name not in ctx["inventory"]:
             raise KeyError(f"stage_c: unknown parameter {name!r}")
 
-    truth_result = run_gitt(ctx, cfg, stage_truth_scales, gitt)
+    truth_result = run_gitt(ctx, cfg, stage_truth_scales, gitt, stage_key=stage_key)
     seed = noise_seed(int(cfg["seed"]), "stage_c:gitt_truth_voltage")
     rng = np.random.default_rng(seed)
     clean_v = np.asarray(truth_result.voltage_V, dtype=float)
@@ -624,7 +733,9 @@ def run_particle_transport_stage(
     def make_residual(param_name: str):
         def residual(vec: np.ndarray) -> np.ndarray:
             scales = {**prior_estimate_scales, param_name: float(vec[0])}
-            pred = rest_relaxation_features(run_gitt(ctx, cfg, scales, gitt))
+            pred = rest_relaxation_features(
+                run_gitt(ctx, cfg, scales, gitt, stage_key=stage_key)
+            )
             if pred.shape != data_features.shape:
                 raise ValueError(
                     f"feature shape {pred.shape} != data shape {data_features.shape}"
@@ -686,7 +797,7 @@ def run_particle_transport_stage(
             inventory=ctx["inventory"],
             baseline_scalars=ctx["baseline_scalars"],
         ),
-        "numerics": effective_numerics(cfg),
+        "numerics": effective_numerics(cfg, stage_key=stage_key),
         "runtime_s": time.perf_counter() - t0,
     }
 
@@ -712,7 +823,8 @@ def run_kinetics_stage(
         raise KeyError(f"stage {stage_name}: unknown parameters {unknown}")
     sigma_v = float(cfg["noise_sigma_V"])
     trace_data = _make_condition_data(
-        ctx, cfg, stage_truth_scales, list(stage_cfg["conditions"]), prefix=stage_name
+        ctx, cfg, stage_truth_scales, list(stage_cfg["conditions"]),
+        prefix=stage_name, stage_key=stage_name,
     )
     lo, hi = resolve_bounds_scale(stage_cfg["bounds_scale"], names)
 
@@ -734,7 +846,7 @@ def run_kinetics_stage(
         )
         clean = compute_eis(
             cfg["model_name"], pv, freqs, initial_soc=soc,
-            **eis_numerics_kwargs(cfg),
+            **eis_numerics_kwargs(cfg, stage_key=stage_name),
         )
         clean_z = eis_residual_vector(clean)
         seed = noise_seed(int(cfg["seed"]), f"{stage_name}:eis")
@@ -749,7 +861,7 @@ def run_kinetics_stage(
             "clean_z_re_Ohm": [float(x) for x in clean.z_re_Ohm],
             "clean_z_im_Ohm": [float(x) for x in clean.z_im_Ohm],
             "noisy_z": [float(x) for x in noisy_z],
-            "numerics": eis_numerics_record(cfg),
+            "numerics": eis_numerics_record(cfg, stage_key=stage_name),
         }
 
         def eis_vec(scales: Mapping[str, float]) -> np.ndarray:
@@ -762,7 +874,7 @@ def run_kinetics_stage(
             return eis_residual_vector(
                 compute_eis(
                     cfg["model_name"], pv_s, freqs, initial_soc=soc,
-                    **eis_numerics_kwargs(cfg),
+                    **eis_numerics_kwargs(cfg, stage_key=stage_name),
                 )
             )
     else:
@@ -773,7 +885,10 @@ def run_kinetics_stage(
         scales = {**prior_estimate_scales, **dict(zip(names, vec, strict=True))}
         chunks = []
         for item in trace_data:
-            pred = run_trace(ctx, cfg, scales, item["steps"], item["t_query"])
+            pred = run_trace(
+                ctx, cfg, scales, item["steps"], item["t_query"],
+                stage_key=stage_name,
+            )
             chunks.append((pred - item["voltage_V"]) / sigma_v)
         return np.concatenate(chunks)
 
@@ -781,7 +896,10 @@ def run_kinetics_stage(
         scales = {**prior_estimate_scales, **dict(zip(names, vec, strict=True))}
         chunks = []
         for item in trace_data:
-            pred = run_trace(ctx, cfg, scales, item["steps"], item["t_query"])
+            pred = run_trace(
+                ctx, cfg, scales, item["steps"], item["t_query"],
+                stage_key=stage_name,
+            )
             chunks.append((pred - item["voltage_V"]) / sigma_v)
         chunks.append((eis_vec(scales) - np.asarray(eis_payload["noisy_z"], dtype=float)) / float(sigma_z))
         return np.concatenate(chunks)
@@ -834,7 +952,7 @@ def run_kinetics_stage(
             inventory=ctx["inventory"],
             baseline_scalars=ctx["baseline_scalars"],
         ),
-        "numerics": effective_numerics(cfg),
+        "numerics": effective_numerics(cfg, stage_key=stage_name),
         "runtime_s": time.perf_counter() - t0,
     }
     return result
@@ -852,9 +970,11 @@ def run_held_out_stage(
 ) -> dict[str, Any]:
     """Held-out synthetic validation + unobservable negative-control verdicts."""
     t0 = time.perf_counter()
+    stage_key = "stage_g_held_out"
     conditions = list(stage_cfg["held_out"])
     data = _make_condition_data(
-        ctx, cfg, full_truth_scales, conditions, prefix="stage_g_held_out"
+        ctx, cfg, full_truth_scales, conditions,
+        prefix="stage_g_held_out", stage_key=stage_key,
     )
     sigma = float(cfg["noise_sigma_V"])
     arms: dict[str, dict[str, float]] = {
@@ -869,7 +989,10 @@ def run_held_out_stage(
     for arm_name, scales in arms.items():
         errors: dict[str, float] = {}
         for item in data:
-            pred = run_trace(ctx, cfg, scales, item["steps"], item["t_query"])
+            pred = run_trace(
+                ctx, cfg, scales, item["steps"], item["t_query"],
+                stage_key=stage_key,
+            )
             errors[item["name"]] = float(
                 np.sqrt(np.mean((pred - item["voltage_V"]) ** 2))
             )
@@ -881,7 +1004,10 @@ def run_held_out_stage(
     # Noise-floor reference: clean truth prediction vs the noisy held-out data.
     noise_floor_errors = {}
     for item in data:
-        pred = run_trace(ctx, cfg, full_truth_scales, item["steps"], item["t_query"])
+        pred = run_trace(
+            ctx, cfg, full_truth_scales, item["steps"], item["t_query"],
+            stage_key=stage_key,
+        )
         noise_floor_errors[item["name"]] = float(
             np.sqrt(np.mean((pred - item["voltage_V"]) ** 2))
         )
@@ -918,7 +1044,7 @@ def run_held_out_stage(
             "adds-nothing verdicts are method checks against the declared noise "
             "floor, not experimental validation (rule 8)."
         ),
-        "numerics": effective_numerics(cfg),
+        "numerics": effective_numerics(cfg, stage_key=stage_key),
         "runtime_s": time.perf_counter() - t0,
     }
 

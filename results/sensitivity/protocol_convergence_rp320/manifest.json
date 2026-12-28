@@ -1,0 +1,51 @@
+{
+  "environment": {
+    "packages": {
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "yaml": "6.0.3"
+    },
+    "pybamm_version": "26.8.0.0",
+    "python": "3.14.10"
+  },
+  "files": [
+    "report.json",
+    "summary.md",
+    "manifest.json"
+  ],
+  "gate": {
+    "eis_comparison": "mesh_only",
+    "gate_converged": true,
+    "gate_level": "rp_320",
+    "gate_level_present": true,
+    "gate_verdict": "MESH_CONVERGED",
+    "mesh_60_converged": null,
+    "solver_tolerance_assessed": false
+  },
+  "inputs": {
+    "config": {
+      "path": "configs/p2/protocol_convergence_rp320.yaml",
+      "sha256": "d494e96a0f526a2cc183be8757e5ad16ce753a2ae645ae7ce5baca5861029db9"
+    }
+  },
+  "label": "SYNTHETIC \u2014 forward-only mesh/solver convergence gate on the exact staged-extension protocols; model-generated clean observables with no noise and no fit; not experimental validation (scientific rules 7 and 8)",
+  "outputs": {
+    "manifest.json": "written last; not self-hashed",
+    "report.json": "a0ff571639ba126861e2c89cc55fffbb11610d940c366c505210e605ec66dbd9",
+    "summary.md": "04d7b600de19f29e185d1053b4dcb67156cd97b87b53d01dd6308ba8538e2a6a"
+  },
+  "pybamm_version": "26.8.0.0",
+  "python_version": "3.14.10",
+  "run_id": "protocol_convergence_rp320",
+  "runtime_s": 191.05051469200043,
+  "schema_version": 1,
+  "scientific_note": "Forward-only numerical convergence gate: agreement between mesh/solver levels on the declared synthetic protocols does not prove parameter identifiability (rule 7) and is not experimental validation (rule 8). No parameter is fitted, no noise is generated, no parameter value is written and no dossier decision is changed (rule 10).",
+  "scope_flags": {
+    "dossier_decisions_changed": false,
+    "experimental_validation_claimed": false,
+    "identifiability_proven": false,
+    "registry_values_written": false,
+    "synthetic_only": true
+  },
+  "status": "synthetic_mesh_solver_convergence_gate_only"
+}

@@ -23,9 +23,23 @@ Provenance rules enforced by construction (P1c-T1):
   numerics, exactly as before.
 * The manifest records sha256 of the wrapper config, the base config and
   every output file, plus ``pybamm_version`` and the SYNTHETIC scope flags.
+* ``--resume`` (opt-in, default off) lets a killed run continue without
+  recomputing or losing completed seeds: an existing per-seed report under
+  ``<out>/<run_id>/seeds/seed<seed>/report.json`` is reused only when it is
+  valid JSON whose declared seed and base-config sha256 match this run and —
+  when the wrapper declares ``numerics`` — whose effective numerics match the
+  validated numerics of this run. sha256 values recorded in a previously
+  written aggregate report/manifest are verified against the current configs
+  where available. Provenance mismatches fail loudly *before* any solve
+  starts; unusable existing reports (e.g. truncated by SIGKILL) are skipped,
+  never overwritten or deleted. Progress is printed per seed with
+  ``flush=True`` so a killed process leaves an informative log, and a run
+  left with fewer than ``min_seeds`` usable reports exits non-zero with a
+  clear message without touching existing seed reports.
 
 CLI: ``--config`` (committed wrapper config), ``--out``, ``--force`` are
-unchanged; no new required flag was added.
+unchanged; no new required flag was added. ``--resume`` is optional and
+defaults to off, preserving the previous fail-fast behaviour.
 """
 from __future__ import annotations
 
@@ -142,6 +156,119 @@ def resolve_run_plan(cfg: Mapping[str, Any]) -> tuple[list[int], int]:
     return seeds, min_seeds
 
 
+def _read_json(path: Path) -> Any:
+    """Best-effort JSON read; ``None`` for missing/unreadable files."""
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+        return None
+
+
+def _check_resume_provenance(
+    out_root: Path, wrapper_sha256: str, base_config_sha256: str
+) -> None:
+    """Verify existing aggregate/manifest config hashes before resuming.
+
+    When a previously written ``report.json`` or ``manifest.json`` records the
+    wrapper/base config sha256, it must equal the current run's; a mismatch
+    fails loudly so provenance from different configs is never silently mixed.
+    Fields that are absent are not checked (checked only "where available");
+    unreadable files are ignored because this run regenerates them.
+    """
+    expected = {
+        "wrapper config sha256": wrapper_sha256,
+        "base config sha256": base_config_sha256,
+    }
+
+    def _verify(path: Path, found: Mapping[str, Any]) -> None:
+        for label, want in expected.items():
+            got = found.get(label)
+            if got is not None and got != want:
+                raise ValueError(
+                    f"--resume: existing {path} was produced with a different "
+                    f"{label} ({got} != {want}); refusing to mix provenance. "
+                    "Use a fresh --out or remove the stale outputs explicitly "
+                    "(nothing was deleted)."
+                )
+
+    prev = _read_json(out_root / "report.json")
+    if isinstance(prev, dict):
+        _verify(
+            out_root / "report.json",
+            {
+                "wrapper config sha256": prev.get("config_sha256"),
+                "base config sha256": prev.get("base_config_sha256"),
+            },
+        )
+    prev_manifest = _read_json(out_root / "manifest.json")
+    if isinstance(prev_manifest, dict):
+        inputs = prev_manifest.get("inputs")
+        wrapper_rec = inputs.get("wrapper_config") if isinstance(inputs, dict) else None
+        base_rec = inputs.get("base_config") if isinstance(inputs, dict) else None
+        _verify(
+            out_root / "manifest.json",
+            {
+                "wrapper config sha256": (
+                    wrapper_rec.get("sha256") if isinstance(wrapper_rec, dict) else None
+                ),
+                "base config sha256": (
+                    base_rec.get("sha256") if isinstance(base_rec, dict) else None
+                ),
+            },
+        )
+
+
+def _classify_seed_report(
+    report_path: Path,
+    *,
+    seed: int,
+    base_config_sha256: str,
+    expected_numerics: Mapping[str, Any] | None,
+) -> tuple[str, dict[str, Any] | None, str]:
+    """Classify an existing per-seed report for ``--resume`` (read-only).
+
+    Returns ``(status, payload, detail)`` where ``status`` is one of:
+
+    * ``missing``  — no report file: the seed must be solved.
+    * ``ok``       — valid report whose declared seed and base-config sha256
+      match, and whose effective numerics match when the wrapper declares
+      ``numerics`` (``expected_numerics is None`` otherwise): reusable.
+    * ``invalid``  — the file exists but is not a usable report (e.g. truncated
+      by SIGKILL): never reused, overwritten or deleted by this wrapper.
+    * ``mismatch`` — produced with a different seed/config/numerics: the caller
+      must fail loudly rather than silently mix provenance.
+    """
+    if not report_path.is_file():
+        return "missing", None, "report file absent"
+    payload = _read_json(report_path)
+    if not isinstance(payload, dict):
+        return "invalid", None, "not a JSON object (truncated or corrupt?)"
+    config = payload.get("config")
+    declared_seed = config.get("seed") if isinstance(config, dict) else None
+    report_base_sha = payload.get("config_sha256")
+    if declared_seed is None or report_base_sha is None:
+        return "invalid", None, "missing provenance fields (config.seed/config_sha256)"
+    try:
+        declared_seed = int(declared_seed)
+    except (TypeError, ValueError):
+        return "invalid", None, f"non-integer declared seed {declared_seed!r}"
+    if declared_seed != int(seed):
+        return "mismatch", payload, f"declared seed {declared_seed} != expected {seed}"
+    if report_base_sha != base_config_sha256:
+        return (
+            "mismatch",
+            payload,
+            f"base config sha256 {report_base_sha} != current {base_config_sha256}",
+        )
+    if expected_numerics is not None and payload.get("numerics") != expected_numerics:
+        return (
+            "mismatch",
+            payload,
+            f"numerics {payload.get('numerics')!r} != expected {expected_numerics!r}",
+        )
+    return "ok", payload, "valid"
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument(
@@ -151,6 +278,15 @@ def main(argv: list[str] | None = None) -> int:
     )
     ap.add_argument("--out", default="results/sensitivity")
     ap.add_argument("--force", action="store_true")
+    ap.add_argument(
+        "--resume",
+        action="store_true",
+        help=(
+            "reuse existing valid per-seed reports under <out>/<run_id>/seeds/ "
+            "and only solve missing seeds; provenance mismatches fail loudly "
+            "and nothing is ever deleted"
+        ),
+    )
     args = ap.parse_args(argv)
 
     # Fail fast on non-committed configs before any solve starts.
@@ -174,26 +310,89 @@ def main(argv: list[str] | None = None) -> int:
 
     run_id = str(cfg.get("run_id", "staged_fit_extension_multiseed"))
     out_root = (REPO / args.out / run_id).resolve()
-    if out_root.exists() and not args.force:
-        print(f"Refusing to overwrite {out_root} (use --force).")
+    if out_root.exists() and not (args.force or args.resume):
+        print(f"Refusing to overwrite {out_root} (use --force, or --resume to continue).")
         return 2
     out_root.mkdir(parents=True, exist_ok=True)
 
+    wrapper_sha256 = sha256_file(wrapper_path)
+    base_sha256 = sha256_file(base_path)
+
+    # --resume pre-flight: classify EVERY declared seed report before any solve
+    # starts, so provenance mismatches fail fast (no expensive solve runs) and
+    # completed seeds are never recomputed.
+    reuse: dict[int, dict[str, Any]] = {}
+    unusable: dict[int, str] = {}
+    if args.resume:
+        expected_numerics = (
+            ext.effective_numerics({"numerics": numerics_override})
+            if numerics_override is not None
+            else None
+        )
+        _check_resume_provenance(out_root, wrapper_sha256, base_sha256)
+        print(f"resuming {out_root}", flush=True)
+        for seed in seeds:
+            seed_report = out_root / "seeds" / f"seed{seed}" / "report.json"
+            status, payload, detail = _classify_seed_report(
+                seed_report,
+                seed=seed,
+                base_config_sha256=base_sha256,
+                expected_numerics=expected_numerics,
+            )
+            if status == "mismatch":
+                raise ValueError(
+                    f"--resume refuses to reuse {seed_report}: {detail}. Reports "
+                    "produced with a different seed/config/numerics must never "
+                    "be aggregated; nothing was deleted — inspect the file or "
+                    "rerun with a fresh --out."
+                )
+            if status == "ok" and payload is not None:
+                reuse[seed] = payload
+            elif status == "invalid":
+                unusable[seed] = detail
+
     reports = []
     per_seed = []
+    resumed_seeds: list[int] = []
+    solved_seeds: list[int] = []
     t0 = time.perf_counter()
     for i, seed in enumerate(seeds, 1):
         # Seed applied in memory; no per-seed config file is written.
         seed_out = out_root / "seeds" / f"seed{seed}"
-        print(f"[{i}/{len(seeds)}] seed={seed} ...")
-        t1 = time.perf_counter()
         run_kwargs: dict[str, Any] = {}
         if numerics_override is not None:
             run_kwargs["numerics_override"] = numerics_override
-        payload, report_path = ext.run(
-            base_path, seed_out, seed_override=seed, **run_kwargs
-        )
-        dt = time.perf_counter() - t1
+
+        if args.resume and seed in reuse:
+            payload = reuse[seed]
+            report_path = seed_out
+            print(f"[{i}/{len(seeds)}] seed={seed} reusing", flush=True)
+            dt = float(payload.get("runtime_s") or 0.0)
+            resumed_seeds.append(seed)
+            print(
+                f"  done seed={seed} reused (recorded runtime={dt:.1f}s)",
+                flush=True,
+            )
+        elif args.resume and seed in unusable:
+            print(
+                f"[{i}/{len(seeds)}] seed={seed} skipped: existing report is not "
+                f"reusable ({unusable[seed]}); file left untouched",
+                flush=True,
+            )
+            continue
+        else:
+            print(f"[{i}/{len(seeds)}] seed={seed} solving", flush=True)
+            t1 = time.perf_counter()
+            payload, report_path = ext.run(
+                base_path, seed_out, seed_override=seed, **run_kwargs
+            )
+            dt = time.perf_counter() - t1
+            solved_seeds.append(seed)
+            (out_root / f"report_seed{seed}.json").write_text(
+                json.dumps(payload, indent=2) + "\n", encoding="utf-8"
+            )
+            print(f"  done seed={seed} runtime={dt:.1f}s", flush=True)
+
         reports.append(payload)
         per_seed.append({
             "seed": seed,
@@ -202,19 +401,41 @@ def main(argv: list[str] | None = None) -> int:
             "summary": payload.get("recovery_counts"),
             "numerics": payload.get("numerics"),
         })
-        (out_root / f"report_seed{seed}.json").write_text(
-            json.dumps(payload, indent=2) + "\n", encoding="utf-8"
+
+    if len(reports) < min_seeds:
+        done_seeds = set(resumed_seeds) | set(solved_seeds)
+        remaining = [s for s in seeds if s not in done_seeds]
+        unusable_note = (
+            f"; not-reusable existing reports: {sorted(unusable)}" if unusable else ""
         )
-        print(f"  done seed={seed} runtime={dt:.1f}s")
+        print(
+            f"ERROR: only {len(reports)} usable seed report(s) available but "
+            f"min_seeds={min_seeds}; {len(remaining)} seed(s) remain: "
+            f"{remaining}{unusable_note}. Existing files under {out_root} were "
+            "left untouched (nothing was deleted).",
+            file=sys.stderr,
+            flush=True,
+        )
+        return 3
+
+    # Per-seed top-level copies for reused seeds (byte-for-byte; never delete).
+    for seed in resumed_seeds:
+        top_copy = out_root / f"report_seed{seed}.json"
+        if not top_copy.exists():
+            top_copy.write_bytes(
+                (out_root / "seeds" / f"seed{seed}" / "report.json").read_bytes()
+            )
 
     agg = ext.aggregate_multiseed_reports(reports, min_seeds=min_seeds)
     agg["config_path"] = _rel(wrapper_path)
-    agg["config_sha256"] = sha256_file(wrapper_path)
+    agg["config_sha256"] = wrapper_sha256
     agg["base_config"] = str(cfg["base_config"])
     agg["base_config_path"] = _rel(base_path)
-    agg["base_config_sha256"] = sha256_file(base_path)
+    agg["base_config_sha256"] = base_sha256
     agg["wrapper_numerics"] = numerics_override  # effective wrapper numerics (None = base config)
     agg["min_seeds"] = min_seeds
+    agg["resumed_seeds"] = resumed_seeds  # seeds whose reports were reused (--resume)
+    agg["solved_seeds"] = solved_seeds  # seeds actually solved in this process
     agg["per_seed"] = per_seed
     agg["runtime_s"] = time.perf_counter() - t0
 
@@ -286,12 +507,14 @@ def main(argv: list[str] | None = None) -> int:
         "pybamm_version": ext.installed_pybamm_version(),
         "min_seeds": min_seeds,
         "seeds": seeds,
+        "resumed_seeds": resumed_seeds,
+        "solved_seeds": solved_seeds,
         "inputs": {
             "wrapper_config": {
                 "path": _rel(wrapper_path),
-                "sha256": sha256_file(wrapper_path),
+                "sha256": wrapper_sha256,
             },
-            "base_config": {"path": _rel(base_path), "sha256": sha256_file(base_path)},
+            "base_config": {"path": _rel(base_path), "sha256": base_sha256},
             "wrapper_numerics": numerics_override,
         },
         "outputs": outputs,

@@ -767,13 +767,18 @@ def test_run_rejects_bad_numerics_override_before_any_solve(tmp_path) -> None:
 def test_multiseed_wrapper_passes_validated_numerics_to_ext_run(
     tmp_path, monkeypatch
 ) -> None:
-    """Wrapper main() with a stubbed engine: validated numerics reach ext.run."""
+    """Wrapper main() with a stubbed engine: stage-specific base config numerics.
+
+    The converged wrapper declares no uniform ``numerics`` block, so the
+    wrapper passes ``numerics_override=None`` and the stage-specific numerics
+    live in the committed base config's ``numerics_by_stage`` — verified by
+    loading exactly the config path the stub receives (no PyBaMM solve).
+    """
     import json as _json
     from pathlib import Path as _Path
 
     ms = _load_bench("staged_fit_extension_multiseed")
     ext = _load_bench("staged_fit_extension")
-    expected = _converged_numerics()
     captured: list[dict] = []
 
     class _StubExt:
@@ -786,14 +791,25 @@ def test_multiseed_wrapper_passes_validated_numerics_to_ext_run(
 
         @staticmethod
         def run(config_path, out_root, seed_override=None, numerics_override=None):
-            # Wrapper numerics arrive validated, in memory, per seed.
+            # No wrapper numerics: the override stays None and the committed
+            # stage-specific base config is passed straight through, in memory.
             assert seed_override is not None
-            assert numerics_override is not None
-            assert _Path(config_path).name == "staged_fit_extension.yaml"
+            assert numerics_override is None
+            assert _Path(config_path).name == "staged_fit_extension_converged.yaml"
+            # the base config carries the per-stage numerics: mesh_60 for
+            # B/C/E/F/G, r_p=320 only for Stage D (validated, not assumed)
+            base_cfg = ext.load_config(_Path(config_path))
+            assert set(base_cfg["numerics_by_stage"]) == set(ext.STAGE_KEYS)
+            for key, block in base_cfg["numerics_by_stage"].items():
+                assert block == ext.validate_numerics(block)
+                assert block["var_pts"]["r_p"] == (
+                    320 if key == "stage_d_kinetics" else 60
+                )
             captured.append({"seed": seed_override, "numerics": numerics_override})
             out_root.mkdir(parents=True, exist_ok=True)
             payload = _mk_report(int(seed_override), [2.0, 20.0, 30.0])
-            payload["numerics"] = {"source": "config_numerics"}
+            # no wrapper numerics -> stage-less record (PyBaMM defaults)
+            payload["numerics"] = ext.effective_numerics(base_cfg)
             (out_root / "report.json").write_text(
                 _json.dumps(payload), encoding="utf-8"
             )
@@ -814,22 +830,23 @@ def test_multiseed_wrapper_passes_validated_numerics_to_ext_run(
     rc = ms.main(["--config", wrapper_rel, "--out", str(out_root)])
     assert rc == 0
 
-    # every seed got the same validated override; no solve was performed
+    # every seed ran with no uniform wrapper numerics; no solve was performed
     assert len(captured) == 5
     assert [rec["seed"] for rec in captured] == seeds
     for rec in captured:
-        assert rec["numerics"] == expected
+        assert rec["numerics"] is None
 
     run_dir = out_root / str(wrapper_cfg["run_id"])
-    # aggregate report records the effective wrapper numerics (plus base hash)
+    # aggregate report records no wrapper numerics (stage-specific base config)
     agg = _json.loads((run_dir / "report.json").read_text(encoding="utf-8"))
-    assert agg["wrapper_numerics"] == expected
+    assert agg["wrapper_numerics"] is None
+    assert agg["base_config"] == str(wrapper_cfg["base_config"])
     assert agg["base_config_sha256"] == ms.sha256_file(
         ms.REPO / str(wrapper_cfg["base_config"])
     )
     # manifest inputs record it too, alongside both committed config hashes
     manifest = _json.loads((run_dir / "manifest.json").read_text(encoding="utf-8"))
-    assert manifest["inputs"]["wrapper_numerics"] == expected
+    assert manifest["inputs"]["wrapper_numerics"] is None
     assert manifest["inputs"]["wrapper_config"]["sha256"] == ms.sha256_file(
         wrapper_path
     )
@@ -847,16 +864,23 @@ def test_wrapper_configs_load_validate_and_resolve_run_plan() -> None:
     ms = _load_bench("staged_fit_extension_multiseed")
     ext = _load_bench("staged_fit_extension")
     cfg_dir = _P(__file__).resolve().parents[2] / "configs" / "p2"
-    names = [
-        "staged_fit_extension_multiseed.yaml",
-        "staged_fit_extension_multiseed_mesh60.yaml",
-        "staged_fit_extension_multiseed_converged.yaml",
-    ]
+    # each wrapper pins its own committed base config: only the converged
+    # wrapper points at the stage-specific derived config
+    expected_base = {
+        "staged_fit_extension_multiseed.yaml": "configs/p2/staged_fit_extension.yaml",
+        "staged_fit_extension_multiseed_mesh60.yaml": (
+            "configs/p2/staged_fit_extension.yaml"
+        ),
+        "staged_fit_extension_multiseed_converged.yaml": (
+            "configs/p2/staged_fit_extension_converged.yaml"
+        ),
+    }
+    names = list(expected_base)
     for name in names:
         cfg = ms.load_config(cfg_dir / name)
         seeds, min_seeds = ms.resolve_run_plan(cfg)
         assert len(seeds) == min_seeds == 5
-        assert cfg["base_config"] == "configs/p2/staged_fit_extension.yaml"
+        assert cfg["base_config"] == expected_base[name]
         numerics = cfg.get("numerics")
         if numerics is not None:
             # unknown keys (e.g. the former `name:` key) would raise loudly
@@ -870,13 +894,699 @@ def test_wrapper_configs_load_validate_and_resolve_run_plan() -> None:
         "x_n": 60, "x_s": 60, "x_p": 60, "r_n": 60, "r_p": 60,
     }
 
-    # converged wrapper pins the P2-converged mesh verbatim (declared-only)
+    # converged wrapper: no uniform numerics block — the stage-specific
+    # numerics live in the base config it points at (post-OOM revision)
     conv = ms.load_config(cfg_dir / "staged_fit_extension_multiseed_converged.yaml")
     assert conv["run_id"] == "staged_fit_extension_multiseed_converged"
     assert conv["min_seeds"] == 5
-    assert conv["numerics"] == _converged_numerics()
+    assert conv.get("numerics") is None
     assert conv["classification_thresholds"] == {
         "within_10pct": 10.0,
         "within_25pct": 25.0,
         "require_common_all_seeds": True,
+    }
+
+    # the base config's numerics_by_stage validates: mesh_60 for B/C/E/F/G,
+    # r_p=320 only for Stage D (and no top-level numerics block at all)
+    base_cfg = ext.load_config(ms.REPO / str(conv["base_config"]))
+    assert "numerics" not in base_cfg
+    assert set(base_cfg["numerics_by_stage"]) == set(ext.STAGE_KEYS)
+    for key, block in base_cfg["numerics_by_stage"].items():
+        assert block == ext.validate_numerics(block)
+        assert block["var_pts"]["r_p"] == (320 if key == "stage_d_kinetics" else 60)
+    assert ext.stage_numerics(base_cfg, "stage_d_kinetics") == ext.validate_numerics(
+        _RP320
+    )
+    assert ext.stage_numerics(
+        base_cfg, "stage_b_thermodynamics"
+    ) == ext.validate_numerics(_MESH60)
+    assert ext.stage_numerics(base_cfg, None) is None
+
+
+# ---------------------------------------------------------------------------
+# P1c-T2: --resume checkpointing for the multiseed wrapper. Deterministic;
+# the engine is stubbed exactly like the tests above (no PyBaMM solve).
+# ---------------------------------------------------------------------------
+def _write_valid_seed_report(
+    run_dir, seed, *, base_sha256: str, numerics_eff: dict, runtime_s: float = 1.0
+) -> dict:
+    """Write a per-seed report exactly as ``--resume`` expects to find one."""
+    import json as _json
+
+    payload = _mk_report(int(seed), [2.0, 20.0, 30.0])
+    payload["config_sha256"] = base_sha256
+    payload["numerics"] = numerics_eff
+    payload["runtime_s"] = runtime_s
+    seed_dir = run_dir / "seeds" / f"seed{seed}"
+    seed_dir.mkdir(parents=True, exist_ok=True)
+    (seed_dir / "report.json").write_text(
+        _json.dumps(payload, indent=2, sort_keys=True), encoding="utf-8"
+    )
+    return payload
+
+
+def _make_resume_stub(ext, solved_seeds: list, *, base_sha256: str):
+    """Stubbed engine: records solved seeds and writes a valid report."""
+    import json as _json
+
+    class _StubExt:
+        SCOPE_FLAGS = dict(ext.SCOPE_FLAGS)
+        validate_numerics = staticmethod(ext.validate_numerics)
+        effective_numerics = staticmethod(ext.effective_numerics)
+
+        @staticmethod
+        def installed_pybamm_version() -> str:
+            return "0.0-stub"
+
+        @staticmethod
+        def run(config_path, out_root, seed_override=None, numerics_override=None):
+            seed = int(seed_override)
+            solved_seeds.append(seed)
+            out_root.mkdir(parents=True, exist_ok=True)
+            payload = _mk_report(seed, [2.0, 20.0, 30.0])
+            payload["config_sha256"] = base_sha256
+            payload["numerics"] = ext.effective_numerics(
+                {"numerics": numerics_override} if numerics_override else {}
+            )
+            payload["runtime_s"] = 0.25
+            (out_root / "report.json").write_text(
+                _json.dumps(payload, indent=2, sort_keys=True), encoding="utf-8"
+            )
+            return payload, out_root
+
+        @staticmethod
+        def aggregate_multiseed_reports(reports, *, min_seeds=None):
+            return ext.aggregate_multiseed_reports(reports, min_seeds=min_seeds)
+
+    return _StubExt
+
+
+def test_multiseed_resume_reuses_valid_reports_and_solves_only_missing(
+    tmp_path, monkeypatch, capsys
+) -> None:
+    """--resume: completed seed reports are reused byte-for-byte, not re-solved."""
+    import json as _json
+
+    ms = _load_bench("staged_fit_extension_multiseed")
+    ext = _load_bench("staged_fit_extension")
+    wrapper_rel = "configs/p2/staged_fit_extension_multiseed_converged.yaml"
+    wrapper_cfg = ms.load_config(ms.REPO / wrapper_rel)
+    seeds, min_seeds = ms.resolve_run_plan(wrapper_cfg)
+    assert min_seeds == 5
+    base_path = ms.REPO / str(wrapper_cfg["base_config"])
+    base_sha = ms.sha256_file(base_path)
+    # the converged wrapper declares no `numerics`: with no wrapper numerics
+    # `_classify_seed_report` pins reports by seed + base-config sha only, and
+    # the stub records the same stage-less record (PyBaMM defaults) as the
+    # stage-less `effective_numerics({})` of this base config
+    numerics_eff = ext.effective_numerics({})
+
+    out_root = tmp_path / "sensitivity"
+    run_dir = out_root / str(wrapper_cfg["run_id"])
+    # simulate a run killed after 3 of the 5 seeds completed
+    completed = list(seeds[:3])
+    for seed in completed:
+        _write_valid_seed_report(
+            run_dir, seed, base_sha256=base_sha, numerics_eff=numerics_eff
+        )
+    before = {
+        seed: (run_dir / "seeds" / f"seed{seed}" / "report.json").read_bytes()
+        for seed in completed
+    }
+
+    solved: list[int] = []
+    monkeypatch.setattr(
+        ms, "_load_ext", lambda: _make_resume_stub(ext, solved, base_sha256=base_sha)
+    )
+
+    rc = ms.main(["--config", wrapper_rel, "--out", str(out_root), "--resume"])
+    assert rc == 0
+    # only the two missing seeds were solved; completed reports were reused
+    assert solved == seeds[3:]
+    for seed in completed:
+        path = run_dir / "seeds" / f"seed{seed}" / "report.json"
+        assert path.read_bytes() == before[seed]  # never recomputed or rewritten
+
+    captured = capsys.readouterr()
+    assert f"[1/5] seed={seeds[0]} reusing" in captured.out
+    assert f"[4/5] seed={seeds[3]} solving" in captured.out
+    assert f"done seed={seeds[3]} runtime=" in captured.out
+
+    # aggregate rebuilt from all 5 reports, with resume metadata only added
+    agg = _json.loads((run_dir / "report.json").read_text(encoding="utf-8"))
+    assert agg["n_seeds"] == 5
+    assert agg["resumed_seeds"] == completed
+    assert agg["solved_seeds"] == seeds[3:]
+    assert [row["seed"] for row in agg["per_seed"]] == seeds
+    # reused seeds keep their recorded runtime (no re-solve, no re-timing)
+    assert agg["per_seed"][0]["runtime_s"] == 1.0
+    # no wrapper numerics: stage-specific numerics come from the base config
+    assert agg["wrapper_numerics"] is None
+    assert agg["base_config_sha256"] == base_sha
+
+    # top-level per-seed copies are completed for reused seeds too
+    top_copy = run_dir / f"report_seed{completed[0]}.json"
+    assert top_copy.is_file()
+    assert top_copy.read_bytes() == before[completed[0]]
+
+    # manifest: hashes of everything on disk plus resume metadata
+    manifest = _json.loads((run_dir / "manifest.json").read_text(encoding="utf-8"))
+    assert manifest["resumed_seeds"] == completed
+    assert manifest["solved_seeds"] == seeds[3:]
+    rel = f"seeds/seed{completed[0]}/report.json"
+    assert manifest["outputs"][rel] == ms.sha256_file(
+        run_dir / "seeds" / f"seed{completed[0]}" / "report.json"
+    )
+
+
+def test_multiseed_resume_rejects_mismatched_provenance_loudly(
+    tmp_path, monkeypatch
+) -> None:
+    """--resume never aggregates reports from a different seed/config/numerics.
+
+    Case (ii) documents the new contract: with no wrapper ``numerics`` block
+    the effective numerics are pinned by the base-config sha, so only a seed
+    or base-config mismatch (or a numerics mismatch on a wrapper that does
+    declare ``numerics``) is rejected loudly.
+    """
+    import json as _json
+
+    ms = _load_bench("staged_fit_extension_multiseed")
+    ext = _load_bench("staged_fit_extension")
+    wrapper_rel = "configs/p2/staged_fit_extension_multiseed_converged.yaml"
+    wrapper_cfg = ms.load_config(ms.REPO / wrapper_rel)
+    seeds, _ = ms.resolve_run_plan(wrapper_cfg)
+    base_sha = ms.sha256_file(ms.REPO / str(wrapper_cfg["base_config"]))
+    # the converged wrapper declares no `numerics`, so `_classify_seed_report`
+    # pins reports by seed + base-config sha only (stage numerics are fixed by
+    # the base config); this is the stage-less record such a run records
+    numerics_eff = ext.effective_numerics({})
+
+    solved: list[int] = []
+    monkeypatch.setattr(
+        ms, "_load_ext", lambda: _make_resume_stub(ext, solved, base_sha256=base_sha)
+    )
+
+    # (i) report produced with a different base config sha256
+    out_a = tmp_path / "out_a"
+    run_a = out_a / str(wrapper_cfg["run_id"])
+    _write_valid_seed_report(
+        run_a, seeds[0], base_sha256="0" * 64, numerics_eff=numerics_eff
+    )
+    with pytest.raises(ValueError, match="base config sha256"):
+        ms.main(["--config", wrapper_rel, "--out", str(out_a), "--resume"])
+    assert solved == []  # rejected before any solve started
+    # the report itself is left on disk
+    assert (run_a / "seeds" / f"seed{seeds[0]}" / "report.json").is_file()
+
+    # (ii) a report with the CORRECT base sha is reused even when its recorded
+    # numerics differ: without a wrapper `numerics` block the effective
+    # numerics are pinned by the base-config sha, never compared per report
+    out_b = tmp_path / "out_b"
+    run_b = out_b / str(wrapper_cfg["run_id"])
+    _write_valid_seed_report(
+        run_b,
+        seeds[0],
+        base_sha256=base_sha,
+        numerics_eff=ext.effective_numerics({"numerics": _MESH60}),
+    )
+    before_b = (run_b / "seeds" / f"seed{seeds[0]}" / "report.json").read_bytes()
+    rc = ms.main(["--config", wrapper_rel, "--out", str(out_b), "--resume"])
+    assert rc == 0
+    assert solved == seeds[1:]  # only the missing seeds were solved
+    # the reused report was kept byte-for-byte, never rewritten
+    assert (
+        run_b / "seeds" / f"seed{seeds[0]}" / "report.json"
+    ).read_bytes() == before_b
+    solved.clear()
+
+    # (iii) report declaring a different seed than its directory
+    out_c = tmp_path / "out_c"
+    run_c = out_c / str(wrapper_cfg["run_id"])
+    payload = _mk_report(seeds[1], [2.0, 20.0, 30.0])
+    payload["config_sha256"] = base_sha
+    payload["numerics"] = numerics_eff
+    seed_dir = run_c / "seeds" / f"seed{seeds[0]}"
+    seed_dir.mkdir(parents=True, exist_ok=True)
+    (seed_dir / "report.json").write_text(_json.dumps(payload), encoding="utf-8")
+    with pytest.raises(ValueError, match="declared seed"):
+        ms.main(["--config", wrapper_rel, "--out", str(out_c), "--resume"])
+    assert solved == []
+    assert (seed_dir / "report.json").is_file()  # never deleted
+
+    # (iv) a wrapper that DOES declare `numerics` still rejects reports whose
+    # effective numerics differ (the mesh60 wrapper pins a uniform override)
+    mesh_rel = "configs/p2/staged_fit_extension_multiseed_mesh60.yaml"
+    mesh_cfg = ms.load_config(ms.REPO / mesh_rel)
+    mesh_seeds, _ = ms.resolve_run_plan(mesh_cfg)
+    mesh_base_sha = ms.sha256_file(ms.REPO / str(mesh_cfg["base_config"]))
+    out_d = tmp_path / "out_d"
+    run_d = out_d / str(mesh_cfg["run_id"])
+    _write_valid_seed_report(
+        run_d,
+        mesh_seeds[0],
+        base_sha256=mesh_base_sha,
+        numerics_eff=ext.effective_numerics({}),  # PyBaMM defaults, not mesh_60
+    )
+    monkeypatch.setattr(
+        ms,
+        "_load_ext",
+        lambda: _make_resume_stub(ext, solved, base_sha256=mesh_base_sha),
+    )
+    with pytest.raises(ValueError, match=r"numerics .* != expected"):
+        ms.main(["--config", mesh_rel, "--out", str(out_d), "--resume"])
+    assert solved == []  # rejected before any solve started
+    # no aggregate was written: nothing was silently aggregated
+    assert not (run_d / "report.json").exists()
+
+
+def test_multiseed_resume_below_min_seeds_fails_cleanly_without_deleting(
+    tmp_path, monkeypatch, capsys
+) -> None:
+    """--resume with < min_seeds usable reports exits non-zero, keeps everything."""
+    ms = _load_bench("staged_fit_extension_multiseed")
+    ext = _load_bench("staged_fit_extension")
+    wrapper_rel = "configs/p2/staged_fit_extension_multiseed.yaml"
+    wrapper_cfg = ms.load_config(ms.REPO / wrapper_rel)
+    seeds, min_seeds = ms.resolve_run_plan(wrapper_cfg)
+    assert min_seeds == 5
+    base_sha = ms.sha256_file(ms.REPO / str(wrapper_cfg["base_config"]))
+
+    out_root = tmp_path / "sensitivity"
+    run_dir = out_root / str(wrapper_cfg["run_id"])
+    # 3 valid reports + 2 truncated mid-write by SIGKILL: below min_seeds
+    for seed in seeds[:3]:
+        _write_valid_seed_report(
+            run_dir, seed, base_sha256=base_sha, numerics_eff=ext.effective_numerics({})
+        )
+    for seed in seeds[3:]:
+        seed_dir = run_dir / "seeds" / f"seed{seed}"
+        seed_dir.mkdir(parents=True, exist_ok=True)
+        (seed_dir / "report.json").write_text(
+            '{"config": {"seed": ', encoding="utf-8"
+        )
+
+    solved: list[int] = []
+    monkeypatch.setattr(
+        ms, "_load_ext", lambda: _make_resume_stub(ext, solved, base_sha256=base_sha)
+    )
+
+    rc = ms.main(["--config", wrapper_rel, "--out", str(out_root), "--resume"])
+    assert rc == 3  # non-zero, but not a crash
+    assert solved == []  # unusable reports are never re-solved over
+
+    # nothing was deleted: all five report files are still on disk
+    for seed in seeds:
+        assert (run_dir / "seeds" / f"seed{seed}" / "report.json").is_file()
+    # and no aggregate was written
+    assert not (run_dir / "report.json").exists()
+
+    captured = capsys.readouterr()
+    assert f"seed={seeds[0]} reusing" in captured.out
+    assert f"seed={seeds[3]} skipped" in captured.out
+    assert "min_seeds=5" in captured.err
+    assert "2 seed(s) remain" in captured.err
+    assert "not-reusable existing reports" in captured.err
+    assert "nothing was deleted" in captured.err
+
+
+def test_multiseed_default_run_without_resume_is_unchanged(
+    tmp_path, monkeypatch
+) -> None:
+    """Without --resume: every seed is solved and existing output still fails fast."""
+    import json as _json
+
+    ms = _load_bench("staged_fit_extension_multiseed")
+    ext = _load_bench("staged_fit_extension")
+    wrapper_rel = "configs/p2/staged_fit_extension_multiseed.yaml"
+    wrapper_cfg = ms.load_config(ms.REPO / wrapper_rel)
+    seeds, _ = ms.resolve_run_plan(wrapper_cfg)
+    base_sha = ms.sha256_file(ms.REPO / str(wrapper_cfg["base_config"]))
+
+    solved: list[int] = []
+    monkeypatch.setattr(
+        ms, "_load_ext", lambda: _make_resume_stub(ext, solved, base_sha256=base_sha)
+    )
+
+    out_root = tmp_path / "sensitivity"
+    rc = ms.main(["--config", wrapper_rel, "--out", str(out_root)])
+    assert rc == 0
+    assert solved == seeds  # all seeds solved; nothing reused
+
+    run_dir = out_root / str(wrapper_cfg["run_id"])
+    agg = _json.loads((run_dir / "report.json").read_text(encoding="utf-8"))
+    assert agg["resumed_seeds"] == []  # additive metadata only
+    assert agg["solved_seeds"] == seeds
+    manifest = _json.loads((run_dir / "manifest.json").read_text(encoding="utf-8"))
+    assert manifest["resumed_seeds"] == []
+    assert manifest["solved_seeds"] == seeds
+
+    # output already exists without --force/--resume: unchanged fail-fast
+    # (rc 2) — the valid reports on disk are NOT silently reused
+    rc2 = ms.main(["--config", wrapper_rel, "--out", str(out_root)])
+    assert rc2 == 2
+    assert solved == seeds  # no extra solve, no reuse side effects
+
+
+# ---------------------------------------------------------------------------
+# P1c-T2: stage-specific numerics (numerics_by_stage) after the uniform
+# r_p=320 OOM/SIGKILL in Stage B. Deterministic; no PyBaMM solve anywhere
+# (the only PyBaMM touch is DFN().default_var_pts inside validate_numerics).
+# ``_MESH60``/``_RP320`` are shared read-only: validate_numerics never mutates
+# its input, so no deepcopy import is needed at module level.
+# ---------------------------------------------------------------------------
+_MESH60 = {
+    "var_pts": {"x_n": 60, "x_s": 60, "x_p": 60, "r_n": 60, "r_p": 60},
+    "rtol": 1.0e-4,
+    "atol": 1.0e-6,
+}
+_RP320 = {
+    "var_pts": {"x_n": 80, "x_s": 80, "x_p": 80, "r_n": 80, "r_p": 320},
+    "rtol": 1.0e-5,
+    "atol": 1.0e-7,
+}
+
+
+def _base_raw() -> dict:
+    """The committed base config parsed to a plain dict (mutated in memory)."""
+    import yaml as _yaml
+    from pathlib import Path as _P
+
+    committed = (
+        _P(__file__).resolve().parents[2] / "configs" / "p2" / "staged_fit_extension.yaml"
+    )
+    raw = _yaml.safe_load(committed.read_text(encoding="utf-8"))
+    assert isinstance(raw, dict)
+    return raw
+
+
+def _write_cfg(tmp_path, raw: dict, name: str = "cfg.yaml"):
+    import yaml as _yaml
+
+    path = tmp_path / name
+    path.write_text(_yaml.safe_dump(raw, sort_keys=False), encoding="utf-8")
+    return path
+
+
+def test_numerics_by_stage_loads_and_resolves_per_stage(tmp_path) -> None:
+    ext = _load_bench("staged_fit_extension")
+    raw = _base_raw()
+    raw["numerics_by_stage"] = {
+        "stage_b_thermodynamics": _MESH60,
+        "stage_c_particle_transport": _MESH60,
+        "stage_d_kinetics": _RP320,
+        "stage_e_electrolyte_transport": _MESH60,
+        "stage_f_microstructure": _MESH60,
+        "stage_g_held_out": _MESH60,
+    }
+    cfg = ext.load_config(_write_cfg(tmp_path, raw))
+    assert set(cfg["numerics_by_stage"]) == set(ext.STAGE_KEYS)
+
+    mesh60 = ext.validate_numerics(_MESH60)
+    rp320 = ext.validate_numerics(_RP320)
+    # stage_numerics: the declared per-stage block for each declared key
+    assert ext.stage_numerics(cfg, "stage_d_kinetics") == rp320
+    assert ext.stage_numerics(cfg, "stage_b_thermodynamics") == mesh60
+    assert ext.stage_numerics(cfg, "stage_c_particle_transport") == mesh60
+    assert ext.stage_numerics(cfg, "stage_e_electrolyte_transport") == mesh60
+    assert ext.stage_numerics(cfg, "stage_f_microstructure") == mesh60
+    assert ext.stage_numerics(cfg, "stage_g_held_out") == mesh60
+    # no top-level numerics in the base config -> None without a stage block
+    assert ext.stage_numerics(cfg, None) is None
+    assert ext.stage_numerics(cfg, "not_a_declared_stage") is None
+
+    # numerics_kwargs / eis_numerics_kwargs select the per-stage block
+    assert ext.numerics_kwargs(cfg, stage_key="stage_d_kinetics") == {
+        "var_pts": dict(_RP320["var_pts"]),
+        "rtol": 1.0e-5,
+        "atol": 1.0e-7,
+    }
+    assert ext.numerics_kwargs(cfg, stage_key="stage_b_thermodynamics") == {
+        "var_pts": dict(_MESH60["var_pts"]),
+        "rtol": 1.0e-4,
+        "atol": 1.0e-6,
+    }
+    # EIS stays mesh-only for every stage (solver tolerances never passed)
+    assert ext.eis_numerics_kwargs(cfg, stage_key="stage_d_kinetics") == {
+        "var_pts": dict(_RP320["var_pts"])
+    }
+    assert ext.eis_numerics_kwargs(cfg, stage_key="stage_b_thermodynamics") == {
+        "var_pts": dict(_MESH60["var_pts"])
+    }
+    assert "rtol" not in ext.eis_numerics_kwargs(cfg, stage_key="stage_d_kinetics")
+
+    # effective_numerics records the per-stage values plus the stage_key
+    eff_d = ext.effective_numerics(cfg, stage_key="stage_d_kinetics")
+    assert eff_d["stage_key"] == "stage_d_kinetics"
+    assert eff_d["source"] == "config_numerics"
+    assert eff_d["var_pts"] == dict(_RP320["var_pts"])
+    assert eff_d["rtol"] == pytest.approx(1.0e-5)
+    assert eff_d["atol"] == pytest.approx(1.0e-7)
+    assert eff_d["eis_var_pts"] == dict(_RP320["var_pts"])
+    eff_b = ext.effective_numerics(cfg, stage_key="stage_b_thermodynamics")
+    assert eff_b["stage_key"] == "stage_b_thermodynamics"
+    assert eff_b["var_pts"]["r_p"] == 60
+    # without a stage_key the record keeps the original shape (no stage_key)
+    assert "stage_key" not in ext.effective_numerics(cfg)
+
+    # a stage absent from numerics_by_stage falls back to the top-level block
+    raw2 = _base_raw()
+    raw2["numerics"] = _MESH60
+    raw2["numerics_by_stage"] = {"stage_d_kinetics": _RP320}
+    cfg2 = ext.load_config(_write_cfg(tmp_path, raw2, name="partial.yaml"))
+    assert ext.stage_numerics(cfg2, "stage_b_thermodynamics") == mesh60
+    assert ext.stage_numerics(cfg2, "stage_d_kinetics") == rp320
+    assert ext.stage_numerics(cfg2, None) == mesh60
+    assert ext.numerics_kwargs(cfg2, stage_key="stage_b_thermodynamics") == (
+        ext.numerics_kwargs(cfg2)
+    )
+
+
+def test_numerics_by_stage_rejects_unknown_stage_and_invalid_blocks(tmp_path) -> None:
+    ext = _load_bench("staged_fit_extension")
+
+    raw = _base_raw()
+    raw["numerics_by_stage"] = {"stage_z_thermodynamics": _MESH60}
+    with pytest.raises(ValueError, match="unknown stage keys"):
+        ext.load_config(_write_cfg(tmp_path, raw, name="unknown_stage.yaml"))
+
+    raw = _base_raw()
+    raw["numerics_by_stage"] = {"stage_d_kinetics": {"var_ptz": {"x_n": 40}}}
+    with pytest.raises(ValueError, match="unknown keys"):
+        ext.load_config(_write_cfg(tmp_path, raw, name="typo_key.yaml"))
+
+    raw = _base_raw()
+    raw["numerics_by_stage"] = {"stage_d_kinetics": {"var_pts": {"x_typo": 40}}}
+    with pytest.raises(ValueError, match="not in the installed DFN"):
+        ext.load_config(_write_cfg(tmp_path, raw, name="typo_mesh.yaml"))
+
+    raw = _base_raw()
+    raw["numerics_by_stage"] = {"stage_d_kinetics": {"var_pts": {"x_n": 0}}}
+    with pytest.raises(ValueError, match="positive integer"):
+        ext.load_config(_write_cfg(tmp_path, raw, name="bad_pts.yaml"))
+
+    raw = _base_raw()
+    raw["numerics_by_stage"] = {"stage_d_kinetics": {"rtol": -1.0}}
+    with pytest.raises(ValueError, match="positive finite"):
+        ext.load_config(_write_cfg(tmp_path, raw, name="bad_rtol.yaml"))
+
+    raw = _base_raw()
+    raw["numerics_by_stage"] = "mesh_60"
+    with pytest.raises(ValueError, match="numerics_by_stage must be a mapping"):
+        ext.load_config(_write_cfg(tmp_path, raw, name="not_mapping.yaml"))
+
+    # absent key still loads (base config has no numerics blocks at all)
+    assert "numerics_by_stage" not in ext.load_config(_write_cfg(tmp_path, _base_raw()))
+
+
+def test_absent_numerics_by_stage_preserves_global_numerics_behaviour(
+    tmp_path,
+) -> None:
+    ext = _load_bench("staged_fit_extension")
+    raw = _base_raw()
+    raw["numerics"] = _MESH60
+    cfg = ext.load_config(_write_cfg(tmp_path, raw))
+    assert "numerics_by_stage" not in cfg
+
+    global_rec = {
+        "source": "config_numerics",
+        "var_pts": dict(_MESH60["var_pts"]),
+        "rtol": 1.0e-4,
+        "atol": 1.0e-6,
+        "eis_var_pts": dict(_MESH60["var_pts"]),
+    }
+    # byte-identical to the pre-numerics_by_stage record: no stage_key field
+    assert ext.effective_numerics(cfg) == global_rec
+    assert "stage_key" not in ext.effective_numerics(cfg)
+    # every stage resolves to the global block; only stage_key is added
+    for key in ext.STAGE_KEYS:
+        assert ext.stage_numerics(cfg, key) == cfg["numerics"]
+        assert ext.effective_numerics(cfg, stage_key=key) == {
+            **global_rec,
+            "stage_key": key,
+        }
+        assert ext.numerics_kwargs(cfg, stage_key=key) == ext.numerics_kwargs(cfg)
+        assert ext.numerics_kwargs(cfg, stage_key=key) == {
+            "var_pts": dict(_MESH60["var_pts"]),
+            "rtol": 1.0e-4,
+            "atol": 1.0e-6,
+        }
+        assert ext.eis_numerics_kwargs(cfg, stage_key=key) == (
+            ext.eis_numerics_kwargs(cfg)
+        )
+    assert ext.eis_numerics_record(cfg) == ext.eis_numerics_record(
+        cfg, stage_key="stage_b_thermodynamics"
+    )
+
+    # no numerics anywhere: PyBaMM defaults, with or without a stage_key
+    default_rec = {
+        "source": "pybamm_default",
+        "var_pts": None,
+        "rtol": None,
+        "atol": None,
+        "eis_var_pts": None,
+    }
+    assert ext.stage_numerics({}, "stage_b_thermodynamics") is None
+    assert ext.effective_numerics({}) == default_rec
+    assert ext.effective_numerics({}, stage_key="stage_b_thermodynamics") == {
+        **default_rec,
+        "stage_key": "stage_b_thermodynamics",
+    }
+    assert ext.numerics_kwargs({}, stage_key="stage_d_kinetics") == {}
+
+
+def test_apply_numerics_override_by_stage_patches_in_memory() -> None:
+    ext = _load_bench("staged_fit_extension")
+    mesh60 = ext.validate_numerics(_MESH60)
+    rp320 = ext.validate_numerics(_RP320)
+
+    base = {"seed": 1, "run_id": "r"}
+    out = ext.apply_numerics_override(
+        base, {"by_stage": {"stage_d_kinetics": _RP320}}
+    )
+    assert out["numerics_by_stage"] == {"stage_d_kinetics": rp320}
+    assert "numerics" not in out  # no global block injected
+    # input untouched: patched in memory only, no config file written
+    assert "numerics_by_stage" not in base
+    assert base["seed"] == 1
+
+    # plain single-block override stays backward compatible
+    plain = ext.apply_numerics_override(base, _MESH60)
+    assert plain["numerics"] == mesh60
+    assert "numerics_by_stage" not in plain
+    # by_stage may carry an optional top-level numerics block too
+    both = ext.apply_numerics_override(
+        {},
+        {
+            "by_stage": {"stage_d_kinetics": _RP320},
+            "numerics": _MESH60,
+        },
+    )
+    assert both["numerics_by_stage"] == {"stage_d_kinetics": rp320}
+    assert both["numerics"] == mesh60
+
+    # invalid input is rejected loudly
+    with pytest.raises(ValueError, match="unknown stage keys"):
+        ext.apply_numerics_override(
+            {}, {"by_stage": {"stage_z": _MESH60}}
+        )
+    with pytest.raises(ValueError, match="unknown keys"):
+        ext.apply_numerics_override(
+            {},
+            {
+                "by_stage": {"stage_d_kinetics": _RP320},
+                "name": "mesh_60",
+            },
+        )
+    with pytest.raises(ValueError, match="unknown keys"):
+        ext.apply_numerics_override(
+            {}, {"by_stage": {"stage_b_thermodynamics": {"var_ptz": {"x_n": 40}}}}
+        )
+    with pytest.raises(ValueError, match="numerics_by_stage must be a mapping"):
+        ext.apply_numerics_override({}, {"by_stage": "mesh_60"})
+    with pytest.raises(ValueError, match="mapping"):
+        ext.apply_numerics_override({}, ["not", "a", "mapping"])
+
+
+def test_derived_converged_config_loads_with_exact_per_stage_numerics() -> None:
+    from pathlib import Path as _P
+
+    ext = _load_bench("staged_fit_extension")
+    cfg_dir = _P(__file__).resolve().parents[2] / "configs" / "p2"
+    base_path = cfg_dir / "staged_fit_extension.yaml"
+    conv_path = cfg_dir / "staged_fit_extension_converged.yaml"
+    assert conv_path.is_file()
+
+    # header declares the pre-declared SYNTHETIC scope (rules 7/8/10)
+    text = conv_path.read_text(encoding="utf-8")
+    assert "PRE-DECLARED" in text
+    assert "SYNTHETIC" in text
+    assert "rule 7" in text and "rule 8" in text and "rule 10" in text
+    # the base config's own comment header is preserved verbatim
+    base_lines = base_path.read_text(encoding="utf-8").splitlines()
+    assert base_lines[0] in text
+
+    base = ext.load_config(base_path)
+    conv = ext.load_config(conv_path)
+
+    # the only added key is numerics_by_stage
+    assert set(conv) == set(base) | {"numerics_by_stage"}
+    # every other field (truth, protocols, stages, seed, noise, thresholds)
+    # is identical to the base config
+    for key in base:
+        if key == "run_id":
+            continue
+        assert conv[key] == base[key], f"field {key!r} differs from base config"
+    # distinct run_id so a converged run cannot overwrite committed base-run
+    # artifacts under results/sensitivity/staged_fit_extension_eis/
+    assert conv["run_id"] == "staged_fit_extension_converged"
+    assert conv["run_id"] != base["run_id"]
+    # neither config declares a top-level numerics block
+    assert "numerics" not in base
+    assert "numerics" not in conv
+
+    # exact pre-declared per-stage numerics for all six declared stages
+    expected = {
+        key: ext.validate_numerics(
+            _RP320 if key == "stage_d_kinetics" else _MESH60
+        )
+        for key in ext.STAGE_KEYS
+    }
+    assert conv["numerics_by_stage"] == expected
+    assert conv["numerics_by_stage"]["stage_d_kinetics"]["var_pts"] == {
+        "x_n": 80, "x_s": 80, "x_p": 80, "r_n": 80, "r_p": 320,
+    }
+    assert conv["numerics_by_stage"]["stage_d_kinetics"]["rtol"] == pytest.approx(
+        1.0e-5
+    )
+    assert conv["numerics_by_stage"]["stage_d_kinetics"]["atol"] == pytest.approx(
+        1.0e-7
+    )
+    for key in ext.STAGE_KEYS:
+        if key == "stage_d_kinetics":
+            continue
+        assert conv["numerics_by_stage"][key]["var_pts"] == {
+            "x_n": 60, "x_s": 60, "x_p": 60, "r_n": 60, "r_p": 60,
+        }
+        assert conv["numerics_by_stage"][key]["rtol"] == pytest.approx(1.0e-4)
+        assert conv["numerics_by_stage"][key]["atol"] == pytest.approx(1.0e-6)
+
+    # resolution on the loaded derived config (no solve)
+    assert ext.stage_numerics(conv, "stage_e_electrolyte_transport") == (
+        ext.validate_numerics(_MESH60)
+    )
+    assert ext.numerics_kwargs(conv, stage_key="stage_b_thermodynamics")[
+        "var_pts"
+    ]["r_p"] == 60
+    eff_d = ext.effective_numerics(conv, stage_key="stage_d_kinetics")
+    assert eff_d["stage_key"] == "stage_d_kinetics"
+    assert eff_d["var_pts"]["r_p"] == 320
+    # base config resolves every stage to PyBaMM defaults
+    assert ext.effective_numerics(base, stage_key="stage_d_kinetics") == {
+        "source": "pybamm_default",
+        "var_pts": None,
+        "rtol": None,
+        "atol": None,
+        "eis_var_pts": None,
+        "stage_key": "stage_d_kinetics",
     }

@@ -1,12 +1,17 @@
-# Multiseed staged-extension run at the P2-converged numerics — SYNTHETIC
-# wrapper config (rules 7/8/10). DECLARED ONLY: NOT EXECUTED YET — no result
-# exists for this config and none is claimed.
+# Multiseed staged-extension run at the P2-converged STAGE-SPECIFIC numerics —
+# SYNTHETIC wrapper config (rules 7/8/10).
 #
-# numerics below are verbatim the pre-declared converged level (rp_480) of
-# configs/p2/protocol_convergence_converged.yaml, which returned MESH_CONVERGED
-# on the full 13-condition gate (var_pts x_n=x_s=x_p=r_n=80, r_p=480 vs the
-# r_p=640 reference; rtol 1.0e-5, atol 1.0e-7). EIS is mesh-only by the
-# PyBaMM 26.8.0.0 API (EISSimulation.solve exposes no rtol/atol).
+# REVISION (2026-12-28): uniform r_p=480 / r_p=320 refinement on all stages
+# OOM-killed single-seed runs inside Stage B (C/20 long trace, already converged
+# at mesh_60 with 0.005 mV RMSE). This wrapper therefore uses the pre-declared
+# stage-specific base config configs/p2/staged_fit_extension_converged.yaml:
+#   - stages B/C/E/F/G: mesh_60 (passed T1 gate)
+#   - stage D (3C + 40-pt EIS): r_p=320 with x_n=x_s=x_p=r_n=80,
+#     rtol=1e-5/atol=1e-7 (passed full 13-condition MESH_CONVERGED gate
+#     configs/p2/protocol_convergence_rp320.yaml; EIS mesh-only by PyBaMM
+#     26.8.0.0 API)
+# No uniform wrapper numerics override; no threshold relaxation, no frequency
+# trimming, no protocol or parameter change.
 #
 # SYNTHETIC method check only: not experimental validation (rule 8), not an
 # identifiability proof (rule 7), no registry/dossier/gate writes (rule 10).
@@ -14,19 +19,11 @@
 # Recovery classification thresholds mirror the staged extension's declared
 # counts (within 10% / within 25%); require_common_all_seeds demands that a
 # parameter counts as recovered only if it meets the threshold in EVERY seed
-# (no seed-averaging away a failure).
+# (no seed-averaging away a failure). Supports --resume for checkpointed runs.
 run_id: staged_fit_extension_multiseed_converged
-base_config: configs/p2/staged_fit_extension.yaml
+base_config: configs/p2/staged_fit_extension_converged.yaml
 seeds: [20261226, 20261227, 20261228, 20261229, 20261230]
 min_seeds: 5
-
-# Wrapper numerics applied in memory to every run of the base config.
-# Allowed keys only: var_pts, rtol, atol (validate_numerics rejects unknown
-# keys); var_pts keys are verified against DFN().default_var_pts at run time.
-numerics:
-  var_pts: {x_n: 80, x_s: 80, x_p: 80, r_n: 80, r_p: 480}
-  rtol: 1.0e-05
-  atol: 1.0e-07
 
 # Recovery classification (percent rel. error vs declared synthetic truth).
 classification_thresholds:
