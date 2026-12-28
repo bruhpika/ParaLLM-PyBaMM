@@ -8,38 +8,38 @@ documented with provenance.
 
 ## [Unreleased]
 
-### P1c-T2 setup — stage-specific numerics and resume (synthetic, 2026-12-28)
+### P1c-T2 — five-seed converged multiseed result (synthetic, 2026-12-29)
 
-- **OOM root cause and fix:** uniform `r_p=480` / `r_p=320` refinement across all
-  six staged-fit stages caused `SIGKILL` (exit 137, OOM) inside Stage B (43,200 s
-  C/20 trace), already converged at `mesh_60` (0.005 mV RMSE); peak RSS ~3.0 GB
-  (`r_p=480`) and ~1.13 GB (`r_p=320`) on a 15 GiB host with ~2 GiB free and no
-  swap. Pre-declared `configs/p2/staged_fit_extension_converged.yaml` assigns
-  `mesh_60` (`{x_n,x_s,x_p,r_n,r_p:60}`, `rtol=1e-4`, `atol=1e-6`) to stages
-  B/C/E/F/G and `{x_n,x_s,x_p,r_n:80, r_p:320}`, `rtol=1e-5`, `atol=1e-7` to
-  `stage_d_kinetics` (3C + 40-pt EIS; EIS mesh-only by PyBaMM 26.8.0.0 API),
-  backed by committed `MESH_CONVERGED` gates: T1
-  (`results/sensitivity/protocol_convergence_staged_extension/`, 11 pass / 2 weak
-  at `mesh_60`, both weak confined to Stage-D 3C+EIS) and
-  `configs/p2/protocol_convergence_rp320.yaml` (sha256 `d494e96a…`,
-  `results/sensitivity/protocol_convergence_rp320/`, 13/13 pass
-  `MESH_CONVERGED` at `rp_320` vs `rp_640`). No threshold relaxed, no frequency
-  trimmed.
-- **Engineering:** `benchmarks/sensitivity/staged_fit_extension.py` supports
-  validated `numerics_by_stage`; `staged_fit_extension_multiseed.py` gained
-  `--resume` with strict sha256/seed/numerics provenance checks so a `SIGKILL`
-  never loses completed seeds. Wrapper
-  `configs/p2/staged_fit_extension_multiseed_converged.yaml` uses that base
-  config, 5 seeds `[20261226..20261230]`, `min_seeds: 5`, common-intersection
-  classification (10 % / 25 %).
-- **Status (honest, no T2 results claimed):** a single-seed pilot at these
-  numerics took 1867.7 s (~31 min), 1.45 GB peak RSS, 9/14 within 10 % and
-  13/14 within 25 % — **single-seed indicative only**, NOT the T2 multi-seed
-  result. The 5-seed T2 run is **IN PROGRESS with `--resume`; NO aggregate T2
-  results yet** (this supersedes the "NOT YET RUN" status line in the T1c entry
-  above). Synthetic method check only: no identifiability proof (rule 7), no
-  experimental validation (rule 8), no calibration data as validation (rule 9),
-  no parameter/dossier/gate writes (rule 10). Docs:
+- Completed EXIT=0 in 7588.0 s (PyBaMM 26.8.0.0): `--resume` reused pilot seed
+  20261226 (1867.6 s) and solved 20261227..20261230 (1899.1 / 1804.3 / 1918.8 /
+  1965.7 s). `configs/p2/staged_fit_extension_multiseed_converged.yaml`
+  (`46239ee2…`) over `configs/p2/staged_fit_extension_converged.yaml`
+  (`eb7a01e8…`): `mesh_60` for B/C/E/F/G and `{x_n,x_s,x_p,r_n:80, r_p:320}`,
+  `rtol=1e-5`/`atol=1e-7` for Stage-D 3C+EIS (EIS mesh-only). Artifact
+  `results/sensitivity/staged_fit_extension_multiseed_converged/`
+  (`report.json`, `summary.md`, `manifest.json`, `seeds/seed<seed>/*`,
+  `report_seed<seed>.json`); 22 output hashes + both config hashes verified.
+- **Headline (common intersection across ALL 5 seeds, 14 `CALIBRATE`):**
+  **4/14 within 10 %** (pos max concentration, neg OCP, neg j0, pos OCP) and
+  **8/14 within 25 %** (+ electrolyte conductivity, neg/pos Bruggeman, pos
+  conductivity). Mean-based counts 5/14 (10 %) and 10/14 (25 %) are distinct
+  and labelled separately. Per-seed within-10 % `[9,4,5,9,7]` (6.80±2.04) and
+  within-25 % `[13,8,8,11,11]` (10.20±1.94) show strong seed sensitivity.
+  Held-out staged RMSE 3.73±1.33 mV; Stage-D max|corr| mean 0.6255, condition
+  mean 9.94.
+- **Weak/seed-sensitive (mean±std %):** cation transference 52.18±14.29,
+  separator Bruggeman 37.78±22.03, thermodynamic factor 34.97±18.76,
+  electrolyte diffusivity 30.39±9.09, pos j0 21.12±8.11, pos particle
+  diffusivity 17.66±12.27, pos Bruggeman 16.36±6.75, pos conductivity
+  15.18±9.18, electrolyte conductivity 10.42±8.08.
+- **Interpretation (rules 7/8/9/10):** materially stricter than the earlier
+  single-seed default-mesh 9/14 headline, which overstated confidence; this is
+  a SYNTHETIC method diagnostic, NOT an identifiability proof (rule 7), NOT
+  experimental validation (rule 8), uses no calibration data as independent
+  validation (rule 9), and changes no registry/dossier/gate decision (rule 10;
+  14 `CALIBRATE` decisions remain excluded from the export). Prerequisites
+  P1–P4 complete; P5 (`D_neg` decision C), P6 (calibration-readiness
+  observability) and P7 (licensed experimental dataset) remain open. Docs:
   `docs/SENSITIVITY_STUDY.md` §12.5.
 
 ### P1c-T1c — r_p radial-mesh convergence confirmed (synthetic, 2026-12-28)

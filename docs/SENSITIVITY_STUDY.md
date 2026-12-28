@@ -867,8 +867,7 @@ direct sparse LU solve, but does not replace an API-level tolerance sweep.
 **Consequence — prerequisite P2 is MET** for the declared converged numerics
 `{x_n,x_s,x_p:80, r_n:80, r_p:480}`, `rtol=1e-5`, `atol=1e-7` (EIS mesh-only);
 no threshold was relaxed and no frequencies were trimmed. **T2 (5-seed
-mesh-converged staged fit) is now unblocked in principle; see the setup note
-below for its current status (in progress, no aggregate results yet).**
+mesh-converged staged fit) is now complete — see the results below.**
 
 **Important qualification on prior staged-fit numbers (rules 7/8/9/10):** the
 Stage-D EIS+3C kinetics results of §11 (`|corr| 0.622`, recovery 6.13 % / 0.55
@@ -880,52 +879,111 @@ and synthetic parameter recovery is not experimental validation (rule 8); no
 calibration data were used as independent validation (rule 9), and no parameter
 value or dossier/gate decision was written or changed (rule 10).
 
-#### P1c-T2 setup (stage-specific converged numerics, 2026-12-28)
+#### P1c-T2 results (five-seed stage-specific converged run, 2026-12-29)
 
-**OOM root cause.** Applying uniform `r_p=480` or `r_p=320` refinement to **all
-six** staged-fit stages caused `SIGKILL` (exit 137, out-of-memory) inside Stage B
-(the 43,200 s C/20 trace), which was already converged at `mesh_60`
-(0.005 mV RMSE). Peak RSS was ~3.0 GB at `r_p=480` and ~1.13 GB at `r_p=320` on
-a 15 GiB host with ~2 GiB available and no swap — memory pressure from repeated
-high-resolution Stage-B solves, not a deteriorating fit.
+**Configs, numerics and runtime.** Wrapper
+`configs/p2/staged_fit_extension_multiseed_converged.yaml` (sha256
+`46239ee2…`) over stage-specific base config
+`configs/p2/staged_fit_extension_converged.yaml` (sha256 `eb7a01e8…`), 5 seeds
+`[20261226..20261230]`, `min_seeds: 5`, common-intersection recovery
+classification (10 % / 25 %, every seed must meet the threshold). Artifact:
+`results/sensitivity/staged_fit_extension_multiseed_converged/`
+(`report.json`, `summary.md`, `manifest.json`, `seeds/seed<seed>/*`,
+`report_seed<seed>.json`). **EXIT=0, total runtime 7588.0 s** (PyBaMM 26.8.0.0);
+`--resume` reused the pilot seed 20261226 (1867.6 s) and solved the other four
+(1899.1 / 1804.3 / 1918.8 / 1965.7 s).
 
-**Pre-declared stage-specific numerics.** `configs/p2/staged_fit_extension_converged.yaml`
-assigns `mesh_60` (`{x_n,x_s,x_p,r_n,r_p:60}`, `rtol=1e-4`, `atol=1e-6`) to
-`stage_b_thermodynamics`, `stage_c_particle_transport`,
-`stage_e_electrolyte_transport`, `stage_f_microstructure` and
-`stage_g_held_out`; only `stage_d_kinetics` (3C + 40-pt EIS) uses
-`{x_n,x_s,x_p,r_n:80, r_p:320}`, `rtol=1e-5`, `atol=1e-7`. All other config
-keys are verbatim from `configs/p2/staged_fit_extension.yaml` (distinct
-`run_id` only); EIS remains **mesh-only** because `EISSimulation.solve` in
-pinned PyBaMM 26.8.0.0 exposes no `rtol`/`atol`.
+**Stage-specific numerics (OOM-driven, pre-declared, gate-backed).** Uniform
+`r_p=480` or `r_p=320` refinement across all six stages caused `SIGKILL`
+(exit 137, out-of-memory) inside Stage B's 43,200 s C/20 trace, which was
+already converged at `mesh_60` (0.005 mV RMSE; ~3.0 GB / ~1.13 GB peak RSS).
+The base config therefore assigns `mesh_60` (`{x_n,x_s,x_p,r_n,r_p:60}`,
+`rtol=1e-4`, `atol=1e-6`) to `stage_b_thermodynamics`,
+`stage_c_particle_transport`, `stage_e_electrolyte_transport`,
+`stage_f_microstructure` and `stage_g_held_out`; only `stage_d_kinetics`
+(3C + 40-pt EIS) uses `{x_n,x_s,x_p,r_n:80, r_p:320}`, `rtol=1e-5`,
+`atol=1e-7`. All other keys are verbatim from
+`configs/p2/staged_fit_extension.yaml` (distinct `run_id` only); EIS remains
+**mesh-only** because `EISSimulation.solve` in pinned PyBaMM 26.8.0.0 exposes
+no `rtol`/`atol`. Backed by T1
+(`results/sensitivity/protocol_convergence_staged_extension/`: `mesh_60` 11
+pass / 2 weak, both weak confined to Stage-D) and
+`configs/p2/protocol_convergence_rp320.yaml` (`d494e96a…`: 13/13 pass
+`MESH_CONVERGED` at `rp_320` vs `rp_640`); no threshold relaxed, no frequency
+trimmed. `benchmarks/sensitivity/staged_fit_extension.py` gained validated
+`numerics_by_stage`; `staged_fit_extension_multiseed.py` gained `--resume`
+with strict sha256/seed/numerics provenance checks.
 
-**Committed gate evidence (both pre-declared, thresholds verbatim, none
-relaxed, no frequencies trimmed):** T1
-(`results/sensitivity/protocol_convergence_staged_extension/`: `mesh_60` 11 pass
-/ 2 weak, with both weak conditions confined to Stage-D `3C_kinetics` +
-`EIS_stage_d`), and `configs/p2/protocol_convergence_rp320.yaml` (sha256
-`d494e96a…`; `results/sensitivity/protocol_convergence_rp320/report.json`:
-**13/13 pass `MESH_CONVERGED`** at `rp_320` vs `rp_640`, including the two
-Stage-D conditions; `eis_comparison: mesh_only`, `solver_tolerance_assessed:
-false`). T1c's `configs/p2/protocol_convergence_converged.yaml`
-(`e19d525b…`, 13/13 `MESH_CONVERGED` at `rp_480`) is the heavier alternative
-that motivated the cheaper stage-specific split.
+**Recovery (14 `CALIBRATE` parameters, declared synthetic truth):**
 
-**Engineering support.** `benchmarks/sensitivity/staged_fit_extension.py` now
-supports strictly validated `numerics_by_stage`; `staged_fit_extension_multiseed.py`
-gained `--resume` with strict sha256/seed/numerics provenance checks so a
-`SIGKILL` never loses completed seeds. Wrapper
-`configs/p2/staged_fit_extension_multiseed_converged.yaml` points at the
-stage-specific base config, 5 seeds `[20261226..20261230]`, `min_seeds: 5`, and
-common-intersection recovery classification (10 % / 25 %, every seed must meet
-the threshold).
+| count basis | within 10 % | within 25 % |
+|---|---:|---:|
+| **Common intersection (every seed)** | **4/14** | **8/14** |
+| Mean-based (`n_mean_*`) | 5/14 | 10/14 |
 
-**Pilot and status.** A single-seed pilot at these stage-specific numerics took
-1867.7 s (~31 min) with 1.45 GB peak RSS and 9/14 within 10 %, 13/14 within
-25 %. That pilot is **single-seed indicative only** and must **not** be cited as
-a T2 multi-seed result. **The 5-seed T2 run is IN PROGRESS with `--resume`; NO
-aggregate T2 results exist yet.** Synthetic staged method check only: a
-successful fit does not prove identifiability (rule 7), synthetic recovery is
-not experimental validation (rule 8), no calibration data are used as
-independent validation (rule 9), and no parameter value or registry/dossier/gate
-decision is written or changed (rule 10).
+- **Common within 10 % (4):** Maximum concentration in positive electrode
+  [mol.m-3]; Negative electrode OCP [V]; Negative electrode exchange-current
+  density [A.m-2]; Positive electrode OCP [V].
+- **Common within 25 % (8):** those four plus Electrolyte conductivity
+  [S.m-1]; Negative electrode Bruggeman coefficient (electrolyte); Positive
+  electrode Bruggeman coefficient (electrolyte); Positive electrode
+  conductivity [S.m-1].
+- The mean-based counts (5/14 within 10 %, 10/14 within 25 %) are **distinct**
+  from the common-intersection counts (4/14, 8/14) and are labelled
+  separately: a parameter can be within threshold on average while failing in
+  individual seeds. The common intersection is the conservative stability
+  statement.
+- **Per-seed within-10 % counts:** `[9, 4, 5, 9, 7]` (mean 6.80 ± 2.04);
+  **within-25 %:** `[13, 8, 8, 11, 11]` (mean 10.20 ± 1.94) — a 5-parameter
+  swing at 10 % across seeds, demonstrating strong seed sensitivity.
+
+**Structurally weak / seed-sensitive parameters** (mean ± std
+`rel_error_pct`, seeds within 10 % / 25 %): Cation transference number
+**52.18 ± 14.29 %** (0/5, 0/5); Separator Bruggeman coefficient (electrolyte)
+**37.78 ± 22.03 %** (1/5, 2/5); Thermodynamic factor **34.97 ± 18.76 %**
+(0/5, 2/5); Electrolyte diffusivity [m2.s-1] **30.39 ± 9.09 %** (0/5, 1/5);
+Positive electrode exchange-current density [A.m-2] **21.12 ± 8.11 %**
+(1/5, 3/5); Positive particle diffusivity [m2.s-1] **17.66 ± 12.27 %**
+(2/5, 3/5); Positive electrode Bruggeman coefficient (electrolyte)
+**16.36 ± 6.75 %** (1/5, 5/5); Positive electrode conductivity [S.m-1]
+**15.18 ± 9.18 %** (2/5, 5/5); Electrolyte conductivity [S.m-1]
+**10.42 ± 8.08 %** (3/5, 5/5). Stable by contrast: Negative electrode
+Bruggeman **3.77 ± 3.46 %**, Negative j0 **1.75 ± 0.93 %**, Negative OCP
+**1.45 ± 0.84 %**, Pos max concentration **0.14 ± 0.05 %**, Pos OCP
+**0.03 ± 0.01 %**.
+
+**Held-out and Stage-D diagnostics:** held-out staged mean RMSE
+**3.73 ± 1.33 mV** (0.00372958 ± 0.00133075 V); Stage-D max |corr| mean
+**0.6255**, condition number mean **9.94**. The j0 pair separation is stable
+across seeds, but downstream transport/thermodynamic recovery is not.
+
+**Provenance verification:** `manifest.json` binds both committed config
+hashes (wrapper `46239ee2…`, stage-specific base `eb7a01e8…`) and **22
+output hashes** (`report.json`, `summary.md`, five `report_seed<seed>.json`,
+and `seeds/seed<seed>/{manifest.json,report.json,summary.md}` for all 5 seeds)
+— 22 output hashes + both config hashes verified. Records
+`resumed_seeds: [20261226]`, `solved_seeds: [20261227..20261230]`,
+PyBaMM 26.8.0.0, `status: synthetic_staged_fit_multiseed_method_check_only`,
+label **SYNTHETIC**, and scope flags `synthetic_only: true`,
+`experimental_validation_claimed: false`, `identifiability_proven: false`,
+`registry_values_written: false`, `dossier_decisions_changed: false`.
+
+**Interpretation (rules 7/8/9/10):** with converged stage-specific numerics
+and 5 seeds, only **4/14** `CALIBRATE` parameters are robustly recovered
+within 10 % in **every** seed (8/14 within 25 %) — materially **stricter**
+than the earlier single-seed default-mesh **9/14** headline (§11), which
+overstated confidence (rule 7): default-mesh discretisation error cancelled
+between synthetic data generation and the fit, and one noise realization
+cannot expose seed sensitivity. Stage-D j0 pair separation (|corr| 0.6255) is
+stable, but downstream transport/thermodynamic parameters remain
+seed-sensitive or structurally weak. This is a **synthetic method diagnostic**,
+NOT an identifiability proof (rule 7) and NOT experimental validation (rule 8);
+no calibration data were used as independent validation (rule 9), and no
+registry value or dossier/gate decision was written or changed (rule 10) — the
+14 `CALIBRATE` decisions remain excluded from the human-approved export (§7.3).
+
+**Prerequisite status:** the P1c-T2 prerequisite gates P1 (provenance), P2
+(mesh convergence), P3 (numerics propagation) and P4 (seeds/report plumbing)
+are now complete. **P5 (`D_neg` decision C), P6 (calibration-readiness
+observability) and P7 (licensed experimental dataset) remain unresolved/open**;
+no experimental calibration or validation is claimed.

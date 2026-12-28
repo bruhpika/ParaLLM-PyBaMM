@@ -1,0 +1,2490 @@
+{
+  "assembly": {
+    "all_14_calibrate_covered": true,
+    "calibrate_canonical_ids": [
+      "cation_transference_number",
+      "electrolyte_conductivity",
+      "electrolyte_diffusivity",
+      "neg_bruggeman_electrolyte",
+      "neg_electrode_ocp",
+      "neg_exchange_current_density",
+      "pos_bruggeman_electrolyte",
+      "pos_electrode_conductivity",
+      "pos_electrode_ocp",
+      "pos_exchange_current_density",
+      "pos_max_concentration",
+      "pos_particle_diffusivity",
+      "sep_bruggeman_electrolyte",
+      "thermodynamic_factor"
+    ],
+    "calibrate_pybamm_names": [
+      "Cation transference number",
+      "Electrolyte conductivity [S.m-1]",
+      "Electrolyte diffusivity [m2.s-1]",
+      "Maximum concentration in positive electrode [mol.m-3]",
+      "Negative electrode Bruggeman coefficient (electrolyte)",
+      "Negative electrode OCP [V]",
+      "Negative electrode exchange-current density [A.m-2]",
+      "Positive electrode Bruggeman coefficient (electrolyte)",
+      "Positive electrode OCP [V]",
+      "Positive electrode conductivity [S.m-1]",
+      "Positive electrode exchange-current density [A.m-2]",
+      "Positive particle diffusivity [m2.s-1]",
+      "Separator Bruggeman coefficient (electrolyte)",
+      "Thermodynamic factor"
+    ],
+    "n_calibrate": 14,
+    "not_assessed_assessment": [
+      {
+        "assessment": "not_assessable_current_model",
+        "canonical_id": "neg_activation_energy",
+        "compatibility": {
+          "note": "no PyBaMM Chen2020 key exists (isothermal model); needed for temperature-dependent extensions"
+        },
+        "disposition": "keep not_assessed; no value invented or fitted; no registry/dossier change (rule 10)",
+        "installed_in_parameter_set": false,
+        "measured_pybamm_names": [],
+        "method": "Arrhenius fit of EIS-derived exchange currents at 30-60 C (paper Fig. 16); paper states it is 'not utilized in the model supplied here'",
+        "pybamm_names": []
+      },
+      {
+        "assessment": "not_assessable_current_model",
+        "canonical_id": "neg_reaction_rate",
+        "compatibility": {
+          "note": "not a PyBaMM Chen2020 key; value is embedded in the PyBaMM exchange-current function body"
+        },
+        "disposition": "keep not_assessed; no value invented or fitted; no registry/dossier change (rule 10)",
+        "installed_in_parameter_set": false,
+        "measured_pybamm_names": [],
+        "method": "derived from EIS exchange current at 50% SOC and room temperature (see neg_exchange_current_density)",
+        "pybamm_names": []
+      },
+      {
+        "assessment": "not_assessable_current_model",
+        "canonical_id": "pos_activation_energy",
+        "compatibility": {
+          "note": "no PyBaMM Chen2020 key exists (isothermal model); needed for temperature-dependent extensions"
+        },
+        "disposition": "keep not_assessed; no value invented or fitted; no registry/dossier change (rule 10)",
+        "installed_in_parameter_set": false,
+        "measured_pybamm_names": [],
+        "method": "Arrhenius fit of EIS-derived exchange currents at 30-60 C (paper Fig. 16)",
+        "pybamm_names": []
+      },
+      {
+        "assessment": "not_assessable_current_model",
+        "canonical_id": "pos_reaction_rate",
+        "compatibility": {
+          "note": "not a PyBaMM Chen2020 key; value is embedded in the PyBaMM exchange-current function body"
+        },
+        "disposition": "keep not_assessed; no value invented or fitted; no registry/dossier change (rule 10)",
+        "installed_in_parameter_set": false,
+        "measured_pybamm_names": [],
+        "method": "derived from EIS exchange current at 50% SOC and room temperature (see pos_exchange_current_density)",
+        "pybamm_names": []
+      }
+    ],
+    "report_path": "results/sensitivity/assembly_lgm50/report.json",
+    "report_sha256": "0cc757540634bfe9da4fec2857732bdecf06037ce31750f07915b3c1d913ba26"
+  },
+  "calibrate_recovery": {
+    "Cation transference number": {
+      "estimate_scale": 1.7292193713639978,
+      "rel_error_pct": 50.36690185773895,
+      "truth_scale": 1.15
+    },
+    "Electrolyte conductivity [S.m-1]": {
+      "estimate_scale": 0.9910726371709221,
+      "rel_error_pct": 23.884079646365254,
+      "truth_scale": 0.8
+    },
+    "Electrolyte diffusivity [m2.s-1]": {
+      "estimate_scale": 0.7996751976439768,
+      "rel_error_pct": 36.02598418848186,
+      "truth_scale": 1.25
+    },
+    "Maximum concentration in positive electrode [mol.m-3]": {
+      "estimate_scale": 0.9515308905194909,
+      "rel_error_pct": 0.16114637047273234,
+      "truth_scale": 0.95
+    },
+    "Negative electrode Bruggeman coefficient (electrolyte)": {
+      "estimate_scale": 1.1431793179430436,
+      "rel_error_pct": 4.735056838079696,
+      "truth_scale": 1.2
+    },
+    "Negative electrode OCP [V]": {
+      "estimate_scale": 1.0503388105746296,
+      "rel_error_pct": 0.03226767377424656,
+      "truth_scale": 1.05
+    },
+    "Negative electrode exchange-current density [A.m-2]": {
+      "estimate_scale": 0.8736814783135335,
+      "rel_error_pct": 2.786056272180413,
+      "truth_scale": 0.85
+    },
+    "Positive electrode Bruggeman coefficient (electrolyte)": {
+      "estimate_scale": 1.015164075551428,
+      "rel_error_pct": 12.796008394603103,
+      "truth_scale": 0.9
+    },
+    "Positive electrode OCP [V]": {
+      "estimate_scale": 1.0197030034430028,
+      "rel_error_pct": 0.029117309509531366,
+      "truth_scale": 1.02
+    },
+    "Positive electrode conductivity [S.m-1]": {
+      "estimate_scale": 0.5785682240122929,
+      "rel_error_pct": 22.85757013169428,
+      "truth_scale": 0.75
+    },
+    "Positive electrode exchange-current density [A.m-2]": {
+      "estimate_scale": 0.8522185497565753,
+      "rel_error_pct": 28.98178752028539,
+      "truth_scale": 1.2
+    },
+    "Positive particle diffusivity [m2.s-1]": {
+      "estimate_scale": 1.443242496438261,
+      "rel_error_pct": 31.20386331256918,
+      "truth_scale": 1.1
+    },
+    "Separator Bruggeman coefficient (electrolyte)": {
+      "estimate_scale": 0.5020981741603244,
+      "rel_error_pct": 54.354711439970515,
+      "truth_scale": 1.1
+    },
+    "Thermodynamic factor": {
+      "estimate_scale": 1.6958967314883906,
+      "rel_error_pct": 41.324727624032555,
+      "truth_scale": 1.2
+    }
+  },
+  "config": {
+    "assembly_report": "results/sensitivity/assembly_lgm50/report.json",
+    "model_name": "DFN",
+    "noise_sigma_V": 0.002,
+    "not_assessed_ids": [
+      "neg_activation_energy",
+      "pos_activation_energy",
+      "neg_reaction_rate",
+      "pos_reaction_rate"
+    ],
+    "numerics_by_stage": {
+      "stage_b_thermodynamics": {
+        "atol": 1e-06,
+        "rtol": 0.0001,
+        "var_pts": {
+          "r_n": 60,
+          "r_p": 60,
+          "x_n": 60,
+          "x_p": 60,
+          "x_s": 60
+        }
+      },
+      "stage_c_particle_transport": {
+        "atol": 1e-06,
+        "rtol": 0.0001,
+        "var_pts": {
+          "r_n": 60,
+          "r_p": 60,
+          "x_n": 60,
+          "x_p": 60,
+          "x_s": 60
+        }
+      },
+      "stage_d_kinetics": {
+        "atol": 1e-07,
+        "rtol": 1e-05,
+        "var_pts": {
+          "r_n": 80,
+          "r_p": 320,
+          "x_n": 80,
+          "x_p": 80,
+          "x_s": 80
+        }
+      },
+      "stage_e_electrolyte_transport": {
+        "atol": 1e-06,
+        "rtol": 0.0001,
+        "var_pts": {
+          "r_n": 60,
+          "r_p": 60,
+          "x_n": 60,
+          "x_p": 60,
+          "x_s": 60
+        }
+      },
+      "stage_f_microstructure": {
+        "atol": 1e-06,
+        "rtol": 0.0001,
+        "var_pts": {
+          "r_n": 60,
+          "r_p": 60,
+          "x_n": 60,
+          "x_p": 60,
+          "x_s": 60
+        }
+      },
+      "stage_g_held_out": {
+        "atol": 1e-06,
+        "rtol": 0.0001,
+        "var_pts": {
+          "r_n": 60,
+          "r_p": 60,
+          "x_n": 60,
+          "x_p": 60,
+          "x_s": 60
+        }
+      }
+    },
+    "parameter_set": "Chen2020",
+    "run_id": "staged_fit_extension_converged",
+    "seed": 20261228,
+    "stage_b_thermodynamics": {
+      "bounds_scale": {
+        "Maximum concentration in positive electrode [mol.m-3]": [
+          0.7,
+          1.3
+        ],
+        "Negative electrode OCP [V]": [
+          0.8,
+          1.2
+        ],
+        "Positive electrode OCP [V]": [
+          0.8,
+          1.2
+        ]
+      },
+      "conditions": [
+        {
+          "name": "C20_thermo",
+          "steps": [
+            "Discharge at C/20 for 43200 s"
+          ],
+          "t_query": [
+            0.0,
+            43200.0,
+            145
+          ]
+        }
+      ],
+      "max_nfev": 60,
+      "multi_start": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.95,
+          1.02,
+          1.04
+        ],
+        [
+          1.05,
+          0.98,
+          0.97
+        ]
+      ],
+      "parameters": [
+        "Maximum concentration in positive electrode [mol.m-3]",
+        "Positive electrode OCP [V]",
+        "Negative electrode OCP [V]"
+      ]
+    },
+    "stage_c_particle_transport": {
+      "gitt": {
+        "current_A": 1.0,
+        "initial_soc": 0.2,
+        "n_pulses": 5,
+        "period_s": 30.0,
+        "pulse_duration_s": 120.0,
+        "rest_duration_s": 180.0
+      },
+      "max_nfev": 100,
+      "multi_start": [
+        [
+          1.0
+        ],
+        [
+          0.5
+        ],
+        [
+          2.0
+        ]
+      ],
+      "negative_control_parameter": "Negative particle diffusivity [m2.s-1]",
+      "positive_parameter": "Positive particle diffusivity [m2.s-1]",
+      "scale_bounds": [
+        0.1,
+        10.0
+      ]
+    },
+    "stage_d_kinetics": {
+      "bounds_scale": [
+        0.5,
+        2.0
+      ],
+      "conditions": [
+        {
+          "name": "3C_kinetics",
+          "steps": [
+            "Discharge at 3C for 90 s"
+          ],
+          "t_query": [
+            0.0,
+            90.0,
+            61
+          ]
+        }
+      ],
+      "eis": {
+        "frequencies_Hz": [
+          0.01,
+          10000.0,
+          40
+        ],
+        "initial_soc": 0.5,
+        "noise_sigma_Z_Ohm": 0.0001
+      },
+      "max_nfev": 60,
+      "mode": "eis_plus_trace",
+      "multi_start": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.1,
+          0.9
+        ],
+        [
+          0.9,
+          1.1
+        ]
+      ],
+      "parameters": [
+        "Positive electrode exchange-current density [A.m-2]",
+        "Negative electrode exchange-current density [A.m-2]"
+      ]
+    },
+    "stage_e_electrolyte_transport": {
+      "bounds_scale": [
+        0.5,
+        2.0
+      ],
+      "conditions": [
+        {
+          "name": "0p5C_electrolyte",
+          "steps": [
+            "Discharge at 0.5C for 600 s"
+          ],
+          "t_query": [
+            0.0,
+            600.0,
+            31
+          ]
+        },
+        {
+          "name": "1C_electrolyte",
+          "steps": [
+            "Discharge at 1C for 300 s"
+          ],
+          "t_query": [
+            0.0,
+            300.0,
+            31
+          ]
+        },
+        {
+          "name": "2C_electrolyte",
+          "steps": [
+            "Discharge at 2C for 200 s"
+          ],
+          "t_query": [
+            0.0,
+            200.0,
+            31
+          ]
+        }
+      ],
+      "max_nfev": 40,
+      "multi_start": [
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          1.1,
+          0.9,
+          1.05,
+          1.1
+        ]
+      ],
+      "parameters": [
+        "Electrolyte diffusivity [m2.s-1]",
+        "Electrolyte conductivity [S.m-1]",
+        "Cation transference number",
+        "Thermodynamic factor"
+      ]
+    },
+    "stage_f_microstructure": {
+      "bounds_scale": [
+        0.5,
+        2.0
+      ],
+      "conditions": [
+        {
+          "name": "0p5C_microstructure",
+          "steps": [
+            "Discharge at 0.5C for 600 s"
+          ],
+          "t_query": [
+            0.0,
+            600.0,
+            31
+          ]
+        },
+        {
+          "name": "1C_microstructure",
+          "steps": [
+            "Discharge at 1C for 300 s"
+          ],
+          "t_query": [
+            0.0,
+            300.0,
+            31
+          ]
+        },
+        {
+          "name": "2C_microstructure",
+          "steps": [
+            "Discharge at 2C for 200 s"
+          ],
+          "t_query": [
+            0.0,
+            200.0,
+            31
+          ]
+        }
+      ],
+      "max_nfev": 40,
+      "multi_start": [
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          1.1,
+          0.95,
+          1.05,
+          0.8
+        ]
+      ],
+      "parameters": [
+        "Negative electrode Bruggeman coefficient (electrolyte)",
+        "Positive electrode Bruggeman coefficient (electrolyte)",
+        "Separator Bruggeman coefficient (electrolyte)",
+        "Positive electrode conductivity [S.m-1]"
+      ]
+    },
+    "stage_g_held_out": {
+      "held_out": [
+        {
+          "name": "0.5C",
+          "steps": [
+            "Discharge at 0.5C for 1200 s"
+          ],
+          "t_query": [
+            0.0,
+            1200.0,
+            61
+          ]
+        },
+        {
+          "name": "1C",
+          "steps": [
+            "Discharge at 1C for 600 s"
+          ],
+          "t_query": [
+            0.0,
+            600.0,
+            61
+          ]
+        },
+        {
+          "name": "2C",
+          "steps": [
+            "Discharge at 2C for 300 s"
+          ],
+          "t_query": [
+            0.0,
+            300.0,
+            61
+          ]
+        }
+      ],
+      "tolerance": 0.99
+    },
+    "truth_scale_factors": {
+      "Cation transference number": 1.15,
+      "Electrolyte conductivity [S.m-1]": 0.8,
+      "Electrolyte diffusivity [m2.s-1]": 1.25,
+      "Maximum concentration in positive electrode [mol.m-3]": 0.95,
+      "Negative electrode Bruggeman coefficient (electrolyte)": 1.2,
+      "Negative electrode OCP [V]": 1.05,
+      "Negative electrode exchange-current density [A.m-2]": 0.85,
+      "Positive electrode Bruggeman coefficient (electrolyte)": 0.9,
+      "Positive electrode OCP [V]": 1.02,
+      "Positive electrode conductivity [S.m-1]": 0.75,
+      "Positive electrode exchange-current density [A.m-2]": 1.2,
+      "Positive particle diffusivity [m2.s-1]": 1.1,
+      "Separator Bruggeman coefficient (electrolyte)": 1.1,
+      "Thermodynamic factor": 1.2
+    }
+  },
+  "config_sha256": "eb7a01e81b6296ce06937a7a3fc63eb80cf5aad13ef48e8d3a482160e4eb17a0",
+  "environment": {
+    "package_version": "0.2.0b1",
+    "packages": {
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "yaml": "6.0.3"
+    },
+    "pybamm_version": "26.8.0.0",
+    "python": "3.14.10"
+  },
+  "label": "SYNTHETIC \u2014 model-generated data with declared noise and seed; not experimental validation (scientific rules 7 and 8)",
+  "numerics": {
+    "atol": null,
+    "eis_var_pts": null,
+    "rtol": null,
+    "source": "pybamm_default",
+    "var_pts": null
+  },
+  "recovery_counts": {
+    "n_calibrate": 14,
+    "not_within_10pct_names": [
+      "Cation transference number",
+      "Electrolyte conductivity [S.m-1]",
+      "Electrolyte diffusivity [m2.s-1]",
+      "Positive electrode Bruggeman coefficient (electrolyte)",
+      "Positive electrode conductivity [S.m-1]",
+      "Positive electrode exchange-current density [A.m-2]",
+      "Positive particle diffusivity [m2.s-1]",
+      "Separator Bruggeman coefficient (electrolyte)",
+      "Thermodynamic factor"
+    ],
+    "within_10pct": 5,
+    "within_10pct_names": [
+      "Maximum concentration in positive electrode [mol.m-3]",
+      "Negative electrode Bruggeman coefficient (electrolyte)",
+      "Negative electrode OCP [V]",
+      "Negative electrode exchange-current density [A.m-2]",
+      "Positive electrode OCP [V]"
+    ],
+    "within_25pct": 8
+  },
+  "run_id": "staged_fit_extension_converged",
+  "runtime_s": 1804.2597414470001,
+  "scientific_note": "Staged synthetic recovery is a workflow/method check under the generating model's assumptions. It is NOT experimental validation and does NOT prove parameter identifiability (rules 7 and 8). All 14 LG M50 CALIBRATE parameters are covered; no registry value or dossier decision is written or changed (rule 10).",
+  "scope_flags": {
+    "dossier_decisions_changed": false,
+    "experimental_validation_claimed": false,
+    "identifiability_proven": false,
+    "registry_values_written": false,
+    "synthetic_only": true
+  },
+  "seed_override": 20261228,
+  "stages": {
+    "stage_b_thermodynamics": {
+      "applied_overrides": {
+        "function_scale_factors": {
+          "Negative electrode OCP [V]": 1.0503388105746296,
+          "Positive electrode OCP [V]": 1.0197030034430028
+        },
+        "scalar_overrides": {
+          "Maximum concentration in positive electrode [mol.m-3]": 60045.40531534195
+        },
+        "scale_factors": {
+          "Maximum concentration in positive electrode [mol.m-3]": 0.9515308905194909,
+          "Negative electrode OCP [V]": 1.0503388105746296,
+          "Positive electrode OCP [V]": 1.0197030034430028
+        }
+      },
+      "bounds_scale": {
+        "Maximum concentration in positive electrode [mol.m-3]": [
+          0.7,
+          1.3
+        ],
+        "Negative electrode OCP [V]": [
+          0.8,
+          1.2
+        ],
+        "Positive electrode OCP [V]": [
+          0.8,
+          1.2
+        ]
+      },
+      "conditions": [
+        {
+          "clean_voltage_range_V": [
+            3.6959138090695776,
+            4.21097892715543
+          ],
+          "n_points": 145,
+          "name": "C20_thermo",
+          "noise_seed": 1802605732,
+          "noise_sigma_V": 0.002,
+          "steps": [
+            "Discharge at C/20 for 43200 s"
+          ],
+          "t_end_s": 43200.0,
+          "t_start_s": 0.0
+        }
+      ],
+      "estimate_scales": {
+        "Maximum concentration in positive electrode [mol.m-3]": 0.9515308905194909,
+        "Negative electrode OCP [V]": 1.0503388105746296,
+        "Positive electrode OCP [V]": 1.0197030034430028
+      },
+      "fit": {
+        "all_start_estimates": [
+          [
+            0.9515308905194909,
+            1.0197030034430028,
+            1.0503388105746296
+          ],
+          [
+            0.9515095761890863,
+            1.0196961696210098,
+            1.049964462283929
+          ],
+          [
+            0.9511869431151825,
+            1.0196274685900037,
+            1.0455766680349272
+          ]
+        ],
+        "best": {
+          "chi_square": 166.47898029329002,
+          "estimate_scales": [
+            0.9515308905194909,
+            1.0197030034430028,
+            1.0503388105746296
+          ],
+          "message": "`xtol` termination condition is satisfied.",
+          "nfev": 17,
+          "start_scales": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "status": 3,
+          "success": true
+        },
+        "best_start_index": 0,
+        "estimate_scales": {
+          "Maximum concentration in positive electrode [mol.m-3]": 0.9515308905194909,
+          "Negative electrode OCP [V]": 1.0503388105746296,
+          "Positive electrode OCP [V]": 1.0197030034430028
+        },
+        "estimate_vector": [
+          0.9515308905194909,
+          1.0197030034430028,
+          1.0503388105746296
+        ],
+        "jacobian": {
+          "condition_number": 649.4333542592633,
+          "jacobian_shape": [
+            145,
+            3
+          ],
+          "max_abs_offdiag_correlation": 0.9684132685695682,
+          "parameter_correlation_matrix": [
+            [
+              1.0,
+              -0.1389500507744881,
+              0.9684132685695682
+            ],
+            [
+              -0.1389500507744758,
+              1.0,
+              -0.12434506867794996
+            ],
+            [
+              0.9684132685695682,
+              -0.12434506867796251,
+              1.0
+            ]
+          ],
+          "rank": 3,
+          "singular_values": [
+            108002.62033223278,
+            4097.220537815582,
+            166.30285405562424
+          ]
+        },
+        "max_nfev": 60,
+        "multi_start_spread_ratio": {
+          "Maximum concentration in positive electrode [mol.m-3]": 1.000361598113597,
+          "Negative electrode OCP [V]": 1.0045545608325905,
+          "Positive electrode OCP [V]": 1.0000740808337614
+        },
+        "parameters": [
+          "Maximum concentration in positive electrode [mol.m-3]",
+          "Positive electrode OCP [V]",
+          "Negative electrode OCP [V]"
+        ],
+        "runs": [
+          {
+            "chi_square": 166.47898029329002,
+            "estimate_scales": [
+              0.9515308905194909,
+              1.0197030034430028,
+              1.0503388105746296
+            ],
+            "message": "`xtol` termination condition is satisfied.",
+            "nfev": 17,
+            "start_scales": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "status": 3,
+            "success": true
+          },
+          {
+            "chi_square": 166.4821016824899,
+            "estimate_scales": [
+              0.9515095761890863,
+              1.0196961696210098,
+              1.049964462283929
+            ],
+            "message": "`ftol` termination condition is satisfied.",
+            "nfev": 13,
+            "start_scales": [
+              0.95,
+              1.02,
+              1.04
+            ],
+            "status": 2,
+            "success": true
+          },
+          {
+            "chi_square": 166.68813016664092,
+            "estimate_scales": [
+              0.9511869431151825,
+              1.0196274685900037,
+              1.0455766680349272
+            ],
+            "message": "`xtol` termination condition is satisfied.",
+            "nfev": 17,
+            "start_scales": [
+              1.05,
+              0.98,
+              0.97
+            ],
+            "status": 3,
+            "success": true
+          }
+        ],
+        "start_rows": [
+          [
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            0.95,
+            1.02,
+            1.04
+          ],
+          [
+            1.05,
+            0.98,
+            0.97
+          ]
+        ]
+      },
+      "mode": "time_domain_trace_least_squares_noise_weighted",
+      "numerics": {
+        "atol": 1e-06,
+        "eis_var_pts": {
+          "r_n": 60,
+          "r_p": 60,
+          "x_n": 60,
+          "x_p": 60,
+          "x_s": 60
+        },
+        "rtol": 0.0001,
+        "source": "config_numerics",
+        "stage_key": "stage_b_thermodynamics",
+        "var_pts": {
+          "r_n": 60,
+          "r_p": 60,
+          "x_n": 60,
+          "x_p": 60,
+          "x_s": 60
+        }
+      },
+      "parameters": [
+        "Maximum concentration in positive electrode [mol.m-3]",
+        "Positive electrode OCP [V]",
+        "Negative electrode OCP [V]"
+      ],
+      "prior_scales_at_fit": {},
+      "recovery": {
+        "Maximum concentration in positive electrode [mol.m-3]": {
+          "estimate_scale": 0.9515308905194909,
+          "rel_error_pct": 0.16114637047273234,
+          "truth_scale": 0.95
+        },
+        "Negative electrode OCP [V]": {
+          "estimate_scale": 1.0503388105746296,
+          "rel_error_pct": 0.03226767377424656,
+          "truth_scale": 1.05
+        },
+        "Positive electrode OCP [V]": {
+          "estimate_scale": 1.0197030034430028,
+          "rel_error_pct": 0.029117309509531366,
+          "truth_scale": 1.02
+        }
+      },
+      "runtime_s": 84.76844454000093,
+      "stage": "stage_b_thermodynamics",
+      "truth_scales_applied": {
+        "Maximum concentration in positive electrode [mol.m-3]": 0.95,
+        "Negative electrode OCP [V]": 1.05,
+        "Positive electrode OCP [V]": 1.02
+      }
+    },
+    "stage_c_particle_transport": {
+      "applied_overrides": {
+        "function_scale_factors": {
+          "Negative electrode OCP [V]": 1.0503388105746296,
+          "Positive electrode OCP [V]": 1.0197030034430028
+        },
+        "scalar_overrides": {
+          "Maximum concentration in positive electrode [mol.m-3]": 60045.40531534195,
+          "Positive particle diffusivity [m2.s-1]": 5.772969985753045e-15
+        },
+        "scale_factors": {
+          "Maximum concentration in positive electrode [mol.m-3]": 0.9515308905194909,
+          "Negative electrode OCP [V]": 1.0503388105746296,
+          "Positive electrode OCP [V]": 1.0197030034430028,
+          "Positive particle diffusivity [m2.s-1]": 1.443242496438261
+        }
+      },
+      "data_generation_note": "GITT truth data use the declared truth for Stage-B parameters and D_pos; D_neg is nominal (1.0) as in the M3 negative control design.",
+      "estimate_scales": {
+        "Negative particle diffusivity [m2.s-1]": 1.6916633917904522,
+        "Positive particle diffusivity [m2.s-1]": 1.443242496438261
+      },
+      "mode": "gitt_rest_relaxation_features_least_squares",
+      "n_feature_points": 35,
+      "negative_control_fit": {
+        "all_start_estimates": [
+          [
+            1.858201728413894
+          ],
+          [
+            0.9070820308866374
+          ],
+          [
+            1.6916633917904522
+          ]
+        ],
+        "best": {
+          "chi_square": 62.14055058622135,
+          "estimate_scales": [
+            1.6916633917904522
+          ],
+          "message": "Both `ftol` and `xtol` termination conditions are satisfied.",
+          "nfev": 15,
+          "start_scales": [
+            2.0
+          ],
+          "status": 4,
+          "success": true
+        },
+        "best_start_index": 2,
+        "estimate_scales": {
+          "Negative particle diffusivity [m2.s-1]": 1.6916633917904522
+        },
+        "estimate_vector": [
+          1.6916633917904522
+        ],
+        "jacobian": {
+          "condition_number": 1.0,
+          "jacobian_shape": [
+            35,
+            1
+          ],
+          "max_abs_offdiag_correlation": 0.0,
+          "parameter_correlation_matrix": [
+            [
+              1.0
+            ]
+          ],
+          "rank": 1,
+          "singular_values": [
+            7.025115033438487
+          ]
+        },
+        "max_nfev": 100,
+        "multi_start_spread_ratio": {
+          "Negative particle diffusivity [m2.s-1]": 2.0485487146047574
+        },
+        "parameters": [
+          "Negative particle diffusivity [m2.s-1]"
+        ],
+        "runs": [
+          {
+            "chi_square": 62.189433734015346,
+            "estimate_scales": [
+              1.858201728413894
+            ],
+            "message": "`ftol` termination condition is satisfied.",
+            "nfev": 15,
+            "start_scales": [
+              1.0
+            ],
+            "status": 2,
+            "success": true
+          },
+          {
+            "chi_square": 67.4733094414605,
+            "estimate_scales": [
+              0.9070820308866374
+            ],
+            "message": "`xtol` termination condition is satisfied.",
+            "nfev": 15,
+            "start_scales": [
+              0.5
+            ],
+            "status": 3,
+            "success": true
+          },
+          {
+            "chi_square": 62.14055058622135,
+            "estimate_scales": [
+              1.6916633917904522
+            ],
+            "message": "Both `ftol` and `xtol` termination conditions are satisfied.",
+            "nfev": 15,
+            "start_scales": [
+              2.0
+            ],
+            "status": 4,
+            "success": true
+          }
+        ],
+        "start_rows": [
+          [
+            1.0
+          ],
+          [
+            0.5
+          ],
+          [
+            2.0
+          ]
+        ]
+      },
+      "negative_control_recovery": {
+        "Negative particle diffusivity [m2.s-1]": {
+          "estimate_scale": 1.6916633917904522,
+          "rel_error_pct": 69.16633917904522,
+          "truth_scale": 1.0
+        }
+      },
+      "noise_seed": 1450319384,
+      "noise_sigma_V": 0.002,
+      "numerics": {
+        "atol": 1e-06,
+        "eis_var_pts": {
+          "r_n": 60,
+          "r_p": 60,
+          "x_n": 60,
+          "x_p": 60,
+          "x_s": 60
+        },
+        "rtol": 0.0001,
+        "source": "config_numerics",
+        "stage_key": "stage_c_particle_transport",
+        "var_pts": {
+          "r_n": 60,
+          "r_p": 60,
+          "x_n": 60,
+          "x_p": 60,
+          "x_s": 60
+        }
+      },
+      "observable": "rest-relaxation voltage features (per-rest V relative to its first sample; the OCV/thermo level cancels, isolating diffusion)",
+      "positive_fit": {
+        "all_start_estimates": [
+          [
+            1.443242496438261
+          ],
+          [
+            1.5188857486101082
+          ],
+          [
+            1.5901602974046856
+          ]
+        ],
+        "best": {
+          "chi_square": 57.833592408426846,
+          "estimate_scales": [
+            1.443242496438261
+          ],
+          "message": "`xtol` termination condition is satisfied.",
+          "nfev": 17,
+          "start_scales": [
+            1.0
+          ],
+          "status": 3,
+          "success": true
+        },
+        "best_start_index": 0,
+        "estimate_scales": {
+          "Positive particle diffusivity [m2.s-1]": 1.443242496438261
+        },
+        "estimate_vector": [
+          1.443242496438261
+        ],
+        "jacobian": {
+          "condition_number": 1.0,
+          "jacobian_shape": [
+            35,
+            1
+          ],
+          "max_abs_offdiag_correlation": 0.0,
+          "parameter_correlation_matrix": [
+            [
+              1.0
+            ]
+          ],
+          "rank": 1,
+          "singular_values": [
+            4.724812374649403
+          ]
+        },
+        "max_nfev": 100,
+        "multi_start_spread_ratio": {
+          "Positive particle diffusivity [m2.s-1]": 1.1017970308724965
+        },
+        "parameters": [
+          "Positive particle diffusivity [m2.s-1]"
+        ],
+        "runs": [
+          {
+            "chi_square": 57.833592408426846,
+            "estimate_scales": [
+              1.443242496438261
+            ],
+            "message": "`xtol` termination condition is satisfied.",
+            "nfev": 17,
+            "start_scales": [
+              1.0
+            ],
+            "status": 3,
+            "success": true
+          },
+          {
+            "chi_square": 57.868964178521104,
+            "estimate_scales": [
+              1.5188857486101082
+            ],
+            "message": "`ftol` termination condition is satisfied.",
+            "nfev": 18,
+            "start_scales": [
+              0.5
+            ],
+            "status": 2,
+            "success": true
+          },
+          {
+            "chi_square": 58.09420635185672,
+            "estimate_scales": [
+              1.5901602974046856
+            ],
+            "message": "Both `ftol` and `xtol` termination conditions are satisfied.",
+            "nfev": 15,
+            "start_scales": [
+              2.0
+            ],
+            "status": 4,
+            "success": true
+          }
+        ],
+        "start_rows": [
+          [
+            1.0
+          ],
+          [
+            0.5
+          ],
+          [
+            2.0
+          ]
+        ]
+      },
+      "positive_recovery": {
+        "Positive particle diffusivity [m2.s-1]": {
+          "estimate_scale": 1.443242496438261,
+          "rel_error_pct": 31.20386331256918,
+          "truth_scale": 1.1
+        }
+      },
+      "prior_scales_at_fit": {
+        "Maximum concentration in positive electrode [mol.m-3]": 0.9515308905194909,
+        "Negative electrode OCP [V]": 1.0503388105746296,
+        "Positive electrode OCP [V]": 1.0197030034430028
+      },
+      "protocol": {
+        "current_A": 1.0,
+        "initial_soc": 0.2,
+        "n_pulses": 5,
+        "period_s": 30.0,
+        "pulse_duration_s": 120.0,
+        "rest_duration_s": 180.0
+      },
+      "runtime_s": 209.54868739299854,
+      "stage": "particle_transport_gitt",
+      "truth_scales_applied": {
+        "Maximum concentration in positive electrode [mol.m-3]": 0.95,
+        "Negative electrode OCP [V]": 1.05,
+        "Positive electrode OCP [V]": 1.02,
+        "Positive particle diffusivity [m2.s-1]": 1.1
+      }
+    },
+    "stage_d_kinetics": {
+      "applied_overrides": {
+        "function_scale_factors": {
+          "Negative electrode OCP [V]": 1.0503388105746296,
+          "Negative electrode exchange-current density [A.m-2]": 0.8736814783135335,
+          "Positive electrode OCP [V]": 1.0197030034430028,
+          "Positive electrode exchange-current density [A.m-2]": 0.8522185497565753
+        },
+        "scalar_overrides": {
+          "Maximum concentration in positive electrode [mol.m-3]": 60045.40531534195,
+          "Positive particle diffusivity [m2.s-1]": 5.772969985753045e-15
+        },
+        "scale_factors": {
+          "Maximum concentration in positive electrode [mol.m-3]": 0.9515308905194909,
+          "Negative electrode OCP [V]": 1.0503388105746296,
+          "Negative electrode exchange-current density [A.m-2]": 0.8736814783135335,
+          "Positive electrode OCP [V]": 1.0197030034430028,
+          "Positive electrode exchange-current density [A.m-2]": 0.8522185497565753,
+          "Positive particle diffusivity [m2.s-1]": 1.443242496438261
+        }
+      },
+      "bounds_scale": {
+        "Negative electrode exchange-current density [A.m-2]": [
+          0.5,
+          2.0
+        ],
+        "Positive electrode exchange-current density [A.m-2]": [
+          0.5,
+          2.0
+        ]
+      },
+      "conditions": [
+        {
+          "clean_voltage_range_V": [
+            3.6139649475832183,
+            3.946572731331762
+          ],
+          "n_points": 61,
+          "name": "3C_kinetics",
+          "noise_seed": 2159835226,
+          "noise_sigma_V": 0.002,
+          "steps": [
+            "Discharge at 3C for 90 s"
+          ],
+          "t_end_s": 90.0,
+          "t_start_s": 0.0
+        }
+      ],
+      "eis": {
+        "clean_z_im_Ohm": [
+          -0.005987204722171506,
+          -0.004901634467528432,
+          -0.003954145570762907,
+          -0.003186755014132,
+          -0.0025925249699578286,
+          -0.0021485691216153384,
+          -0.0018336847976062457,
+          -0.0016342834764995135,
+          -0.0015455129462310193,
+          -0.0015720831630302336,
+          -0.0017299081339296534,
+          -0.0020484019268500494,
+          -0.0025732732459487822,
+          -0.003368773459939304,
+          -0.004515413046974244,
+          -0.006092187198220025,
+          -0.008119500336265536,
+          -0.010432720407526672,
+          -0.012522265730205252,
+          -0.013592528391217846,
+          -0.01311874409952131,
+          -0.011390362258508868,
+          -0.009209782655532713,
+          -0.007225526222036491,
+          -0.005703473769644732,
+          -0.004639653400109035,
+          -0.003904216018049153,
+          -0.0033487829189040455,
+          -0.0028816002314297033,
+          -0.0024689905316774615,
+          -0.002097131905304035,
+          -0.0017671445048454176,
+          -0.0014912391344731656,
+          -0.0012679440326314037,
+          -0.001079501017192855,
+          -0.0009132608500033263,
+          -0.0007685142786041298,
+          -0.0006460952205969909,
+          -0.0005435349243978026,
+          -0.0004575260464268468
+        ],
+        "clean_z_re_Ohm": [
+          0.03885565235295371,
+          0.03774677204672994,
+          0.03695152561922664,
+          0.03637877670981673,
+          0.03595313042476005,
+          0.03562560124276907,
+          0.03536643288359323,
+          0.03515651952639928,
+          0.03498212909607064,
+          0.03483200635599038,
+          0.03469472617085808,
+          0.03455509708270502,
+          0.03438832124886052,
+          0.034149452925494754,
+          0.03375442432818986,
+          0.033049453973056184,
+          0.03177593814768679,
+          0.029577585574010606,
+          0.026168188369198597,
+          0.021722228377787076,
+          0.0170906711272015,
+          0.013266916408145066,
+          0.010654284336805889,
+          0.009053497425345785,
+          0.008068642927671675,
+          0.0073662612079821044,
+          0.0067476892974470465,
+          0.006148272804112988,
+          0.0055838537114737165,
+          0.005077117967542182,
+          0.004639623765303421,
+          0.004279681973895586,
+          0.003988035495913941,
+          0.0037401598523994456,
+          0.0035216640779067165,
+          0.0033340804928816132,
+          0.0031788099077848,
+          0.003050765414678929,
+          0.002943909338373704,
+          0.0028542589742170375
+        ],
+        "frequencies_Hz": [
+          0.01,
+          0.014251026703029978,
+          0.020309176209047358,
+          0.028942661247167517,
+          0.04124626382901352,
+          0.05878016072274912,
+          0.0837677640068292,
+          0.1193776641714437,
+          0.17012542798525893,
+          0.24244620170823283,
+          0.345510729459222,
+          0.49238826317067413,
+          0.701703828670383,
+          1.0,
+          1.4251026703029992,
+          2.030917620904737,
+          2.8942661247167516,
+          4.1246263829013525,
+          5.878016072274912,
+          8.376776400682925,
+          11.93776641714437,
+          17.012542798525892,
+          24.244620170823307,
+          34.551072945922215,
+          49.238826317067414,
+          70.1703828670383,
+          100.0,
+          142.51026703029993,
+          203.09176209047388,
+          289.4266124716752,
+          412.46263829013566,
+          587.8016072274912,
+          837.6776400682925,
+          1193.7766417144383,
+          1701.2542798525892,
+          2424.462017082331,
+          3455.1072945922183,
+          4923.882631706741,
+          7017.038286703837,
+          10000.0
+        ],
+        "initial_soc": 0.5,
+        "n_frequencies": 40,
+        "noise_seed": 127797953,
+        "noise_sigma_Z_Ohm": 0.0001,
+        "numerics": {
+          "atol": null,
+          "note": "EIS is mesh-only; solver rtol/atol are not applied to EIS",
+          "rtol": null,
+          "var_pts": {
+            "r_n": 80,
+            "r_p": 320,
+            "x_n": 80,
+            "x_p": 80,
+            "x_s": 80
+          }
+        }
+      },
+      "estimate_scales": {
+        "Negative electrode exchange-current density [A.m-2]": 0.8736814783135335,
+        "Positive electrode exchange-current density [A.m-2]": 0.8522185497565753
+      },
+      "fit": {
+        "all_start_estimates": [
+          [
+            0.8522346847227055,
+            0.8736770177578872
+          ],
+          [
+            0.8522882313655091,
+            0.8736700278977363
+          ],
+          [
+            0.8522185497565753,
+            0.8736814783135335
+          ]
+        ],
+        "best": {
+          "chi_square": 1948.586935790005,
+          "estimate_scales": [
+            0.8522185497565753,
+            0.8736814783135335
+          ],
+          "message": "`ftol` termination condition is satisfied.",
+          "nfev": 8,
+          "start_scales": [
+            0.9,
+            1.1
+          ],
+          "status": 2,
+          "success": true
+        },
+        "best_start_index": 2,
+        "estimate_scales": {
+          "Negative electrode exchange-current density [A.m-2]": 0.8736814783135335,
+          "Positive electrode exchange-current density [A.m-2]": 0.8522185497565753
+        },
+        "estimate_vector": [
+          0.8522185497565753,
+          0.8736814783135335
+        ],
+        "jacobian": {
+          "condition_number": 6.56727104961638,
+          "jacobian_shape": [
+            141,
+            2
+          ],
+          "max_abs_offdiag_correlation": 0.682988472080089,
+          "parameter_correlation_matrix": [
+            [
+              1.0,
+              -0.6829884720800884
+            ],
+            [
+              -0.682988472080089,
+              1.0
+            ]
+          ],
+          "rank": 2,
+          "singular_values": [
+            1304.7042672338746,
+            198.66764404525185
+          ]
+        },
+        "max_nfev": 60,
+        "multi_start_spread_ratio": {
+          "Negative electrode exchange-current density [A.m-2]": 1.0000131061103523,
+          "Positive electrode exchange-current density [A.m-2]": 1.0000817649521403
+        },
+        "parameters": [
+          "Positive electrode exchange-current density [A.m-2]",
+          "Negative electrode exchange-current density [A.m-2]"
+        ],
+        "runs": [
+          {
+            "chi_square": 1948.5869589986455,
+            "estimate_scales": [
+              0.8522346847227055,
+              0.8736770177578872
+            ],
+            "message": "`ftol` termination condition is satisfied.",
+            "nfev": 11,
+            "start_scales": [
+              1.0,
+              1.0
+            ],
+            "status": 2,
+            "success": true
+          },
+          {
+            "chi_square": 1948.5872198165175,
+            "estimate_scales": [
+              0.8522882313655091,
+              0.8736700278977363
+            ],
+            "message": "Both `ftol` and `xtol` termination conditions are satisfied.",
+            "nfev": 12,
+            "start_scales": [
+              1.1,
+              0.9
+            ],
+            "status": 4,
+            "success": true
+          },
+          {
+            "chi_square": 1948.586935790005,
+            "estimate_scales": [
+              0.8522185497565753,
+              0.8736814783135335
+            ],
+            "message": "`ftol` termination condition is satisfied.",
+            "nfev": 8,
+            "start_scales": [
+              0.9,
+              1.1
+            ],
+            "status": 2,
+            "success": true
+          }
+        ],
+        "start_rows": [
+          [
+            1.0,
+            1.0
+          ],
+          [
+            1.1,
+            0.9
+          ],
+          [
+            0.9,
+            1.1
+          ]
+        ]
+      },
+      "mode": "eis_plus_trace_least_squares_noise_weighted",
+      "numerics": {
+        "atol": 1e-07,
+        "eis_var_pts": {
+          "r_n": 80,
+          "r_p": 320,
+          "x_n": 80,
+          "x_p": 80,
+          "x_s": 80
+        },
+        "rtol": 1e-05,
+        "source": "config_numerics",
+        "stage_key": "stage_d_kinetics",
+        "var_pts": {
+          "r_n": 80,
+          "r_p": 320,
+          "x_n": 80,
+          "x_p": 80,
+          "x_s": 80
+        }
+      },
+      "parameters": [
+        "Positive electrode exchange-current density [A.m-2]",
+        "Negative electrode exchange-current density [A.m-2]"
+      ],
+      "prior_scales_at_fit": {
+        "Maximum concentration in positive electrode [mol.m-3]": 0.9515308905194909,
+        "Negative electrode OCP [V]": 1.0503388105746296,
+        "Positive electrode OCP [V]": 1.0197030034430028,
+        "Positive particle diffusivity [m2.s-1]": 1.443242496438261
+      },
+      "recovery": {
+        "Negative electrode exchange-current density [A.m-2]": {
+          "estimate_scale": 0.8736814783135335,
+          "rel_error_pct": 2.786056272180413,
+          "truth_scale": 0.85
+        },
+        "Positive electrode exchange-current density [A.m-2]": {
+          "estimate_scale": 0.8522185497565753,
+          "rel_error_pct": 28.98178752028539,
+          "truth_scale": 1.2
+        }
+      },
+      "runtime_s": 828.456046346997,
+      "stage": "stage_d_kinetics",
+      "trace_only_ablation": {
+        "estimate_scales": {
+          "Negative electrode exchange-current density [A.m-2]": 1.3203127577494598,
+          "Positive electrode exchange-current density [A.m-2]": 0.5000000000233643
+        },
+        "fit": {
+          "all_start_estimates": [
+            [
+              0.5000000080113309,
+              1.3202047125926093
+            ],
+            [
+              0.5000000000233643,
+              1.3203127577494598
+            ],
+            [
+              0.5000000000002671,
+              1.3202021632619885
+            ]
+          ],
+          "best": {
+            "chi_square": 681.2741155214692,
+            "estimate_scales": [
+              0.5000000000233643,
+              1.3203127577494598
+            ],
+            "message": "Both `ftol` and `xtol` termination conditions are satisfied.",
+            "nfev": 22,
+            "start_scales": [
+              1.1,
+              0.9
+            ],
+            "status": 4,
+            "success": true
+          },
+          "best_start_index": 1,
+          "estimate_scales": {
+            "Negative electrode exchange-current density [A.m-2]": 1.3203127577494598,
+            "Positive electrode exchange-current density [A.m-2]": 0.5000000000233643
+          },
+          "estimate_vector": [
+            0.5000000000233643,
+            1.3203127577494598
+          ],
+          "jacobian": {
+            "condition_number": 108.34046925615446,
+            "jacobian_shape": [
+              61,
+              2
+            ],
+            "max_abs_offdiag_correlation": 0.999644577785598,
+            "parameter_correlation_matrix": [
+              [
+                1.0,
+                -0.999644577785598
+              ],
+              [
+                -0.999644577785598,
+                1.0
+              ]
+            ],
+            "rank": 2,
+            "singular_values": [
+              407.2765991287328,
+              3.7592286790431895
+            ]
+          },
+          "max_nfev": 60,
+          "multi_start_spread_ratio": {
+            "Negative electrode exchange-current density [A.m-2]": 1.0000837708727868,
+            "Positive electrode exchange-current density [A.m-2]": 1.0000000160221276
+          },
+          "parameters": [
+            "Positive electrode exchange-current density [A.m-2]",
+            "Negative electrode exchange-current density [A.m-2]"
+          ],
+          "runs": [
+            {
+              "chi_square": 681.2741932500037,
+              "estimate_scales": [
+                0.5000000080113309,
+                1.3202047125926093
+              ],
+              "message": "`xtol` termination condition is satisfied.",
+              "nfev": 22,
+              "start_scales": [
+                1.0,
+                1.0
+              ],
+              "status": 3,
+              "success": true
+            },
+            {
+              "chi_square": 681.2741155214692,
+              "estimate_scales": [
+                0.5000000000233643,
+                1.3203127577494598
+              ],
+              "message": "Both `ftol` and `xtol` termination conditions are satisfied.",
+              "nfev": 22,
+              "start_scales": [
+                1.1,
+                0.9
+              ],
+              "status": 4,
+              "success": true
+            },
+            {
+              "chi_square": 681.2741988335529,
+              "estimate_scales": [
+                0.5000000000002671,
+                1.3202021632619885
+              ],
+              "message": "`ftol` termination condition is satisfied.",
+              "nfev": 12,
+              "start_scales": [
+                0.9,
+                1.1
+              ],
+              "status": 2,
+              "success": true
+            }
+          ],
+          "start_rows": [
+            [
+              1.0,
+              1.0
+            ],
+            [
+              1.1,
+              0.9
+            ],
+            [
+              0.9,
+              1.1
+            ]
+          ]
+        },
+        "mode": "trace_3c_only_ablation",
+        "recovery": {
+          "Negative electrode exchange-current density [A.m-2]": {
+            "estimate_scale": 1.3203127577494598,
+            "rel_error_pct": 55.33091267640704,
+            "truth_scale": 0.85
+          },
+          "Positive electrode exchange-current density [A.m-2]": {
+            "estimate_scale": 0.5000000000233643,
+            "rel_error_pct": 58.33333333138631,
+            "truth_scale": 1.2
+          }
+        }
+      },
+      "truth_scales_applied": {
+        "Negative electrode exchange-current density [A.m-2]": 0.85,
+        "Positive electrode exchange-current density [A.m-2]": 1.2
+      }
+    },
+    "stage_e_electrolyte_transport": {
+      "applied_overrides": {
+        "function_scale_factors": {
+          "Electrolyte conductivity [S.m-1]": 0.9910726371709221,
+          "Electrolyte diffusivity [m2.s-1]": 0.7996751976439768,
+          "Negative electrode OCP [V]": 1.0503388105746296,
+          "Negative electrode exchange-current density [A.m-2]": 0.8736814783135335,
+          "Positive electrode OCP [V]": 1.0197030034430028,
+          "Positive electrode exchange-current density [A.m-2]": 0.8522185497565753
+        },
+        "scalar_overrides": {
+          "Cation transference number": 0.44855950493182106,
+          "Maximum concentration in positive electrode [mol.m-3]": 60045.40531534195,
+          "Positive particle diffusivity [m2.s-1]": 5.772969985753045e-15,
+          "Thermodynamic factor": 1.6958967314883906
+        },
+        "scale_factors": {
+          "Cation transference number": 1.7292193713639978,
+          "Electrolyte conductivity [S.m-1]": 0.9910726371709221,
+          "Electrolyte diffusivity [m2.s-1]": 0.7996751976439768,
+          "Maximum concentration in positive electrode [mol.m-3]": 0.9515308905194909,
+          "Negative electrode OCP [V]": 1.0503388105746296,
+          "Negative electrode exchange-current density [A.m-2]": 0.8736814783135335,
+          "Positive electrode OCP [V]": 1.0197030034430028,
+          "Positive electrode exchange-current density [A.m-2]": 0.8522185497565753,
+          "Positive particle diffusivity [m2.s-1]": 1.443242496438261,
+          "Thermodynamic factor": 1.6958967314883906
+        }
+      },
+      "bounds_scale": {
+        "Cation transference number": [
+          0.5,
+          2.0
+        ],
+        "Electrolyte conductivity [S.m-1]": [
+          0.5,
+          2.0
+        ],
+        "Electrolyte diffusivity [m2.s-1]": [
+          0.5,
+          2.0
+        ],
+        "Thermodynamic factor": [
+          0.5,
+          2.0
+        ]
+      },
+      "conditions": [
+        {
+          "clean_voltage_range_V": [
+            4.045206110137787,
+            4.122956360888731
+          ],
+          "n_points": 31,
+          "name": "0p5C_electrolyte",
+          "noise_seed": 1303330902,
+          "noise_sigma_V": 0.002,
+          "steps": [
+            "Discharge at 0.5C for 600 s"
+          ],
+          "t_end_s": 600.0,
+          "t_start_s": 0.0
+        },
+        {
+          "clean_voltage_range_V": [
+            3.9455513955891663,
+            4.068168082188187
+          ],
+          "n_points": 31,
+          "name": "1C_electrolyte",
+          "noise_seed": 719494005,
+          "noise_sigma_V": 0.002,
+          "steps": [
+            "Discharge at 1C for 300 s"
+          ],
+          "t_end_s": 300.0,
+          "t_start_s": 0.0
+        },
+        {
+          "clean_voltage_range_V": [
+            3.7546960252640655,
+            3.992998069746654
+          ],
+          "n_points": 31,
+          "name": "2C_electrolyte",
+          "noise_seed": 1459716414,
+          "noise_sigma_V": 0.002,
+          "steps": [
+            "Discharge at 2C for 200 s"
+          ],
+          "t_end_s": 200.0,
+          "t_start_s": 0.0
+        }
+      ],
+      "estimate_scales": {
+        "Cation transference number": 1.7292193713639978,
+        "Electrolyte conductivity [S.m-1]": 0.9910726371709221,
+        "Electrolyte diffusivity [m2.s-1]": 0.7996751976439768,
+        "Thermodynamic factor": 1.6958967314883906
+      },
+      "fit": {
+        "all_start_estimates": [
+          [
+            0.7996751976439768,
+            0.9910726371709221,
+            1.7292193713639978,
+            1.6958967314883906
+          ],
+          [
+            0.8016988082838862,
+            0.9915726083612303,
+            1.722633427822164,
+            1.6881544695277748
+          ]
+        ],
+        "best": {
+          "chi_square": 259.12180163051823,
+          "estimate_scales": [
+            0.7996751976439768,
+            0.9910726371709221,
+            1.7292193713639978,
+            1.6958967314883906
+          ],
+          "message": "`ftol` termination condition is satisfied.",
+          "nfev": 26,
+          "start_scales": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "status": 2,
+          "success": true
+        },
+        "best_start_index": 0,
+        "estimate_scales": {
+          "Cation transference number": 1.7292193713639978,
+          "Electrolyte conductivity [S.m-1]": 0.9910726371709221,
+          "Electrolyte diffusivity [m2.s-1]": 0.7996751976439768,
+          "Thermodynamic factor": 1.6958967314883906
+        },
+        "estimate_vector": [
+          0.7996751976439768,
+          0.9910726371709221,
+          1.7292193713639978,
+          1.6958967314883906
+        ],
+        "jacobian": {
+          "condition_number": 38.77604133331615,
+          "jacobian_shape": [
+            93,
+            4
+          ],
+          "max_abs_offdiag_correlation": 0.9255296336672013,
+          "parameter_correlation_matrix": [
+            [
+              1.0,
+              0.46645217462991245,
+              -0.9255296336672013,
+              -0.5032311688942498
+            ],
+            [
+              0.466452174629915,
+              1.0,
+              -0.36323139706312835,
+              0.2360418318681172
+            ],
+            [
+              -0.9255296336671966,
+              -0.3632313970631232,
+              1.0,
+              0.7546516065523318
+            ],
+            [
+              -0.5032311688942408,
+              0.23604183186812394,
+              0.7546516065523254,
+              1.0
+            ]
+          ],
+          "rank": 4,
+          "singular_values": [
+            369.0386932099852,
+            59.57309539586013,
+            18.86122834427764,
+            9.517183304962831
+          ]
+        },
+        "max_nfev": 40,
+        "multi_start_spread_ratio": {
+          "Cation transference number": 1.0038231834094618,
+          "Electrolyte conductivity [S.m-1]": 1.000504474820065,
+          "Electrolyte diffusivity [m2.s-1]": 1.0025305407068663,
+          "Thermodynamic factor": 1.0045862283934133
+        },
+        "parameters": [
+          "Electrolyte diffusivity [m2.s-1]",
+          "Electrolyte conductivity [S.m-1]",
+          "Cation transference number",
+          "Thermodynamic factor"
+        ],
+        "runs": [
+          {
+            "chi_square": 259.12180163051823,
+            "estimate_scales": [
+              0.7996751976439768,
+              0.9910726371709221,
+              1.7292193713639978,
+              1.6958967314883906
+            ],
+            "message": "`ftol` termination condition is satisfied.",
+            "nfev": 26,
+            "start_scales": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "status": 2,
+            "success": true
+          },
+          {
+            "chi_square": 259.30333746648336,
+            "estimate_scales": [
+              0.8016988082838862,
+              0.9915726083612303,
+              1.722633427822164,
+              1.6881544695277748
+            ],
+            "message": "`ftol` termination condition is satisfied.",
+            "nfev": 18,
+            "start_scales": [
+              1.1,
+              0.9,
+              1.05,
+              1.1
+            ],
+            "status": 2,
+            "success": true
+          }
+        ],
+        "start_rows": [
+          [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            1.1,
+            0.9,
+            1.05,
+            1.1
+          ]
+        ]
+      },
+      "mode": "time_domain_trace_least_squares_noise_weighted",
+      "numerics": {
+        "atol": 1e-06,
+        "eis_var_pts": {
+          "r_n": 60,
+          "r_p": 60,
+          "x_n": 60,
+          "x_p": 60,
+          "x_s": 60
+        },
+        "rtol": 0.0001,
+        "source": "config_numerics",
+        "stage_key": "stage_e_electrolyte_transport",
+        "var_pts": {
+          "r_n": 60,
+          "r_p": 60,
+          "x_n": 60,
+          "x_p": 60,
+          "x_s": 60
+        }
+      },
+      "parameters": [
+        "Electrolyte diffusivity [m2.s-1]",
+        "Electrolyte conductivity [S.m-1]",
+        "Cation transference number",
+        "Thermodynamic factor"
+      ],
+      "prior_scales_at_fit": {
+        "Maximum concentration in positive electrode [mol.m-3]": 0.9515308905194909,
+        "Negative electrode OCP [V]": 1.0503388105746296,
+        "Negative electrode exchange-current density [A.m-2]": 0.8736814783135335,
+        "Positive electrode OCP [V]": 1.0197030034430028,
+        "Positive electrode exchange-current density [A.m-2]": 0.8522185497565753,
+        "Positive particle diffusivity [m2.s-1]": 1.443242496438261
+      },
+      "recovery": {
+        "Cation transference number": {
+          "estimate_scale": 1.7292193713639978,
+          "rel_error_pct": 50.36690185773895,
+          "truth_scale": 1.15
+        },
+        "Electrolyte conductivity [S.m-1]": {
+          "estimate_scale": 0.9910726371709221,
+          "rel_error_pct": 23.884079646365254,
+          "truth_scale": 0.8
+        },
+        "Electrolyte diffusivity [m2.s-1]": {
+          "estimate_scale": 0.7996751976439768,
+          "rel_error_pct": 36.02598418848186,
+          "truth_scale": 1.25
+        },
+        "Thermodynamic factor": {
+          "estimate_scale": 1.6958967314883906,
+          "rel_error_pct": 41.324727624032555,
+          "truth_scale": 1.2
+        }
+      },
+      "runtime_s": 350.6972453740018,
+      "stage": "stage_e_electrolyte_transport",
+      "truth_scales_applied": {
+        "Cation transference number": 1.15,
+        "Electrolyte conductivity [S.m-1]": 0.8,
+        "Electrolyte diffusivity [m2.s-1]": 1.25,
+        "Thermodynamic factor": 1.2
+      }
+    },
+    "stage_f_microstructure": {
+      "applied_overrides": {
+        "function_scale_factors": {
+          "Electrolyte conductivity [S.m-1]": 0.9910726371709221,
+          "Electrolyte diffusivity [m2.s-1]": 0.7996751976439768,
+          "Negative electrode OCP [V]": 1.0503388105746296,
+          "Negative electrode exchange-current density [A.m-2]": 0.8736814783135335,
+          "Positive electrode OCP [V]": 1.0197030034430028,
+          "Positive electrode exchange-current density [A.m-2]": 0.8522185497565753
+        },
+        "scalar_overrides": {
+          "Cation transference number": 0.44855950493182106,
+          "Maximum concentration in positive electrode [mol.m-3]": 60045.40531534195,
+          "Negative electrode Bruggeman coefficient (electrolyte)": 1.7147689769145655,
+          "Positive electrode Bruggeman coefficient (electrolyte)": 1.522746113327142,
+          "Positive electrode conductivity [S.m-1]": 0.10414228032221272,
+          "Positive particle diffusivity [m2.s-1]": 5.772969985753045e-15,
+          "Separator Bruggeman coefficient (electrolyte)": 0.7531472612404866,
+          "Thermodynamic factor": 1.6958967314883906
+        },
+        "scale_factors": {
+          "Cation transference number": 1.7292193713639978,
+          "Electrolyte conductivity [S.m-1]": 0.9910726371709221,
+          "Electrolyte diffusivity [m2.s-1]": 0.7996751976439768,
+          "Maximum concentration in positive electrode [mol.m-3]": 0.9515308905194909,
+          "Negative electrode Bruggeman coefficient (electrolyte)": 1.1431793179430436,
+          "Negative electrode OCP [V]": 1.0503388105746296,
+          "Negative electrode exchange-current density [A.m-2]": 0.8736814783135335,
+          "Positive electrode Bruggeman coefficient (electrolyte)": 1.015164075551428,
+          "Positive electrode OCP [V]": 1.0197030034430028,
+          "Positive electrode conductivity [S.m-1]": 0.5785682240122929,
+          "Positive electrode exchange-current density [A.m-2]": 0.8522185497565753,
+          "Positive particle diffusivity [m2.s-1]": 1.443242496438261,
+          "Separator Bruggeman coefficient (electrolyte)": 0.5020981741603244,
+          "Thermodynamic factor": 1.6958967314883906
+        }
+      },
+      "bounds_scale": {
+        "Negative electrode Bruggeman coefficient (electrolyte)": [
+          0.5,
+          2.0
+        ],
+        "Positive electrode Bruggeman coefficient (electrolyte)": [
+          0.5,
+          2.0
+        ],
+        "Positive electrode conductivity [S.m-1]": [
+          0.5,
+          2.0
+        ],
+        "Separator Bruggeman coefficient (electrolyte)": [
+          0.5,
+          2.0
+        ]
+      },
+      "conditions": [
+        {
+          "clean_voltage_range_V": [
+            4.039176006398338,
+            4.119016212470699
+          ],
+          "n_points": 31,
+          "name": "0p5C_microstructure",
+          "noise_seed": 1729764026,
+          "noise_sigma_V": 0.002,
+          "steps": [
+            "Discharge at 0.5C for 600 s"
+          ],
+          "t_end_s": 600.0,
+          "t_start_s": 0.0
+        },
+        {
+          "clean_voltage_range_V": [
+            3.9339394238661223,
+            4.060924729518716
+          ],
+          "n_points": 31,
+          "name": "1C_microstructure",
+          "noise_seed": 224412261,
+          "noise_sigma_V": 0.002,
+          "steps": [
+            "Discharge at 1C for 300 s"
+          ],
+          "t_end_s": 300.0,
+          "t_start_s": 0.0
+        },
+        {
+          "clean_voltage_range_V": [
+            3.7255614384446245,
+            3.9806041898234965
+          ],
+          "n_points": 31,
+          "name": "2C_microstructure",
+          "noise_seed": 1625713897,
+          "noise_sigma_V": 0.002,
+          "steps": [
+            "Discharge at 2C for 200 s"
+          ],
+          "t_end_s": 200.0,
+          "t_start_s": 0.0
+        }
+      ],
+      "estimate_scales": {
+        "Negative electrode Bruggeman coefficient (electrolyte)": 1.1431793179430436,
+        "Positive electrode Bruggeman coefficient (electrolyte)": 1.015164075551428,
+        "Positive electrode conductivity [S.m-1]": 0.5785682240122929,
+        "Separator Bruggeman coefficient (electrolyte)": 0.5020981741603244
+      },
+      "fit": {
+        "all_start_estimates": [
+          [
+            1.1429596907042596,
+            1.0157138242405137,
+            0.5000008303617576,
+            0.5785570285195057
+          ],
+          [
+            1.1431793179430436,
+            1.015164075551428,
+            0.5020981741603244,
+            0.5785682240122929
+          ]
+        ],
+        "best": {
+          "chi_square": 276.95639320943127,
+          "estimate_scales": [
+            1.1431793179430436,
+            1.015164075551428,
+            0.5020981741603244,
+            0.5785682240122929
+          ],
+          "message": "`xtol` termination condition is satisfied.",
+          "nfev": 26,
+          "start_scales": [
+            1.1,
+            0.95,
+            1.05,
+            0.8
+          ],
+          "status": 3,
+          "success": true
+        },
+        "best_start_index": 1,
+        "estimate_scales": {
+          "Negative electrode Bruggeman coefficient (electrolyte)": 1.1431793179430436,
+          "Positive electrode Bruggeman coefficient (electrolyte)": 1.015164075551428,
+          "Positive electrode conductivity [S.m-1]": 0.5785682240122929,
+          "Separator Bruggeman coefficient (electrolyte)": 0.5020981741603244
+        },
+        "estimate_vector": [
+          1.1431793179430436,
+          1.015164075551428,
+          0.5020981741603244,
+          0.5785682240122929
+        ],
+        "jacobian": {
+          "condition_number": 753.1263678758676,
+          "jacobian_shape": [
+            93,
+            4
+          ],
+          "max_abs_offdiag_correlation": 0.9890829366258143,
+          "parameter_correlation_matrix": [
+            [
+              1.0,
+              0.2490654838957339,
+              -0.36887869671505746,
+              -0.2772744495981484
+            ],
+            [
+              0.24906548389575217,
+              1.0,
+              -0.9890829366258143,
+              -0.7791896806686
+            ],
+            [
+              -0.3688786967150755,
+              -0.989082936625812,
+              1.0,
+              0.8263332854167449
+            ],
+            [
+              -0.2772744495981671,
+              -0.7791896806686,
+              0.8263332854167473,
+              1.0
+            ]
+          ],
+          "rank": 4,
+          "singular_values": [
+            456.15687302103686,
+            49.62840676190529,
+            34.50610714004082,
+            0.6056843744663869
+          ]
+        },
+        "max_nfev": 40,
+        "multi_start_spread_ratio": {
+          "Negative electrode Bruggeman coefficient (electrolyte)": 1.0001921565918468,
+          "Positive electrode Bruggeman coefficient (electrolyte)": 1.0005415367843735,
+          "Positive electrode conductivity [S.m-1]": 1.0000193507160664,
+          "Separator Bruggeman coefficient (electrolyte)": 1.004194680630929
+        },
+        "parameters": [
+          "Negative electrode Bruggeman coefficient (electrolyte)",
+          "Positive electrode Bruggeman coefficient (electrolyte)",
+          "Separator Bruggeman coefficient (electrolyte)",
+          "Positive electrode conductivity [S.m-1]"
+        ],
+        "runs": [
+          {
+            "chi_square": 276.95663750586533,
+            "estimate_scales": [
+              1.1429596907042596,
+              1.0157138242405137,
+              0.5000008303617576,
+              0.5785570285195057
+            ],
+            "message": "`xtol` termination condition is satisfied.",
+            "nfev": 24,
+            "start_scales": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "status": 3,
+            "success": true
+          },
+          {
+            "chi_square": 276.95639320943127,
+            "estimate_scales": [
+              1.1431793179430436,
+              1.015164075551428,
+              0.5020981741603244,
+              0.5785682240122929
+            ],
+            "message": "`xtol` termination condition is satisfied.",
+            "nfev": 26,
+            "start_scales": [
+              1.1,
+              0.95,
+              1.05,
+              0.8
+            ],
+            "status": 3,
+            "success": true
+          }
+        ],
+        "start_rows": [
+          [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            1.1,
+            0.95,
+            1.05,
+            0.8
+          ]
+        ]
+      },
+      "mode": "time_domain_trace_least_squares_noise_weighted",
+      "numerics": {
+        "atol": 1e-06,
+        "eis_var_pts": {
+          "r_n": 60,
+          "r_p": 60,
+          "x_n": 60,
+          "x_p": 60,
+          "x_s": 60
+        },
+        "rtol": 0.0001,
+        "source": "config_numerics",
+        "stage_key": "stage_f_microstructure",
+        "var_pts": {
+          "r_n": 60,
+          "r_p": 60,
+          "x_n": 60,
+          "x_p": 60,
+          "x_s": 60
+        }
+      },
+      "parameters": [
+        "Negative electrode Bruggeman coefficient (electrolyte)",
+        "Positive electrode Bruggeman coefficient (electrolyte)",
+        "Separator Bruggeman coefficient (electrolyte)",
+        "Positive electrode conductivity [S.m-1]"
+      ],
+      "prior_scales_at_fit": {
+        "Cation transference number": 1.7292193713639978,
+        "Electrolyte conductivity [S.m-1]": 0.9910726371709221,
+        "Electrolyte diffusivity [m2.s-1]": 0.7996751976439768,
+        "Maximum concentration in positive electrode [mol.m-3]": 0.9515308905194909,
+        "Negative electrode OCP [V]": 1.0503388105746296,
+        "Negative electrode exchange-current density [A.m-2]": 0.8736814783135335,
+        "Positive electrode OCP [V]": 1.0197030034430028,
+        "Positive electrode exchange-current density [A.m-2]": 0.8522185497565753,
+        "Positive particle diffusivity [m2.s-1]": 1.443242496438261,
+        "Thermodynamic factor": 1.6958967314883906
+      },
+      "recovery": {
+        "Negative electrode Bruggeman coefficient (electrolyte)": {
+          "estimate_scale": 1.1431793179430436,
+          "rel_error_pct": 4.735056838079696,
+          "truth_scale": 1.2
+        },
+        "Positive electrode Bruggeman coefficient (electrolyte)": {
+          "estimate_scale": 1.015164075551428,
+          "rel_error_pct": 12.796008394603103,
+          "truth_scale": 0.9
+        },
+        "Positive electrode conductivity [S.m-1]": {
+          "estimate_scale": 0.5785682240122929,
+          "rel_error_pct": 22.85757013169428,
+          "truth_scale": 0.75
+        },
+        "Separator Bruggeman coefficient (electrolyte)": {
+          "estimate_scale": 0.5020981741603244,
+          "rel_error_pct": 54.354711439970515,
+          "truth_scale": 1.1
+        }
+      },
+      "runtime_s": 321.2166948829981,
+      "stage": "stage_f_microstructure",
+      "truth_scales_applied": {
+        "Negative electrode Bruggeman coefficient (electrolyte)": 1.2,
+        "Positive electrode Bruggeman coefficient (electrolyte)": 0.9,
+        "Positive electrode conductivity [S.m-1]": 0.75,
+        "Separator Bruggeman coefficient (electrolyte)": 1.1
+      }
+    },
+    "stage_g_held_out": {
+      "arms": {
+        "baseline": {
+          "mean_rmse_V": 0.042167677174548314,
+          "n_fitted_parameters": 0,
+          "rmse_V": {
+            "0.5C": 0.04759336619998638,
+            "1C": 0.04103875442058082,
+            "2C": 0.03787091090307776
+          }
+        },
+        "staged": {
+          "mean_rmse_V": 0.0057014375518644154,
+          "n_fitted_parameters": 14,
+          "rmse_V": {
+            "0.5C": 0.006650083993432444,
+            "1C": 0.007144644618478735,
+            "2C": 0.003309584043682066
+          }
+        },
+        "staged_plus_unobservable": {
+          "mean_rmse_V": 0.005400824717262306,
+          "n_fitted_parameters": 15,
+          "rmse_V": {
+            "0.5C": 0.006521260539891062,
+            "1C": 0.00690277272242515,
+            "2C": 0.002778440889470704
+          }
+        }
+      },
+      "conditions": [
+        {
+          "clean_voltage_range_V": [
+            3.961363264551187,
+            4.119016212470699
+          ],
+          "n_points": 61,
+          "name": "0.5C",
+          "noise_seed": 1239143555,
+          "noise_sigma_V": 0.002,
+          "steps": [
+            "Discharge at 0.5C for 1200 s"
+          ],
+          "t_end_s": 1200.0,
+          "t_start_s": 0.0
+        },
+        {
+          "clean_voltage_range_V": [
+            3.8486353944751697,
+            4.060924729518716
+          ],
+          "n_points": 61,
+          "name": "1C",
+          "noise_seed": 102686758,
+          "noise_sigma_V": 0.002,
+          "steps": [
+            "Discharge at 1C for 600 s"
+          ],
+          "t_end_s": 600.0,
+          "t_start_s": 0.0
+        },
+        {
+          "clean_voltage_range_V": [
+            3.653989545010405,
+            3.9806041898234965
+          ],
+          "n_points": 61,
+          "name": "2C",
+          "noise_seed": 821694181,
+          "noise_sigma_V": 0.002,
+          "steps": [
+            "Discharge at 2C for 300 s"
+          ],
+          "t_end_s": 300.0,
+          "t_start_s": 0.0
+        }
+      ],
+      "noise_floor_mean_rmse_V": 0.002056437171252588,
+      "noise_floor_rmse_V": {
+        "0.5C": 0.0020812408429222882,
+        "1C": 0.0017840988990345912,
+        "2C": 0.002303971771800884
+      },
+      "noise_sigma_V": 0.002,
+      "numerics": {
+        "atol": 1e-06,
+        "eis_var_pts": {
+          "r_n": 60,
+          "r_p": 60,
+          "x_n": 60,
+          "x_p": 60,
+          "x_s": 60
+        },
+        "rtol": 0.0001,
+        "source": "config_numerics",
+        "stage_key": "stage_g_held_out",
+        "var_pts": {
+          "r_n": 60,
+          "r_p": 60,
+          "x_n": 60,
+          "x_p": 60,
+          "x_s": 60
+        }
+      },
+      "runtime_s": 9.570985353999276,
+      "scientific_note": "Held-out RMSE is measured against synthetic noisy held-out data generated from the full declared 14-parameter truth. The improve / adds-nothing verdicts are method checks against the declared noise floor, not experimental validation (rule 8).",
+      "stage": "held_out_validation",
+      "tolerance": 0.99,
+      "unobservable_parameter": "Negative particle diffusivity [m2.s-1]",
+      "verdicts": {
+        "prediction_reproduced": true,
+        "sensitive_improves_observed": true,
+        "staged_improves_held_out": true,
+        "unobservable_adds_nothing": true,
+        "unobservable_delta_V": -0.0003006128346021092,
+        "unobservable_delta_below_noise": true,
+        "unobservable_delta_rel_pct": -5.2725796234285935
+      }
+    }
+  },
+  "truth_scale_factors": {
+    "Cation transference number": 1.15,
+    "Electrolyte conductivity [S.m-1]": 0.8,
+    "Electrolyte diffusivity [m2.s-1]": 1.25,
+    "Maximum concentration in positive electrode [mol.m-3]": 0.95,
+    "Negative electrode Bruggeman coefficient (electrolyte)": 1.2,
+    "Negative electrode OCP [V]": 1.05,
+    "Negative electrode exchange-current density [A.m-2]": 0.85,
+    "Positive electrode Bruggeman coefficient (electrolyte)": 0.9,
+    "Positive electrode OCP [V]": 1.02,
+    "Positive electrode conductivity [S.m-1]": 0.75,
+    "Positive electrode exchange-current density [A.m-2]": 1.2,
+    "Positive particle diffusivity [m2.s-1]": 1.1,
+    "Separator Bruggeman coefficient (electrolyte)": 1.1,
+    "Thermodynamic factor": 1.2
+  }
+}

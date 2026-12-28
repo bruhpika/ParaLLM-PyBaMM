@@ -1,0 +1,66 @@
+{
+  "schema_version": 2,
+  "run_id": "staged_fit_extension_multiseed_converged",
+  "status": "synthetic_staged_fit_multiseed_method_check_only",
+  "pybamm_version": "26.8.0.0",
+  "min_seeds": 5,
+  "seeds": [
+    20261226,
+    20261227,
+    20261228,
+    20261229,
+    20261230
+  ],
+  "resumed_seeds": [
+    20261226
+  ],
+  "solved_seeds": [
+    20261227,
+    20261228,
+    20261229,
+    20261230
+  ],
+  "inputs": {
+    "wrapper_config": {
+      "path": "configs/p2/staged_fit_extension_multiseed_converged.yaml",
+      "sha256": "46239ee2eb84c5bf5c61a2506b72801d80981d9b565cfac25c48f2033afe26b8"
+    },
+    "base_config": {
+      "path": "configs/p2/staged_fit_extension_converged.yaml",
+      "sha256": "eb7a01e81b6296ce06937a7a3fc63eb80cf5aad13ef48e8d3a482160e4eb17a0"
+    },
+    "wrapper_numerics": null
+  },
+  "outputs": {
+    "report.json": "459312ead79470116317c9b5315f173ea01fa2ed6272ecf949991dbaf4afa6de",
+    "report_seed20261226.json": "ab90db4bda6e6909ffe348b719157b09c3ebb8846e7171ed6ba80cf02dd5cdad",
+    "report_seed20261227.json": "9119e3c131686eea23dfea8e8ebcca3f2a45b00dabd43c7fc54be8a4360d00cf",
+    "report_seed20261228.json": "8cf57c90e95725121144168ec36bea03451f0f1edaf4bb7b59a83750ed9f2a2f",
+    "report_seed20261229.json": "60674303d9d7f7a2c68c5402ace7f18f8ea28c9aa33b6cf6287e65d427ed3c0a",
+    "report_seed20261230.json": "2db10042db5b6f23111603cb979398d46686c79782321c5d0a7a23b20fffb32b",
+    "seeds/seed20261226/manifest.json": "89b7f67ef0d4c4231bab6abf0d5ab0583db7aa0276d7364a5ea7f823a6a2c0dd",
+    "seeds/seed20261226/report.json": "ab90db4bda6e6909ffe348b719157b09c3ebb8846e7171ed6ba80cf02dd5cdad",
+    "seeds/seed20261226/summary.md": "5b98321b4e1a5131b50426bb28bd206771fa2a36bec92be6a51ddfdf4ffb653f",
+    "seeds/seed20261227/manifest.json": "b6c8a7012b37ba29bf11e60aeed95ef9af6ee457f97eb740aaafa134a3d66faa",
+    "seeds/seed20261227/report.json": "2481b5cf824237ae2f4d0224e2710f331bc807446760ccb14a60938ff08f67fd",
+    "seeds/seed20261227/summary.md": "2e7cb301a9fb578647df27b1bcbcbf80e2e625ed412fd02598cfaec2793f005d",
+    "seeds/seed20261228/manifest.json": "a9c41807697cf024bc3ac778d4ebc884755196aefb4b79b38ca3264e0e387784",
+    "seeds/seed20261228/report.json": "8c495af89e53219099645cf11360e87e6efff8f1f2a447ebb7421286eb8cdd91",
+    "seeds/seed20261228/summary.md": "0f048bf9f86dec1da8354abe1144b16263a087b67ccc312d7b5ffbf000d23730",
+    "seeds/seed20261229/manifest.json": "a0d225f3d0e575f7891676aff106cf7453083c87199923a257c5e5f6b3ee78bf",
+    "seeds/seed20261229/report.json": "13d09c122f21828b706828b73b20abef09dac4a57758f3c1efd78dde9235074b",
+    "seeds/seed20261229/summary.md": "5396d179ae8a04804071e45ad19e9dc5d891569ea3d40d69694428891e325eff",
+    "seeds/seed20261230/manifest.json": "55371dd403d1310cb8d0cbd3cdf42d9e1fa476c79dc493e3499aec64ffea5a50",
+    "seeds/seed20261230/report.json": "a0ed9961da08843f89283bd589b796aec892ab6f089fbf642c5f9f1c0af25ab3",
+    "seeds/seed20261230/summary.md": "a6f390fe0114dcaeff5a3cdd64a87a6dfdeeb001fc5f528fceaa39161ff18555",
+    "summary.md": "1078754c591b8bc1c23486da1a0159f2841e39a3a2973379177b5ce988b3572f"
+  },
+  "scope_flags": {
+    "synthetic_only": true,
+    "experimental_validation_claimed": false,
+    "identifiability_proven": false,
+    "registry_values_written": false,
+    "dossier_decisions_changed": false
+  },
+  "runtime_s": 7587.96942987
+}
