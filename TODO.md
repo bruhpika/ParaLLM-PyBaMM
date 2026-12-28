@@ -34,21 +34,21 @@
   - edit: tests/unit/test_live_run_guard.py (append tests; read L1-30 for imports)
   - change: Keep `git_commit()` untouched. Add `git_provenance(repo_root: Path | None = None) -> dict[str, str | bool | None]` returning `{"commit": str | None, "branch": str | None, "dirty": bool | None}` using `subprocess.run` with `timeout=10` and `(OSError, subprocess.SubprocessError)` fallback returning all-`None` values (branch via `git rev-parse --abbrev-ref HEAD`, dirty via `bool(git status --porcelain)`). Add 2 unit tests: temp git repo via `tmp_path` (clean then dirty) and non-git `tmp_path` returning all `None`.
   - verify: python -m pytest -q tests/unit/test_live_run_guard.py tests/unit/test_run_ablation_summary.py
-- [ ] Add `staged_profile_likelihood` helper for 1D cost profiles (synthetic identifiability diagnostic, no benchmark run).
+- [x] Add `staged_profile_likelihood` helper for 1D cost profiles (synthetic identifiability diagnostic, no benchmark run). (implemented as staged.profile_scale_block)
   - edit: src/pybamm_closed_loop/calibration/staged.py (add helper near `fit_stage`/`fit_scale_block`; read L1-120 and the `fit_scale_block`/`fit_stage`/`stage_residual` signatures first)
   - edit: tests/unit/test_staged_extension.py (append tests only; do not break existing tests)
   - read: src/pybamm_closed_loop/calibration/identifiability.py (profile_likelihood signature/behavior for reference; do not refactor it)
   - change: Add a small helper `profile_likelihood_1d(predict, x0, idx, bounds, grid, *, rel_step=1e-2)` (or a staged-specific wrapper that re-fits remaining free scales via `fit_scale_block` while fixing one scale on a grid) returning grid/cost/delta_chi2/best. Keep it pure/deterministic (no PyBaMM, no files, no randomness). Use existing numpy-only style. Do NOT run benchmarks, do NOT touch configs/ or results/, do NOT write artifacts.
   - verify: python -m pytest -q tests/unit/test_staged_extension.py tests/unit/test_validation_checks_edge_cases.py
 
-- [ ] Add multiseed aggregation helper for staged-extension reports (pure math, no benchmark run).
+- [x] Add multiseed aggregation helper for staged-extension reports (pure math, no benchmark run). (implemented as staged_fit_extension.aggregate_multiseed_reports)
   - edit: benchmarks/sensitivity/staged_fit_extension.py (add a pure function e.g. `aggregate_multiseed_reports(reports: list[dict]) -> dict` near the bottom; do not add config-loading side effects, do not execute the script)
   - edit: tests/unit/test_staged_extension.py (append tests only)
   - read: benchmarks/sensitivity/staged_fit_extension.py (read only the report dict shape around `build_report`/`run` return and the `parameter_rows` structure)
   - change: Implement aggregation that computes per-parameter mean/std of `rel_error_pct` and recovery-rate counts (<=10%, <=25%) across N report dicts, plus mean/std of held-out RMSE and Stage-D max|corr|/condition. Return a JSON-serialisable dict; no files, no PyBaMM, no randomness. Do NOT run benchmarks or write `results/`.
   - verify: python -m pytest -q tests/unit/test_staged_extension.py
 
-- [ ] Add calibration-readiness report builder (reporting-only, no benchmark run, no data/registry writes).
+- [x] Add calibration-readiness report builder (reporting-only, no benchmark run, no data/registry writes). (implemented as readiness.build_readiness_report)
   - edit: src/pybamm_closed_loop/calibration/readiness.py (new small module)
   - edit: tests/unit/test_calibration_readiness.py (new file)
   - read: src/pybamm_closed_loop/registry/schema.py (ParameterStatus/RegistryEntry fields only; L1-120)
