@@ -56,12 +56,12 @@
   - change: Implement `build_readiness_report(calibrate_params, observability_rows, staged_recovery_rows) -> dict` that joins name/status/observability_bucket/staged_rel_error_pct/data_gap_note into a per-parameter record and a summary. Pure function, no IO, no PyBaMM. Data-gap notes are passed in (do not invent). Add unit tests with synthetic inputs covering join + missing rows.
   - verify: python -m pytest -q tests/unit/test_calibration_readiness.py
 
-- [ ] Add edge-case unit tests for `validation/checks.py` (do NOT edit `validation/checks.py`).
+- [x] Add edge-case unit tests for `validation/checks.py` (do NOT edit `validation/checks.py`).
   - edit: tests/unit/test_validation_checks_edge_cases.py (new file)
   - read: src/pybamm_closed_loop/validation/checks.py (L48-51 `_strip_unit_suffix`, L138-150 `check_value_unit`, L195-228 `check_conditions`/`check_definition`, L256-272 `check_qualifier` only)
   - change: Write concise deterministic tests covering: (1) `_strip_unit_suffix` with `[m]`, trailing whitespace, and no suffix; (2) `check_value_unit` rejecting Unicode scientific notation `"3.42·10−6"` with `ValueError` (known gap from `results/real_retrieval/REPORT.md`), empty unit defaulting to `"dimensionless"`, and unknown unit raising `KeyError`; (3) `check_conditions` returning `"warn"` when temperature or `cell_config` is missing/`"UNRESOLVED"` and `"fail"` when temperature is outside `273.15..333.15 K`; (4) `check_definition` `"ok"` vs `"warn"`; (5) `check_qualifier` for `"measured"`, `"calculated"`, `"assumed"`, `"fitted"`, and unknown.
   - verify: python -m pytest -q tests/unit/test_validation_checks_edge_cases.py tests/unit/test_validation_review.py
-- [ ] Add edge-case unit tests for `assembly/gate.py` (do NOT edit `assembly/gate.py`).
+- [x] Add edge-case unit tests for `assembly/gate.py` (do NOT edit `assembly/gate.py`).
   - edit: tests/unit/test_gate_edge_cases.py (new file)
   - read: src/pybamm_closed_loop/assembly/gate.py (L79-175 `_valid_iso_datetime`, `validate_approver_and_timestamp`, `validate_gate_records`; L316-360 `verify_gate_bindings` only)
   - change: Write concise deterministic tests covering: (1) date-only string `"2026-12-01"` rejected by `_valid_iso_datetime`, `"2026-12-01T12:00:00Z"` accepted; (2) `PLACEHOLDER_APPROVER` (`"NOT_RECORDED"`) and blank approver rejected when `approved=True`; (3) `validate_gate_records` raising `GateValidationError` for non-dict payload, non-list `approvals`, short/missing `binding_sha256`, `decision="REJECT"` with `approved=True`, and duplicate parameter ids; (4) `verify_gate_bindings` populating `reasons` when record is missing, unapproved, or has a tampered `binding_sha256`.
@@ -71,12 +71,12 @@
   - edit: src/pybamm_closed_loop/cli_app/commands/science.py (L250 only: `document_id` -> `_document_id`)
   - change: Read only ~5 lines around each location, prefix those 3 unused loop variables with `_`. Do NOT touch `B008` (idiomatic Typer defaults), `B905`, or `pyproject.toml`.
   - verify: python -m ruff check --select B007 src/pybamm_closed_loop/cli_app/ && python -m pytest -q tests/unit/test_promote_safety.py tests/unit/test_cli_science.py
-- [ ] Extract table helpers from `literature/evidence.py` into `literature/tables.py` with re-exports (no logic changes).
+- [x] Extract table helpers from `literature/evidence.py` into `literature/tables.py` with re-exports (no logic changes).
   - edit: src/pybamm_closed_loop/literature/tables.py (new file)
   - edit: src/pybamm_closed_loop/literature/evidence.py (read L40-43, L483-512, L515-650, L701-755 only)
   - change: Move `_CELL_PRODUCT_RE` (L40-43), `_TABLE_CAPTION_RE` (L483), `_NUMERIC_RE` (L484), `_FOOTNOTE_RE` (L485), `TableBlock` (L488-512), `detect_table_blocks` (L515-600), `_make_block` (L603-633), `table_window` (L636-650), `table_header_context` (L701-746), and `_line_index_at_offset` (L749-755) into `literature/tables.py` (imports needed: `re`, `dataclass`, `field`, `Any`, `from ..registry.textnorm import ascii_fold`). Re-export all moved symbols from `literature/evidence.py` (note: `_NUMERIC_RE` is used by `_split_sentences` at L377 and `_CELL_PRODUCT_RE` by `cell_patterns_extended` at L48). `tables.py` must NOT import from `evidence.py`.
   - verify: python -m pytest -q tests/unit/test_evidence_tables.py tests/unit/test_evidence_v2.py tests/unit/test_not_stated_discipline.py
-- [ ] Extract attestation logic from `cli_app/artifact.py` into `cli_app/attestation.py` with re-exports (no logic changes, circular-import-free).
+- [x] Extract attestation logic from `cli_app/artifact.py` into `cli_app/attestation.py` with re-exports (no logic changes, circular-import-free).
   - edit: src/pybamm_closed_loop/cli_app/attestation.py (new file)
   - edit: src/pybamm_closed_loop/cli_app/artifact.py (read L22-55, L86-153, L294-662 only)
   - change: Pre-verified dependency split: attestation functions use `ArtifactData`, `ArtifactEntry`, and constants `SCHEMA_V2`, `ATTESTED`, `ATTESTED_EMPTY`, `UNVERIFIED`, `UNKNOWN_ATTESTATION`; the rest of `artifact.py` uses `Attestation` and `derived_content_digest`. Move `SCHEMA_V2`, `ATTESTED`, `ATTESTED_EMPTY`, `UNVERIFIED`, `UNKNOWN_ATTESTATION`, `NOT_RECORDED`, `Attestation` (L86-125), `ArtifactEntry` (L128-141), `ArtifactData` (L144-153), and functions `_resolve_path` through `establish_attestation` (L294-662) into `cli_app/attestation.py` so `attestation.py` imports NOTHING from `artifact.py`. Re-export every moved symbol from `artifact.py` so all existing imports keep working unchanged.
