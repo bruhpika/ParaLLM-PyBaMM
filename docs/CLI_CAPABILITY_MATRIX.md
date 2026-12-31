@@ -28,8 +28,8 @@ handlers.
 | Capability | Limitation |
 |---|---|
 | Experimental-condition extraction | Weak recall; offline extractor emits `temperature=None` / `cell_config=UNRESOLVED`; `condition_completeness` metric is 0.0 in offline reports. CLI renders `NOT CHECKED`/`UNRESOLVED`, never a pass. |
-| Direct PyBaMM API containment | `pybamm_engine/` is the facade, but some scientific modules import PyBaMM directly. CLI reaches PyBaMM only through `pybamm_engine`. |
-| Export | Registry/assembly export is a dict of approved values. No automatic Python-module generation; CLI writes a JSON artifact and an optional overlay that is validated against installed names. |
+| Direct PyBaMM API containment | All `src/pybamm_closed_loop/` modules outside `pybamm_engine/` now route PyBaMM calls through `pybamm_engine` wrappers (enforced by `tests/unit/test_pybamm_containment.py`); benchmark scripts under `benchmarks/` may still call PyBaMM directly. |
+| Export | Registry/assembly export is a dict of approved values. `parallm export` writes a JSON artifact and an optional PyBaMM overlay validated against installed names; it does **not** generate a Python module. (A separate assembly-produced `results/sensitivity/assembly_lgm50/lgm50_approved_parameters.py` is a static human-approved artifact, not CLI output.) |
 | Diagnostics | No `diagnostics` package exists; `parallm doctor` is implemented in the CLI with stdlib-only checks. |
 
 ## Not implemented (must not be exposed as operational commands)

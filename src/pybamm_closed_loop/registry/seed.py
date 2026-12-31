@@ -1395,10 +1395,9 @@ def seed_registry(
     :class:`RegistryStore`. Raises on any probe miss (no silent defaults).
     """
     if pybamm_params is None:
-        import pybamm
+        from pybamm_closed_loop.pybamm_engine.engine import installed_parameter_values
 
-        pv = pybamm.ParameterValues("Chen2020")
-        pybamm_params = {k: pv[k] for k in pv}
+        pybamm_params = installed_parameter_values("Chen2020")
     text = Path(raw_text_path).read_text()
     records = build_records(pybamm_params, text)
     store = RegistryStore(root)

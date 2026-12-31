@@ -45,18 +45,21 @@ class BaselineRunResult:
     parameter_snapshot: dict[str, Any]
 
 
-def build_parameter_values(config: BaselineRunConfig):
-    """Load the configured parameter set from the installed PyBaMM library."""
+def load_parameter_values(parameter_set: str):
+    """Load a named parameter set from the installed PyBaMM library."""
     import pybamm
 
-    name = config.pybamm.parameter_set
     available = list(pybamm.parameter_sets)
-    if name not in available:
+    if parameter_set not in available:
         raise UnknownParameterSetError(
-            f"parameter set '{name}' not in installed pybamm; available: {available}"
+            f"parameter set '{parameter_set}' not in installed pybamm; available: {available}"
         )
-    parameter_values = pybamm.ParameterValues(name)
-    return parameter_values
+    return pybamm.ParameterValues(parameter_set)
+
+
+def build_parameter_values(config: BaselineRunConfig):
+    """Load the configured parameter set from the installed PyBaMM library."""
+    return load_parameter_values(config.pybamm.parameter_set)
 
 
 def apply_export_overlay(
@@ -113,11 +116,51 @@ def _build_model(model_name: str, options: dict[str, str] | None):
     return model_cls(options=options or None)
 
 
+def build_model_by_name(
+    model_name: str, options: dict[str, str] | None = None
+):
+    """Construct a verified lithium-ion model by class name."""
+    return _build_model(model_name, options)
+
+
+def build_experiment(steps: list[str]):
+    """Construct a PyBaMM Experiment from explicit step strings."""
+    import pybamm
+
+    return pybamm.Experiment(list(steps))
+
+
+def build_simulation_from_parts(
+    model: Any,
+    *,
+    parameter_values: Any,
+    experiment: Any | None = None,
+    solver: Any | None = None,
+    var_pts: dict[str, int] | None = None,
+):
+    """Assemble a PyBaMM Simulation from prebuilt model/parameters/solver parts."""
+    import pybamm
+
+    return pybamm.Simulation(
+        model,
+        parameter_values=parameter_values,
+        experiment=experiment,
+        solver=solver,
+        var_pts=var_pts,
+    )
+
+
 def installed_pybamm_version() -> str:
     """Return the installed PyBaMM version string (introspected, never assumed)."""
     import pybamm
 
     return str(pybamm.__version__)
+
+
+def installed_parameter_values(parameter_set: str = "Chen2020") -> dict[str, Any]:
+    """Return a plain mapping of every key/value in an installed parameter set."""
+    values = load_parameter_values(parameter_set)
+    return {name: values[name] for name in values}
 
 
 def installed_scalar_values(parameter_set: str = "Chen2020") -> dict[str, Any]:
@@ -271,13 +314,22 @@ def validate_model_options(model_name: str, options: dict[str, str]) -> list[str
     return []
 
 
-def build_solver(config: BaselineRunConfig):
-    """Build the configured solver. ``idaklu`` is the recommended solver in PyBaMM 26.8."""
+def build_solver_by_name(solver_name: str, *, rtol: float, atol: float):
+    """Build a verified PyBaMM solver class with explicit tolerances."""
     import pybamm
 
-    cls_name = _SOLVER_CLASS_NAMES[config.pybamm.solver.name]
+    cls_name = _SOLVER_CLASS_NAMES[solver_name]
     solver_cls = getattr(pybamm, cls_name)
-    return solver_cls(rtol=config.pybamm.solver.rtol, atol=config.pybamm.solver.atol)
+    return solver_cls(rtol=rtol, atol=atol)
+
+
+def build_solver(config: BaselineRunConfig):
+    """Build the configured solver. ``idaklu`` is the recommended solver in PyBaMM 26.8."""
+    return build_solver_by_name(
+        config.pybamm.solver.name,
+        rtol=config.pybamm.solver.rtol,
+        atol=config.pybamm.solver.atol,
+    )
 
 
 def build_simulation(config: BaselineRunConfig):

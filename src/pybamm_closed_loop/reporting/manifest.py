@@ -51,7 +51,7 @@ def build_manifest(
     parameter_set_metadata: dict[str, Any],
 ) -> dict[str, Any]:
     """Assemble the run manifest (JSON-serialisable)."""
-    import pybamm
+    from pybamm_closed_loop.pybamm_engine.engine import installed_pybamm_version
 
     termination = getattr(solution, "termination", "unknown")
     t = solution.t
@@ -65,7 +65,7 @@ def build_manifest(
             "packages": _package_versions(),
         },
         "pybamm": {
-            "installed_version": pybamm.__version__,
+            "installed_version": installed_pybamm_version(),
             "required_version": config.pybamm.required_version,
             "model_family": config.pybamm.model.family,
             "model_name": config.pybamm.model.name,

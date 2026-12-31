@@ -15,8 +15,14 @@ from dataclasses import dataclass
 from typing import Any
 
 import numpy as np
-import pybamm
 import pybop
+
+from pybamm_closed_loop.pybamm_engine.engine import (
+    build_experiment,
+    build_model_by_name,
+    build_simulation_from_parts,
+    load_parameter_values,
+)
 
 from .rng import isolated_numpy_seed, legacy_seed
 
@@ -78,13 +84,13 @@ class SyntheticSpec:
         return spec
 
 
-def _build_model(model_name: str) -> pybamm.BaseModel:
-    return getattr(pybamm.lithium_ion, model_name)()
+def _build_model(model_name: str) -> Any:
+    return build_model_by_name(model_name)
 
 
-def _true_parameter_values(spec: SyntheticSpec) -> pybamm.ParameterValues:
+def _true_parameter_values(spec: SyntheticSpec) -> Any:
     """ParameterValues with ground-truth overrides applied as plain floats."""
-    pv = pybamm.ParameterValues(spec.parameter_set)
+    pv = load_parameter_values(spec.parameter_set)
     for name, value in spec.true_values.items():
         if name not in pv.keys():
             raise KeyError(
@@ -112,8 +118,8 @@ def generate_dataset(
     spec.validate()
     model = _build_model(spec.model_name)
     pv = _true_parameter_values(spec)
-    experiment = pybamm.Experiment(list(condition.steps))
-    sim = pybamm.Simulation(
+    experiment = build_experiment(condition.steps)
+    sim = build_simulation_from_parts(
         model,
         parameter_values=pv,
         experiment=experiment,

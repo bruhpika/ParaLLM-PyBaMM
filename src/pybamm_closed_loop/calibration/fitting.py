@@ -12,8 +12,13 @@ from dataclasses import dataclass, field
 from typing import Any
 
 import numpy as np
-import pybamm
 import pybop
+
+from pybamm_closed_loop.pybamm_engine.engine import (
+    build_model_by_name,
+    build_solver_by_name,
+    load_parameter_values,
+)
 
 
 @dataclass
@@ -92,8 +97,8 @@ class FitSpec:
         return np.array([p.bounds for p in self.fit_parameters], dtype=float)
 
 
-def _build_model(model_name: str) -> pybamm.BaseModel:
-    return getattr(pybamm.lithium_ion, model_name)()
+def _build_model(model_name: str) -> Any:
+    return build_model_by_name(model_name)
 
 
 def _make_cost(spec: FitSpec, dataset: pybop.Dataset):
@@ -108,7 +113,7 @@ def build_single_problem(dataset: pybop.Dataset, spec: FitSpec) -> pybop.Problem
     """Build one pybop.Problem for one dataset."""
     spec.validate()
     model = _build_model(spec.model_name)
-    pv = pybamm.ParameterValues(spec.parameter_set)
+    pv = load_parameter_values(spec.parameter_set)
     for name, value in spec.fixed_values.items():
         if name not in pv.keys():
             raise KeyError(f"fixed parameter '{name}' is not a parameter of {spec.parameter_set}")
@@ -127,7 +132,7 @@ def build_single_problem(dataset: pybop.Dataset, spec: FitSpec) -> pybop.Problem
         model,
         parameter_values=pv,
         protocol=dataset,
-        solver=pybamm.IDAKLUSolver(rtol=1e-6, atol=1e-6),
+        solver=build_solver_by_name("idaklu", rtol=1e-6, atol=1e-6),
     )
     return pybop.Problem(simulator, _make_cost(spec, dataset))
 
