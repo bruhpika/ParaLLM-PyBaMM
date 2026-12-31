@@ -1,0 +1,49 @@
+{
+  "files": [
+    "calibration_readiness_converged.json",
+    "calibration_readiness_converged.md",
+    "calibration_readiness_converged.manifest.json"
+  ],
+  "generation": {
+    "deterministic": true,
+    "driver_path": "scripts/sensitivity/build_calibration_readiness.py",
+    "driver_sha256": "ccc0c80e8bb8a85f62207d748f239554f4df4b6f4870af7e3242d78b2cdd92b9",
+    "package_version": "0.2.0b1",
+    "pybamm_invoked": false,
+    "python_version": "3.14.10",
+    "report_schema": "pybamm_closed_loop.calibration_readiness.v1"
+  },
+  "inputs": {
+    "assembly_report": {
+      "path": "results/sensitivity/assembly_lgm50/report.json",
+      "sha256": "0cc757540634bfe9da4fec2857732bdecf06037ce31750f07915b3c1d913ba26"
+    },
+    "data_gap_source": {
+      "path": "results/sensitivity/calibration_readiness.json",
+      "sha256": "693e5a0cac9a6d4b43fa1d0a2154b7c7c201effdd978bc6d0b0821fd47f25765"
+    },
+    "multiseed_report": {
+      "path": "results/sensitivity/staged_fit_extension_multiseed_converged/report.json",
+      "sha256": "459312ead79470116317c9b5315f173ea01fa2ed6272ecf949991dbaf4afa6de"
+    }
+  },
+  "label": "SYNTHETIC-AWARE reporting only (not identifiability/validation proof; rule 7/8)",
+  "output_prefix": "results/sensitivity/calibration_readiness_converged",
+  "outputs": {
+    "calibration_readiness_converged.json": "b9aa93c2efa20a26f9a92e89072b1ef38290764e0bda272d4179479605caf986",
+    "calibration_readiness_converged.manifest.json": "written last; not self-hashed",
+    "calibration_readiness_converged.md": "407ae5abd0a2e88b1a8a4b179b77c34bc3009e8aeb1b8e91cf396fef2e113881"
+  },
+  "run_id": "calibration_readiness_converged",
+  "schema_version": 1,
+  "scientific_note": "Reporting-only synthetic join of assembly observability and five-seed converged synthetic recovery. Not an identifiability proof (rule 7) and not experimental validation (rule 8); no parameter value or dossier/gate decision is written or changed (rule 10).",
+  "scope_flags": {
+    "dossier_decisions_changed": false,
+    "experimental_validation_claimed": false,
+    "identifiability_proven": false,
+    "registry_values_written": false,
+    "synthetic_only": true
+  },
+  "source_label": "staged_fit_extension_multiseed_converged (5-seed synthetic) + assembly_lgm50 observability",
+  "status": "synthetic_calibration_readiness_reporting_only"
+}

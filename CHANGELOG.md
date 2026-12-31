@@ -8,6 +8,36 @@ documented with provenance.
 
 ## [Unreleased]
 
+### P6 — calibration-readiness observability rebuild (reporting only, synthetic, 2026-12-31)
+
+- Added pure deterministic join
+  `calibration/readiness.py::build_multiseed_readiness_report` (plus
+  read-only `registry.seed.SPEC` name → canonical-id inversion) and committed
+  driver `scripts/sensitivity/build_calibration_readiness.py`
+  (`--assembly`, `--multiseed`, `--out-prefix`). Artifacts:
+  `results/sensitivity/calibration_readiness_converged.{json,md,manifest.json}`
+  with manifest binding input/output/driver sha256s, label, scope flags and
+  deterministic generation metadata (no secrets, no env dump).
+- **Joins:** 14 `CALIBRATE` parameters; observability 14/14 from
+  `results/sensitivity/assembly_lgm50/report.json`
+  (`bucket = identifiability.status`, plus `action`/`protocols`); recovery
+  from the committed five-seed converged report (`rel_error_pct_mean` + std,
+  `n_seeds = 5`, within-10%/25% seed counts). `data_gap_note` passed through
+  verbatim from the historical JSON (no invented gaps). Mean-based readiness:
+  **5/14 ≤10 %, 10/14 ≤25 %**; conservative common intersection: **4/14 ≤10 %,
+  8/14 ≤25 %** (reported separately); 4 weak `>25 %`. Held-out staged mean
+  RMSE 3.73 ± 1.33 mV; Stage-D max |corr| 0.6255, condition number 9.94.
+- **History retained:** historical single-seed
+  `results/sensitivity/calibration_readiness.{json,md}` (observability `null`)
+  left untouched and marked superseded for readiness reporting in
+  `results/README.md`; docs updated in `docs/SENSITIVITY_STUDY.md` §12.5
+  (P6 subsection). Added deterministic unit tests for observability join,
+  common-intersection counts and data-gap passthrough.
+- **Scope (rules 7/8/10):** reporting-only synthetic join; no registry value,
+  dossier decision, gate or approved export written or changed; not an
+  identifiability proof and not experimental validation. P5 (`D_neg` decision
+  C) and P7 (licensed experimental dataset) remain blocked.
+
 ### P1c-T2 — five-seed converged multiseed result (synthetic, 2026-12-29)
 
 - Completed EXIT=0 in 7588.0 s (PyBaMM 26.8.0.0): `--resume` reused pilot seed

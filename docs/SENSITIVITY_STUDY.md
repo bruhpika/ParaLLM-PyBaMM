@@ -984,6 +984,59 @@ registry value or dossier/gate decision was written or changed (rule 10) — the
 
 **Prerequisite status:** the P1c-T2 prerequisite gates P1 (provenance), P2
 (mesh convergence), P3 (numerics propagation) and P4 (seeds/report plumbing)
-are now complete. **P5 (`D_neg` decision C), P6 (calibration-readiness
-observability) and P7 (licensed experimental dataset) remain unresolved/open**;
-no experimental calibration or validation is claimed.
+are now complete. The P6 reporting-side observability/provenance join is now
+rebuilt (see below), while **P5 (`D_neg` decision C) and P7 (licensed
+experimental dataset) remain unresolved/open**; no experimental calibration or
+validation is claimed.
+
+#### P6 calibration-readiness observability rebuild (2026-12-31)
+
+**Reporting-only, deterministic synthetic join** (`rules 7/8/10`). The
+historical `results/sensitivity/calibration_readiness.{json,md}` artifact is
+**retained untouched** (single-seed default-mesh errors, `observability: null`
+for all 14 parameters; see §12.4). A new artifact supersedes it for readiness
+reporting:
+
+- Helper: `calibration/readiness.py::build_multiseed_readiness_report`
+  (pure, deterministic, no I/O, no PyBaMM) plus the read-only
+  `registry.seed.SPEC` name → canonical-id inversion.
+- Driver: `scripts/sensitivity/build_calibration_readiness.py`
+  (`--assembly`, `--multiseed`, `--out-prefix`).
+- Artifacts: `results/sensitivity/calibration_readiness_converged.{json,md}`
+  and `calibration_readiness_converged.manifest.json` (input/output sha256s,
+  driver sha256, source label, scope flags; deterministic, no timestamps).
+
+**Join content:** the 14 `CALIBRATE` parameters are joined by canonical id to
+`results/sensitivity/assembly_lgm50/report.json` observability
+(`bucket = identifiability.status`, plus `action` and `protocols`):
+**14/14 observability joined** (all `OBSERVABLE`). Recovery uses the committed
+five-seed stage-specific converged report
+`results/sensitivity/staged_fit_extension_multiseed_converged/report.json`
+(`rel_error_pct = rel_error_pct_mean`, plus std, `n_seeds = 5`,
+`n_within_10pct`, `n_within_25pct`). The explicit `data_gap_note` is passed
+through **verbatim** from the historical JSON (all 14 identical; no gaps were
+invented).
+
+**Readiness counts (mean-based vs conservative common intersection, 14
+parameters):**
+
+| basis | within 10 % | within 25 % |
+|---|---:|---:|
+| Mean-based (`rel_error_pct_mean`; readiness classification) | 5/14 | 10/14 |
+| Common intersection (every one of 5 seeds) | 4/14 | 8/14 |
+
+Four parameters fall in the weak `>25 %` mean bucket (cation transference,
+electrolyte diffusivity, separator Bruggeman, thermodynamic factor). Multiseed
+context passed through: held-out staged mean RMSE 3.73 ± 1.33 mV; Stage-D
+max |corr| mean 0.6255, condition number mean 9.94. The mean-based counts are
+**distinct** from the conservative common-intersection counts and are labelled
+separately; the common intersection is the stability statement.
+
+**Scope and non-claims:** reporting-only synthetic join; **no registry value,
+dossier decision, gate, or approved export was written or changed**. This is
+**not** an identifiability proof (rule 7), **not** experimental validation
+(rule 8), and synthetic recovery is not equivalent to experimental validation.
+The rebuilt artifact closes the observability-join/provenance gap in the P1b
+readiness report only; **P5 (`D_neg` decision C) and P7 (licensed experimental
+dataset) remain blocked**, and the 14 `CALIBRATE` parameters remain excluded
+from the approved export (§7.3).

@@ -30,7 +30,8 @@ script, environment, provenance, and scientific limitations.
 | P1b profiles (weak params) | `configs/p2/profile_weak_params.yaml` + `benchmarks/sensitivity/profile_weak_params.py` | `results/sensitivity/profiles_weak_params/` | Synthetic 1D cost profiles (rule 7/8); coarse/lean run |
 | P1b Stage-E ablation | `configs/p2/stage_e_ablation.yaml` + `benchmarks/sensitivity/stage_e_ablation.py` | `results/sensitivity/stage_e_ablation/` | Synthetic; pulse-rest outperforms CC on diagnostic |
 | P1b multiseed stability (N=2) | `configs/p2/staged_fit_extension_multiseed.yaml` + `benchmarks/sensitivity/staged_fit_extension_multiseed.py` | `results/sensitivity/staged_fit_extension_multiseed_2seed/` | Synthetic; shows seed sensitivity (rule 7) |
-| Calibration readiness | `src/pybamm_closed_loop/calibration/readiness.py` | `results/sensitivity/calibration_readiness.{json,md}` | Reporting-only join (no gate/registry writes) |
+| Calibration readiness (historical) | `src/pybamm_closed_loop/calibration/readiness.py` | `results/sensitivity/calibration_readiness.{json,md}` | Reporting-only single-seed join; retained untouched, superseded for readiness by the 2026-12-31 rebuild |
+| P6 calibration-readiness observability rebuild | `src/pybamm_closed_loop/calibration/readiness.py::build_multiseed_readiness_report` + `scripts/sensitivity/build_calibration_readiness.py` | `results/sensitivity/calibration_readiness_converged.{json,md,manifest.json}` | Reporting-only deterministic synthetic join; observability 14/14 from `assembly_lgm50`; 5-seed mean 5/14≤10% · 10/14≤25%, common 4/14 · 8/14 (rules 7/8/10; no gate/registry writes) |
 | LG M50 assembly + resolutions + approved gate | `parallm assemble --gate gate.approved.json` (see `docs/SENSITIVITY_STUDY.md` §7) | `results/sensitivity/assembly_lgm50/` incl. `lgm50_approved_parameters.{json,py}` | Owner-approved baseline export (82 values); NOT calibrated/validated; 14 CALIBRATE excluded |
 | TEC LG M50 forward feasibility | `configs/v03/tec_feasibility.yaml` + `scripts/v03/run_tec_feasibility.py` | `results/v03/tec_feasibility/` | Simulation-only; zero fitting; feasibility, not validation |
 | P1c-T1 exact-protocol convergence gate | `configs/p2/protocol_convergence.yaml` (`85f6805b…`) + `benchmarks/sensitivity/protocol_convergence.py` | `results/sensitivity/protocol_convergence_staged_extension/` + `manifest.json` | Synthetic forward-only; `UNRESOLVED_MESH_NOT_CONVERGED`; EIS mesh-only (rules 7/8/10) |
@@ -53,10 +54,15 @@ script, environment, provenance, and scientific limitations.
 - P1b artifacts carry provenance caveats (`docs/SENSITIVITY_STUDY.md` §12.4):
   `staged_fit_extension_multiseed_2seed/` was generated from `/tmp/ms2.yaml`
   (hash mismatch with the committed multiseed config; only 1 additional
-  independent seed), `calibration_readiness.json` is single-seed/reporting-only
-  with `observability: null`, and `staged_fit_extension/` reflects an older
-  config hash (`9ee357…` vs current `0cdf423…`). Treat their counts as
-  indicative synthetic diagnostics only (rules 7/8).
+  independent seed), `calibration_readiness.json` is historical
+  single-seed/reporting-only with `observability: null` (retained untouched;
+  superseded for readiness reporting by
+  `calibration_readiness_converged.{json,md,manifest.json}`, which joins
+  `assembly_lgm50` observability 14/14 and uses the converged 5-seed errors:
+  mean-based 5/14≤10% / 10/14≤25%, common-intersection 4/14 / 8/14; reporting
+  only, no gate/registry writes, rules 7/8/10), and `staged_fit_extension/`
+  reflects an older config hash (`9ee357…` vs current `0cdf423…`). Treat
+  their counts as indicative synthetic diagnostics only (rules 7/8).
 - Private-v4 per-item fixture data and rows are not committed. Only aggregate
   public summaries may be cited outside the project.
 - Missing Chen2020 text/PDF data must produce an explicit abstention or failure.
