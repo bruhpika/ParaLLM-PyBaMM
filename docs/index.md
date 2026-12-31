@@ -48,9 +48,10 @@ scientific validation. See the
   human-approved LG M50 export (82 values: 9 `USE` + 73 `FIX`; 14 `CALIBRATE`
   excluded) and §12.5 documents the exact-protocol convergence gate:
   default mesh unconverged, pre-declared `rp_480` mesh `MESH_CONVERGED`
-  (13/13 pass, EIS mesh-only), prerequisite P2 met, and T2 five-seed fit
-  **not yet run**. All synthetic diagnostics; no identifiability or
-  experimental validation claimed.
+  (13/13 pass, EIS mesh-only), prerequisite P2 met, and the T2 five-seed
+  stage-specific converged fit completed (4/14 `CALIBRATE` within 10 %, 8/14
+  within 25 % on the common intersection across all 5 seeds). All synthetic
+  diagnostics; no identifiability or experimental validation claimed.
 - [Diffusivity action decision](D_NEG_ACTION_DECISION.md) — owner decision C
   (conditional `CALIBRATE`) stands with its four prerequisites pending; under
   rule 10 the committed `results/sensitivity/assembly_lgm50/report.json`

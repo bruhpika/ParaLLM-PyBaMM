@@ -122,6 +122,8 @@ configuration instead of failing before it can help.
 | `parallm evidence list [--registry FILE] [--limit N]` | List registry parameters and their source references. |
 | `parallm evidence inspect PARAMETER [--registry FILE] [--report-dir DIR]` | Show one parameter record and any dossier status. |
 | `parallm evidence report [--report-dir DIR]` | Summarise decisions, conflicts and traceability. |
+| `parallm promote VALIDATED --review REVIEW --out NEW_REGISTRY [--documents DIR] [--base REGISTRY] [--parameter-set NAME]` | Add a reviewed candidate from `parallm validate --json` to a **new** registry file (never overwrites); verify verbatim quotes and preserve conflicts. |
+| `parallm resolve --assembly DIR --parameter ID --decision USE\|FIX --reason TEXT --evidence TEXT --reviewer NAME --out NEW_FILE` | Write a human-authored resolution record for a `REVIEW` assembly decision (never overwrites). |
 | `parallm explain PARAMETER [--registry FILE] [--report-dir DIR] [--calibration-report FILE]` | Traceable provenance report: origin, source, conditions, validation, approval, calibration. |
 | `parallm assemble --target YAML --registry JSON --out DIR [--documents DIR] [--gate FILE] [--p2-results DIR] [--accuracy-critical ID]... [--rubric-version V]` | Build dossiers, report, gate-controlled export and manifest. |
 | `parallm calibrate report [--results DIR]` | Summarise recorded fit reports without computing anything. |

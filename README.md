@@ -30,8 +30,7 @@ values. The first human-approved LG M50 export (82 values: 9 `USE` + 73 `FIX`;
 parameter set (`docs/SENSITIVITY_STUDY.md` §7.3). The P1c exact-protocol
 convergence gate found the default mesh unconverged and confirmed the
 pre-declared `rp_480` mesh `MESH_CONVERGED` (13/13 pass, EIS mesh-only,
-synthetic); prerequisite P2 is met, while the T2 five-seed fit is **not yet
-run** (`docs/SENSITIVITY_STUDY.md` §12.5). Owner decision C on
+synthetic); prerequisite P2 is met, and the T2 five-seed stage-specific converged synthetic fit has completed (4/14 `CALIBRATE` within 10 % and 8/14 within 25 % on the common intersection across all 5 seeds; synthetic method diagnostic, not identifiability or validation, `docs/SENSITIVITY_STUDY.md` §12.5). Owner decision C on
 `neg_particle_diffusivity` (conditional `CALIBRATE`) stands with prerequisites
 pending, so the committed dossier records `FIX` / `UNOBSERVABLE` under rule 10
 (`docs/D_NEG_ACTION_DECISION.md`).
@@ -118,6 +117,11 @@ pip install "parallm-pybamm[ecosystem] @ https://github.com/bruhpika/ParaLLM-PyB
 pip install "git+https://github.com/bruhpika/ParaLLM-PyBaMM.git"
 ```
 
+The wheel URLs above are the published `v0.1.0-beta.1` release assets; the
+current source version is `0.2.0b1` (`v0.2.0-beta.1` tag), and the next PyPI
+publish is owner-blocked (`docs/DECISION_RECORD_2026-12-13.md` §D-1). For the
+current code use `pip install -e .` or the git URL above.
+
 For a reproducible, pinned developer setup use the lockfiles in `requirements/`
 (`core.lock`, `ecosystem-py312.lock`); see `docs/INSTALLATION.md`. Core verified
 on CPython 3.14.8; the ecosystem stack (PyBOP 26.10, PyProBE-Data 2.6.1,
@@ -146,7 +150,8 @@ Core workflow:
 | Evidence | `parallm extract paper.pdf --out DIR --parameter NAME` |
 | Validation | `parallm validate candidates.json --documents DIR [--strict]` |
 | Provenance | `parallm evidence list/inspect/report`, `parallm explain PARAMETER` |
-| Assembly | `parallm assemble --target YAML --registry JSON --out DIR [--gate FILE]` |
+| Promotion | `parallm promote VALIDATED --review REVIEW --out NEW_REGISTRY` |
+| Assembly | `parallm assemble --target YAML --registry JSON --out DIR [--gate FILE]`, `parallm resolve --assembly DIR --parameter ID --decision USE\|FIX --reason TEXT --evidence TEXT --reviewer NAME --out NEW_FILE` |
 | Calibration | `parallm calibrate report`, `parallm calibrate synthetic --config YAML --out DIR` |
 | Export | `parallm export --format json\|pybamm --from PATH --output FILE` |
 | Simulation | `parallm simulate --config YAML --out DIR` |
@@ -213,8 +218,8 @@ examples below.
 ```
 
 Expected outputs and limitations: `docs/QUICKSTART.md`. **The core software
-scope measured 900 passed, 25 skipped, 3 deselected, 1 xfailed (2026-12-17) in
-a freshly created core `.venv` (CPython 3.12.3).** Benchmark tests are opt-in via
+scope measured 1103 passed, 9 skipped, 3 deselected, 1 xfailed (2026-12-31) in
+`.venv` (CPython 3.14.10) at commit `550439f`.** Benchmark tests are opt-in via
 `-m benchmark`.
 
 ## Results

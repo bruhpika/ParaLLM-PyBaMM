@@ -126,17 +126,10 @@ jobs:
         run: |
           set -euo pipefail
           if [ "${RESEARCH_MODE}" = "true" ]; then
-            cat > "$RUNNER_TEMP/task.txt" <<'TASK'
-            - [ ] RESEARCH MODE (owner-approved one-off): execute staged-identifiability follow-ups T1-T3/T5 (synthetic only, no real-data calibration, no gate/registry/dossier writes).
-              - context: read docs/SENSITIVITY_STUDY.md (§9-§11), benchmarks/sensitivity/staged_fit_extension.py, configs/p2/staged_fit_extension.yaml, src/pybamm_closed_loop/calibration/staged.py, src/pybamm_closed_loop/calibration/identifiability.py, src/pybamm_closed_loop/calibration/kinetics.py.
-              - T2 (profiles): add `profile_likelihood_1d`/staged-profile helper in calibration/staged.py (re-fit remaining scales via fit_scale_block while fixing one param on grid; deterministic numpy-only). Add benchmark benchmarks/sensitivity/profile_weak_params.py + config configs/p2/profile_weak_params.yaml targeting Cation transference number, Separator Bruggeman coefficient (electrolyte), Negative particle diffusivity [m2.s-1] (negative control), and Positive electrode Bruggeman coefficient (electrolyte). Run it and write results/sensitivity/profiles_weak_params/{report.json,summary.md,manifest.json} with bounded/flat/one-sided verdict + Δchi2≈3.84 threshold. Respect rule 7 (no identifiability claim).
-              - T1 (multiseed): add pure aggregation `aggregate_multiseed_reports` and a small runner benchmarks/sensitivity/staged_fit_extension_multiseed.py + config configs/p2/staged_fit_extension_multiseed.yaml (seeds [20261226,20261227,20261228,20261229,20261230]) that reuses run_staged_fit_extension per seed; run it and write results/sensitivity/staged_fit_extension_multiseed/{report.json,summary.md,manifest.json} with mean±std per-parameter rel_error_pct, within-10/25% counts, Stage-D |corr|/cond, held-out RMSE. Keep per-seed reports under the same folder.
-              - T3 (Stage-E ablation): add benchmarks/sensitivity/stage_e_ablation.py + config configs/p2/stage_e_ablation.yaml comparing CC (0.5/1/2C baseline) vs pulse-rest discharge (1C/2C pulse then rest windows around ~10s-300s transport/relaxation) vs combined, fitting the 4 electrolyte-transport params with same bounds/starts/noise. Run and write results/sensitivity/stage_e_ablation/{report.json,summary.md,manifest.json}. Only recommend (do not auto-apply) a Stage-E config change.
-              - T5: add src/pybamm_closed_loop/calibration/readiness.py with pure `build_readiness_report` and a unit test; generate results/sensitivity/calibration_readiness.{json,md} from assembly CALIBRATE list + staged extension EIS report (no invented data gaps; mark D_neg gate1 unmet / TEC no GITT/pulse / no approved experimental dataset as stated facts).
-              - tests/docs: add/update unit tests for new pure helpers; run ruff + pytest -q -m "not benchmark and not characterization". Update docs/SENSITIVITY_STUDY.md (new section for T1-T3/T5) and CHANGELOG.md and results/README.md. Do NOT touch data/, .github/, AGENTS.md, tests/baselines/, docs/DECISION_RECORD_*, gate/registry/dossier decision records, or any approved export. No parameter writes. No real-data calibration. Synthetic only (rules 7/8).
-              - verify: python -m pytest -q -m "not benchmark and not characterization" && python -m ruff check src tests benchmarks/sensitivity
-            TASK
-            echo "has_task=true" >> "$GITHUB_OUTPUT"
+            # The owner-approved one-off research task (T1-T3/T5) is complete
+            # and TODO.md has no unchecked tasks; nothing left to dispatch.
+            echo "Research-mode task already completed; no unchecked TODO tasks." >> "$GITHUB_STEP_SUMMARY"
+            echo "has_task=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           TASK_BLOCK="$(awk '/^- \[ \] / && !found {found=1; print; next} found && /^[[:space:]]/ {print; next} found {exit}' TODO.md || true)"

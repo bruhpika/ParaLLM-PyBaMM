@@ -458,6 +458,13 @@ v0.3 (2026-11-27, merged from three isolated worktrees):** multi-chemistry
 target specs (`configs/v3/`, `docs/V3_CHEMISTRY_COVERAGE.md`), forward observables
 (`pybamm_engine/observables.py`, `multi_observable_fim`, `docs/FORWARD_OBSERVABLES.md`),
 first-party parameter-set candidate (`results/v03/param_set/`,
-`docs/FIRST_PARTY_PARAMETER_SET.md`). **Next proposed milestone:** observable-
-augmented observability diagnostic for `neg_particle_diffusivity` (roadmap §7
-item 7) — diagnostic only, no decision change.
+`docs/FIRST_PARTY_PARAMETER_SET.md`). **Landed as synthetic follow-up diagnostics**
+(2026-11-27 to 2026-12-29): observable-augmented `neg_particle_diffusivity`
+FIM/recovery/profile dry-runs (`results/observables/`,
+`docs/D_NEG_ACTION_DECISION.md`) and the P1c five-seed stage-specific converged
+staged fit (`results/sensitivity/staged_fit_extension_multiseed_converged/`,
+`docs/SENSITIVITY_STUDY.md` §12.5) — all synthetic, no decision change.
+**Still open:** D_neg decision C's four prerequisites (licensed §2.7 GITT
+dataset, synthetic joint recovery on that data, closed profile likelihood,
+pre-declared calibration/validation split), experimental data acquisition,
+and PyPI publish.

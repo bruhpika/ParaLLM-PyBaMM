@@ -3,9 +3,10 @@
 No release, push, tag or public asset update is performed without explicit
 owner approval. This checklist is the evidence required before requesting one.
 
-**Verification pass: 2026-12-13** (Linux, CPython 3.14.10 `.venv`, commit
-`733f6e3` + this pass). Every checked item is backed by a command run or a
-named test; unchecked items are genuinely outstanding.
+**Verification pass: 2026-12-31** (Linux, CPython 3.14.10 `.venv`, commit
+`550439f`). Earlier 2026-12-13 counts (commit `733f6e3`) are retained as
+historical notes. Every checked item is backed by a command run or a named
+test; unchecked items are genuinely outstanding.
 
 ## Code and architecture
 
@@ -30,12 +31,12 @@ named test; unchecked items are genuinely outstanding.
 ## Testing
 
 - [x] `.venv/bin/python -m pytest -q` passes (unit + integration +
-      characterization). **858 passed, 8 skipped, 1 xfailed** (867 items),
-      CPython 3.14.10, 2026-12-13. CI matrix: py3.10/3.11/3.12 and ecosystem
-      py3.12 green on the same commit.
+      characterization). **1106 passed, 9 skipped, 1 xfailed** (1116 items),
+      CPython 3.14.10, 2026-12-31 at `550439f`. (Historical 2026-12-13 pass at
+      `733f6e3`: 858 passed, 8 skipped, 1 xfailed.)
 - [x] `.venv/bin/python -m pytest -q -m "not benchmark and not characterization"`
       passes; pre-existing failures are reported separately.
-      (**855 passed, 8 skipped, 3 deselected, 1 xfailed**; no pre-existing
+      (**1103 passed, 9 skipped, 3 deselected, 1 xfailed**; no pre-existing
       failures. The 3 deselected items are the local numeric-baseline gates in
       `tests/characterization/`.)
 - [x] New CLI tests cover help/version, init, status, doctor, projects,
@@ -94,12 +95,13 @@ named test; unchecked items are genuinely outstanding.
       with the declared bounds, incl. the deliberate `pybop==26.10` pin;
       regenerating local environments remains the owner's step.)
 - [x] `[project.scripts] parallm = pybamm_closed_loop.cli:main` is unchanged.
-- [x] Build/install verified in a clean environment for each supported Python
-      version. (CI `build + wheel smoke test` job builds sdist+wheel and
-      smoke-tests the installed wheel on the matrix; locally verified with a
-      clean-venv install of the wheel on CPython 3.14 — `parallm --help` /
-      `--version` work. Supported versions are 3.10–3.15 core, 3.10–3.12
-      ecosystem.)
+- [x] Build/install verified in a clean environment on the CI matrix and
+      locally on CPython 3.14. (CI `build + wheel smoke test` builds
+      sdist+wheel and smoke-tests the installed wheel on py3.12; local
+      clean-venv wheel install on CPython 3.14 ran `parallm --help` /
+      `--version`. `pyproject.toml` declares core 3.10–3.15 and ecosystem
+      3.10–3.12; **CI core matrix currently covers 3.10–3.12 only** — the
+      3.13–3.15 core cells are declared supported but not CI-verified.)
 - [ ] Cross-platform smoke test (Linux, macOS, Windows terminal) recorded,
       including redirected output and `NO_COLOR`. **OUTSTANDING** — only Linux
       is available in this environment; the owner must run this before a

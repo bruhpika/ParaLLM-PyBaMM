@@ -85,9 +85,10 @@ appears:
   rubric's usefulness.
 - The 0.958 figure was measured under **rubric v2** (`results/v2/applicability/`
   records `rubric_version: rubric-v2`). It does **not** validate the current
-  rubric v5 decision path, which adds cell/chemistry-specific transfer guards,
-  makes `current_function` cell-specific, and changes some decisions to
-  `REVIEW`. No new expert-agreement study has been run for v4 or v5.
+  rubric-v6 decision path (the current CLI default), which adds
+  cell/chemistry-specific transfer guards, makes `current_function`
+  cell-specific, and changes some decisions to `REVIEW`. No new
+  expert-agreement study has been run for v4, v5 or v6.
 
 ## 4c. Association discipline — what it can and cannot do
 

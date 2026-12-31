@@ -200,7 +200,7 @@ Human approval and deterministic validation are different decisions and are repo
 |---|---|---|
 | `ACCEPTED` (the model's "validated" state) | deterministic review accepted the record | Eligible; state recorded verbatim. |
 | `NEEDS_REVIEW` / pending | review not closed | Eligible **only with an explicit human approval**, and the entry is flagged `validation.disposition: "approved_with_pending_validation"` plus a limitation. A future `--validation-policy strict` would skip these; that flag is a proposed option, not current behaviour. |
-| `REJECTED` | deterministic validation rejected the record | **Fail closed by default.** Skip and record `skipped[].reason = VALIDATION_REJECTED`. Even a gate approval must not silently override: require an explicit override with a recorded reason and approver (open decision §10). |
+| `REJECTED` | deterministic validation rejected the record | **Fail closed by default.** Skip and record `skipped[].reason = VALIDATION_REJECTED`. Even a gate approval must not silently override: skip-with-reason is terminal, with **no override flag, ever** (decision D-6, `docs/DECISION_RECORD_2026-12-13.md` §D-6; §10 item 3 closed). |
 | `UNKNOWN` / unrecognised string | data-integrity problem | Fail closed for `ATTESTED`; for `UNVERIFIED`, include with `validation.state = UNKNOWN` and a limitation. |
 | Missing field | no validation state recorded | `NOT_RECORDED` for direct inputs; for registry-backed values, join from the registry by `canonical_id`. If still absent, include with `NOT_RECORDED` and a limitation (never silently accepted as validated). |
 | No validation run at all | `validate` is a standalone command; results are not persisted | `validation.results = NOT_PERFORMED`, `validation.state` from registry when available. |
@@ -270,7 +270,8 @@ Impact of the proposal:
 
 ## 9. Test plan
 
-All tests are **to be added**, not part of this proposal.
+*Proposal-era wording (historical):* this section listed tests "to be added";
+the regression suite was subsequently implemented (see §11).
 
 **Unit (trust and status)**
 
@@ -303,7 +304,7 @@ All tests are **to be added**, not part of this proposal.
 
 1. **Strong attestation:** add `[PROPOSED] manifest.outputs_sha256["pybamm_export.json"]` in `assemble`. Without it, manifest-based attestation is weak (values could be edited after assembly). Recommended: add the hash; it is a one-line manifest extension and does not move the gate.
 2. **Dossier approval (M1):** stamp gate approvals onto dossiers so `report.json` is self-contained. Until then, the gate file is the only authoritative approval source. Recommended: yes.
-3. **REJECTED + human approval:** fail closed by default. Decide whether an explicit `--override-rejected --reason …` with recorded approver is permissible, and whether it requires two approvers.
+3. **REJECTED + human approval — CLOSED (D-6, 2026-12-13):** **no override, ever.** Skip-with-reason is terminal; no `--override-rejected` flag exists or will be added (`docs/DECISION_RECORD_2026-12-13.md` §D-6).
 4. **NEEDS_REVIEW default:** include with explicit flag (recommended, preserves current scientific practice of human escalation), or skip by default with an opt-in. Decide before implementing `--validation-policy strict`.
 5. **Quote storage:** full verbatim quote (faithful but large) versus quote hash plus locator. Recommended: keep the quote, since dossiers are designed to be self-defending.
 6. **v2 default timing:** one release of opt-in v2, then flip the default; confirm the owner accepts the deprecation window.
