@@ -38,7 +38,7 @@ This proposal changes only the **export artifact** (to version 2). The CLI respo
 | P3 | The artifact carries only `value`, `unit`, `pybamm_names`; no origin, source document, locator, quote, traceability, quote-verification, validation, approval, calibration or conditions. | `export.py:181`; `docs/CLI.md:183–188` documents no artifact schema. |
 | P4 | `validation_state` is written by seeding (`registry/seed.py:1252,1309`) and stored (`registry/store.py:151`) but never read by assembly or export. A `REJECTED` record assembled with a gate and exported normally. | empirical reproduction in a temp directory. |
 | P5 | Re-exporting an existing artifact (`parameters` entries are dicts) yields `{}` with `complete: true`, exit 0. | `export.py:125–128` filters to numeric values only; reproduced. |
-| P6 | An intentionally empty export (`{}` with no gate) and a failure-looking empty export are not distinguished; `complete: true` is reported for the former. | committed `reports/assembly/pybamm_export.json` and `manifest.json` (`n_approved: 0`, `n_exported: 0`). |
+| P6 | An intentionally empty export (`{}` with no gate) and a failure-looking empty export are not distinguished; `complete: true` is reported for the former. | locally generated `reports/assembly/pybamm_export.json` and `manifest.json` (`n_approved: 0`, `n_exported: 0`; `reports/` is gitignored, regenerable via `parallm assemble`). |
 | P7 | Dossier `approval.status` remains `pending` even for gate-approved values (audit M1), so dossiers cannot serve as the approval source. | `assembly/dossier.py:54–59`; `assemble.py:97–113`. |
 | P8 | PyBaMM overlay has no units or provenance and is indistinguishable from a native PyBaMM set (audit M4). | `export.py:174`. |
 
@@ -222,7 +222,7 @@ The current `--gate` behaviour for registry-list sources remains unchanged.
 |---|---|---|
 | `COMPLETE` | `n_requested > 0`, `n_exported == n_requested`, no skips or limitations | Exit 0; `approved_only` reflects attestation. |
 | `PARTIAL` | `n_exported > 0` and (`n_skipped > 0` or limitations exist) | Exit 0, but `export.status = PARTIAL`, `skipped[]` populated and a warning printed. Already partially implemented; make the reason explicit. |
-| `INTENTIONALLY_EMPTY` | Attested assembly with no gate/zero approvals (`manifest.n_approved == 0`, `pybamm_export.json == {}`) | Exit 0, artifact written, status explicit, `approved_only = false`, `approval_basis = not_applicable`. Never described as an ordinary successful populated export. This is the committed `reports/assembly` case. |
+| `INTENTIONALLY_EMPTY` | Attested assembly with no gate/zero approvals (`manifest.n_approved == 0`, `pybamm_export.json == {}`) | Exit 0, artifact written, status explicit, `approved_only = false`, `approval_basis = not_applicable`. Never described as an ordinary successful populated export. This is the locally generated `reports/assembly` case (gitignored, regenerable via `parallm assemble`). |
 | `EMPTY_AFTER_FILTERING` | `n_requested > 0` but every value was filtered (validation rejected, no mapped name, etc.) | Exit 2 (`E404`), **no file written**, same guard as the current PyBaMM path. |
 | `EMPTY_UNVERIFIED` | Direct JSON input with zero usable values | Exit 2 (`E2xx`) unless an explicit `--allow-empty-unverified` override is given. |
 | `INVALID_INPUT` | Malformed JSON, unsupported shape, unknown `schema_version`, contradictory manifest | Exit 2 (`E2xx`/`E404`), no file written, actionable message. |
