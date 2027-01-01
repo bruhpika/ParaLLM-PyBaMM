@@ -10,6 +10,7 @@ sha256, so reruns are offline and deterministic once the cache exists.
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 from typing import Any, Iterable, Mapping, Sequence
 
@@ -192,20 +193,52 @@ def dense_search(
 
 
 def reciprocal_rank_fusion(
-    rankings: Iterable[Sequence[str]], *, k: int = 60
+    rankings: Iterable[Sequence[str]],
+    *,
+    k: int = 60,
+    weights: Sequence[float] | None = None,
 ) -> list[str]:
-    """RRF over ranked id lists; stable and deterministic."""
+    """Weighted RRF over ranked id lists; stable and deterministic.
+
+    ``weights`` is aligned with ``rankings`` and defaults to all ones, which
+    reproduces the historical unweighted RRF exactly. Weights need not sum to
+    one because RRF scores are only used for ranking; negative or non-finite
+    weights are rejected. Ties are broken by id for determinism.
+    """
+    ranking_lists = [list(ranking) for ranking in rankings]
+    if weights is None:
+        weight_list = [1.0] * len(ranking_lists)
+    else:
+        weight_list = [float(w) for w in weights]
+        if len(weight_list) != len(ranking_lists):
+            raise ValueError(
+                f"weights length {len(weight_list)} does not match "
+                f"{len(ranking_lists)} rankings"
+            )
+        if any(not math.isfinite(w) or w < 0 for w in weight_list):
+            raise ValueError("RRF weights must be finite and non-negative")
+    if k < 0:
+        raise ValueError("RRF k must be non-negative")
     scores: dict[str, float] = {}
-    for ranking in rankings:
+    for ranking, weight in zip(ranking_lists, weight_list, strict=True):
+        if weight == 0:
+            continue
         for rank, item_id in enumerate(ranking, 1):
-            scores[item_id] = scores.get(item_id, 0.0) + 1.0 / (k + rank)
+            scores[item_id] = scores.get(item_id, 0.0) + weight / (k + rank)
     return sorted(scores, key=lambda sid: (-scores[sid], sid))
 
 
 def hybrid_ids(
-    bm25_ids: Sequence[str], dense_ids: Sequence[str], *, k: int = 60
+    bm25_ids: Sequence[str],
+    dense_ids: Sequence[str],
+    *,
+    k: int = 60,
+    weights: Sequence[float] | None = None,
 ) -> list[str]:
-    return reciprocal_rank_fusion([list(bm25_ids), list(dense_ids)], k=k)
+    """Fuse BM25 and dense rankings (equal weights by default)."""
+    return reciprocal_rank_fusion(
+        [list(bm25_ids), list(dense_ids)], k=k, weights=weights
+    )
 
 
 def document_sha256(root: str | Path, document_id: str) -> str | None:
