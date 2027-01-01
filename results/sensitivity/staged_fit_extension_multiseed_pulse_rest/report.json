@@ -1,0 +1,389 @@
+{
+  "schema": "pybamm_closed_loop.staged_fit_multiseed.v1",
+  "label": "SYNTHETIC multiseed aggregate (rule 7/8; not identifiability/validation proof)",
+  "scope_flags": {
+    "synthetic_only": true,
+    "experimental_validation_claimed": false,
+    "identifiability_proven": false,
+    "registry_values_written": false,
+    "dossier_decisions_changed": false
+  },
+  "n_seeds": 5,
+  "seeds": [
+    20261226,
+    20261227,
+    20261228,
+    20261229,
+    20261230
+  ],
+  "min_seeds": 5,
+  "n_common_within_10pct": 4,
+  "n_common_within_25pct": 6,
+  "common_within_10pct_names": [
+    "Maximum concentration in positive electrode [mol.m-3]",
+    "Negative electrode OCP [V]",
+    "Negative electrode exchange-current density [A.m-2]",
+    "Positive electrode OCP [V]"
+  ],
+  "common_within_25pct_names": [
+    "Electrolyte conductivity [S.m-1]",
+    "Maximum concentration in positive electrode [mol.m-3]",
+    "Negative electrode Bruggeman coefficient (electrolyte)",
+    "Negative electrode OCP [V]",
+    "Negative electrode exchange-current density [A.m-2]",
+    "Positive electrode OCP [V]"
+  ],
+  "per_seed_within_10pct_counts": [
+    12,
+    4,
+    5,
+    6,
+    9
+  ],
+  "per_seed_within_25pct_counts": [
+    14,
+    7,
+    8,
+    9,
+    12
+  ],
+  "per_seed_within_10pct_stats": {
+    "mean": 7.2,
+    "std": 2.925747767665559,
+    "max": 12.0
+  },
+  "per_seed_within_25pct_stats": {
+    "mean": 10.0,
+    "std": 2.6076809620810595,
+    "max": 14.0
+  },
+  "summary": {
+    "n_params": 14,
+    "n_mean_within_10pct": 5,
+    "n_mean_within_25pct": 10,
+    "held_out_staged_mean_rmse_V_mean": 0.003624168551192967,
+    "held_out_staged_mean_rmse_V_std": 0.0012701780168022626,
+    "stage_d_max_abs_corr_mean": 0.6254906434569107,
+    "stage_d_condition_number_mean": 9.936808430978903
+  },
+  "parameters": [
+    {
+      "name": "Maximum concentration in positive electrode [mol.m-3]",
+      "n": 5,
+      "rel_error_pct_mean": 0.14091461542977926,
+      "rel_error_pct_std": 0.05004023829453551,
+      "rel_error_pct_max": 0.1954990220209256,
+      "n_within_10pct": 5,
+      "n_within_25pct": 5
+    },
+    {
+      "name": "Positive electrode OCP [V]",
+      "n": 5,
+      "rel_error_pct_mean": 0.031186345830632144,
+      "rel_error_pct_std": 0.011164968347747616,
+      "rel_error_pct_max": 0.04867174148821627,
+      "n_within_10pct": 5,
+      "n_within_25pct": 5
+    },
+    {
+      "name": "Negative electrode OCP [V]",
+      "n": 5,
+      "rel_error_pct_mean": 1.4479797683173676,
+      "rel_error_pct_std": 0.8443742026636123,
+      "rel_error_pct_max": 2.489881578596235,
+      "n_within_10pct": 5,
+      "n_within_25pct": 5
+    },
+    {
+      "name": "Positive particle diffusivity [m2.s-1]",
+      "n": 5,
+      "rel_error_pct_mean": 17.656375936593168,
+      "rel_error_pct_std": 12.272066267399216,
+      "rel_error_pct_max": 33.687458745494396,
+      "n_within_10pct": 2,
+      "n_within_25pct": 3
+    },
+    {
+      "name": "Positive electrode exchange-current density [A.m-2]",
+      "n": 5,
+      "rel_error_pct_mean": 21.11941612512154,
+      "rel_error_pct_std": 8.113830817757174,
+      "rel_error_pct_max": 29.72828509409536,
+      "n_within_10pct": 1,
+      "n_within_25pct": 3
+    },
+    {
+      "name": "Negative electrode exchange-current density [A.m-2]",
+      "n": 5,
+      "rel_error_pct_mean": 1.7467433903974716,
+      "rel_error_pct_std": 0.93361010123388,
+      "rel_error_pct_max": 2.923080766203682,
+      "n_within_10pct": 5,
+      "n_within_25pct": 5
+    },
+    {
+      "name": "Electrolyte diffusivity [m2.s-1]",
+      "n": 5,
+      "rel_error_pct_mean": 26.163888732285052,
+      "rel_error_pct_std": 14.791455170587456,
+      "rel_error_pct_max": 42.35487921441913,
+      "n_within_10pct": 1,
+      "n_within_25pct": 2
+    },
+    {
+      "name": "Electrolyte conductivity [S.m-1]",
+      "n": 5,
+      "rel_error_pct_mean": 10.86614980576067,
+      "rel_error_pct_std": 6.355921309046848,
+      "rel_error_pct_max": 21.544006673414454,
+      "n_within_10pct": 3,
+      "n_within_25pct": 5
+    },
+    {
+      "name": "Cation transference number",
+      "n": 5,
+      "rel_error_pct_mean": 48.6703717520076,
+      "rel_error_pct_std": 26.281796406859808,
+      "rel_error_pct_max": 73.72715951482378,
+      "n_within_10pct": 1,
+      "n_within_25pct": 1
+    },
+    {
+      "name": "Thermodynamic factor",
+      "n": 5,
+      "rel_error_pct_mean": 41.38401282203027,
+      "rel_error_pct_std": 21.858370161021647,
+      "rel_error_pct_max": 66.66666666628872,
+      "n_within_10pct": 0,
+      "n_within_25pct": 1
+    },
+    {
+      "name": "Negative electrode Bruggeman coefficient (electrolyte)",
+      "n": 5,
+      "rel_error_pct_mean": 4.788397983614705,
+      "rel_error_pct_std": 4.09395687438091,
+      "rel_error_pct_max": 10.233078081802146,
+      "n_within_10pct": 4,
+      "n_within_25pct": 5
+    },
+    {
+      "name": "Positive electrode Bruggeman coefficient (electrolyte)",
+      "n": 5,
+      "rel_error_pct_mean": 14.530196978594608,
+      "rel_error_pct_std": 10.000540032004155,
+      "rel_error_pct_max": 26.427620910733907,
+      "n_within_10pct": 2,
+      "n_within_25pct": 4
+    },
+    {
+      "name": "Separator Bruggeman coefficient (electrolyte)",
+      "n": 5,
+      "rel_error_pct_mean": 34.876839850454736,
+      "rel_error_pct_std": 19.07465542632665,
+      "rel_error_pct_max": 54.54528938621503,
+      "n_within_10pct": 1,
+      "n_within_25pct": 2
+    },
+    {
+      "name": "Positive electrode conductivity [S.m-1]",
+      "n": 5,
+      "rel_error_pct_mean": 16.48568209904588,
+      "rel_error_pct_std": 8.741521309853496,
+      "rel_error_pct_max": 30.12398036083887,
+      "n_within_10pct": 1,
+      "n_within_25pct": 4
+    }
+  ],
+  "config_path": "configs/p2/staged_fit_extension_multiseed_pulse_rest.yaml",
+  "config_sha256": "edd2179001d1429f50488abf86eb2c2b3f54447ba8b76a03b8230661216eb937",
+  "base_config": "configs/p2/staged_fit_extension_pulse_rest.yaml",
+  "base_config_path": "configs/p2/staged_fit_extension_pulse_rest.yaml",
+  "base_config_sha256": "f169cd5101647748e0470bc374292bde0d08c08baed7b7ea484a154f1e04ef42",
+  "wrapper_numerics": null,
+  "resumed_seeds": [],
+  "solved_seeds": [
+    20261226,
+    20261227,
+    20261228,
+    20261229,
+    20261230
+  ],
+  "per_seed": [
+    {
+      "seed": 20261226,
+      "runtime_s": 1696.9619829839976,
+      "report_path": "results/sensitivity/staged_fit_extension_multiseed_pulse_rest/seeds/seed20261226",
+      "summary": {
+        "n_calibrate": 14,
+        "within_10pct": 12,
+        "within_25pct": 14,
+        "within_10pct_names": [
+          "Cation transference number",
+          "Electrolyte conductivity [S.m-1]",
+          "Electrolyte diffusivity [m2.s-1]",
+          "Maximum concentration in positive electrode [mol.m-3]",
+          "Negative electrode Bruggeman coefficient (electrolyte)",
+          "Negative electrode OCP [V]",
+          "Negative electrode exchange-current density [A.m-2]",
+          "Positive electrode Bruggeman coefficient (electrolyte)",
+          "Positive electrode OCP [V]",
+          "Positive electrode conductivity [S.m-1]",
+          "Positive electrode exchange-current density [A.m-2]",
+          "Positive particle diffusivity [m2.s-1]"
+        ],
+        "not_within_10pct_names": [
+          "Separator Bruggeman coefficient (electrolyte)",
+          "Thermodynamic factor"
+        ]
+      },
+      "numerics": {
+        "source": "pybamm_default",
+        "var_pts": null,
+        "rtol": null,
+        "atol": null,
+        "eis_var_pts": null
+      }
+    },
+    {
+      "seed": 20261227,
+      "runtime_s": 2077.736879079999,
+      "report_path": "results/sensitivity/staged_fit_extension_multiseed_pulse_rest/seeds/seed20261227",
+      "summary": {
+        "n_calibrate": 14,
+        "within_10pct": 4,
+        "within_25pct": 7,
+        "within_10pct_names": [
+          "Maximum concentration in positive electrode [mol.m-3]",
+          "Negative electrode OCP [V]",
+          "Negative electrode exchange-current density [A.m-2]",
+          "Positive electrode OCP [V]"
+        ],
+        "not_within_10pct_names": [
+          "Cation transference number",
+          "Electrolyte conductivity [S.m-1]",
+          "Electrolyte diffusivity [m2.s-1]",
+          "Negative electrode Bruggeman coefficient (electrolyte)",
+          "Positive electrode Bruggeman coefficient (electrolyte)",
+          "Positive electrode conductivity [S.m-1]",
+          "Positive electrode exchange-current density [A.m-2]",
+          "Positive particle diffusivity [m2.s-1]",
+          "Separator Bruggeman coefficient (electrolyte)",
+          "Thermodynamic factor"
+        ]
+      },
+      "numerics": {
+        "source": "pybamm_default",
+        "var_pts": null,
+        "rtol": null,
+        "atol": null,
+        "eis_var_pts": null
+      }
+    },
+    {
+      "seed": 20261228,
+      "runtime_s": 2000.4153214260004,
+      "report_path": "results/sensitivity/staged_fit_extension_multiseed_pulse_rest/seeds/seed20261228",
+      "summary": {
+        "n_calibrate": 14,
+        "within_10pct": 5,
+        "within_25pct": 8,
+        "within_10pct_names": [
+          "Maximum concentration in positive electrode [mol.m-3]",
+          "Negative electrode Bruggeman coefficient (electrolyte)",
+          "Negative electrode OCP [V]",
+          "Negative electrode exchange-current density [A.m-2]",
+          "Positive electrode OCP [V]"
+        ],
+        "not_within_10pct_names": [
+          "Cation transference number",
+          "Electrolyte conductivity [S.m-1]",
+          "Electrolyte diffusivity [m2.s-1]",
+          "Positive electrode Bruggeman coefficient (electrolyte)",
+          "Positive electrode conductivity [S.m-1]",
+          "Positive electrode exchange-current density [A.m-2]",
+          "Positive particle diffusivity [m2.s-1]",
+          "Separator Bruggeman coefficient (electrolyte)",
+          "Thermodynamic factor"
+        ]
+      },
+      "numerics": {
+        "source": "pybamm_default",
+        "var_pts": null,
+        "rtol": null,
+        "atol": null,
+        "eis_var_pts": null
+      }
+    },
+    {
+      "seed": 20261229,
+      "runtime_s": 3286.7410897090012,
+      "report_path": "results/sensitivity/staged_fit_extension_multiseed_pulse_rest/seeds/seed20261229",
+      "summary": {
+        "n_calibrate": 14,
+        "within_10pct": 6,
+        "within_25pct": 9,
+        "within_10pct_names": [
+          "Electrolyte conductivity [S.m-1]",
+          "Maximum concentration in positive electrode [mol.m-3]",
+          "Negative electrode Bruggeman coefficient (electrolyte)",
+          "Negative electrode OCP [V]",
+          "Negative electrode exchange-current density [A.m-2]",
+          "Positive electrode OCP [V]"
+        ],
+        "not_within_10pct_names": [
+          "Cation transference number",
+          "Electrolyte diffusivity [m2.s-1]",
+          "Positive electrode Bruggeman coefficient (electrolyte)",
+          "Positive electrode conductivity [S.m-1]",
+          "Positive electrode exchange-current density [A.m-2]",
+          "Positive particle diffusivity [m2.s-1]",
+          "Separator Bruggeman coefficient (electrolyte)",
+          "Thermodynamic factor"
+        ]
+      },
+      "numerics": {
+        "source": "pybamm_default",
+        "var_pts": null,
+        "rtol": null,
+        "atol": null,
+        "eis_var_pts": null
+      }
+    },
+    {
+      "seed": 20261230,
+      "runtime_s": 2265.752220427996,
+      "report_path": "results/sensitivity/staged_fit_extension_multiseed_pulse_rest/seeds/seed20261230",
+      "summary": {
+        "n_calibrate": 14,
+        "within_10pct": 9,
+        "within_25pct": 12,
+        "within_10pct_names": [
+          "Electrolyte conductivity [S.m-1]",
+          "Maximum concentration in positive electrode [mol.m-3]",
+          "Negative electrode Bruggeman coefficient (electrolyte)",
+          "Negative electrode OCP [V]",
+          "Negative electrode exchange-current density [A.m-2]",
+          "Positive electrode Bruggeman coefficient (electrolyte)",
+          "Positive electrode OCP [V]",
+          "Positive particle diffusivity [m2.s-1]",
+          "Separator Bruggeman coefficient (electrolyte)"
+        ],
+        "not_within_10pct_names": [
+          "Cation transference number",
+          "Electrolyte diffusivity [m2.s-1]",
+          "Positive electrode conductivity [S.m-1]",
+          "Positive electrode exchange-current density [A.m-2]",
+          "Thermodynamic factor"
+        ]
+      },
+      "numerics": {
+        "source": "pybamm_default",
+        "var_pts": null,
+        "rtol": null,
+        "atol": null,
+        "eis_var_pts": null
+      }
+    }
+  ],
+  "runtime_s": 11327.613252426996
+}

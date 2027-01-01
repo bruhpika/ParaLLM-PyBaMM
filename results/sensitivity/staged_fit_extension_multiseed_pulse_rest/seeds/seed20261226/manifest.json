@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "run_id": "staged_fit_extension_pulse_rest",
+  "status": "synthetic_staged_fit_method_check_only",
+  "scientific_note": "Staged synthetic recovery is a workflow/method check under the generating model's assumptions. It is NOT experimental validation and does NOT prove parameter identifiability (rules 7 and 8). All 14 LG M50 CALIBRATE parameters are covered; no registry value or dossier decision is written or changed (rule 10).",
+  "pybamm_version": "26.8.0.0",
+  "python_version": "3.14.10",
+  "numerics": {
+    "source": "pybamm_default",
+    "var_pts": null,
+    "rtol": null,
+    "atol": null,
+    "eis_var_pts": null
+  },
+  "seed_override": 20261226,
+  "inputs": {
+    "config": {
+      "path": "configs/p2/staged_fit_extension_pulse_rest.yaml",
+      "sha256": "f169cd5101647748e0470bc374292bde0d08c08baed7b7ea484a154f1e04ef42"
+    },
+    "assembly_report": {
+      "path": "results/sensitivity/assembly_lgm50/report.json",
+      "sha256": "0cc757540634bfe9da4fec2857732bdecf06037ce31750f07915b3c1d913ba26"
+    }
+  },
+  "outputs": {
+    "report.json": "e01e56ff8a68ed26876fa5bdf539fede249c357bfa74b1574609290fa0ced5f9",
+    "summary.md": "1c4e3c54788997a93a27794b37b74fc92e0c6cf28cb9bf0720d66aeb266c533c"
+  },
+  "scope_flags": {
+    "synthetic_only": true,
+    "experimental_validation_claimed": false,
+    "identifiability_proven": false,
+    "registry_values_written": false,
+    "dossier_decisions_changed": false,
+    "all_14_calibrate_covered": true
+  }
+}

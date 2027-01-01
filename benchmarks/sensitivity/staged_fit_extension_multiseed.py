@@ -47,6 +47,7 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import platform
 import sys
 import tempfile
 import time
@@ -505,6 +506,7 @@ def main(argv: list[str] | None = None) -> int:
         "run_id": run_id,
         "status": "synthetic_staged_fit_multiseed_method_check_only",
         "pybamm_version": ext.installed_pybamm_version(),
+        "python_version": platform.python_version(),
         "min_seeds": min_seeds,
         "seeds": seeds,
         "resumed_seeds": resumed_seeds,

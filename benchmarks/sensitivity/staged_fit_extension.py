@@ -1435,6 +1435,8 @@ def run(
         "run_id": cfg["run_id"],
         "status": "synthetic_staged_fit_method_check_only",
         "scientific_note": SCIENTIFIC_NOTE,
+        "pybamm_version": installed_pybamm_version(),
+        "python_version": platform.python_version(),
         "numerics": effective_numerics(cfg),
         "seed_override": seed_override,
         "inputs": {

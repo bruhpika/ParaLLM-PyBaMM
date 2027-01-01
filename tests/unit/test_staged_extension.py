@@ -682,6 +682,7 @@ def test_multiseed_wrapper_main_no_temp_config_and_full_manifest(
     # full manifest: both config hashes, every output file, pybamm, scope flags
     manifest = _json.loads((run_dir / "manifest.json").read_text(encoding="utf-8"))
     assert manifest["pybamm_version"] == "0.0-stub"
+    assert manifest["python_version"]
     assert manifest["min_seeds"] == 5
     assert manifest["seeds"] == seeds
     assert manifest["inputs"]["wrapper_config"]["sha256"] == ms.sha256_file(
@@ -1592,3 +1593,77 @@ def test_derived_converged_config_loads_with_exact_per_stage_numerics() -> None:
         "eis_var_pts": None,
         "stage_key": "stage_d_kinetics",
     }
+
+
+def test_pulse_rest_configs_derive_with_only_stage_e_changed() -> None:
+    """New pulse-rest configs change only identity/Stage-E conditions vs converged."""
+    import copy
+
+    from pathlib import Path as _P
+
+    ext = _load_bench("staged_fit_extension")
+    ms = _load_bench("staged_fit_extension_multiseed")
+    cfg_dir = _P(__file__).resolve().parents[2] / "configs" / "p2"
+    base_conv = ext.load_config(cfg_dir / "staged_fit_extension_converged.yaml")
+    base_new = ext.load_config(cfg_dir / "staged_fit_extension_pulse_rest.yaml")
+    assert base_new["run_id"] == "staged_fit_extension_pulse_rest"
+    assert base_new["run_id"] != base_conv["run_id"]
+
+    expected = copy.deepcopy(base_conv)
+    expected["run_id"] = base_new["run_id"]
+    expected["stage_e_electrolyte_transport"]["conditions"] = [
+        {
+            "name": "low_soc_1C_pulse_rest",
+            "steps": [
+                "Discharge at 2C for 900 s",
+                "Rest for 60 s",
+                "Discharge at 1C for 60 s",
+                "Rest for 300 s",
+                "Discharge at 1C for 60 s",
+                "Rest for 300 s",
+            ],
+            "t_query": [0.0, 1680.0, 61],
+        }
+    ]
+    assert base_new == expected
+    # Stage-E bounds/starts/parameters and all numerics are unchanged
+    assert base_new["stage_e_electrolyte_transport"]["bounds_scale"] == (
+        base_conv["stage_e_electrolyte_transport"]["bounds_scale"]
+    )
+    assert base_new["stage_e_electrolyte_transport"]["multi_start"] == (
+        base_conv["stage_e_electrolyte_transport"]["multi_start"]
+    )
+    assert base_new["numerics_by_stage"] == base_conv["numerics_by_stage"]
+
+    # protocol matches the screen's low_soc_pulse_rest design verbatim
+    screen = ms.load_config(cfg_dir / "weak_param_protocol_screen.yaml")
+    design = next(d for d in screen["designs"] if d["name"] == "low_soc_pulse_rest")
+    assert base_new["stage_e_electrolyte_transport"]["conditions"] == (
+        design["conditions"]
+    )
+
+    wrapper_conv = ms.load_config(
+        cfg_dir / "staged_fit_extension_multiseed_converged.yaml"
+    )
+    wrapper_new = ms.load_config(
+        cfg_dir / "staged_fit_extension_multiseed_pulse_rest.yaml"
+    )
+    assert wrapper_new["run_id"] == "staged_fit_extension_multiseed_pulse_rest"
+    assert wrapper_new["base_config"] == (
+        "configs/p2/staged_fit_extension_pulse_rest.yaml"
+    )
+    assert wrapper_new["seeds"] == wrapper_conv["seeds"]
+    assert wrapper_new["min_seeds"] == wrapper_conv["min_seeds"] == 5
+    assert wrapper_new["classification_thresholds"] == (
+        wrapper_conv["classification_thresholds"]
+    )
+    assert wrapper_new.get("numerics") is None
+    assert wrapper_new["predeclared_comparison"]["baseline_run_id"] == (
+        "staged_fit_extension_multiseed_converged"
+    )
+    assert wrapper_new["predeclared_comparison"]["primary_metrics"] == [
+        "n_common_within_10pct",
+        "n_common_within_25pct",
+    ]
+    seeds, min_seeds = ms.resolve_run_plan(wrapper_new)
+    assert len(seeds) == min_seeds == 5

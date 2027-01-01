@@ -1137,3 +1137,59 @@ value, registry record, dossier decision or gate was written or changed (rule
 10). Manifest scope flags: `synthetic_only: true`,
 `experimental_validation_claimed: false`, `identifiability_proven: false`,
 `registry_values_written: false`, `dossier_decisions_changed: false`.
+
+### 12.8 Five-seed synthetic staged fit with low-SOC pulse-rest Stage E (synthetic, 2027-01-01)
+
+Artifact: `results/sensitivity/staged_fit_extension_multiseed_pulse_rest/`
+(`report.json`, `summary.md`, `manifest.json`, per-seed reports/manifests);
+new configs `configs/p2/staged_fit_extension_pulse_rest.yaml` (sha256
+`f169cd51…`) and `configs/p2/staged_fit_extension_multiseed_pulse_rest.yaml`
+(sha256 `edd21790…`). The base config derives from the committed converged
+config with **only** the Stage-E protocol replaced by the `low_soc_pulse_rest`
+design declared in `configs/p2/weak_param_protocol_screen.yaml`; all other
+keys — `numerics_by_stage` (`mesh_60` for B/C/E/F/G; Stage D `r_p=320` with
+`x_n=x_s=x_p=r_n=80`, `rtol=1e-5`, `atol=1e-7`), bounds, starts, truth scales,
+noise, seed and classification thresholds — are verbatim. No existing config
+was edited. The wrapper carries the **pre-declared comparison metric** (fixed
+before running): common-intersection within-10 %/25 % counts across all five
+seeds `[20261226..20261230]`, per-parameter mean ± std relative errors, and
+held-out RMSE against the committed five-seed baseline
+`results/sensitivity/staged_fit_extension_multiseed_converged/`. Runtime
+**11327.6 s** (PyBaMM 26.8.0.0 / Python 3.14.10); manifest binds both config
+hashes, all 22 output hashes, PyBaMM/Python versions and all scope flags (all
+verified).
+
+| metric | baseline (CC Stage E) | pulse-rest Stage E |
+|---|---:|---:|
+| common intersection within 10 % (5/5 seeds) | 4/14 | 4/14 |
+| common intersection within 25 % (5/5 seeds) | 8/14 | 6/14 |
+| per-seed within-10 % counts | [9, 4, 5, 9, 7] | [12, 4, 5, 6, 9] |
+| per-seed within-25 % counts | [13, 8, 8, 11, 11] | [14, 7, 8, 9, 12] |
+| held-out staged mean RMSE (mV) | 3.73 ± 1.33 | 3.62 ± 1.27 |
+
+| weak parameter (mean ± std rel. error %) | baseline | pulse-rest |
+|---|---:|---:|
+| Cation transference number | 52.18 ± 14.29 | 48.67 ± 26.28 |
+| Electrolyte diffusivity [m2.s-1] | 30.39 ± 9.09 | 26.16 ± 14.79 |
+| Separator Bruggeman coefficient (electrolyte) | 37.78 ± 22.03 | 34.88 ± 19.07 |
+| Thermodynamic factor | 34.97 ± 18.76 | 41.38 ± 21.86 |
+
+**Verdict:** under the pre-declared metrics the pulse-rest Stage-E protocol
+gives the same common-intersection within-10 % count (4/14), a **lower**
+common-intersection within-25 % count (6/14 vs 8/14; positive Bruggeman and
+positive conductivity are no longer within 25 % in every seed), slightly lower
+mean errors for electrolyte diffusivity, separator Bruggeman and cation
+transference (with larger cation std) but slightly higher thermodynamic-factor
+error, and held-out RMSE within one baseline std (3.62 ± 1.27 mV vs
+3.73 ± 1.33 mV). The run took longer (11327.6 s vs 7588.0 s). Stages B/C/D are
+identical to baseline by construction of the staged truth; differences in
+Stages E/F/G reflect the changed Stage-E protocol and its propagated prior.
+
+**Scope (rules 7/8/9/10):** synthetic protocol-design comparison only; **not**
+an identifiability proof (rule 7), **not** experimental validation (rule 8),
+and no calibration data used as independent validation (rule 9). **No config
+change was auto-applied**: no committed staged-fit config, parameter value,
+registry record, dossier decision or gate was written or changed (rule 10).
+Manifest scope flags: `synthetic_only: true`,
+`experimental_validation_claimed: false`, `identifiability_proven: false`,
+`registry_values_written: false`, `dossier_decisions_changed: false`.

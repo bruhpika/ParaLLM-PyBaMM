@@ -1,0 +1,49 @@
+# Multiseed staged-extension run with the Stage-E protocol replaced by the
+# `low_soc_pulse_rest` design from the approved protocol screen — SYNTHETIC
+# wrapper config (rules 7/8/9/10).
+#
+# Derived verbatim from configs/p2/staged_fit_extension_multiseed_converged.yaml:
+# only run_id, base_config and the pre-declared comparison block differ. The
+# base config is configs/p2/staged_fit_extension_pulse_rest.yaml, which is
+# itself derived from configs/p2/staged_fit_extension_converged.yaml with ONLY
+# Stage E's protocol changed; numerics, bounds, starts, truth scales, noise,
+# seed and classification thresholds are unchanged.
+#
+# SYNTHETIC protocol-design comparison only: not experimental validation
+# (rule 8), not an identifiability proof (rule 7), no registry/dossier/gate
+# writes (rule 10), and no config auto-applied to any existing configuration.
+#
+# Pre-declared comparison metric (fixed BEFORE any run of this config) against
+# the committed five-seed baseline artifact
+# results/sensitivity/staged_fit_extension_multiseed_converged/report.json:
+predeclared_comparison:
+  baseline_artifact: results/sensitivity/staged_fit_extension_multiseed_converged/report.json
+  baseline_run_id: staged_fit_extension_multiseed_converged
+  candidate_run_id: staged_fit_extension_multiseed_pulse_rest
+  primary_metrics:
+    - n_common_within_10pct
+    - n_common_within_25pct
+  secondary_metrics:
+    - per-parameter rel_error_pct mean +/- std vs baseline
+    - held_out_staged_mean_rmse_V mean +/- std vs baseline
+  direction: "higher common-intersection counts are better; lower per-parameter mean rel_error_pct and held-out RMSE are better"
+  verdict_rule: >-
+    Compare common-intersection within-10%/25% counts (parameters within the
+    threshold in EVERY seed) and per-parameter mean +/- std relative errors
+    against the committed baseline on the same five seeds [20261226..20261230].
+    Report any difference factually as a synthetic protocol-design comparison
+    signal only; no identifiability or experimental validation claim.
+# Recovery classification thresholds mirror the staged extension's declared
+# counts (within 10% / within 25%); require_common_all_seeds demands that a
+# parameter counts as recovered only if it meets the threshold in EVERY seed
+# (no seed-averaging away a failure). Supports --resume for checkpointed runs.
+run_id: staged_fit_extension_multiseed_pulse_rest
+base_config: configs/p2/staged_fit_extension_pulse_rest.yaml
+seeds: [20261226, 20261227, 20261228, 20261229, 20261230]
+min_seeds: 5
+
+# Recovery classification (percent rel. error vs declared synthetic truth).
+classification_thresholds:
+  within_10pct: 10.0
+  within_25pct: 25.0
+  require_common_all_seeds: true

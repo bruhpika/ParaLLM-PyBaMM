@@ -1,0 +1,233 @@
+# NEW SYNTHETIC protocol-design comparison config (rules 7/8/9/10).
+#
+# Derived verbatim from configs/p2/staged_fit_extension_converged.yaml: every
+# key, value and comment is unchanged except the distinct run_id (so this run
+# cannot overwrite committed artifacts under
+# results/sensitivity/staged_fit_extension_multiseed_converged/) and the
+# Stage-E protocol conditions, which are replaced by the `low_soc_pulse_rest`
+# design declared in configs/p2/weak_param_protocol_screen.yaml. All other
+# keys — numerics_by_stage, bounds, starts, truth scale factors, noise, seed —
+# are kept verbatim. No existing config is edited and no parameter value is
+# applied to any configuration or registry (rule 10).
+#
+# The protocol screen ranked `low_soc_pulse_rest` best on its pre-declared
+# local-FIM primary metric (max marginal relative SE 12.20 % vs 18.70 % for
+# cc_baseline). This config tests that design in the full staged synthetic fit
+# as a method diagnostic only — not an identifiability proof (rule 7) and not
+# experimental validation (rule 8).
+#
+# Stage-specific numerics are unchanged from the converged base config:
+#   - stages B/C/E/F/G: mesh_60 (passed T1 gate)
+#   - stage D (3C + 40-pt EIS): r_p=320 with x_n=x_s=x_p=r_n=80,
+#     rtol=1e-5/atol=1e-7 (passed full 13-condition MESH_CONVERGED gate)
+# Uniform r_p=480 meshes are deliberately avoided (documented OOM/SIGKILL).
+#
+# SYNTHETIC method check only: not experimental validation (rule 8), not an
+# identifiability proof (rule 7), no registry/dossier/gate writes (rule 10).
+# Synthetic staged recovery of the 14 LG M50 CALIBRATE parameters — SYNTHETIC.
+#
+# Extends the M3 staged method (configs/p2/staged_fit.yaml) to every parameter
+# whose committed assembly decision is CALIBRATE
+# (results/sensitivity/assembly_lgm50/report.json; 14 parameters). SYNTHETIC
+# only: model-generated data with declared noise/seed, a method check — not
+# experimental validation (rule 8) and not an identifiability proof (rule 7).
+# No registry value or dossier decision is written (rule 10).
+#
+# Each stage fits dimensionless positive scale factors on the installed
+# Chen2020 baseline with bounded multi-start scipy least_squares:
+#   scalar   -> scale * nominal absolute value
+#   function -> output multiplied by scale in memory (engine helper)
+# Progressive synthetic truth: a stage's data use declared truth for that stage
+# plus earlier stages (later stages nominal); the fit holds earlier stages at
+# their estimates, exposing staged error propagation.
+#
+# Run from the repo root (core .venv is sufficient; no PyBOP needed):
+#   .venv/bin/python benchmarks/sensitivity/staged_fit_extension.py \
+#       --config configs/p2/staged_fit_extension.yaml --out results/sensitivity
+
+run_id: staged_fit_extension_pulse_rest
+parameter_set: Chen2020
+model_name: DFN
+noise_sigma_V: 0.002
+seed: 20261226
+assembly_report: results/sensitivity/assembly_lgm50/report.json
+
+# The 4 registry entries the screen could not assess (no installed Chen2020
+# key / embedded in the exchange-current function). Documented, never invented.
+not_assessed_ids:
+  - neg_activation_energy
+  - pos_activation_energy
+  - neg_reaction_rate
+  - pos_reaction_rate
+
+# Deliberate synthetic ground truth: multiplicative study offsets from nominal
+# (not claims about a real cell), one per CALIBRATE parameter.
+truth_scale_factors:
+  Maximum concentration in positive electrode [mol.m-3]: 0.95
+  Positive electrode OCP [V]: 1.02
+  Negative electrode OCP [V]: 1.05
+  Positive particle diffusivity [m2.s-1]: 1.10
+  Positive electrode exchange-current density [A.m-2]: 1.20
+  Negative electrode exchange-current density [A.m-2]: 0.85
+  Electrolyte diffusivity [m2.s-1]: 1.25
+  Electrolyte conductivity [S.m-1]: 0.80
+  Cation transference number: 1.15
+  Thermodynamic factor: 1.20
+  Negative electrode Bruggeman coefficient (electrolyte): 1.20
+  Positive electrode Bruggeman coefficient (electrolyte): 0.90
+  Separator Bruggeman coefficient (electrolyte): 1.10
+  Positive electrode conductivity [S.m-1]: 0.75
+
+# Stage B — thermodynamics at C/20 (low rate; kinetics/transport not confounded).
+stage_b_thermodynamics:
+  parameters:
+    - Maximum concentration in positive electrode [mol.m-3]
+    - Positive electrode OCP [V]
+    - Negative electrode OCP [V]
+  conditions:
+    - name: C20_thermo
+      steps: ["Discharge at C/20 for 43200 s"]
+      t_query: [0.0, 43200.0, 145]
+  bounds_scale:
+    Maximum concentration in positive electrode [mol.m-3]: [0.7, 1.3]
+    Positive electrode OCP [V]: [0.8, 1.2]
+    Negative electrode OCP [V]: [0.8, 1.2]
+  multi_start:
+    - [1.0, 1.0, 1.0]
+    - [0.95, 1.02, 1.04]
+    - [1.05, 0.98, 0.97]
+  max_nfev: 60
+
+# Stage C — particle transport from the declared low-SOC GITT rest-relaxation
+# features (same protocol as M3). D_neg is the unobservable negative control.
+stage_c_particle_transport:
+  positive_parameter: Positive particle diffusivity [m2.s-1]
+  negative_control_parameter: Negative particle diffusivity [m2.s-1]
+  gitt:
+    current_A: 1.0
+    pulse_duration_s: 120.0
+    rest_duration_s: 180.0
+    n_pulses: 5
+    period_s: 30.0
+    initial_soc: 0.20
+  scale_bounds: [0.1, 10.0]
+  multi_start:
+    - [1.0]
+    - [0.5]
+    - [2.0]
+  max_nfev: 100
+
+# Stage D — kinetics: EIS + short 3C discharge (separates the j0 pair).
+# The prior-free kinetics_eis comparison showed 3C-only gives |corr|~0.996
+# (collinear) while EIS+3C gives |corr|~0.598 and cond 22.6->10.8. We keep a
+# trace-only ablation in the report for auditability.
+stage_d_kinetics:
+  mode: eis_plus_trace
+  parameters:
+    - Positive electrode exchange-current density [A.m-2]
+    - Negative electrode exchange-current density [A.m-2]
+  conditions:
+    - name: 3C_kinetics
+      steps: ["Discharge at 3C for 90 s"]
+      t_query: [0.0, 90.0, 61]
+  eis:
+    frequencies_Hz: [1.0e-2, 1.0e+4, 40]   # [f_min_Hz, f_max_Hz, n]
+    initial_soc: 0.5
+    noise_sigma_Z_Ohm: 1.0e-4
+  bounds_scale: [0.5, 2.0]
+  multi_start:
+    - [1.0, 1.0]
+    - [1.1, 0.9]
+    - [0.9, 1.1]
+  max_nfev: 60
+
+# Stage E — electrolyte transport using the `low_soc_pulse_rest` design from
+# configs/p2/weak_param_protocol_screen.yaml (discharge to lower SOC, then
+# pulses with 300 s rests), with earlier stages held at their estimates.
+stage_e_electrolyte_transport:
+  parameters:
+    - Electrolyte diffusivity [m2.s-1]
+    - Electrolyte conductivity [S.m-1]
+    - Cation transference number
+    - Thermodynamic factor
+  conditions:
+    - name: low_soc_1C_pulse_rest
+      steps: ["Discharge at 2C for 900 s", "Rest for 60 s", "Discharge at 1C for 60 s", "Rest for 300 s", "Discharge at 1C for 60 s", "Rest for 300 s"]
+      t_query: [0.0, 1680.0, 61]
+  bounds_scale: [0.5, 2.0]
+  multi_start:
+    - [1.0, 1.0, 1.0, 1.0]
+    - [1.1, 0.9, 1.05, 1.1]
+  max_nfev: 40
+
+# Stage F — microstructure/electronic from multi-rate discharges, with earlier
+# stages held at their estimates.
+stage_f_microstructure:
+  parameters:
+    - Negative electrode Bruggeman coefficient (electrolyte)
+    - Positive electrode Bruggeman coefficient (electrolyte)
+    - Separator Bruggeman coefficient (electrolyte)
+    - Positive electrode conductivity [S.m-1]
+  conditions:
+    - name: 0p5C_microstructure
+      steps: ["Discharge at 0.5C for 600 s"]
+      t_query: [0.0, 600.0, 31]
+    - name: 1C_microstructure
+      steps: ["Discharge at 1C for 300 s"]
+      t_query: [0.0, 300.0, 31]
+    - name: 2C_microstructure
+      steps: ["Discharge at 2C for 200 s"]
+      t_query: [0.0, 200.0, 31]
+  bounds_scale: [0.5, 2.0]
+  multi_start:
+    - [1.0, 1.0, 1.0, 1.0]
+    - [1.1, 0.95, 1.05, 0.8]
+  max_nfev: 40
+
+# Stage G — held-out-rate synthetic validation at the full declared truth.
+stage_g_held_out:
+  held_out:
+    - name: "0.5C"
+      steps: ["Discharge at 0.5C for 1200 s"]
+      t_query: [0.0, 1200.0, 61]
+    - name: "1C"
+      steps: ["Discharge at 1C for 600 s"]
+      t_query: [0.0, 600.0, 61]
+    - name: "2C"
+      steps: ["Discharge at 2C for 300 s"]
+      t_query: [0.0, 300.0, 61]
+  tolerance: 0.99
+
+# Pre-declared per-stage numerics (strictly validated by validate_numerics
+# at load time; unknown stage keys or invalid blocks raise ValueError).
+# mesh_60 passed every non-Stage-D protocol in
+# results/sensitivity/protocol_convergence_staged_extension/; Stage D keeps
+# r_p=320 because 3C_kinetics and EIS_stage_d only converged there
+# (protocol_convergence_rp320, 13/13 MESH_CONVERGED; EIS mesh-only by the
+# PyBaMM 26.8.0.0 API). Stages absent from this block fall back to the
+# top-level numerics (the base config declares none -> PyBaMM defaults).
+numerics_by_stage:
+  stage_b_thermodynamics:
+    var_pts: {x_n: 60, x_s: 60, x_p: 60, r_n: 60, r_p: 60}
+    rtol: 1.0e-4
+    atol: 1.0e-6
+  stage_c_particle_transport:
+    var_pts: {x_n: 60, x_s: 60, x_p: 60, r_n: 60, r_p: 60}
+    rtol: 1.0e-4
+    atol: 1.0e-6
+  stage_d_kinetics:
+    var_pts: {x_n: 80, x_s: 80, x_p: 80, r_n: 80, r_p: 320}
+    rtol: 1.0e-5
+    atol: 1.0e-7
+  stage_e_electrolyte_transport:
+    var_pts: {x_n: 60, x_s: 60, x_p: 60, r_n: 60, r_p: 60}
+    rtol: 1.0e-4
+    atol: 1.0e-6
+  stage_f_microstructure:
+    var_pts: {x_n: 60, x_s: 60, x_p: 60, r_n: 60, r_p: 60}
+    rtol: 1.0e-4
+    atol: 1.0e-6
+  stage_g_held_out:
+    var_pts: {x_n: 60, x_s: 60, x_p: 60, r_n: 60, r_p: 60}
+    rtol: 1.0e-4
+    atol: 1.0e-6

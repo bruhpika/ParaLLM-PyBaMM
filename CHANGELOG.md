@@ -8,6 +8,27 @@ documented with provenance.
 
 ## [Unreleased]
 
+### P2 — five-seed staged fit with low-SOC pulse-rest Stage E (synthetic, 2027-01-01)
+
+- Added new configs `configs/p2/staged_fit_extension_pulse_rest.yaml`
+  (`f169cd51…`, converged base with ONLY Stage-E protocol replaced by the
+  screen's `low_soc_pulse_rest` design) and
+  `configs/p2/staged_fit_extension_multiseed_pulse_rest.yaml` (`edd21790…`,
+  same 5 seeds, pre-declared comparison metric); existing configs untouched.
+  The multiseed manifest now also records `python_version` (per-seed manifests
+  record both `pybamm_version` and `python_version`).
+- Artifact `results/sensitivity/staged_fit_extension_multiseed_pulse_rest/{report.json,summary.md,manifest.json,seeds/...}`
+  with 22 verified output hashes, both config hashes, PyBaMM 26.8.0.0 / Python
+  3.14.10 and all scope flags; runtime 11327.6 s. vs committed baseline: common
+  intersection within 10 % 4/14 vs 4/14, within 25 % 6/14 vs 8/14, held-out
+  staged mean RMSE 3.62 ± 1.27 mV vs 3.73 ± 1.33 mV; weak-parameter mean errors
+  mixed (electrolyte diffusivity, separator Bruggeman, cation transference
+  lower; thermodynamic factor higher).
+- **Scope (rules 7/8/9/10):** synthetic protocol-design comparison only; no
+  identifiability/validation claim, no parameter values written, no
+  registry/dossier/gate writes, and no config auto-applied. Docs:
+  `docs/SENSITIVITY_STUDY.md` §12.8; index updated in `results/README.md`.
+
 ### P2 — weak-parameter protocol-design screening (synthetic, 2027-01-01)
 
 - Added new config `configs/p2/weak_param_protocol_screen.yaml` (`5125e888…`)
