@@ -1,0 +1,879 @@
+{
+  "schema": "pybamm_closed_loop.weak_param_protocol_screen.v1",
+  "run_id": "weak_param_protocol_screen",
+  "label": "SYNTHETIC \u2014 weak-parameter protocol-design screening (local FIM at truth; rule 7/8; not identifiability/validation proof; no config change applied)",
+  "scope_flags": {
+    "synthetic_only": true,
+    "experimental_validation_claimed": false,
+    "identifiability_proven": false,
+    "registry_values_written": false,
+    "dossier_decisions_changed": false
+  },
+  "config_path": "configs/p2/weak_param_protocol_screen.yaml",
+  "config_sha256": "5125e888a6c805bfcf60159fe5e64a9bd48c8b69b20d15a1f7b4592064267844",
+  "extension_config": "configs/p2/staged_fit_extension_converged.yaml",
+  "extension_config_sha256": "eb7a01e81b6296ce06937a7a3fc63eb80cf5aad13ef48e8d3a482160e4eb17a0",
+  "driver_sha256": "915d79ea227f5cba224edf647a90cc505c34920a1c4d5039346584835c911843",
+  "parameter_set": "Chen2020",
+  "model_name": "DFN",
+  "noise_sigma_V": 0.002,
+  "seed": 20261226,
+  "weak_parameters": [
+    "Cation transference number",
+    "Separator Bruggeman coefficient (electrolyte)",
+    "Thermodynamic factor",
+    "Electrolyte diffusivity [m2.s-1]"
+  ],
+  "truth_scales": {
+    "Cation transference number": 1.15,
+    "Separator Bruggeman coefficient (electrolyte)": 1.1,
+    "Thermodynamic factor": 1.2,
+    "Electrolyte diffusivity [m2.s-1]": 1.25
+  },
+  "prior_scales_held_fixed": {
+    "Electrolyte conductivity [S.m-1]": 0.8,
+    "Maximum concentration in positive electrode [mol.m-3]": 0.95,
+    "Negative electrode Bruggeman coefficient (electrolyte)": 1.2,
+    "Negative electrode OCP [V]": 1.05,
+    "Negative electrode exchange-current density [A.m-2]": 0.85,
+    "Positive electrode Bruggeman coefficient (electrolyte)": 0.9,
+    "Positive electrode OCP [V]": 1.02,
+    "Positive electrode conductivity [S.m-1]": 0.75,
+    "Positive electrode exchange-current density [A.m-2]": 1.2,
+    "Positive particle diffusivity [m2.s-1]": 1.1
+  },
+  "parameter_blocks": {
+    "electrolyte_transport": [
+      "Cation transference number",
+      "Thermodynamic factor",
+      "Electrolyte diffusivity [m2.s-1]"
+    ],
+    "microstructure": [
+      "Separator Bruggeman coefficient (electrolyte)"
+    ]
+  },
+  "finite_difference": {
+    "method": "central",
+    "relative_step": 0.01,
+    "delta_scales": {
+      "Cation transference number": 0.0115,
+      "Separator Bruggeman coefficient (electrolyte)": 0.011000000000000001,
+      "Thermodynamic factor": 0.012,
+      "Electrolyte diffusivity [m2.s-1]": 0.0125
+    }
+  },
+  "numerics": {
+    "var_pts": {
+      "x_n": 60,
+      "x_s": 60,
+      "x_p": 60,
+      "r_n": 60,
+      "r_p": 60
+    },
+    "rtol": 0.0001,
+    "atol": 1e-06
+  },
+  "numerics_source": "configs/p2/staged_fit_extension_converged.yaml mesh_60 (validated match)",
+  "scoring_rule": {
+    "parameterization": "dimensionless positive multiplicative scale factor around the declared truth scale",
+    "jacobian": "J_ij = (1/sigma) * d V_pred,i / d scale_j by central finite difference at truth (relative step 0.01), sigma = 2 mV",
+    "fim": "FIM = J^T J (noise-weighted, four weak parameters jointly free)",
+    "covariance": "pinv(FIM, rcond=1e-12)",
+    "singular_values": "SVD of J (noise-weighted sensitivities)",
+    "marginal_relative_se_pct": "100 * sqrt(cov_jj) / truth_scale_j",
+    "mean_abs_sensitivity": "mean_i |d V_pred,i / d scale_j| in mV per unit scale factor",
+    "block_aggregation": "mean |S| over the parameters in each declared parameter block",
+    "primary_metric": "max_marginal_relative_se_pct",
+    "primary_direction": "lower_is_better",
+    "secondary_metric": "condition_number",
+    "secondary_direction": "lower_is_better",
+    "verdict_rule": "rank designs by primary_metric ascending, tie-break secondary_metric ascending; lowest is a comparative local protocol-design signal only"
+  },
+  "designs": [
+    {
+      "design": "cc_baseline",
+      "description": "Constant-current discharges (0.5C/1C/2C), matching the Stage-E/F baseline protocol.",
+      "n_conditions": 3,
+      "conditions": [
+        {
+          "name": "0p5C",
+          "steps": [
+            "Discharge at 0.5C for 600 s"
+          ],
+          "n_points": 31,
+          "noise_seed": 721227657,
+          "clean_voltage_range_V": [
+            4.039176006398338,
+            4.119016212470699
+          ]
+        },
+        {
+          "name": "1C",
+          "steps": [
+            "Discharge at 1C for 300 s"
+          ],
+          "n_points": 31,
+          "noise_seed": 998530353,
+          "clean_voltage_range_V": [
+            3.9339394238661223,
+            4.060924729518716
+          ]
+        },
+        {
+          "name": "2C",
+          "steps": [
+            "Discharge at 2C for 200 s"
+          ],
+          "n_points": 31,
+          "noise_seed": 311921006,
+          "clean_voltage_range_V": [
+            3.7255614384446245,
+            3.9806041898234965
+          ]
+        }
+      ],
+      "n_residual_points": 93,
+      "truth_residual_chi2": 69.0641060683819,
+      "truth_residual_reduced_chi2": 0.7760011917795719,
+      "metrics": {
+        "max_marginal_relative_se_pct": 18.696815133939932,
+        "condition_number": 61.036467540378126,
+        "min_singular_value": 3.899480754455246,
+        "rank": 4,
+        "max_abs_offdiag_correlation": 0.8835741311551706
+      },
+      "fim_diagnostics": {
+        "fim": [
+          [
+            17649.442880188122,
+            -6165.960541217895,
+            -13971.1889131047,
+            21243.83582455509
+          ],
+          [
+            -6165.960541217895,
+            2186.252898055224,
+            4868.064326354352,
+            -7372.499646177915
+          ],
+          [
+            -13971.1889131047,
+            4868.064326354352,
+            11508.457352331852,
+            -16390.581682580832
+          ],
+          [
+            21243.83582455509,
+            -7372.499646177915,
+            -16390.581682580832,
+            26438.598012944018
+          ]
+        ],
+        "singular_values": [
+          238.01053049363682,
+          31.929426498972905,
+          9.952099826121996,
+          3.899480754455246
+        ],
+        "fim_eigenvalues": [
+          15.205950154370154,
+          99.04429094909557,
+          1019.4882765533096,
+          56649.01262586245
+        ],
+        "rank": 4,
+        "condition_number": 61.036467540378126,
+        "covariance": [
+          [
+            0.02649688324913403,
+            0.026669993116475117,
+            0.009867204131256312,
+            -0.007736480860294874
+          ],
+          [
+            0.02666999311647436,
+            0.042298078434479774,
+            0.006518957840783879,
+            -0.005593370566363554
+          ],
+          [
+            0.009867204131256588,
+            0.0065189578407844236,
+            0.005170413816683125,
+            -0.0029052281896513677
+          ],
+          [
+            -0.007736480860294906,
+            -0.005593370566363813,
+            -0.002905228189651291,
+            0.0028933843900493758
+          ]
+        ],
+        "parameter_correlation_matrix": [
+          [
+            1.0000000000000002,
+            0.7966456488309404,
+            0.8430125986357258,
+            -0.8835741311551669
+          ],
+          [
+            0.7966456488309177,
+            1.0,
+            0.44081381989234536,
+            -0.5056036570782383
+          ],
+          [
+            0.8430125986357493,
+            0.4408138198923822,
+            0.9999999999999998,
+            -0.751129001627339
+          ],
+          [
+            -0.8835741311551706,
+            -0.5056036570782616,
+            -0.7511290016273192,
+            1.0
+          ]
+        ],
+        "max_abs_offdiag_correlation": 0.8835741311551706,
+        "min_singular_value": 3.899480754455246,
+        "max_marginal_relative_se_pct": 18.696815133939932,
+        "per_parameter": {
+          "Cation transference number": {
+            "truth_scale": 1.15,
+            "marginal_se_scale": 0.16277863265531514,
+            "marginal_relative_se_pct": 14.15466370915784,
+            "mean_abs_sensitivity_mV_per_unit_scale": 22.572250989106006
+          },
+          "Separator Bruggeman coefficient (electrolyte)": {
+            "truth_scale": 1.1,
+            "marginal_se_scale": 0.2056649664733393,
+            "marginal_relative_se_pct": 18.696815133939932,
+            "mean_abs_sensitivity_mV_per_unit_scale": 7.974437541716915
+          },
+          "Thermodynamic factor": {
+            "truth_scale": 1.2,
+            "marginal_se_scale": 0.07190558960667193,
+            "marginal_relative_se_pct": 5.992132467222661,
+            "mean_abs_sensitivity_mV_per_unit_scale": 20.07907768566496
+          },
+          "Electrolyte diffusivity [m2.s-1]": {
+            "truth_scale": 1.25,
+            "marginal_se_scale": 0.053790188603958025,
+            "marginal_relative_se_pct": 4.303215088316643,
+            "mean_abs_sensitivity_mV_per_unit_scale": 25.208511530621315
+          }
+        },
+        "blocks": {
+          "electrolyte_transport": {
+            "n_parameters": 3,
+            "mean_abs_sensitivity_mV_per_unit_scale": 22.619946735130764,
+            "max_marginal_relative_se_pct": 14.15466370915784
+          },
+          "microstructure": {
+            "n_parameters": 1,
+            "mean_abs_sensitivity_mV_per_unit_scale": 7.974437541716915,
+            "max_marginal_relative_se_pct": 18.696815133939932
+          }
+        }
+      },
+      "runtime_s": 24.67937847400026
+    },
+    {
+      "design": "low_soc_pulse_rest",
+      "description": "Discharge to lower SOC (2C for 900 s), then short pulses with 300 s rests.",
+      "n_conditions": 1,
+      "conditions": [
+        {
+          "name": "low_soc_1C_pulse_rest",
+          "steps": [
+            "Discharge at 2C for 900 s",
+            "Rest for 60 s",
+            "Discharge at 1C for 60 s",
+            "Rest for 300 s",
+            "Discharge at 1C for 60 s",
+            "Rest for 300 s"
+          ],
+          "n_points": 61,
+          "noise_seed": 603278586,
+          "clean_voltage_range_V": [
+            3.3039371436169995,
+            3.9806041898234965
+          ]
+        }
+      ],
+      "n_residual_points": 61,
+      "truth_residual_chi2": 59.451770975126195,
+      "truth_residual_reduced_chi2": 1.0430135258794069,
+      "metrics": {
+        "max_marginal_relative_se_pct": 12.204395565801336,
+        "condition_number": 79.6178803950898,
+        "min_singular_value": 5.189309384713553,
+        "rank": 4,
+        "max_abs_offdiag_correlation": 0.9015750355832517
+      },
+      "fim_diagnostics": {
+        "fim": [
+          [
+            46450.68138271287,
+            -12732.887414775343,
+            -32998.9007493546,
+            67146.50050447052
+          ],
+          [
+            -12732.887414775343,
+            3591.7501816616486,
+            8934.848918398118,
+            -18393.14071387402
+          ],
+          [
+            -32998.9007493546,
+            8934.848918398118,
+            23911.82936930995,
+            -47395.19272181291
+          ],
+          [
+            67146.50050447052,
+            -18393.14071387402,
+            -47395.19272181291,
+            97721.03733388934
+          ]
+        ],
+        "singular_values": [
+          413.1618139252407,
+          27.925809648642186,
+          12.877655266237399,
+          5.189309384713553
+        ],
+        "fim_eigenvalues": [
+          26.92893189027604,
+          165.83400515606237,
+          779.8508445322201,
+          170702.68448599524
+        ],
+        "rank": 4,
+        "condition_number": 79.6178803950898,
+        "covariance": [
+          [
+            0.01969827660648641,
+            0.01336823876696406,
+            0.009007730363773106,
+            -0.006650188582829146
+          ],
+          [
+            0.013368238766963872,
+            0.016790645945603616,
+            0.005995573806898649,
+            -0.003117408183652533
+          ],
+          [
+            0.009007730363773106,
+            0.005995573806898737,
+            0.005202061857980501,
+            -0.002537912216049853
+          ],
+          [
+            -0.0066501885828291855,
+            -0.0031174081836526243,
+            -0.002537912216049867,
+            0.002762077976457656
+          ]
+        ],
+        "parameter_correlation_matrix": [
+          [
+            0.9999999999999998,
+            0.7350660690202689,
+            0.8898432404416372,
+            -0.9015750355832464
+          ],
+          [
+            0.7350660690202586,
+            1.0,
+            0.6415186633029872,
+            -0.4577643860353661
+          ],
+          [
+            0.8898432404416372,
+            0.6415186633029967,
+            1.0000000000000002,
+            -0.6695312813715696
+          ],
+          [
+            -0.9015750355832517,
+            -0.4577643860353795,
+            -0.6695312813715733,
+            1.0000000000000002
+          ]
+        ],
+        "max_abs_offdiag_correlation": 0.9015750355832517,
+        "min_singular_value": 5.189309384713553,
+        "max_marginal_relative_se_pct": 12.204395565801336,
+        "per_parameter": {
+          "Cation transference number": {
+            "truth_scale": 1.15,
+            "marginal_se_scale": 0.14035054900671537,
+            "marginal_relative_se_pct": 12.204395565801336,
+            "mean_abs_sensitivity_mV_per_unit_scale": 43.47445885600416
+          },
+          "Separator Bruggeman coefficient (electrolyte)": {
+            "truth_scale": 1.1,
+            "marginal_se_scale": 0.1295787248957313,
+            "marginal_relative_se_pct": 11.779884081430117,
+            "mean_abs_sensitivity_mV_per_unit_scale": 11.93422494601991
+          },
+          "Thermodynamic factor": {
+            "truth_scale": 1.2,
+            "marginal_se_scale": 0.07212532050521855,
+            "marginal_relative_se_pct": 6.01044337543488,
+            "mean_abs_sensitivity_mV_per_unit_scale": 32.98903535147885
+          },
+          "Electrolyte diffusivity [m2.s-1]": {
+            "truth_scale": 1.25,
+            "marginal_se_scale": 0.052555475228159204,
+            "marginal_relative_se_pct": 4.204438018252736,
+            "mean_abs_sensitivity_mV_per_unit_scale": 61.615917864944635
+          }
+        },
+        "blocks": {
+          "electrolyte_transport": {
+            "n_parameters": 3,
+            "mean_abs_sensitivity_mV_per_unit_scale": 46.02647069080922,
+            "max_marginal_relative_se_pct": 12.204395565801336
+          },
+          "microstructure": {
+            "n_parameters": 1,
+            "mean_abs_sensitivity_mV_per_unit_scale": 11.93422494601991,
+            "max_marginal_relative_se_pct": 11.779884081430117
+          }
+        }
+      },
+      "runtime_s": 25.15272398199886
+    },
+    {
+      "design": "long_relaxation_pulse_rest",
+      "description": "Pulse-rest protocol with 600 s rests to probe slower electrolyte relaxation.",
+      "n_conditions": 2,
+      "conditions": [
+        {
+          "name": "1C_pulse_rest_long",
+          "steps": [
+            "Discharge at 1C for 60 s",
+            "Rest for 600 s",
+            "Discharge at 1C for 60 s",
+            "Rest for 600 s"
+          ],
+          "n_points": 65,
+          "noise_seed": 1826911610,
+          "clean_voltage_range_V": [
+            4.00217019255377,
+            4.20019234815883
+          ]
+        },
+        {
+          "name": "2C_pulse_rest_long",
+          "steps": [
+            "Discharge at 2C for 30 s",
+            "Rest for 600 s",
+            "Discharge at 2C for 30 s",
+            "Rest for 600 s"
+          ],
+          "n_points": 63,
+          "noise_seed": 39762652,
+          "clean_voltage_range_V": [
+            3.910628392428028,
+            4.200099695422565
+          ]
+        }
+      ],
+      "n_residual_points": 128,
+      "truth_residual_chi2": 142.7884619623907,
+      "truth_residual_reduced_chi2": 1.1515198545354088,
+      "metrics": {
+        "max_marginal_relative_se_pct": 48.45949994467527,
+        "condition_number": 34.98500161535329,
+        "min_singular_value": 1.3628483793989816,
+        "rank": 4,
+        "max_abs_offdiag_correlation": 0.9823838507055546
+      },
+      "fim_diagnostics": {
+        "fim": [
+          [
+            756.6189770738773,
+            -210.8656628169365,
+            -832.6623406982756,
+            618.9136141927062
+          ],
+          [
+            -210.8656628169365,
+            89.2925463098854,
+            231.93872021200326,
+            -150.20172662568126
+          ],
+          [
+            -832.6623406982756,
+            231.93872021200326,
+            920.8813402569102,
+            -675.7017123967786
+          ],
+          [
+            618.9136141927062,
+            -150.20172662568126,
+            -675.7017123967786,
+            672.0380892067717
+          ]
+        ],
+        "singular_values": [
+          47.679252754754984,
+          11.747586012641381,
+          5.065242024424522,
+          1.3628483793989816
+        ],
+        "fim_eigenvalues": [
+          1.8573557052303908,
+          25.656676765996412,
+          138.00577712440705,
+          2273.3111432518117
+        ],
+        "rank": 4,
+        "condition_number": 34.98500161535329,
+        "covariance": [
+          [
+            0.3105657345889356,
+            0.02222152504709189,
+            0.263097705003346,
+            -0.01651704001361023
+          ],
+          [
+            0.02222152504709151,
+            0.03654413687637006,
+            0.007113004455041426,
+            -0.0051454563184316696
+          ],
+          [
+            0.263097705003346,
+            0.007113004455041729,
+            0.2309500991783795,
+            -0.0085009890622274
+          ],
+          [
+            -0.016517040013610235,
+            -0.005145456318431693,
+            -0.008500989062227392,
+            0.007002031159311918
+          ]
+        ],
+        "parameter_correlation_matrix": [
+          [
+            1.0,
+            0.2085874802446204,
+            0.9823838507055546,
+            -0.3541958208777492
+          ],
+          [
+            0.20858748024461685,
+            0.9999999999999998,
+            0.07742570164919196,
+            -0.3216644173329791
+          ],
+          [
+            0.9823838507055546,
+            0.07742570164919527,
+            1.0,
+            -0.21139677682731856
+          ],
+          [
+            -0.35419582087774926,
+            -0.32166441733298057,
+            -0.21139677682731833,
+            1.0000000000000002
+          ]
+        ],
+        "max_abs_offdiag_correlation": 0.9823838507055546,
+        "min_singular_value": 1.3628483793989816,
+        "max_marginal_relative_se_pct": 48.45949994467527,
+        "per_parameter": {
+          "Cation transference number": {
+            "truth_scale": 1.15,
+            "marginal_se_scale": 0.5572842493637655,
+            "marginal_relative_se_pct": 48.45949994467527,
+            "mean_abs_sensitivity_mV_per_unit_scale": 1.9979174276329157
+          },
+          "Separator Bruggeman coefficient (electrolyte)": {
+            "truth_scale": 1.1,
+            "marginal_se_scale": 0.19116520833135422,
+            "marginal_relative_se_pct": 17.378655302850383,
+            "mean_abs_sensitivity_mV_per_unit_scale": 0.5945366420029989
+          },
+          "Thermodynamic factor": {
+            "truth_scale": 1.2,
+            "marginal_se_scale": 0.4805726783519632,
+            "marginal_relative_se_pct": 40.04772319599694,
+            "mean_abs_sensitivity_mV_per_unit_scale": 2.066256836507434
+          },
+          "Electrolyte diffusivity [m2.s-1]": {
+            "truth_scale": 1.25,
+            "marginal_se_scale": 0.08367814027159015,
+            "marginal_relative_se_pct": 6.694251221727212,
+            "mean_abs_sensitivity_mV_per_unit_scale": 2.3369061934569446
+          }
+        },
+        "blocks": {
+          "electrolyte_transport": {
+            "n_parameters": 3,
+            "mean_abs_sensitivity_mV_per_unit_scale": 2.133693485865765,
+            "max_marginal_relative_se_pct": 48.45949994467527
+          },
+          "microstructure": {
+            "n_parameters": 1,
+            "mean_abs_sensitivity_mV_per_unit_scale": 0.5945366420029989,
+            "max_marginal_relative_se_pct": 17.378655302850383
+          }
+        }
+      },
+      "runtime_s": 33.104539776999445
+    },
+    {
+      "design": "combined",
+      "description": "Combined CC discharges plus long-relaxation pulse-rest.",
+      "n_conditions": 3,
+      "conditions": [
+        {
+          "name": "1C",
+          "steps": [
+            "Discharge at 1C for 300 s"
+          ],
+          "n_points": 31,
+          "noise_seed": 1753047091,
+          "clean_voltage_range_V": [
+            3.9339394238661223,
+            4.060924729518716
+          ]
+        },
+        {
+          "name": "2C",
+          "steps": [
+            "Discharge at 2C for 200 s"
+          ],
+          "n_points": 31,
+          "noise_seed": 1301974644,
+          "clean_voltage_range_V": [
+            3.7255614384446245,
+            3.9806041898234965
+          ]
+        },
+        {
+          "name": "1C_pulse_rest_long",
+          "steps": [
+            "Discharge at 1C for 60 s",
+            "Rest for 600 s",
+            "Discharge at 1C for 60 s",
+            "Rest for 600 s"
+          ],
+          "n_points": 65,
+          "noise_seed": 148289674,
+          "clean_voltage_range_V": [
+            4.00217019255377,
+            4.20019234815883
+          ]
+        }
+      ],
+      "n_residual_points": 127,
+      "truth_residual_chi2": 127.36584308909988,
+      "truth_residual_reduced_chi2": 1.0354946592609746,
+      "metrics": {
+        "max_marginal_relative_se_pct": 15.662183080667058,
+        "condition_number": 53.46284584305475,
+        "min_singular_value": 4.398742598078131,
+        "rank": 4,
+        "max_abs_offdiag_correlation": 0.8895017496787488
+      },
+      "fim_diagnostics": {
+        "fim": [
+          [
+            17309.749207521643,
+            -6037.789775383708,
+            -13517.473022075463,
+            20838.13745300043
+          ],
+          [
+            -6037.789775383708,
+            2148.4961752160198,
+            4703.089957216395,
+            -7220.404149789383
+          ],
+          [
+            -13517.473022075463,
+            4703.089957216395,
+            10909.616590337993,
+            -15853.974023872543
+          ],
+          [
+            20838.13745300043,
+            -7220.404149789383,
+            -15853.974023872543,
+            26044.75285995433
+          ]
+        ],
+        "singular_values": [
+          235.16929742432927,
+          31.6138323169247,
+          9.44632477583459,
+          4.398742598078131
+        ],
+        "fim_eigenvalues": [
+          19.348936444135,
+          89.23305177055153,
+          999.4343937626206,
+          55304.598451052654
+        ],
+        "rank": 4,
+        "condition_number": 53.46284584305475,
+        "covariance": [
+          [
+            0.024561974579552233,
+            0.019632970160368825,
+            0.011447654501343593,
+            -0.0072404989635580464
+          ],
+          [
+            0.019632970160368714,
+            0.029681781441132357,
+            0.005729460432269775,
+            -0.003991796605510097
+          ],
+          [
+            0.011447654501343694,
+            0.005729460432269899,
+            0.0069663128881542625,
+            -0.0033302306621092377
+          ],
+          [
+            -0.007240498963557997,
+            -0.003991796605510086,
+            -0.003330230662109179,
+            0.00269761582390876
+          ]
+        ],
+        "parameter_correlation_matrix": [
+          [
+            0.9999999999999999,
+            0.7271255181691205,
+            0.8751517922165278,
+            -0.8895017496787488
+          ],
+          [
+            0.7271255181691164,
+            1.0,
+            0.39844396642859214,
+            -0.4461011808555723
+          ],
+          [
+            0.8751517922165356,
+            0.39844396642860075,
+            1.0,
+            -0.7682149888770795
+          ],
+          [
+            -0.8895017496787427,
+            -0.44610118085557116,
+            -0.768214988877066,
+            1.0
+          ]
+        ],
+        "max_abs_offdiag_correlation": 0.8895017496787488,
+        "min_singular_value": 4.398742598078131,
+        "max_marginal_relative_se_pct": 15.662183080667058,
+        "per_parameter": {
+          "Cation transference number": {
+            "truth_scale": 1.15,
+            "marginal_se_scale": 0.15672260392027768,
+            "marginal_relative_se_pct": 13.628052514806756,
+            "mean_abs_sensitivity_mV_per_unit_scale": 15.352192802079253
+          },
+          "Separator Bruggeman coefficient (electrolyte)": {
+            "truth_scale": 1.1,
+            "marginal_se_scale": 0.17228401388733766,
+            "marginal_relative_se_pct": 15.662183080667058,
+            "mean_abs_sensitivity_mV_per_unit_scale": 5.408249460838523
+          },
+          "Thermodynamic factor": {
+            "truth_scale": 1.2,
+            "marginal_se_scale": 0.08346444086049018,
+            "marginal_relative_se_pct": 6.955370071707516,
+            "mean_abs_sensitivity_mV_per_unit_scale": 13.01210252244116
+          },
+          "Electrolyte diffusivity [m2.s-1]": {
+            "truth_scale": 1.25,
+            "marginal_se_scale": 0.05193857741514259,
+            "marginal_relative_se_pct": 4.155086193211407,
+            "mean_abs_sensitivity_mV_per_unit_scale": 17.429280688349063
+          }
+        },
+        "blocks": {
+          "electrolyte_transport": {
+            "n_parameters": 3,
+            "mean_abs_sensitivity_mV_per_unit_scale": 15.26452533762316,
+            "max_marginal_relative_se_pct": 13.628052514806756
+          },
+          "microstructure": {
+            "n_parameters": 1,
+            "mean_abs_sensitivity_mV_per_unit_scale": 5.408249460838523,
+            "max_marginal_relative_se_pct": 15.662183080667058
+          }
+        }
+      },
+      "runtime_s": 32.993862049999734
+    }
+  ],
+  "verdict": {
+    "primary_metric": "max_marginal_relative_se_pct",
+    "primary_direction": "lower_is_better",
+    "secondary_metric": "condition_number",
+    "secondary_direction": "lower_is_better",
+    "ranking": [
+      {
+        "rank": 1,
+        "design": "low_soc_pulse_rest",
+        "primary_metric": "max_marginal_relative_se_pct",
+        "primary_value": 12.204395565801336,
+        "secondary_metric": "condition_number",
+        "secondary_value": 79.6178803950898
+      },
+      {
+        "rank": 2,
+        "design": "combined",
+        "primary_metric": "max_marginal_relative_se_pct",
+        "primary_value": 15.662183080667058,
+        "secondary_metric": "condition_number",
+        "secondary_value": 53.46284584305475
+      },
+      {
+        "rank": 3,
+        "design": "cc_baseline",
+        "primary_metric": "max_marginal_relative_se_pct",
+        "primary_value": 18.696815133939932,
+        "secondary_metric": "condition_number",
+        "secondary_value": 61.036467540378126
+      },
+      {
+        "rank": 4,
+        "design": "long_relaxation_pulse_rest",
+        "primary_metric": "max_marginal_relative_se_pct",
+        "primary_value": 48.45949994467527,
+        "secondary_metric": "condition_number",
+        "secondary_value": 34.98500161535329
+      }
+    ],
+    "winning_design": "low_soc_pulse_rest",
+    "comparative_signal_only": true,
+    "caveats": [
+      "Local linearisation at the declared synthetic truth only; no global search.",
+      "Model-generated synthetic traces with 2 mV noise; not experimental validation.",
+      "A smaller local FIM standard error does not prove parameter identifiability (rule 7).",
+      "No staged-fit config, registry value, dossier decision or gate was changed."
+    ]
+  },
+  "pybamm_version": "26.8.0.0",
+  "python_version": "3.14.10",
+  "runtime_s": 115.93335560200285
+}

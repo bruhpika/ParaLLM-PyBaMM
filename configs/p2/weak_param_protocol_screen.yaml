@@ -1,0 +1,110 @@
+# Synthetic protocol-design screening for the four weak / seed-sensitive
+# CALIBRATE parameters reported under the converged five-seed staged fit
+# (docs/SENSITIVITY_STUDY.md). NEW config only; no existing config is edited
+# and no parameter value, registry record, dossier decision or gate is changed.
+#
+# SYNTHETIC method diagnostic ONLY (scientific rules 7/8/9/10):
+#   - model-generated traces (DFN / Chen2020) with declared 2 mV Gaussian noise
+#     and deterministic seed;
+#   - local Fisher information (FIM) evaluated at the declared truth, NOT an
+#     identifiability proof, NOT experimental validation, and NOT applied to
+#     any staged-fit configuration.
+#
+# Pre-declared numerics = P1c converged mesh_60 for the Stage-E/F protocols
+# (configs/p2/staged_fit_extension_converged.yaml); avoids r_p=480 uniform
+# meshes (OOM risk documented in CHANGELOG P1c-T2).
+run_id: weak_param_protocol_screen
+extension_config: configs/p2/staged_fit_extension_converged.yaml
+parameter_set: Chen2020
+model_name: DFN
+noise_sigma_V: 0.002
+seed: 20261226
+
+# The four weak / seed-sensitive parameters from the converged 5-seed staged
+# fit (mean +/- std rel_error_pct): cation transference 52.18 +/- 14.29,
+# separator Bruggeman 37.78 +/- 22.03, thermodynamic factor 34.97 +/- 18.76,
+# electrolyte diffusivity 30.39 +/- 9.09. All other CALIBRATE parameters are
+# held at declared truth to isolate the local design matrix for these four.
+weak_parameters:
+  - Cation transference number
+  - Separator Bruggeman coefficient (electrolyte)
+  - Thermodynamic factor
+  - Electrolyte diffusivity [m2.s-1]
+
+parameter_blocks:
+  electrolyte_transport:
+    - Cation transference number
+    - Thermodynamic factor
+    - Electrolyte diffusivity [m2.s-1]
+  microstructure:
+    - Separator Bruggeman coefficient (electrolyte)
+
+finite_difference:
+  method: central
+  relative_step: 0.01
+
+# P1c converged mesh_60 numerics (checked at run time against the converged
+# extension config's Stage-E/F blocks; never r_p=480).
+numerics:
+  var_pts: {x_n: 60, x_s: 60, x_p: 60, r_n: 60, r_p: 60}
+  rtol: 1.0e-4
+  atol: 1.0e-6
+
+# Pre-declared scoring rule (fixed BEFORE any run; not tuned after results).
+scoring_rule:
+  parameterization: "dimensionless positive multiplicative scale factor around the declared truth scale"
+  jacobian: "J_ij = (1/sigma) * d V_pred,i / d scale_j by central finite difference at truth (relative step 0.01), sigma = 2 mV"
+  fim: "FIM = J^T J (noise-weighted, four weak parameters jointly free)"
+  covariance: "pinv(FIM, rcond=1e-12)"
+  singular_values: "SVD of J (noise-weighted sensitivities)"
+  marginal_relative_se_pct: "100 * sqrt(cov_jj) / truth_scale_j"
+  mean_abs_sensitivity: "mean_i |d V_pred,i / d scale_j| in mV per unit scale factor"
+  block_aggregation: "mean |S| over the parameters in each declared parameter block"
+  primary_metric: max_marginal_relative_se_pct
+  primary_direction: lower_is_better
+  secondary_metric: condition_number
+  secondary_direction: lower_is_better
+  verdict_rule: "rank designs by primary_metric ascending, tie-break secondary_metric ascending; lowest is a comparative local protocol-design signal only"
+
+# Candidate protocols. Condition strings are PyBaMM experiment steps passed
+# through the extension's engine wrappers; t_query = [start, stop, n].
+designs:
+  - name: cc_baseline
+    description: "Constant-current discharges (0.5C/1C/2C), matching the Stage-E/F baseline protocol."
+    conditions:
+      - name: 0p5C
+        steps: ["Discharge at 0.5C for 600 s"]
+        t_query: [0.0, 600.0, 31]
+      - name: 1C
+        steps: ["Discharge at 1C for 300 s"]
+        t_query: [0.0, 300.0, 31]
+      - name: 2C
+        steps: ["Discharge at 2C for 200 s"]
+        t_query: [0.0, 200.0, 31]
+  - name: low_soc_pulse_rest
+    description: "Discharge to lower SOC (2C for 900 s), then short pulses with 300 s rests."
+    conditions:
+      - name: low_soc_1C_pulse_rest
+        steps: ["Discharge at 2C for 900 s", "Rest for 60 s", "Discharge at 1C for 60 s", "Rest for 300 s", "Discharge at 1C for 60 s", "Rest for 300 s"]
+        t_query: [0.0, 1680.0, 61]
+  - name: long_relaxation_pulse_rest
+    description: "Pulse-rest protocol with 600 s rests to probe slower electrolyte relaxation."
+    conditions:
+      - name: 1C_pulse_rest_long
+        steps: ["Discharge at 1C for 60 s", "Rest for 600 s", "Discharge at 1C for 60 s", "Rest for 600 s"]
+        t_query: [0.0, 1320.0, 65]
+      - name: 2C_pulse_rest_long
+        steps: ["Discharge at 2C for 30 s", "Rest for 600 s", "Discharge at 2C for 30 s", "Rest for 600 s"]
+        t_query: [0.0, 1260.0, 63]
+  - name: combined
+    description: "Combined CC discharges plus long-relaxation pulse-rest."
+    conditions:
+      - name: 1C
+        steps: ["Discharge at 1C for 300 s"]
+        t_query: [0.0, 300.0, 31]
+      - name: 2C
+        steps: ["Discharge at 2C for 200 s"]
+        t_query: [0.0, 200.0, 31]
+      - name: 1C_pulse_rest_long
+        steps: ["Discharge at 1C for 60 s", "Rest for 600 s", "Discharge at 1C for 60 s", "Rest for 600 s"]
+        t_query: [0.0, 1320.0, 65]

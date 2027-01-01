@@ -8,6 +8,31 @@ documented with provenance.
 
 ## [Unreleased]
 
+### P2 — weak-parameter protocol-design screening (synthetic, 2027-01-01)
+
+- Added new config `configs/p2/weak_param_protocol_screen.yaml` (`5125e888…`)
+  and benchmark `benchmarks/sensitivity/weak_param_protocol_screen.py`
+  (existing configs untouched). Pre-declared local-FIM screening (central
+  differences at declared truth, 2 mV noise, seed 20261226, converged P1c
+  `mesh_60` numerics) of four candidate protocols for the four weak /
+  seed-sensitive parameters from the converged five-seed fit: CC baseline,
+  low-SOC pulse-rest, long-relaxation pulse-rest, combined. Primary metric
+  `max_marginal_relative_se_pct`; secondary condition number, fixed before
+  running.
+- Artifact `results/sensitivity/weak_param_protocol_screen/{report.json,summary.md,manifest.json}`
+  (input/output sha256s + driver/config/extension hashes verified; scope flags
+  `synthetic_only: true`, `experimental_validation_claimed: false`,
+  `identifiability_proven: false`, `registry_values_written: false`,
+  `dossier_decisions_changed: false`); runtime 115.9 s (PyBaMM 26.8.0.0 /
+  Python 3.14.10). Ranking: `low_soc_pulse_rest` 12.20 % max marginal rel SE <
+  `combined` 15.66 % < `cc_baseline` 18.70 % < `long_relaxation_pulse_rest`
+  48.46 %; all designs retain max |corr| 0.88–0.98.
+- **Scope (rules 7/8/9/10):** synthetic local protocol-design signal only; not
+  an identifiability proof, not experimental validation, and **no config
+  change applied**. Docs: `docs/SENSITIVITY_STUDY.md` §12.7; index updated in
+  `results/README.md`; added unit tests for config, FIM diagnostics and
+  ranking.
+
 ### P1b/P2 — converged 1D cost profiles with companion re-optimisation (synthetic, 2027-01-01)
 
 - Added new config `configs/p2/profile_weak_params_converged.yaml` (historical

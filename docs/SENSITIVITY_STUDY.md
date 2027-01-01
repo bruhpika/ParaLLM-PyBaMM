@@ -1083,3 +1083,57 @@ diagnostic only** — no identifiability proof (rule 7), no experimental
 validation (rule 8/9), no parameter value written, and no registry/dossier/gate
 decision changed (rule 10). Manifest verifies config/extension/driver and
 output sha256s with all scope flags intact.
+
+### 12.7 Weak-parameter protocol-design screening (synthetic, 2027-01-01)
+
+Artifact: `results/sensitivity/weak_param_protocol_screen/`
+(`report.json`, `summary.md`, `manifest.json`); new config
+`configs/p2/weak_param_protocol_screen.yaml` (sha256 `5125e888…`) and new
+benchmark `benchmarks/sensitivity/weak_param_protocol_screen.py` (no existing
+config, benchmark or parameter value was modified). Extension config
+`configs/p2/staged_fit_extension_converged.yaml` (sha256 `eb7a01e8…`) supplies
+the declared truth, inventory and P1c converged `mesh_60` numerics (verified
+equal to its Stage-E/F blocks; no `r_p=480` mesh). The **pre-declared scoring
+rule** (fixed in the config before running) compares candidate protocols for the
+four weak / seed-sensitive parameters from §12.5 — cation transference number,
+separator Bruggeman coefficient (electrolyte), thermodynamic factor and
+electrolyte diffusivity — using the local Fisher information matrix
+`FIM = J^T J` at the declared truth (central finite differences, relative step
+`0.01`, 2 mV declared noise, seed `20261226`), with all other `CALIBRATE`
+parameters held at truth. Primary metric: `max_marginal_relative_se_pct`
+(lower is better); secondary: condition number (lower is better). Marginal
+relative SE is `100 * sqrt(pinv(FIM)_jj) / truth_scale_j`; mean `|S|` per
+parameter block is the mean absolute sensitivity in mV per unit scale factor.
+Runtime **115.9 s** (PyBaMM 26.8.0.0 / Python 3.14.10); all input/output
+sha256s in `manifest.json` verified.
+
+| design | max marginal rel SE % | condition number | min singular value | max \|corr\| | runtime_s |
+|---|---:|---:|---:|---:|---:|
+| `cc_baseline` (0.5C/1C/2C) | 18.70 | 61.04 | 3.899 | 0.884 | 24.7 |
+| `low_soc_pulse_rest` | **12.20** | 79.62 | 5.189 | 0.902 | 25.2 |
+| `long_relaxation_pulse_rest` | 48.46 | 34.99 | 1.363 | 0.982 | 33.1 |
+| `combined` | 15.66 | 53.46 | 4.399 | 0.890 | 33.0 |
+
+**Verdict (comparative local protocol-design signal only):** under the
+pre-declared primary metric the ranking is `low_soc_pulse_rest` (12.20 %) <
+`combined` (15.66 %) < `cc_baseline` (18.70 %) < `long_relaxation_pulse_rest`
+(48.46 %). `low_soc_pulse_rest` reduces the worst local marginal relative SE
+for cation transference (12.20 % vs 14.15 % baseline) and separator Bruggeman
+(11.78 % vs 18.70 %), while thermodynamic factor (~6 %) and electrolyte
+diffusivity (~4 %) change little; its condition number is worse than the CC and
+combined designs (79.62 vs 61.04 / 53.46), and all designs retain high
+parameter correlation (max |corr| 0.88–0.98). The 600 s long-relaxation design
+has the lowest condition number but much smaller mean |S| and the worst
+marginal SE on cation transference and thermodynamic factor, so it ranks last
+on the primary metric. These are local FIM standard errors at truth, not the
+five-seed fit errors of §12.5, and are not expected-recovery predictions.
+
+**Scope (rules 7/8/9/10):** this is a **synthetic protocol-design signal**, not
+experimental validation (rule 8), not an identifiability proof (rule 7), and
+uses no calibration data as independent validation (rule 9). Local
+linearisation at truth only; multimodality and global nonlinearity are not
+assessed. **No config change was applied**: no staged-fit config, parameter
+value, registry record, dossier decision or gate was written or changed (rule
+10). Manifest scope flags: `synthetic_only: true`,
+`experimental_validation_claimed: false`, `identifiability_proven: false`,
+`registry_values_written: false`, `dossier_decisions_changed: false`.
