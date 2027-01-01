@@ -4,7 +4,7 @@
 
 | scope | Python | verified env | notes |
 |---|---|---|---|
-| Core (PyBaMM baseline, registry, offline/deterministic extraction) | **3.10–3.15** | CPython 3.14.8 (`.venv`) | `pyproject.toml`: `>=3.10,<3.16` |
+| Core (PyBaMM baseline, registry, offline/deterministic extraction) | **3.10–3.14** | CPython 3.14.8 (`.venv`) | `pyproject.toml`: `>=3.10,<3.15` (pinned `pybamm==26.8.0.0` requires `<3.15`) |
 | Full ecosystem (PyBOP, PyProBE-Data, SALib, pypdf, polars) | **3.10–3.12** (practical) | **CPython 3.12.16** (`.venv-ecosystem312`) | `PyProBE-Data` requires `python_version < 3.13`; pypdf/polars capped below unverified majors, PyBOP pinned to 26.10 (26.12 changed `Dataset` internals) |
 
 ## Pinned / verified versions (ecosystem env, CPython 3.12.16)
@@ -18,7 +18,7 @@ The PyBaMM engine refuses to run on a version mismatch.
 Package name `parallm-pybamm` (import: `pybamm_closed_loop`):
 
 ```bash
-# core (Python 3.10–3.15)
+# core (Python 3.10–3.14)
 pip install "git+https://github.com/bruhpika/ParaLLM-PyBaMM.git"
 
 # + ecosystem extras (use Python 3.10–3.12; PyProBE-Data < 3.13)

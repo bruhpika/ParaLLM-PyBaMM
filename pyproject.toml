@@ -4,7 +4,7 @@ version = "0.2.0b1"
 description = "PARALLM: LLM-assisted, provenance-grounded parameterization for PyBaMM (research beta)"
 readme = "README.md"
 license = "MIT"
-requires-python = ">=3.10,<3.16"
+requires-python = ">=3.10,<3.15"
 authors = [{name = "Harshith Bhardwaz Kenkary", email = "harshithkenkary@gmail.com"}]
 keywords = ["battery", "pybamm", "parameterization", "provenance", "electrochemistry"]
 classifiers = [

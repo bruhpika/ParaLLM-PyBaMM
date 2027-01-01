@@ -106,7 +106,7 @@ in `docs/`).
 
 Install the published `v0.1.0-beta.1` wheel from the
 [GitHub Release](https://github.com/bruhpika/ParaLLM-PyBaMM/releases/tag/v0.1.0-beta.1)
-(PyPI is not used). Package name: `parallm-pybamm` (Python 3.10–3.15 for the
+(PyPI is not used). Package name: `parallm-pybamm` (Python 3.10–3.14 for the
 core stack).
 
 ```bash
@@ -131,7 +131,7 @@ PyBaMM 26.8.0.0) on CPython 3.12.16.
 
 `parallm` is a production-oriented frontend to the existing engine. It adds
 Typer, Rich and Questionary; it does not duplicate extraction, validation or
-calibration logic. Requires Python 3.10–3.15.
+calibration logic. Requires Python 3.10–3.14 (pinned PyBaMM 26.8.0.0).
 
 ```bash
 pip install -e .                        # or install from the git URL above

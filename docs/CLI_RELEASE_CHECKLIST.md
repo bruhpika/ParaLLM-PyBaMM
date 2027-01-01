@@ -99,9 +99,11 @@ test; unchecked items are genuinely outstanding.
       locally on CPython 3.14. (CI `build + wheel smoke test` builds
       sdist+wheel and smoke-tests the installed wheel on py3.12; local
       clean-venv wheel install on CPython 3.14 ran `parallm --help` /
-      `--version`. `pyproject.toml` declares core 3.10–3.15 and ecosystem
-      3.10–3.12; CI now runs the core matrix on 3.10–3.15 and keeps the
-      ecosystem job on 3.12.)
+      `--version`. `pyproject.toml` declares core 3.10–3.14 (pinned
+      `pybamm==26.8.0.0` requires `>=3.10,<3.15`) and ecosystem 3.10–3.12;
+      CI runs the core matrix on 3.10–3.14 and keeps the ecosystem job on
+      3.12. Python 3.15 remains blocked until an owner-approved PyBaMM/PyBOP
+      upgrade (`docs/V4_RELEASE_PLAN.md`).)
 - [x] Hermetic TEC feasibility plumbing test runs in CI without the local
       Warwick archive. (`tests/unit/test_tec_feasibility_synthetic.py` parses
       `tests/fixtures/tec_feasibility/SYNTHETIC_placeholder_discharge.csv`, a

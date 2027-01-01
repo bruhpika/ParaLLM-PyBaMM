@@ -22,7 +22,7 @@ welcome, but scientific and provenance rules are **non-negotiable**.
 ## Development setup
 
 ```bash
-# Core (PyBaMM-only, CPython 3.10–3.15)
+# Core (PyBaMM-only, CPython 3.10–3.14)
 python3 -m venv .venv && .venv/bin/pip install -r requirements/core.lock && .venv/bin/pip install -e ".[dev]"
 # Full ecosystem (PyBOP/PyProBE/SALib/pypdf/polars) — verified on CPython 3.12.16
 python3.12 -m venv .venv-ecosystem312 && .venv-ecosystem312/bin/pip install -r requirements/ecosystem-py312.lock && .venv-ecosystem312/bin/pip install -e ".[dev,ecosystem]"

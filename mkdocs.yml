@@ -76,6 +76,7 @@ nav:
       - V2 private v4 benchmark: V2_PRIVATE_V4_BENCHMARK.md
       - V0.3 unstall plan (research proposal): V0.3_UNSTALL_PLAN.md
       - CLI release checklist: CLI_RELEASE_CHECKLIST.md
+      - V4 release plan: V4_RELEASE_PLAN.md
 markdown_extensions:
   - admonition
   - pymdownx.details
