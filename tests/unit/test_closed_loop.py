@@ -190,7 +190,7 @@ def test_recalibration_requires_approval():
     )
     try:
         approve_request(req, bad)
-        assert False, "expected mismatch"
+        raise AssertionError("expected mismatch")
     except ValueError as e:
         assert "binding mismatch" in str(e)
 

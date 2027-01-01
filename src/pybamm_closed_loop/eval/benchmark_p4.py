@@ -153,10 +153,7 @@ def _scale_factor(token: str) -> tuple[str, float]:
     if not m:
         return t, 1.0
     lead = ascii_fold(m.group(1)).replace(" ", "").lower()
-    if lead.startswith("10"):
-        factor = 10.0 ** float(lead[2:])
-    else:
-        factor = float(lead)
+    factor = 10.0 ** float(lead[2:]) if lead.startswith("10") else float(lead)
     return m.group(3), factor
 
 

@@ -123,7 +123,8 @@ def _rest_features(result: Any) -> np.ndarray:
         rel_t = t_rest - t_rest[0]
         v_rel = v_rest - v_rest[0]
         # Interpolate only within the observed rest window (no extrapolation).
-        grid = _GITT_REL_TIMES[_GITT_REL_TIMES <= rel_t[-1] + 1e-9]
+        # SIM300 misreads the all-caps constant as a Yoda condition.
+        grid = _GITT_REL_TIMES[_GITT_REL_TIMES <= rel_t[-1] + 1e-9]  # noqa: SIM300
         feats.extend(np.interp(grid, rel_t, v_rel).tolist())
     return np.asarray(feats, dtype=float)
 

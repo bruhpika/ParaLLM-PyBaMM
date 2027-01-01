@@ -48,12 +48,12 @@ def build_scaled_parameter_values(
     pv = pybamm.ParameterValues(parameter_set)
 
     for name, value in (scalar_overrides or {}).items():
-        if name not in pv.keys():
+        if name not in pv:
             raise KeyError(f"{name!r} is not a parameter of {parameter_set}")
         pv.update({name: float(value)})
 
     for name, factor in (function_scale_factors or {}).items():
-        if name not in pv.keys():
+        if name not in pv:
             raise KeyError(f"{name!r} is not a parameter of {parameter_set}")
         if not callable(pv[name]):
             raise TypeError(f"{name!r} is not function-valued in {parameter_set}")

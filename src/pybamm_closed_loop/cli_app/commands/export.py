@@ -334,13 +334,17 @@ def export(
             # its unit. Never take these from the registry's main record.
             approved_canonical = selected.get("canonical_value")
             approved_unit = selected.get("canonical_unit")
-            if isinstance(approved_canonical, (int, float)) and not isinstance(approved_canonical, bool):
-                if isinstance(value, (int, float)) and float(value) != float(approved_canonical):
-                    raise ExportError(
-                        f"Approved value for {name!r} does not match the assembled dossier.",
-                        why=(f"artifact has {value!r}, approved dossier has {approved_canonical!r}"),
-                        action="Re-run `parallm assemble` and approve the current decision; nothing was written.",
-                    )
+            if (
+                isinstance(approved_canonical, (int, float))
+                and not isinstance(approved_canonical, bool)
+                and isinstance(value, (int, float))
+                and float(value) != float(approved_canonical)
+            ):
+                raise ExportError(
+                    f"Approved value for {name!r} does not match the assembled dossier.",
+                    why=(f"artifact has {value!r}, approved dossier has {approved_canonical!r}"),
+                    action="Re-run `parallm assemble` and approve the current decision; nothing was written.",
+                )
             if approved_unit and approved_unit != NOT_RECORDED:
                 canonical_unit = approved_unit
                 unit = approved_unit

@@ -21,10 +21,11 @@ V3 = REPO_ROOT / "results/p5/benchmark_v3"
 def _metrics(path: Path, key: str | None = None) -> dict[str, float]:
     payload = json.loads(path.read_text())
     if key:
-        if key in payload.get("summary", {}):
-            payload = payload["summary"][key]
-        else:
-            payload = payload[key]
+        payload = (
+            payload["summary"][key]
+            if key in payload.get("summary", {})
+            else payload[key]
+        )
     for wrapper in ("metrics", "aggregate", "all"):
         while wrapper in payload and isinstance(payload[wrapper], dict):
             payload = payload[wrapper]

@@ -92,7 +92,7 @@ def _true_parameter_values(spec: SyntheticSpec) -> Any:
     """ParameterValues with ground-truth overrides applied as plain floats."""
     pv = load_parameter_values(spec.parameter_set)
     for name, value in spec.true_values.items():
-        if name not in pv.keys():
+        if name not in pv:
             raise KeyError(
                 f"true_values key '{name}' is not a parameter of {spec.parameter_set}"
             )

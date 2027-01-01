@@ -100,10 +100,10 @@ def _render(payload: dict[str, Any]) -> str:
 
 def _plot(payload: dict[str, Any]) -> None:
     fig, axes = plt.subplots(1, 2, figsize=(10, 4), sharey=True)
-    for ax, split in zip(axes, ("dev", "test")):
+    for ax, split in zip(axes, ("dev", "test"), strict=False):
         rows = [r for r in payload["rows"] if r["split"] == split]
         xs = [r["n_documents"] for r in rows]
-        for k, marker in zip((1, 3, 5, 10), ("o", "s", "^", "D")):
+        for k, marker in zip((1, 3, 5, 10), ("o", "s", "^", "D"), strict=False):
             ys = [r["metrics"]["metrics"][f"recall@{k}"]["mean"] for r in rows]
             ax.plot(xs, ys, marker=marker, label=f"recall@{k}")
         ax.set_xlabel("documents (synthetic distractors included)")

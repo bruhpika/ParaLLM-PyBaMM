@@ -162,11 +162,11 @@ def verify_candidate(
     page_actual: int | None = None
     if quote_verbatim:
         _, page_actual = _find_page(store, document_id, quote_norm)
-    page_ok: bool | None
-    if page_claimed is None or page_actual is None:
-        page_ok = None
-    else:
-        page_ok = page_claimed == page_actual
+    page_ok: bool | None = (
+        None
+        if page_claimed is None or page_actual is None
+        else page_claimed == page_actual
+    )
 
     locator = src.get("locator")
     locator_key = _locator_key(locator) if isinstance(locator, str) and locator else None

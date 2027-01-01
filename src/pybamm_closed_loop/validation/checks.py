@@ -116,9 +116,7 @@ class ReviewReport:
     def add(self, name: str, level: str, detail: str) -> None:
         """Record one check result; fail/warn messages are kept as reasons."""
         self.checks.append(CheckResult(name, level, detail))
-        if level == "fail":
-            self.reasons.append(f"{name}: {detail}")
-        elif level == "warn":
+        if level == "fail" or level == "warn":
             self.reasons.append(f"{name}: {detail}")
 
     def finalize(self) -> "ReviewReport":
@@ -304,10 +302,7 @@ def detect_conflict(
     cur = match.value
     if callable(cur) or not isinstance(cur, (int, float)):
         return "ok", f"maps to function-valued record {match.canonical_id}"
-    if cur == 0:
-        rel = abs(val)
-    else:
-        rel = abs(val - float(cur)) / abs(float(cur))
+    rel = abs(val) if cur == 0 else abs(val - float(cur)) / abs(float(cur))
     if rel > rel_tol:
         return (
             "warn",

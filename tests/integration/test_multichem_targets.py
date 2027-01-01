@@ -85,7 +85,7 @@ def test_declared_model_options_are_valid(target):
 
 def test_parameter_values_load_for_each_chemistry(target):
     pv = build_parameter_values(config_for(target))
-    assert "Terminal voltage [V]" in pv.keys() or pv["Upper voltage cut-off [V]"] > pv[
+    assert "Terminal voltage [V]" in pv or pv["Upper voltage cut-off [V]"] > pv[
         "Lower voltage cut-off [V]"
     ]
     assert pv["Reference temperature [K]"] == pytest.approx(target.temperature_k)
@@ -114,7 +114,9 @@ def test_limetal_requires_working_electrode_option():
     """
     target = load_named_target("limetal_nmc_xu2019")
     assert validate_model_options(target.model, {}) == []  # model builds, but...
-    with pytest.raises(Exception):
+    # Broad rejection check is intentional: assert PyBaMM refuses the
+    # two-electrode build for the Li-metal set, not a specific exception class.
+    with pytest.raises(Exception):  # noqa: B017
         build_simulation(config_for(target, options={})).solve()
     # ...the declared half-cell option makes the same set solvable.
     result = run(config_for(target))

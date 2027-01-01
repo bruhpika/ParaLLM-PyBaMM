@@ -248,7 +248,7 @@ def select_mode_interactively() -> str | None:
         except (ImportError, KeyboardInterrupt, EOFError):
             return None
     print("What do you need to do?")
-    for index, (title, mode_id) in enumerate(choices, start=1):
+    for index, (title, _mode_id) in enumerate(choices, start=1):
         print(f"  [{index}] {title}")
     try:
         raw = input("Select a mode: ").strip()

@@ -14,6 +14,7 @@ removed afterwards.
 
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import json
 import subprocess
@@ -169,7 +170,5 @@ def test_protocol_convergence_smoke(tmp_path: Path) -> None:
         assert "SYNTHETIC" in summary_path.read_text(encoding="utf-8")
     finally:
         SMOKE_CONFIG.unlink(missing_ok=True)
-        try:
+        with contextlib.suppress(OSError):
             SMOKE_DIR.rmdir()
-        except OSError:
-            pass

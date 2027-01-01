@@ -93,7 +93,7 @@ def main(argv: list[str] | None = None) -> int:
         t1 = time.perf_counter()
         data = ext._make_condition_data(ctx, {**ext_cfg, "noise_sigma_V": sigma}, {**prior_scales, **stage_truth}, conditions, prefix=f"stage_e_ablation:{dname}")
 
-        def residual(vec: np.ndarray) -> np.ndarray:
+        def residual(vec: np.ndarray, data=data) -> np.ndarray:
             scales = {**prior_scales, **dict(zip(names, vec, strict=True))}
             chunks = []
             for item in data:

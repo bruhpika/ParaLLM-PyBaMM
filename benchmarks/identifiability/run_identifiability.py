@@ -91,7 +91,7 @@ def make_predict(problem, names: list[str]):
     subs = getattr(problem, "problems", [problem])
 
     def predict(x: np.ndarray) -> np.ndarray:
-        inputs = {n: float(v) for n, v in zip(names, np.asarray(x, dtype=float))}
+        inputs = {n: float(v) for n, v in zip(names, np.asarray(x, dtype=float), strict=False)}
         chunks = []
         for sub in subs:
             sol = sub.simulate(inputs)
@@ -143,7 +143,7 @@ def main() -> int:
         "description": cfg.get("description", ""),
         "config": cfg,
         "names": names,
-        "truth": dict(zip(names, map(float, truth))),
+        "truth": dict(zip(names, map(float, truth), strict=False)),
         "environment": {
             "python": platform.python_version(),
             "packages": {p: getattr(__import__(p), "__version__", "?")
@@ -262,7 +262,7 @@ def main() -> int:
             seed=int(cfg["bootstrap"]["seed_base"]),
         )
         est = np.asarray(out["estimates"])
-        out["truth"] = dict(zip(names, map(float, truth)))
+        out["truth"] = dict(zip(names, map(float, truth), strict=False))
         out["bias"] = (est.mean(axis=0) - np.asarray(truth)).tolist()
         out["per_parameter"] = {
             n: {"mean": float(est[:, j].mean()),
@@ -334,7 +334,7 @@ def main() -> int:
             if samples.shape[0] > 1 else [],
             "ci95": np.percentile(samples, [2.5, 97.5], axis=0).T.tolist(),
             "n_samples": int(samples.shape[0]),
-            "truth": dict(zip(names, map(float, truth))),
+            "truth": dict(zip(names, map(float, truth), strict=False)),
             "seed": int(cfg["mcmc"]["seed"]),
             # rhat() returns one value per parameter (array), not a scalar
             "rhat": [float(v) for v in np.atleast_1d(result.rhat())],
@@ -375,7 +375,7 @@ def main() -> int:
         # profile likelihood
         if "error" not in report.get("profiles", {"error": 1}):
             fig, axes = plt.subplots(1, 2, figsize=(10, 4))
-            for ax, name in zip(axes, names):
+            for ax, name in zip(axes, names, strict=False):
                 pr = report["profiles"][name]
                 ax.plot(pr["grid"], pr["costs"], "o-")
                 ax.axvline(report["truth"][name], color="g", linestyle="--",
@@ -431,7 +431,7 @@ def main() -> int:
             blk = report["mcmc"]
             fig, axes = plt.subplots(1, 2, figsize=(10, 4))
             # re-expect samples not stored in report; use ci95/mean markers
-            for ax, name, lab in zip(axes, names, labels):
+            for ax, name, lab in zip(axes, names, labels, strict=False):
                 lo, hi = blk["ci95"][names.index(name)]
                 mean = blk["posterior_mean"][names.index(name)]
                 std = blk["posterior_std"][names.index(name)]

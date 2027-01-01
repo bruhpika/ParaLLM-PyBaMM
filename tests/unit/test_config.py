@@ -54,12 +54,16 @@ def test_config_from_yaml_roundtrip(tmp_path):
 
 
 def test_rejects_empty_experiment_steps():
-    with pytest.raises(Exception):
+    # Broad rejection check is intentional: assert that invalid config is
+    # refused, not a specific exception class.
+    with pytest.raises(Exception):  # noqa: B017
         make_config({"experiment": {"steps": []}})
 
 
 def test_rejects_unknown_solver_name():
-    with pytest.raises(Exception):
+    # Broad rejection check is intentional: assert that invalid config is
+    # refused, not a specific exception class.
+    with pytest.raises(Exception):  # noqa: B017
         make_config(
             {
                 "pybamm": {
@@ -71,7 +75,9 @@ def test_rejects_unknown_solver_name():
 
 
 def test_rejects_invalid_profile_fraction():
-    with pytest.raises(Exception):
+    # Broad rejection check is intentional: assert that invalid config is
+    # refused, not a specific exception class.
+    with pytest.raises(Exception):  # noqa: B017
         make_config(
             {
                 "outputs": {
@@ -84,7 +90,9 @@ def test_rejects_invalid_profile_fraction():
 
 
 def test_rejects_unknown_model_name():
-    with pytest.raises(Exception):
+    # Broad rejection check is intentional: assert that invalid config is
+    # refused, not a specific exception class.
+    with pytest.raises(Exception):  # noqa: B017
         make_config(
             {
                 "pybamm": {
@@ -96,7 +104,9 @@ def test_rejects_unknown_model_name():
 
 
 def test_rejects_extra_fields():
-    with pytest.raises(Exception):
+    # Broad rejection check is intentional: assert that invalid config is
+    # refused, not a specific exception class.
+    with pytest.raises(Exception):  # noqa: B017
         make_config({"bogus_field": 1})
 
 

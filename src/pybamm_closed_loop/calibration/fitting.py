@@ -115,11 +115,11 @@ def build_single_problem(dataset: pybop.Dataset, spec: FitSpec) -> pybop.Problem
     model = _build_model(spec.model_name)
     pv = load_parameter_values(spec.parameter_set)
     for name, value in spec.fixed_values.items():
-        if name not in pv.keys():
+        if name not in pv:
             raise KeyError(f"fixed parameter '{name}' is not a parameter of {spec.parameter_set}")
         pv.update({name: float(value)})
     for p in spec.fit_parameters:
-        if p.name not in pv.keys():
+        if p.name not in pv:
             raise KeyError(f"{p.name} is not a parameter of {spec.parameter_set}")
         pv.update(
             {
@@ -177,14 +177,14 @@ def run_fit_with_result(
             f"initial_values length {len(x0)} does not match the number of fit "
             f"parameters {len(spec.fit_parameters)}"
         )
-    for p, xv in zip(spec.fit_parameters, x0):
+    for p, xv in zip(spec.fit_parameters, x0, strict=False):
         if not p.bounds[0] <= xv <= p.bounds[1]:
             raise ValueError(f"initial value {xv} for {p.name} outside bounds")
 
     # Multi-start support: update the optimiser start point via the public
     # Parameter.update_initial_value API (Parameters.set requires a Parameter
     # object; verified against pybop 26.10 source).
-    for p, xv in zip(spec.fit_parameters, x0):
+    for p, xv in zip(spec.fit_parameters, x0, strict=False):
         problem.parameters.get(p.name).update_initial_value(float(xv))
 
     options = pybop.SciPyMinimizeOptions(
@@ -226,7 +226,7 @@ def run_fit_with_result(
                 "bounds": [float(p.bounds[0]), float(p.bounds[1])],
                 "estimate": float(xe),
             }
-            for p, xv, xe in zip(spec.fit_parameters, x0, x)
+            for p, xv, xe in zip(spec.fit_parameters, x0, x, strict=False)
         ],
         "runtime_s": float(runtime),
         "final_cost": float(result.best_cost),
@@ -242,7 +242,7 @@ def run_fit_with_result(
     }
     if truth:
         errors = {}
-        for p, xe in zip(spec.fit_parameters, x):
+        for p, xe in zip(spec.fit_parameters, x, strict=False):
             tv = float(truth[p.name])
             errors[p.name] = {
                 "truth": tv,

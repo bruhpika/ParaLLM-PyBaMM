@@ -28,7 +28,7 @@ def parameter_snapshot(parameter_values: Any) -> dict[str, Any]:
     it never fabricates numerical values for function-based parameters.
     """
     snapshot: dict[str, Any] = {}
-    for key in parameter_values.keys():
+    for key in parameter_values:
         value = parameter_values[key]
         if callable(value):
             snapshot[key] = f"<callable:{getattr(value, '__name__', type(value).__name__)}>"

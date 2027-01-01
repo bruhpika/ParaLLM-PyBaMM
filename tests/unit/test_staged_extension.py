@@ -579,7 +579,9 @@ def test_scope_flags_present_on_every_report() -> None:
         "registry_values_written": False,
         "dossier_decisions_changed": False,
     }
-    assert ext.SCOPE_FLAGS == expected
+    # SIM300 misreads the all-caps constant as a Yoda condition; keep natural
+    # scientific read order.
+    assert ext.SCOPE_FLAGS == expected  # noqa: SIM300
     out = ext.aggregate_multiseed_reports([_mk_report(1, [2.0, 20.0, 30.0])])
     assert "SYNTHETIC" in out["label"]
     assert out["scope_flags"] == expected

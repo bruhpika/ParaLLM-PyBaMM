@@ -40,10 +40,10 @@ def module():
 def test_pinned_version_and_study_parameter_are_present(module):
     assert pybamm.__version__ == module.PINNED_PYBAM_VERSION
     pv = pybamm.ParameterValues(PARAMETER_SET)
-    assert PARAMETER in pv.keys()
+    assert PARAMETER in pv
     # The study device requires a scalar; the benchmark refuses callables.
     assert not callable(pv[PARAMETER])
-    assert "Negative particle radius [m]" in pv.keys()
+    assert "Negative particle radius [m]" in pv
 
 
 def test_scaled_parameter_values_scales_only_the_study_parameter(module):

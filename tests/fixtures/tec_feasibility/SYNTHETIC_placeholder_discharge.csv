@@ -1,0 +1,9 @@
+Dataset,SYNTHETIC_TEC_PARSER_FIXTURE
+Description,SYNTHETIC placeholder rows exercising CSV/feasibility plumbing only; NOT experimental data and NOT electrochemical parameter values
+Battery Name,SYNTHETIC-PLACEHOLDER-CELL
+Step,Status,Step Time,Cycle,Voltage,Current,LogTempMid,LogTemp001
+[],,,,V,A,C,C
+1,DCH,0.0,1,3.0,-1.0,25.0,24.0
+1,DCH,10.0,1,3.0,-1.0,25.5,24.5
+1,DCH,20.0,1,2.9,-1.0,26.0,25.0
+1,DCH,20.0,1,2.9,-1.0,26.5,25.5

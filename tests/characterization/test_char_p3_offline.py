@@ -48,7 +48,7 @@ def test_p3_offline_metrics_match_baseline():
             assert got != got
         else:
             assert got == pytest.approx(value, rel=1e-12)
-    for e_item, a_item in zip(expected["per_item"], report["per_item"]):
+    for e_item, a_item in zip(expected["per_item"], report["per_item"], strict=False):
         for key in (
             "item_id",
             "expect_abstain",

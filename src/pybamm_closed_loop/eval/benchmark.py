@@ -190,7 +190,7 @@ def _score(
         provenance_ok=0, extractions=0, false_extractions=0,
         abstain_items=0, abstain_correct=0,
     )
-    for item, batch in zip(items, batches):
+    for item, batch in zip(items, batches, strict=False):
         extracted = batch.valid()
         totals["extractions"] += len(extracted)
 
@@ -301,7 +301,7 @@ def run_benchmark(
     client = client or OfflineDeterministicExtractor()
     batches = _build_batches(items, store, client)
     if raw_sink is not None:
-        for item, batch in zip(items, batches):
+        for item, batch in zip(items, batches, strict=False):
             raw_sink.write(json.dumps(batch_to_row(item.item_id, batch)) + "\n")
     report = _score(items, store, batches)
     report["provider"] = getattr(client, "name", "unknown")

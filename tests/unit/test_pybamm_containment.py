@@ -85,7 +85,7 @@ def test_parameter_values_wrappers_match_direct(pybamm_module):
 
     mapping = installed_parameter_values("Chen2020")
     assert set(mapping) == set(direct.keys())
-    for key in direct.keys():
+    for key in direct:
         expected = direct[key]
         actual = mapping[key]
         if callable(expected):

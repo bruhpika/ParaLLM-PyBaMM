@@ -80,10 +80,15 @@ target-version = "py310"
 exclude = [".venv", ".venv-*", "*.egg-info", "data", "results"]
 
 [tool.ruff.lint]
-# Minimal permissive set: fatal syntax errors (E9) and pyflakes (F).
+# Fatal syntax errors (E9), pyflakes (F), bugbear (B) and flake8-simplify (SIM).
 # Cosmetic/formatting rules intentionally left off; ruff has no
 # duplicate-code rule to disable.
-select = ["E9", "F"]
+select = ["E9", "F", "B", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+# Typer declares CLI options/arguments through function calls in defaults by
+# design; B008 is a false positive for this API.
+"src/pybamm_closed_loop/cli_app/commands/*.py" = ["B008"]
 
 [project.urls]
 Homepage = "https://github.com/bruhpika/ParaLLM-PyBaMM"

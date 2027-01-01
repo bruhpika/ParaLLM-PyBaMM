@@ -100,8 +100,23 @@ test; unchecked items are genuinely outstanding.
       sdist+wheel and smoke-tests the installed wheel on py3.12; local
       clean-venv wheel install on CPython 3.14 ran `parallm --help` /
       `--version`. `pyproject.toml` declares core 3.10–3.15 and ecosystem
-      3.10–3.12; **CI core matrix currently covers 3.10–3.12 only** — the
-      3.13–3.15 core cells are declared supported but not CI-verified.)
+      3.10–3.12; CI now runs the core matrix on 3.10–3.15 and keeps the
+      ecosystem job on 3.12.)
+- [x] Hermetic TEC feasibility plumbing test runs in CI without the local
+      Warwick archive. (`tests/unit/test_tec_feasibility_synthetic.py` parses
+      `tests/fixtures/tec_feasibility/SYNTHETIC_placeholder_discharge.csv`, a
+      clearly labelled SYNTHETIC placeholder with no experimental data or
+      parameter values, and exercises archive-manifest and metric plumbing.)
+      **Accepted CI coverage limits:** tests requiring gitignored local data
+      still skip when that data is absent — the real-archive TEC parser/script
+      smoke tests in `test_tec_feasibility.py` and
+      `tests/integration/test_tec_feasibility_pybamm.py`; article-setup tests
+      in `test_evidence_v2.py` that need the local Chen2020 PDF text; and
+      private-v4 fixture tests in `test_retrieval_protocol.py`,
+      `test_prepare_live_retrieval.py` and `test_assembly_cases.py`. These
+      require real archive/literature/private content, so they are not
+      fabricated for CI; their non-archive logic is covered separately where
+      possible.
 - [ ] Cross-platform smoke test (Linux, macOS, Windows terminal) recorded,
       including redirected output and `NO_COLOR`. **OUTSTANDING** — only Linux
       is available in this environment; the owner must run this before a

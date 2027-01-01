@@ -57,7 +57,7 @@ def cache_vectors(
     by_doc: dict[str, list[Any]] = {}
     for segment in index.segments:
         by_doc.setdefault(segment.document_id, []).append(segment)
-    for doc_id, segments in by_doc.items():
+    for doc_id in by_doc:
         sha = sha_by_doc.get(doc_id)
         if not sha:
             raise SystemExit(f"no recorded sha256 for {doc_id}")

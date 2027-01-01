@@ -38,6 +38,7 @@ installed parameter set and documented, never invented.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import hashlib
 import json
 import platform
@@ -1532,8 +1533,8 @@ def aggregate_multiseed_reports(
                 if not isinstance(cur, dict) or k not in cur: cur=None; break
                 cur=cur[k]
             if cur is not None:
-                try: vals.append(float(cur))
-                except (TypeError,ValueError): pass
+                with contextlib.suppress(TypeError, ValueError):
+                    vals.append(float(cur))
         return vals
     held = _collect(["stages","stage_g_held_out","arms","staged","mean_rmse_V"])
     d_corr = _collect(["stages","stage_d_kinetics","fit","jacobian","max_abs_offdiag_correlation"])

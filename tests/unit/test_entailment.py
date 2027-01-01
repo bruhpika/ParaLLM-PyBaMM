@@ -117,7 +117,9 @@ def _item_for_integration():
             "method": "not_stated",
             "protocol": "not_stated",
         },
-        not_stated_fields=tuple("chemistry cell format temperature_k soc method protocol".split()),
+        not_stated_fields=(
+            "chemistry", "cell", "format", "temperature_k", "soc", "method", "protocol"
+        ),
         evidence={"locator": "table"},
         notes="",
     )

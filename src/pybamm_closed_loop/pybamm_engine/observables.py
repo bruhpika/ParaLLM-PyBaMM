@@ -427,7 +427,7 @@ def compute_ocv_vs_soc(
     if soc.size == 0 or np.any(soc < 0) or np.any(soc > 1):
         raise ValueError("soc_points must be non-empty and within [0, 1]")
     for key in (_OCP_NEGATIVE_KEY, _OCP_POSITIVE_KEY):
-        if key not in parameter_values.keys():
+        if key not in parameter_values:
             raise KeyError(f"parameter set is missing required verified key {key!r}")
     negative_ocp = parameter_values[_OCP_NEGATIVE_KEY]
     positive_ocp = parameter_values[_OCP_POSITIVE_KEY]
@@ -576,7 +576,7 @@ def run_gitt_d(
         raise ValueError("GITT solution arrays have inconsistent lengths")
     phases, indices = gitt_phase_labels(current)
     soc_estimate = None
-    if _NOMINAL_CAPACITY_KEY in parameter_values.keys():
+    if _NOMINAL_CAPACITY_KEY in parameter_values:
         nominal = float(parameter_values[_NOMINAL_CAPACITY_KEY])
         start = float(initial_soc) if initial_soc is not None else 1.0
         soc_estimate = start - capacity / nominal

@@ -162,9 +162,7 @@ def _associated_values(quote: str, canonical_id: str,
     pairs = _number_pairs(quote)
     values: list[float] = []
     for value, unit, _start, _end in pairs:
-        if expected_unit == "dimensionless" and unit is None:
-            values.append(value)
-        elif unit == expected_unit:
+        if (expected_unit == "dimensionless" and unit is None) or unit == expected_unit:
             values.append(value)
     if not values:
         return [], "quote has no number with a compatible unit near the quantity"
@@ -399,7 +397,7 @@ def promote(
     promoted: list[str] = []
     shown_hashes: dict[str, str] = {}
     skipped: list[dict[str, str]] = []
-    for index, (payload, _reported) in enumerate(zip(payloads, report["results"])):
+    for index, (payload, _reported) in enumerate(zip(payloads, report["results"], strict=False)):
         if not isinstance(payload, dict):
             skipped.append({"index": str(index), "reason": "malformed candidate"})
             continue

@@ -470,7 +470,7 @@ def scaled_parameter_values_multi(
         )
     pv = pybamm.ParameterValues(parameter_set)
     for name, factor in zip(parameter_list, factor_array, strict=True):
-        if name not in pv.keys():
+        if name not in pv:
             raise KeyError(f"parameter {name!r} is absent from {parameter_set}")
         value = pv[name]
         if callable(value):
@@ -780,7 +780,7 @@ def run_joint_fim(
             raise ValueError(f"duplicate joint parameter label {label!r}")
         if name in names:
             raise ValueError(f"duplicate joint parameter name {name!r}")
-        if name not in pv0.keys():
+        if name not in pv0:
             raise KeyError(
                 f"joint parameter {name!r} is not in the installed {parameter_set} set; "
                 "refusing to invent or substitute a value"
@@ -1238,7 +1238,7 @@ def run_diagnostic(config_path: Path) -> dict[str, Any]:
 
     # Introspection guard: the study parameter must exist in the installed set.
     pv0 = pybamm.ParameterValues(parameter_set)
-    if parameter not in pv0.keys():
+    if parameter not in pv0:
         raise KeyError(
             f"study parameter {parameter!r} is not in the installed {parameter_set} set; "
             "refusing to invent or substitute a value"
@@ -1251,7 +1251,7 @@ def run_diagnostic(config_path: Path) -> dict[str, Any]:
         )
 
     radius_key = "Negative particle radius [m]"
-    if radius_key not in pv0.keys():
+    if radius_key not in pv0:
         raise KeyError(f"required verified key {radius_key!r} is absent")
     a_priori = diffusion_frequency(float(baseline_value), float(pv0[radius_key]))
     eis_band = parse_logspace(str(cfg["eis"]["frequencies_Hz"]))
@@ -1314,7 +1314,7 @@ def run_diagnostic(config_path: Path) -> dict[str, Any]:
         "relaxation_fit_points": int(gitt_spec.get("relaxation_fit_points", 5)),
     }
     capacity_key = "Nominal cell capacity [A.h]"
-    if capacity_key in pv0.keys():
+    if capacity_key in pv0:
         capacity = float(pv0[capacity_key])
         gitt_protocol["cell_capacity_Ah"] = capacity
         gitt_protocol["current_C_rate"] = float(gitt_spec["current_A"]) / capacity
@@ -1423,7 +1423,7 @@ def run_diagnostic(config_path: Path) -> dict[str, Any]:
     control = cfg["positive_control"]
     control_parameter = str(control["parameter"])
     control_factor = float(control["factor"])
-    if control_parameter not in pv0.keys():
+    if control_parameter not in pv0:
         raise KeyError(
             f"positive-control parameter {control_parameter!r} is absent from {parameter_set}"
         )

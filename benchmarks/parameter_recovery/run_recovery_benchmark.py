@@ -167,7 +167,7 @@ def main() -> int:
         "|---|---|---|---|---|---|",
     ]
     for r in runs:
-        for p, (name, rec) in zip(r["parameters"], r.get("recovery", {}).items()):
+        for p, (name, rec) in zip(r["parameters"], r.get("recovery", {}).items(), strict=False):
             lines.append(
                 f"| {r['start_index']} | {name} | {p['initial_value']:.3f} | "
                 f"{rec['estimate']:.5f} | {rec['truth']:.5f} | {rec['abs_error']:.5f} |"

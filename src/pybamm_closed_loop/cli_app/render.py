@@ -140,10 +140,7 @@ def kv(console: Console, rows: Sequence[tuple[str, Any]], label_width: int = 14)
     grid.add_column(min_width=label_width, style="app.label", no_wrap=False)
     grid.add_column(style="app.value", overflow="fold")
     for label, value in rows:
-        if isinstance(value, Text):
-            rendered = value
-        else:
-            rendered = Text(format_value(value))
+        rendered = value if isinstance(value, Text) else Text(format_value(value))
         grid.add_row(Text(str(label)), rendered)
     console.print(grid)
 

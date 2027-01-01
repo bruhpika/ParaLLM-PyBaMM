@@ -39,7 +39,7 @@ def test_answers_are_drafted_and_choose_the_operative_candidate():
     from pybamm_closed_loop.eval.v4a_cases import build_dataset
 
     public, answers = build_dataset(_registry())
-    for case, answer in zip(public, answers):
+    for case, answer in zip(public, answers, strict=False):
         assert case["case_id"] == answer["case_id"]
         assert answer["expert_choice"] == 0
         assert answer["label_status"] == "drafted"

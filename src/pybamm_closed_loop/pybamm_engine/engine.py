@@ -175,7 +175,7 @@ def installed_scalar_values(parameter_set: str = "Chen2020") -> dict[str, Any]:
     values = pybamm.ParameterValues(parameter_set)
     return {
         name: values[name]
-        for name in values.keys()
+        for name in values
         if isinstance(values[name], (int, float)) and not isinstance(values[name], bool)
     }
 
@@ -196,7 +196,7 @@ def installed_value_kinds(parameter_set: str = "Chen2020") -> dict[str, str]:
         )
     values = pybamm.ParameterValues(parameter_set)
     kinds: dict[str, str] = {}
-    for name in values.keys():
+    for name in values:
         value = values[name]
         if isinstance(value, (int, float)) and not isinstance(value, bool):
             kinds[name] = "scalar"

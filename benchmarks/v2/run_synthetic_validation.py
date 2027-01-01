@@ -207,7 +207,7 @@ def _unfitted_perturbation(records: list[dict]) -> tuple[float, float]:
     base = float(matches[0]["value"])
     import pybamm
 
-    if UNFITTED_PARAM not in pybamm.ParameterValues("Chen2020").keys():
+    if UNFITTED_PARAM not in pybamm.ParameterValues("Chen2020"):
         raise SystemExit(f"{UNFITTED_PARAM} is not a PyBaMM Chen2020 parameter")
     return base, base * UNFITTED_FACTOR
 

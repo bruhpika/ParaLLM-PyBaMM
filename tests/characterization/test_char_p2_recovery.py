@@ -59,9 +59,9 @@ def _run_benchmark(raw_config: dict, tmp_path: Path) -> tuple[dict, dict]:
 
 def _assert_runs_match(expected_runs, actual_runs):
     assert len(expected_runs) == len(actual_runs)
-    for e, a in zip(expected_runs, actual_runs):
+    for e, a in zip(expected_runs, actual_runs, strict=False):
         assert a["start_index"] == e["start_index"]
-        for pe, pa in zip(e["parameters"], a["parameters"]):
+        for pe, pa in zip(e["parameters"], a["parameters"], strict=False):
             assert pa["name"] == pe["name"]
             assert pa["estimate"] == pytest.approx(pe["estimate"], abs=1e-4)
             assert pa["initial_value"] == pytest.approx(pe["initial_value"], abs=1e-12)
@@ -70,7 +70,7 @@ def _assert_runs_match(expected_runs, actual_runs):
         assert a["message"] == e["message"]
         e_cc, a_cc = e["cost_convergence"], a["cost_convergence"]
         assert len(e_cc) == len(a_cc), "cost_convergence length drifted"
-        for x, y in zip(e_cc, a_cc):
+        for x, y in zip(e_cc, a_cc, strict=False):
             assert y == pytest.approx(x, rel=1e-4)
 
 
@@ -80,7 +80,7 @@ def test_recovery_single_matches_baseline(tmp_path):
 
     assert report["best_run_index"] == expected["best_run_index"]
     _assert_runs_match(expected["runs"], report["runs"])
-    for e_meta, a_meta in zip(expected["generated_data"], report["generated_data"]):
+    for e_meta, a_meta in zip(expected["generated_data"], report["generated_data"], strict=False):
         assert a_meta["condition"] == e_meta["condition"]
         assert a_meta["n_points"] == e_meta["n_points"]
         assert a_meta["t_end_s"] == pytest.approx(e_meta["t_end_s"], rel=1e-12)

@@ -423,9 +423,11 @@ def build_evidence_window(
     probe_lo, probe_hi = idx, idx + len(probe)
     selected: list[tuple[int, int]] = []
     for s_start, s_end in offsets:
-        if s_end < probe_lo or s_start > probe_hi:
-            if _CUE_RE.search(raw_text[s_start:s_end]):
-                selected.append((s_start, s_end))
+        if (
+            (s_end < probe_lo or s_start > probe_hi)
+            and _CUE_RE.search(raw_text[s_start:s_end])
+        ):
+            selected.append((s_start, s_end))
     # keep the closest sentences to the probe, then the outermost ones
     selected.sort(key=lambda sp: min(abs(sp[0] - probe_lo), abs(sp[1] - probe_hi)))
     selected = selected[:max_condition_sentences]
@@ -557,11 +559,10 @@ def cell_identification_sentences(
             or (extended and cell_patterns_extended(sentence))
         ):
             continue
-        if not _SETUP_RE.search(sentence):
+        if not _SETUP_RE.search(sentence) and len(out) >= 2:
             # a bare product name without setup context is still useful, but
             # prefer sentences that also carry an experimental cue
-            if len(out) >= 2:
-                continue
+            continue
         out.append(sentence)
         if len(out) >= max_sentences:
             break

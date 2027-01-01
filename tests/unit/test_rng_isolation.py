@@ -28,10 +28,9 @@ def test_isolated_numpy_seed_restores_state():
 def test_isolated_numpy_seed_restores_state_on_exception():
     np.random.seed(5)
     before = np.random.get_state()
-    with pytest.raises(ValueError):
-        with isolated_numpy_seed(1):
-            np.random.random()
-            raise ValueError("boom")
+    with pytest.raises(ValueError), isolated_numpy_seed(1):
+        np.random.random()
+        raise ValueError("boom")
     assert _states_equal(np.random.get_state(), before)
 
 

@@ -175,7 +175,7 @@ def main(argv: list[str] | None = None) -> int:
         names=[neg_name, pos_name],  # need 2 params; profile D_neg while re-fitting D_pos
         bounds_lo=np.array([scale_bounds[0], scale_bounds[0]]),
         bounds_hi=np.array([scale_bounds[1], scale_bounds[1]]),
-        start_rows=[[s[0], s2[0]] for s, s2 in zip(starts, starts)],
+        start_rows=[[s[0], s2[0]] for s, s2 in zip(starts, starts, strict=False)],
         fix_index=0,
         grid=grid,
         max_nfev=int(stage_c.get("max_nfev", 100)),
@@ -202,7 +202,7 @@ def main(argv: list[str] | None = None) -> int:
         names=[pos_name, neg_name],
         bounds_lo=np.array([scale_bounds[0], scale_bounds[0]]),
         bounds_hi=np.array([scale_bounds[1], scale_bounds[1]]),
-        start_rows=[[s[0], s2[0]] for s, s2 in zip(starts, starts)],
+        start_rows=[[s[0], s2[0]] for s, s2 in zip(starts, starts, strict=False)],
         fix_index=0,
         grid=grid,
         max_nfev=int(stage_c.get("max_nfev", 100)),

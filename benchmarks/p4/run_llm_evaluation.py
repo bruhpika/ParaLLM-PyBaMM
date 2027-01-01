@@ -203,7 +203,7 @@ def main() -> int:
         t0 = time.monotonic()
         with raw_path.open("w") as raw_sink:
 
-            def progress(idx, item_id, n_cands, abstained, raw_content=None):
+            def progress(idx, item_id, n_cands, abstained, raw_content=None, arm=arm, t0=t0):
                 tag = "abstain" if abstained else f"{n_cands} cand"
                 print(
                     f"  [{arm}] {idx + 1}/{len(items)} {item_id}: {tag} "

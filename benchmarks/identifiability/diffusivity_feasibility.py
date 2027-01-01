@@ -198,7 +198,7 @@ def main() -> int:
         import matplotlib.pyplot as plt
 
         fig, axes = plt.subplots(1, 3, figsize=(14, 4), sharey=True)
-        for ax, cond in zip(axes, cfg["conditions"]):
+        for ax, cond in zip(axes, cfg["conditions"], strict=False):
             blk = report["per_condition"][cond["name"]]
             t = np.asarray(blk["t_query_s"])
             for name in names:

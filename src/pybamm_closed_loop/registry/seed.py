@@ -1162,10 +1162,7 @@ def build_records(pybamm_params: dict[str, Any], text: str) -> list[ParameterRec
     covered: set[str] = set()
     for cid, spec in SPEC.items():
         key = spec.get("pybamm")
-        if key:
-            value = pybamm_params[key]
-        else:
-            value = (spec.get("paper") or {}).get("value")
+        value = pybamm_params[key] if key else (spec.get("paper") or {}).get("value")
         covered.add(key) if key else None
         is_fn = callable(value)
         if is_fn:

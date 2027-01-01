@@ -592,9 +592,10 @@ def _method_supported(text: str, value: Any) -> bool:
     claim = _norm_text(value)
     scope = _norm_text(text)
     for _name, keywords in _METHOD_GROUPS:
-        if any(_contains_keyword(claim, keyword) for keyword in keywords):
-            if any(_contains_keyword(scope, keyword) for keyword in keywords):
-                return True
+        if any(_contains_keyword(claim, keyword) for keyword in keywords) and any(
+            _contains_keyword(scope, keyword) for keyword in keywords
+        ):
+            return True
     # An unrecognised method word is not a measurement method: do not let an
     # arbitrary local token ("postmortem", "unknown") become a method claim.
     return False
@@ -622,9 +623,10 @@ def _protocol_supported(text: str, value: Any) -> bool:
         return all(re.search(pattern, scope) for pattern in checks)
 
     for _name, keywords in _PROTOCOL_GROUPS:
-        if any(_contains_keyword(claim, keyword) for keyword in keywords):
-            if any(_contains_keyword(scope, keyword) for keyword in keywords):
-                return True
+        if any(_contains_keyword(claim, keyword) for keyword in keywords) and any(
+            _contains_keyword(scope, keyword) for keyword in keywords
+        ):
+            return True
     return False
 
 
@@ -716,11 +718,12 @@ def association_support(
     if _field_supported(scope.text, field_name, value, method=method):
         return AssociationResult(True, "local", f"local_{field_name}")
 
-    if field_name in _GLOBAL_FALLBACK_FIELDS and scope.global_text:
-        if _field_supported(
-            scope.global_text, field_name, value, method=method
-        ):
-            return AssociationResult(True, "document", "global_cue")
+    if (
+        field_name in _GLOBAL_FALLBACK_FIELDS
+        and scope.global_text
+        and _field_supported(scope.global_text, field_name, value, method=method)
+    ):
+        return AssociationResult(True, "document", "global_cue")
 
     if field_name == "protocol" and scope.global_text:
         method_text = _norm_text(method)
