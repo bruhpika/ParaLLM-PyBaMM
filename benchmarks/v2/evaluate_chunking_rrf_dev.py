@@ -1,10 +1,11 @@
-"""Local-dev evaluation of opt-in table-aware chunking + weighted hybrid RRF.
+"""Local evaluation of opt-in table-aware chunking + weighted hybrid RRF.
 
-This is an explicitly LOCAL-DEV / development-split evaluation on the frozen
-``configs/retrieval/dev_test_split.json`` v3/dev items. It never uses the
-test split, never edits committed results, never downloads a model and never
-calls an LLM. The only output is a NEW markdown summary path (default under
-``results/v03/`` with a LOCAL-DEV label).
+This is an explicitly LOCAL (not a committed/held-out benchmark) evaluation on
+the frozen ``configs/retrieval/dev_test_split.json`` v3 items. ``--split dev``
+(default) evaluates only the v3/dev items; ``--split test`` evaluates only the
+v3/test items. It never edits committed results, never downloads a model and
+never calls an LLM. The only output is a NEW markdown summary path (default
+under ``results/v03/`` with a LOCAL-DEV or LOCAL-TEST label).
 
 Default run (core install, BM25 only):
     .venv/bin/python benchmarks/v2/evaluate_chunking_rrf_dev.py
@@ -13,6 +14,11 @@ Hybrid RRF evaluation with the already-cached optional MiniLM model (no
 network; use the optional dense venv if present):
     HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
     .venv-dense/bin/python benchmarks/v2/evaluate_chunking_rrf_dev.py --dense
+
+Test split (same offline setup):
+    HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
+    .venv-dense/bin/python benchmarks/v2/evaluate_chunking_rrf_dev.py \
+        --split test
 """
 
 from __future__ import annotations
@@ -51,6 +57,11 @@ DEFAULT_OUT = (
     REPO_ROOT
     / "results/v03/chunking_rrf_v3_dev_LOCAL_DEV.md"
 )
+SPLIT_OUT = {
+    "dev": DEFAULT_OUT,
+    "test": REPO_ROOT / "results/v03/chunking_rrf_v3_test_LOCAL_TEST.md",
+}
+SPLIT_LABELS = {"dev": "LOCAL-DEV", "test": "LOCAL-TEST"}
 RECALL_KS = (1, 3, 5, 8, 10)
 POOL_K = 10
 RRF_K = 60
@@ -216,22 +227,26 @@ def _fmt(value: float | None) -> str:
 def main(argv: Sequence[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--dense", action="store_true", help="evaluate cached MiniLM dense + weighted RRF")
-    ap.add_argument("--out", default=str(DEFAULT_OUT))
+    ap.add_argument("--split", choices=("dev", "test"), default="dev")
+    ap.add_argument("--out", default=None)
     ap.add_argument("--max-tokens", type=int, default=DEFAULT_MAX_TOKENS)
     ap.add_argument("--overlap-tokens", type=int, default=DEFAULT_OVERLAP_TOKENS)
     ap.add_argument("--max-chars", type=int, default=DEFAULT_MAX_CHARS)
     args = ap.parse_args(argv)
+    if args.out is None:
+        args.out = str(SPLIT_OUT[args.split])
+    label = SPLIT_LABELS[args.split]
 
     if not ITEMS_PATH.is_file() or not STORE_PATH.is_dir() or not SPLIT_PATH.is_file():
-        print("LOCAL-DEV v3 split or local store is unavailable; no metrics written.")
+        print(f"{label} v3 split or local store is unavailable; no metrics written.")
         return 2
 
     split = json.loads(SPLIT_PATH.read_text())
-    dev_ids = list(split["benchmarks"]["v3"]["dev"])
+    split_ids = list(split["benchmarks"]["v3"][args.split])
     all_items = {str(it.item_id): it for it in load_items_v3(ITEMS_PATH)}
-    items = [all_items[item_id] for item_id in dev_ids if item_id in all_items]
-    if len(items) != len(dev_ids):
-        print("LOCAL-DEV v3 dev items are incomplete; no metrics written.")
+    items = [all_items[item_id] for item_id in split_ids if item_id in all_items]
+    if len(items) != len(split_ids):
+        print(f"{label} v3 {args.split} items are incomplete; no metrics written.")
         return 2
 
     store = DocumentStore(STORE_PATH)
@@ -424,17 +439,62 @@ def main(argv: Sequence[str] | None = None) -> int:
     out_path = Path(args.out).resolve()
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
+    if args.split == "dev":
+        split_note = (
+            f"Split: `{SPLIT_PATH.relative_to(REPO_ROOT)}` v3/dev "
+            f"({len(items)} items; seed {split.get('seed')}). "
+            "The v3 test split was not evaluated."
+        )
+        label_note = (
+            "**Label: LOCAL-DEV (development split only; "
+            "NOT a held-out or test result).**"
+        )
+        title = "# LOCAL-DEV — table-aware chunking + weighted hybrid RRF (v3 dev split)"
+    else:
+        split_note = (
+            f"Split: `{SPLIT_PATH.relative_to(REPO_ROOT)}` v3/test "
+            f"({len(items)} items; seed {split.get('seed')}). "
+            "This is an offline local-corpus evaluation of the frozen test item IDs; "
+            "the dev split was not re-evaluated here and no test-specific tuning "
+            "or configuration selection was performed."
+        )
+        label_note = (
+            "**Label: LOCAL-TEST (local corpus, not a committed/held-out "
+            "benchmark result).**"
+        )
+        title = "# LOCAL-TEST — table-aware chunking + weighted hybrid RRF (v3 test split)"
+    old_seg_counts: dict[str, int] = {}
+    for segment in old_segments:
+        old_seg_counts[segment.document_id] = (
+            old_seg_counts.get(segment.document_id, 0) + 1
+        )
+    chunk_counts: dict[str, int] = {}
+    for chunk in chunks:
+        chunk_counts[chunk.document_id] = chunk_counts.get(chunk.document_id, 0) + 1
+    corpus_lines = [
+        f"  - `{doc_id}`: {old_seg_counts.get(doc_id, 0)} original segments, "
+        f"{chunk_counts.get(doc_id, 0)} chunks"
+        for doc_id in sorted(raw_by_doc)
+    ]
     lines = [
-        "# LOCAL-DEV — table-aware chunking + weighted hybrid RRF (v3 dev split)",
+        title,
         "",
-        "**Label: LOCAL-DEV (development split only; NOT a held-out or test result).**",
+        label_note,
         "",
         f"Generated: {datetime.now(timezone.utc).isoformat()}",
-        f"Split: `{SPLIT_PATH.relative_to(REPO_ROOT)}` v3/dev "
-        f"({len(items)} items; seed {split.get('seed')}). The v3 test split was not evaluated.",
+        split_note,
         f"Local store: `{STORE_PATH.relative_to(REPO_ROOT)}` "
         f"({len(raw_by_doc)} documents with raw text present, "
         f"{len(old_segments)} original segments).",
+        "",
+        "## Exact corpus composition (local store)",
+        "",
+        *corpus_lines,
+        "",
+        f"Evaluated item IDs ({len(items)}): {', '.join(str(it.item_id) for it in items)}",
+        "",
+        "Queries are the leak-safe v3 facet queries (`query_for_item`); probes are used",
+        "only after retrieval to label gold segments/chunks and are never part of a query.",
         "",
         "BM25 tuning (`k1=1.5, b=0.5`) is the existing `configs/retrieval/lexical_config.json`;",
         "chunking defaults are the new opt-in defaults "
@@ -462,7 +522,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         ]
     lines += [
         "",
-        "## Retrieval results (dev items, mean per item)",
+        f"## Retrieval results ({args.split} items, mean per item)",
         "",
         "| configuration | recall@1 | recall@3 | recall@5 | recall@8 | recall@10 | MRR | mean chars top-8 |",
         "|---|---:|---:|---:|---:|---:|---:|---:|",
@@ -481,7 +541,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         "  deterministic context prefix for chunks) over the top-8 hits.",
         "- Hybrid variants fuse tuned BM25 and MiniLM top-10 candidate lists with",
         f"  weighted RRF (`k={RRF_K}`, weight order = BM25, dense). Weights are",
-        "  reported as a dev-only diagnostic grid, not selected as a locked test config.",
+        (
+            "  reported as a dev-only diagnostic grid, not selected as a locked test config."
+            if args.split == "dev"
+            else "  reported as the same diagnostic grid used for dev; they were not"
+            " tuned or selected on the test split."
+        ),
         "- The local store includes locally-present ignored Chen2020 raw/segment files;",
         "  baseline configurations are re-measured on the same local corpus as chunked",
         "  configurations so the side-by-side is apples-to-apples. Committed results",
