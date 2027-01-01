@@ -1,0 +1,25 @@
+# Converged 1D cost profiles for weakly-pinned CALIBRATE params (SYNTHETIC,
+# rules 7/8). New artifact only: the historical config
+# configs/p2/profile_weak_params.yaml is left untouched.
+#
+# Fixes the §12.1 caveats: finer grid, larger max_nfev, converged P1c
+# stage-specific numerics via configs/p2/staged_fit_extension_converged.yaml
+# (mesh_60 for B/C/E/F/G, Stage-D numerics if used), and genuine companion
+# re-optimisation for the Stage-C D_neg/D_pos profiles.
+#
+# Pre-declared threshold: 95% chi-square, 1 dof = 3.841 (NOT relaxed).
+# SYNTHETIC method diagnostic only: no identifiability proof (rule 7), no
+# experimental validation (rule 8/9), no registry/dossier/gate writes (rule 10).
+run_id: profiles_weak_params_converged
+extension_config: configs/p2/staged_fit_extension_converged.yaml
+n_grid: 7
+max_nfev: 40
+stage_c_n_grid: 11
+stage_c_max_nfev: 100
+threshold_delta_chi2_95pct_1dof: 3.841
+stage_e_targets:
+  - Cation transference number
+  - Separator Bruggeman coefficient (electrolyte)
+stage_c_targets:
+  - negative_control
+  - positive

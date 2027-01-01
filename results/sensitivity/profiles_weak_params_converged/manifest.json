@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "run_id": "profiles_weak_params_converged",
+  "status": "synthetic_converged_profile_method_check_only",
+  "label": "SYNTHETIC \u2014 converged 1D re-optimised cost profiles (rule 7/8)",
+  "inputs": {
+    "config": {
+      "path": "configs/p2/profile_weak_params_converged.yaml",
+      "sha256": "60777dd5a9be2556c124cda52e1edcfe5ee31d597e99636ea5a1969c59c672c8"
+    },
+    "extension_config": {
+      "path": "configs/p2/staged_fit_extension_converged.yaml",
+      "sha256": "eb7a01e81b6296ce06937a7a3fc63eb80cf5aad13ef48e8d3a482160e4eb17a0"
+    },
+    "driver": {
+      "path": "benchmarks/sensitivity/profile_weak_params_converged.py",
+      "sha256": "ab58a6a6ed9facbccd5d8c58bfac95897ef6bc07d5838feff2316458e2696961"
+    }
+  },
+  "outputs": {
+    "report.json": "af52ca6fb0671dc7352df98816c760759166e5d55c5904b77d022e215b6acc83",
+    "summary.md": "5cef7be5ae7e826b756a88834d0c4c538f1e5540e991812715814391ed6cd0eb",
+    "manifest.json": "written last; not self-hashed"
+  },
+  "scope_flags": {
+    "synthetic_only": true,
+    "experimental_validation_claimed": false,
+    "identifiability_proven": false,
+    "registry_values_written": false,
+    "dossier_decisions_changed": false
+  },
+  "pybamm_version": "26.8.0.0",
+  "python_version": "3.14.10",
+  "runtime_s": 5301.036381641998
+}

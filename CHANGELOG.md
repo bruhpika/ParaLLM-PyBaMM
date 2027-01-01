@@ -8,6 +8,30 @@ documented with provenance.
 
 ## [Unreleased]
 
+### P1b/P2 — converged 1D cost profiles with companion re-optimisation (synthetic, 2027-01-01)
+
+- Added new config `configs/p2/profile_weak_params_converged.yaml` (historical
+  coarse config untouched) and benchmark
+  `benchmarks/sensitivity/profile_weak_params_converged.py` (historical
+  benchmark and `calibration/staged.py` untouched). Uses P1c converged
+  `mesh_60` numerics via `configs/p2/staged_fit_extension_converged.yaml`,
+  finer grid (`n_grid=7`, `max_nfev=40` for E/F; `n_grid=11`, `max_nfev=100`
+  for Stage C) and genuine Stage-C companion re-optimisation (`D_pos` re-fit
+  while profiling `D_neg`, and vice versa). Pre-declared Δχ² threshold 3.841
+  (95 %, 1 dof) not relaxed.
+- Artifact `results/sensitivity/profiles_weak_params_converged/{report.json,summary.md,manifest.json}`;
+  36/36 grid points converged (vs 8/20 in §12.1), runtime 5301.0 s: cation
+  transference bounded [1.0, 1.25]; separator Bruggeman one_sided [0.5, 1.75];
+  `D_neg` one_sided [1.09, 10.0] (upper grid-bounded, not flatness proof);
+  `D_pos` bounded [1.09, 2.08]. Manifest verifies config/extension/driver and
+  output sha256s; scope flags `synthetic_only: true`,
+  `experimental_validation_claimed: false`, `identifiability_proven: false`,
+  `registry_values_written: false`, `dossier_decisions_changed: false`.
+- **Scope (rules 7/8/9/10):** synthetic method diagnostic only; no
+  identifiability proof, no experimental validation, no parameter values
+  written, no registry/dossier/gate changes. Docs: `docs/SENSITIVITY_STUDY.md`
+  §12.6; index updated in `results/README.md`.
+
 ### P6 — calibration-readiness observability rebuild (reporting only, synthetic, 2026-12-31)
 
 - Added pure deterministic join

@@ -1,0 +1,661 @@
+{
+  "schema": "pybamm_closed_loop.sensitivity_profiles.v1",
+  "run_id": "profiles_weak_params_converged",
+  "label": "SYNTHETIC \u2014 converged 1D re-optimised cost profiles (rule 7/8; not identifiability/validation proof)",
+  "config_path": "configs/p2/profile_weak_params_converged.yaml",
+  "config_sha256": "60777dd5a9be2556c124cda52e1edcfe5ee31d597e99636ea5a1969c59c672c8",
+  "extension_config": "configs/p2/staged_fit_extension_converged.yaml",
+  "extension_config_sha256": "eb7a01e81b6296ce06937a7a3fc63eb80cf5aad13ef48e8d3a482160e4eb17a0",
+  "n_grid": 7,
+  "max_nfev": 40,
+  "stage_c_n_grid": 11,
+  "stage_c_max_nfev": 100,
+  "threshold_delta_chi2_95pct_1dof": 3.841,
+  "numerics_by_stage": {
+    "stage_b_thermodynamics": {
+      "var_pts": {
+        "x_n": 60,
+        "x_s": 60,
+        "x_p": 60,
+        "r_n": 60,
+        "r_p": 60
+      },
+      "rtol": 0.0001,
+      "atol": 1e-06
+    },
+    "stage_c_particle_transport": {
+      "var_pts": {
+        "x_n": 60,
+        "x_s": 60,
+        "x_p": 60,
+        "r_n": 60,
+        "r_p": 60
+      },
+      "rtol": 0.0001,
+      "atol": 1e-06
+    },
+    "stage_d_kinetics": {
+      "var_pts": {
+        "x_n": 80,
+        "x_s": 80,
+        "x_p": 80,
+        "r_n": 80,
+        "r_p": 320
+      },
+      "rtol": 1e-05,
+      "atol": 1e-07
+    },
+    "stage_e_electrolyte_transport": {
+      "var_pts": {
+        "x_n": 60,
+        "x_s": 60,
+        "x_p": 60,
+        "r_n": 60,
+        "r_p": 60
+      },
+      "rtol": 0.0001,
+      "atol": 1e-06
+    },
+    "stage_f_microstructure": {
+      "var_pts": {
+        "x_n": 60,
+        "x_s": 60,
+        "x_p": 60,
+        "r_n": 60,
+        "r_p": 60
+      },
+      "rtol": 0.0001,
+      "atol": 1e-06
+    },
+    "stage_g_held_out": {
+      "var_pts": {
+        "x_n": 60,
+        "x_s": 60,
+        "x_p": 60,
+        "r_n": 60,
+        "r_p": 60
+      },
+      "rtol": 0.0001,
+      "atol": 1e-06
+    }
+  },
+  "stage_c_companion_reoptimisation": true,
+  "scope_flags": {
+    "synthetic_only": true,
+    "experimental_validation_claimed": false,
+    "identifiability_proven": false,
+    "registry_values_written": false,
+    "dossier_decisions_changed": false
+  },
+  "pybamm_version": "26.8.0.0",
+  "python_version": "3.14.10",
+  "profiles": [
+    {
+      "parameter": "Cation transference number",
+      "fix_index": 2,
+      "grid": [
+        0.5,
+        0.75,
+        1.0,
+        1.25,
+        1.5,
+        1.75,
+        2.0
+      ],
+      "threshold_delta_chi2_95pct_1dof": 3.841,
+      "global_best_chi_square": 70.90509062739301,
+      "global_best_scales": {
+        "Electrolyte diffusivity [m2.s-1]": 1.262315171801849,
+        "Electrolyte conductivity [S.m-1]": 0.8127649808885031,
+        "Cation transference number": 1.129756133420593,
+        "Thermodynamic factor": 1.2003173183770117
+      },
+      "profile": [
+        {
+          "fixed_value": 0.5,
+          "chi_square": 88.24812737623868,
+          "delta_chi2": 17.343036748845677,
+          "success": true,
+          "best_free_scales": {
+            "Electrolyte diffusivity [m2.s-1]": 1.5332800519727865,
+            "Electrolyte conductivity [S.m-1]": 0.8596917406860497,
+            "Thermodynamic factor": 0.9782713209144558
+          },
+          "message": "Both `ftol` and `xtol` termination conditions are satisfied."
+        },
+        {
+          "fixed_value": 0.75,
+          "chi_square": 77.81355392163636,
+          "delta_chi2": 6.908463294243347,
+          "success": true,
+          "best_free_scales": {
+            "Electrolyte diffusivity [m2.s-1]": 1.4282011914002297,
+            "Electrolyte conductivity [S.m-1]": 0.8445355682916487,
+            "Thermodynamic factor": 1.0616073831485318
+          },
+          "message": "`xtol` termination condition is satisfied."
+        },
+        {
+          "fixed_value": 1.0,
+          "chi_square": 72.04845541858474,
+          "delta_chi2": 1.143364791191729,
+          "success": true,
+          "best_free_scales": {
+            "Electrolyte diffusivity [m2.s-1]": 1.3273837682784244,
+            "Electrolyte conductivity [S.m-1]": 0.8276945494151248,
+            "Thermodynamic factor": 1.1637087709917557
+          },
+          "message": "`xtol` termination condition is satisfied."
+        },
+        {
+          "fixed_value": 1.25,
+          "chi_square": 70.64467451099885,
+          "delta_chi2": -0.2604161163941541,
+          "success": true,
+          "best_free_scales": {
+            "Electrolyte diffusivity [m2.s-1]": 1.2258047786311261,
+            "Electrolyte conductivity [S.m-1]": 0.8107086970688159,
+            "Thermodynamic factor": 1.2890034372807826
+          },
+          "message": "`ftol` termination condition is satisfied."
+        },
+        {
+          "fixed_value": 1.5,
+          "chi_square": 75.4767212939947,
+          "delta_chi2": 4.571630666601692,
+          "success": true,
+          "best_free_scales": {
+            "Electrolyte diffusivity [m2.s-1]": 1.129090010144434,
+            "Electrolyte conductivity [S.m-1]": 0.7967792902369363,
+            "Thermodynamic factor": 1.4603303747569614
+          },
+          "message": "Both `ftol` and `xtol` termination conditions are satisfied."
+        },
+        {
+          "fixed_value": 1.75,
+          "chi_square": 87.62422909996788,
+          "delta_chi2": 16.71913847257487,
+          "success": true,
+          "best_free_scales": {
+            "Electrolyte diffusivity [m2.s-1]": 1.0282720283542004,
+            "Electrolyte conductivity [S.m-1]": 0.771808324923445,
+            "Thermodynamic factor": 1.6510919545935558
+          },
+          "message": "`xtol` termination condition is satisfied."
+        },
+        {
+          "fixed_value": 2.0,
+          "chi_square": 109.8726501943473,
+          "delta_chi2": 38.96755956695429,
+          "success": true,
+          "best_free_scales": {
+            "Electrolyte diffusivity [m2.s-1]": 0.9336997505533623,
+            "Electrolyte conductivity [S.m-1]": 0.7512513599021807,
+            "Thermodynamic factor": 1.9309631319183913
+          },
+          "message": "`xtol` termination condition is satisfied."
+        }
+      ],
+      "ci95_interval_within_grid": [
+        1.0,
+        1.25
+      ],
+      "max_delta_chi2": 38.96755956695429,
+      "n_grid_points": 7,
+      "n_converged_points": 7,
+      "identifiability_class": "bounded",
+      "note": "Local 1D re-optimised cost profile with converged stage-specific numerics and all remaining stage parameters (companion scales) re-fitted at every grid point. Not proof of identifiability (rule 7).",
+      "library_threshold_delta_chi2_95pct_1dof": 3.84,
+      "n_success_points": 7,
+      "stage": "stage_e_electrolyte_transport",
+      "numeric_stage_key": "stage_e_electrolyte_transport",
+      "runtime_s": 1351.020250431,
+      "max_nfev_used": 40,
+      "prior_scales_held_fixed": {
+        "Maximum concentration in positive electrode [mol.m-3]": 0.95,
+        "Positive electrode OCP [V]": 1.02,
+        "Negative electrode OCP [V]": 1.05,
+        "Positive particle diffusivity [m2.s-1]": 1.1,
+        "Positive electrode exchange-current density [A.m-2]": 1.2,
+        "Negative electrode exchange-current density [A.m-2]": 0.85
+      }
+    },
+    {
+      "parameter": "Separator Bruggeman coefficient (electrolyte)",
+      "fix_index": 2,
+      "grid": [
+        0.5,
+        0.75,
+        1.0,
+        1.25,
+        1.5,
+        1.75,
+        2.0
+      ],
+      "threshold_delta_chi2_95pct_1dof": 3.841,
+      "global_best_chi_square": 124.73684889215868,
+      "global_best_scales": {
+        "Negative electrode Bruggeman coefficient (electrolyte)": 1.2153159460483831,
+        "Positive electrode Bruggeman coefficient (electrolyte)": 0.9278378659030732,
+        "Separator Bruggeman coefficient (electrolyte)": 0.8248996484355606,
+        "Positive electrode conductivity [S.m-1]": 0.752989120906811
+      },
+      "profile": [
+        {
+          "fixed_value": 0.5,
+          "chi_square": 124.61367046923709,
+          "delta_chi2": -0.12317842292158332,
+          "success": true,
+          "best_free_scales": {
+            "Negative electrode Bruggeman coefficient (electrolyte)": 1.2125288352833123,
+            "Positive electrode Bruggeman coefficient (electrolyte)": 0.9777282918029835,
+            "Positive electrode conductivity [S.m-1]": 0.7385135656147901
+          },
+          "message": "Both `ftol` and `xtol` termination conditions are satisfied."
+        },
+        {
+          "fixed_value": 0.75,
+          "chi_square": 124.66413551395307,
+          "delta_chi2": -0.07271337820560575,
+          "success": true,
+          "best_free_scales": {
+            "Negative electrode Bruggeman coefficient (electrolyte)": 1.215044757767442,
+            "Positive electrode Bruggeman coefficient (electrolyte)": 0.9414361488811565,
+            "Positive electrode conductivity [S.m-1]": 0.7522730668114879
+          },
+          "message": "`xtol` termination condition is satisfied."
+        },
+        {
+          "fixed_value": 1.0,
+          "chi_square": 125.00624380983439,
+          "delta_chi2": 0.26939491767571155,
+          "success": true,
+          "best_free_scales": {
+            "Negative electrode Bruggeman coefficient (electrolyte)": 1.2109206335848095,
+            "Positive electrode Bruggeman coefficient (electrolyte)": 0.9054413044994419,
+            "Positive electrode conductivity [S.m-1]": 0.7663150712627873
+          },
+          "message": "`xtol` termination condition is satisfied."
+        },
+        {
+          "fixed_value": 1.25,
+          "chi_square": 125.55922027167163,
+          "delta_chi2": 0.8223713795129584,
+          "success": true,
+          "best_free_scales": {
+            "Negative electrode Bruggeman coefficient (electrolyte)": 1.212244590791188,
+            "Positive electrode Bruggeman coefficient (electrolyte)": 0.8301982486894522,
+            "Positive electrode conductivity [S.m-1]": 0.7680100716328909
+          },
+          "message": "`ftol` termination condition is satisfied."
+        },
+        {
+          "fixed_value": 1.5,
+          "chi_square": 126.2499554689648,
+          "delta_chi2": 1.5131065768061234,
+          "success": true,
+          "best_free_scales": {
+            "Negative electrode Bruggeman coefficient (electrolyte)": 1.2106683160681517,
+            "Positive electrode Bruggeman coefficient (electrolyte)": 0.7328318443870362,
+            "Positive electrode conductivity [S.m-1]": 0.7845157941865486
+          },
+          "message": "`xtol` termination condition is satisfied."
+        },
+        {
+          "fixed_value": 1.75,
+          "chi_square": 127.18081824672475,
+          "delta_chi2": 2.4439693545660788,
+          "success": true,
+          "best_free_scales": {
+            "Negative electrode Bruggeman coefficient (electrolyte)": 1.2087731693462,
+            "Positive electrode Bruggeman coefficient (electrolyte)": 0.5660643895481685,
+            "Positive electrode conductivity [S.m-1]": 0.7919947638146727
+          },
+          "message": "`xtol` termination condition is satisfied."
+        },
+        {
+          "fixed_value": 2.0,
+          "chi_square": 136.9529467409463,
+          "delta_chi2": 12.216097848787612,
+          "success": true,
+          "best_free_scales": {
+            "Negative electrode Bruggeman coefficient (electrolyte)": 1.1762898347018687,
+            "Positive electrode Bruggeman coefficient (electrolyte)": 0.5000000114071754,
+            "Positive electrode conductivity [S.m-1]": 0.9464462231717367
+          },
+          "message": "`xtol` termination condition is satisfied."
+        }
+      ],
+      "ci95_interval_within_grid": [
+        0.5,
+        1.75
+      ],
+      "max_delta_chi2": 12.216097848787612,
+      "n_grid_points": 7,
+      "n_converged_points": 7,
+      "identifiability_class": "one_sided",
+      "note": "Local 1D re-optimised cost profile with converged stage-specific numerics and all remaining stage parameters (companion scales) re-fitted at every grid point. Not proof of identifiability (rule 7).",
+      "library_threshold_delta_chi2_95pct_1dof": 3.84,
+      "n_success_points": 7,
+      "stage": "stage_f_microstructure",
+      "numeric_stage_key": "stage_f_microstructure",
+      "runtime_s": 1578.4713563990008,
+      "max_nfev_used": 40,
+      "prior_scales_held_fixed": {
+        "Maximum concentration in positive electrode [mol.m-3]": 0.95,
+        "Positive electrode OCP [V]": 1.02,
+        "Negative electrode OCP [V]": 1.05,
+        "Positive particle diffusivity [m2.s-1]": 1.1,
+        "Positive electrode exchange-current density [A.m-2]": 1.2,
+        "Negative electrode exchange-current density [A.m-2]": 0.85,
+        "Electrolyte diffusivity [m2.s-1]": 1.25,
+        "Electrolyte conductivity [S.m-1]": 0.8,
+        "Cation transference number": 1.15,
+        "Thermodynamic factor": 1.2
+      }
+    },
+    {
+      "parameter": "Negative particle diffusivity [m2.s-1]",
+      "fix_index": 0,
+      "grid": [
+        0.1,
+        1.09,
+        2.08,
+        3.07,
+        4.06,
+        5.05,
+        6.039999999999999,
+        7.029999999999999,
+        8.02,
+        9.01,
+        10.0
+      ],
+      "threshold_delta_chi2_95pct_1dof": 3.841,
+      "global_best_chi_square": 27.791845584231737,
+      "global_best_scales": {
+        "Negative particle diffusivity [m2.s-1]": 1.2104202144025857,
+        "Positive particle diffusivity [m2.s-1]": 1.0382189182481907
+      },
+      "profile": [
+        {
+          "fixed_value": 0.1,
+          "chi_square": 417.13213876454324,
+          "delta_chi2": 389.3402931803115,
+          "success": true,
+          "best_free_scales": {
+            "Positive particle diffusivity [m2.s-1]": 9.999999999999998
+          },
+          "message": "`gtol` termination condition is satisfied."
+        },
+        {
+          "fixed_value": 1.09,
+          "chi_square": 27.951361687228424,
+          "delta_chi2": 0.15951610299668673,
+          "success": true,
+          "best_free_scales": {
+            "Positive particle diffusivity [m2.s-1]": 1.080121549254433
+          },
+          "message": "`ftol` termination condition is satisfied."
+        },
+        {
+          "fixed_value": 2.08,
+          "chi_square": 27.35762294146296,
+          "delta_chi2": -0.434222642768777,
+          "success": true,
+          "best_free_scales": {
+            "Positive particle diffusivity [m2.s-1]": 0.8173058841271594
+          },
+          "message": "Both `ftol` and `xtol` termination conditions are satisfied."
+        },
+        {
+          "fixed_value": 3.07,
+          "chi_square": 27.30710246855018,
+          "delta_chi2": -0.4847431156815567,
+          "success": true,
+          "best_free_scales": {
+            "Positive particle diffusivity [m2.s-1]": 0.7681196834013014
+          },
+          "message": "`xtol` termination condition is satisfied."
+        },
+        {
+          "fixed_value": 4.06,
+          "chi_square": 27.363411124722706,
+          "delta_chi2": -0.42843445950903103,
+          "success": true,
+          "best_free_scales": {
+            "Positive particle diffusivity [m2.s-1]": 0.7336294077724597
+          },
+          "message": "`xtol` termination condition is satisfied."
+        },
+        {
+          "fixed_value": 5.05,
+          "chi_square": 27.406369346858423,
+          "delta_chi2": -0.3854762373733145,
+          "success": true,
+          "best_free_scales": {
+            "Positive particle diffusivity [m2.s-1]": 0.7115798320547534
+          },
+          "message": "`xtol` termination condition is satisfied."
+        },
+        {
+          "fixed_value": 6.039999999999999,
+          "chi_square": 27.483773837356686,
+          "delta_chi2": -0.3080717468750507,
+          "success": true,
+          "best_free_scales": {
+            "Positive particle diffusivity [m2.s-1]": 0.6884782677054617
+          },
+          "message": "`xtol` termination condition is satisfied."
+        },
+        {
+          "fixed_value": 7.029999999999999,
+          "chi_square": 27.505292877467873,
+          "delta_chi2": -0.2865527067638638,
+          "success": true,
+          "best_free_scales": {
+            "Positive particle diffusivity [m2.s-1]": 0.6915059651962404
+          },
+          "message": "`ftol` termination condition is satisfied."
+        },
+        {
+          "fixed_value": 8.02,
+          "chi_square": 27.53096485815935,
+          "delta_chi2": -0.26088072607238644,
+          "success": true,
+          "best_free_scales": {
+            "Positive particle diffusivity [m2.s-1]": 0.6843311067129565
+          },
+          "message": "`ftol` termination condition is satisfied."
+        },
+        {
+          "fixed_value": 9.01,
+          "chi_square": 27.598441229231984,
+          "delta_chi2": -0.19340435499975328,
+          "success": true,
+          "best_free_scales": {
+            "Positive particle diffusivity [m2.s-1]": 0.6799906456219896
+          },
+          "message": "`ftol` termination condition is satisfied."
+        },
+        {
+          "fixed_value": 10.0,
+          "chi_square": 27.61832274879464,
+          "delta_chi2": -0.17352283543709746,
+          "success": true,
+          "best_free_scales": {
+            "Positive particle diffusivity [m2.s-1]": 0.6762746257531925
+          },
+          "message": "Both `ftol` and `xtol` termination conditions are satisfied."
+        }
+      ],
+      "ci95_interval_within_grid": [
+        1.09,
+        10.0
+      ],
+      "max_delta_chi2": 389.3402931803115,
+      "n_grid_points": 11,
+      "n_converged_points": 11,
+      "identifiability_class": "one_sided",
+      "note": "Negative-control profile: D_neg held at grid values while D_pos is genuinely re-fitted at every grid point on the same GITT features. Converged stage-C numerics. Not identifiability proof (rule 7).",
+      "library_threshold_delta_chi2_95pct_1dof": 3.84,
+      "n_success_points": 11,
+      "stage": "stage_c_particle_transport_negative_control",
+      "numeric_stage_key": "stage_c_particle_transport",
+      "runtime_s": 1124.9463957510015,
+      "max_nfev_used": 100,
+      "companion_reoptimised": "Positive particle diffusivity [m2.s-1]"
+    },
+    {
+      "parameter": "Positive particle diffusivity [m2.s-1]",
+      "fix_index": 0,
+      "grid": [
+        0.1,
+        1.09,
+        2.08,
+        3.07,
+        4.06,
+        5.05,
+        6.039999999999999,
+        7.029999999999999,
+        8.02,
+        9.01,
+        10.0
+      ],
+      "threshold_delta_chi2_95pct_1dof": 3.841,
+      "global_best_chi_square": 27.994787552804297,
+      "global_best_scales": {
+        "Positive particle diffusivity [m2.s-1]": 1.0482927837306226,
+        "Negative particle diffusivity [m2.s-1]": 1.0908120183362948
+      },
+      "profile": [
+        {
+          "fixed_value": 0.1,
+          "chi_square": 782.0925610459744,
+          "delta_chi2": 754.0977734931702,
+          "success": true,
+          "best_free_scales": {
+            "Negative particle diffusivity [m2.s-1]": 8.653845455183891
+          },
+          "message": "`xtol` termination condition is satisfied."
+        },
+        {
+          "fixed_value": 1.09,
+          "chi_square": 27.93983999503526,
+          "delta_chi2": -0.05494755776903659,
+          "success": true,
+          "best_free_scales": {
+            "Negative particle diffusivity [m2.s-1]": 1.1200544775662398
+          },
+          "message": "`xtol` termination condition is satisfied."
+        },
+        {
+          "fixed_value": 2.08,
+          "chi_square": 31.592838811946503,
+          "delta_chi2": 3.5980512591422062,
+          "success": true,
+          "best_free_scales": {
+            "Negative particle diffusivity [m2.s-1]": 0.4913337021981275
+          },
+          "message": "`xtol` termination condition is satisfied."
+        },
+        {
+          "fixed_value": 3.07,
+          "chi_square": 34.66920587146119,
+          "delta_chi2": 6.67441831865689,
+          "success": true,
+          "best_free_scales": {
+            "Negative particle diffusivity [m2.s-1]": 0.3936998271369296
+          },
+          "message": "Both `ftol` and `xtol` termination conditions are satisfied."
+        },
+        {
+          "fixed_value": 4.06,
+          "chi_square": 36.93504702409659,
+          "delta_chi2": 8.940259471292293,
+          "success": true,
+          "best_free_scales": {
+            "Negative particle diffusivity [m2.s-1]": 0.32953112056275685
+          },
+          "message": "`ftol` termination condition is satisfied."
+        },
+        {
+          "fixed_value": 5.05,
+          "chi_square": 39.11469871181785,
+          "delta_chi2": 11.119911159013554,
+          "success": true,
+          "best_free_scales": {
+            "Negative particle diffusivity [m2.s-1]": 0.3052365801376478
+          },
+          "message": "`xtol` termination condition is satisfied."
+        },
+        {
+          "fixed_value": 6.039999999999999,
+          "chi_square": 40.66744626925882,
+          "delta_chi2": 12.67265871645452,
+          "success": true,
+          "best_free_scales": {
+            "Negative particle diffusivity [m2.s-1]": 0.2939446899745555
+          },
+          "message": "`ftol` termination condition is satisfied."
+        },
+        {
+          "fixed_value": 7.029999999999999,
+          "chi_square": 42.15611595221349,
+          "delta_chi2": 14.161328399409193,
+          "success": true,
+          "best_free_scales": {
+            "Negative particle diffusivity [m2.s-1]": 0.2742141989014789
+          },
+          "message": "`xtol` termination condition is satisfied."
+        },
+        {
+          "fixed_value": 8.02,
+          "chi_square": 43.433163084458315,
+          "delta_chi2": 15.438375531654017,
+          "success": true,
+          "best_free_scales": {
+            "Negative particle diffusivity [m2.s-1]": 0.2638307019116786
+          },
+          "message": "`ftol` termination condition is satisfied."
+        },
+        {
+          "fixed_value": 9.01,
+          "chi_square": 44.48374791443476,
+          "delta_chi2": 16.48896036163046,
+          "success": true,
+          "best_free_scales": {
+            "Negative particle diffusivity [m2.s-1]": 0.2577688414771354
+          },
+          "message": "`ftol` termination condition is satisfied."
+        },
+        {
+          "fixed_value": 10.0,
+          "chi_square": 45.435798411714224,
+          "delta_chi2": 17.441010858909927,
+          "success": true,
+          "best_free_scales": {
+            "Negative particle diffusivity [m2.s-1]": 0.25122742492203654
+          },
+          "message": "`xtol` termination condition is satisfied."
+        }
+      ],
+      "ci95_interval_within_grid": [
+        1.09,
+        2.08
+      ],
+      "max_delta_chi2": 754.0977734931702,
+      "n_grid_points": 11,
+      "n_converged_points": 11,
+      "identifiability_class": "bounded",
+      "note": "D_pos profile: D_pos held at grid values while D_neg is genuinely re-fitted at every grid point on the same GITT features. Converged stage-C numerics. Rule 7/8.",
+      "library_threshold_delta_chi2_95pct_1dof": 3.84,
+      "n_success_points": 11,
+      "stage": "stage_c_particle_transport_positive",
+      "numeric_stage_key": "stage_c_particle_transport",
+      "runtime_s": 1237.7897522720014,
+      "max_nfev_used": 100,
+      "companion_reoptimised": "Negative particle diffusivity [m2.s-1]"
+    }
+  ],
+  "runtime_s": 5301.036381641998
+}

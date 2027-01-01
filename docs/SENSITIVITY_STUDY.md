@@ -1040,3 +1040,46 @@ The rebuilt artifact closes the observability-join/provenance gap in the P1b
 readiness report only; **P5 (`D_neg` decision C) and P7 (licensed experimental
 dataset) remain blocked**, and the 14 `CALIBRATE` parameters remain excluded
 from the approved export (§7.3).
+
+### 12.6 Converged 1D cost profiles (synthetic, 2027-01-01)
+
+Artifact: `results/sensitivity/profiles_weak_params_converged/`
+(`report.json`, `summary.md`, `manifest.json`); new config
+`configs/p2/profile_weak_params_converged.yaml` (sha256 `60777dd5…`) and
+benchmark `benchmarks/sensitivity/profile_weak_params_converged.py` (the
+historical `configs/p2/profile_weak_params.yaml`,
+`benchmarks/sensitivity/profile_weak_params.py` and `calibration/staged.py`
+were left untouched). Extension config
+`configs/p2/staged_fit_extension_converged.yaml` (sha256 `eb7a01e8…`) supplies
+the validated P1c stage-specific numerics: `mesh_60` for B/C/E/F/G (Stage D
+numerics present if used; not used here). Pre-declared threshold: **Δχ² =
+3.841 (95 %, 1 dof), not relaxed**. Grid/solver budget: Stage E/F
+`n_grid=7`, `max_nfev=40`; Stage C `n_grid=11`, `max_nfev=100`. Runtime
+**5301.0 s** (PyBaMM 26.8.0.0 / Python 3.14.10). The Stage-C residuals now
+use the free companion slot: profiling `D_neg` genuinely re-optimises `D_pos`
+(and vice versa) at every grid point.
+
+| parameter | stage | class | 95 % interval (grid) | max Δχ² | success / grid | runtime_s |
+|---|---|---|---:|---:|---:|---:|
+| Cation transference number | stage E | bounded | [1.0, 1.25] | 38.97 | 7/7 | 1351.0 |
+| Separator Bruggeman coefficient (electrolyte) | stage F | one_sided | [0.5, 1.75] | 12.22 | 7/7 | 1578.5 |
+| Negative particle diffusivity [m2.s-1] (negative control) | stage C | one_sided | [1.09, 10.0] | 389.34 | 11/11 | 1124.9 |
+| Positive particle diffusivity [m2.s-1] | stage C | bounded | [1.09, 2.08] | 754.10 | 11/11 | 1237.8 |
+
+**Comparison with §12.1:** the coarse run had only 8/20 grid points report
+`success: true` and classified both Stage-C diffusivities as
+`unresolved_no_within_threshold_point` (then mislabelled `unbounded_or_flat` in
+the raw JSON), while holding the companion diffusivity fixed. With the finer
+grid, converged `max_nfev`, P1c numerics and genuine companion re-optimisation,
+**all 36/36 grid points succeed**, Stage E narrows from [0.875, 1.25] to
+[1.0, 1.25], Stage F remains one-sided ([0.5, 1.75]), `D_neg` no longer has a
+"no point inside the CI" failure and is one-sided over the measured grid
+(lower bound 1.09, upper grid edge 10.0 — weak/upper-unresolved, **not** a
+flatness or unboundedness proof), and `D_pos` becomes bounded on [1.09, 2.08].
+Some local fixed-value profiles reach slightly lower χ² than the free joint
+fit (negative Δχ² up to ~0.5), indicating the free fit can stop at a local
+optimum; multimodality is not excluded. This remains a **SYNTHETIC method
+diagnostic only** — no identifiability proof (rule 7), no experimental
+validation (rule 8/9), no parameter value written, and no registry/dossier/gate
+decision changed (rule 10). Manifest verifies config/extension/driver and
+output sha256s with all scope flags intact.
