@@ -44,6 +44,16 @@ its numeric content.
 - The registry only changes via `RegistryStore.upsert` called after
   validation + explicit review (rule 10).
 
+### Opt-in Unicode numeric normalization (2026-12-31)
+
+`validation/unicode_numeric.py` provides a conservative, pure helper
+(`normalize_numeric_text`, `parse_numeric_value`) for typographic scientific
+notation such as `3.42·10−6` -> `3.42e-6`. It is opt-in via
+`parallm validate --normalize-unicode-numbers`, which validates a temporary
+copy while preserving the original payload and `raw_value_text`. The default
+path and the frozen `validation/checks.py` are unchanged pending owner
+decision.
+
 ## 4. Known limitations
 
 - Plausibility ranges are hand-specified per family (`PLAUSIBILITY_RANGES`);

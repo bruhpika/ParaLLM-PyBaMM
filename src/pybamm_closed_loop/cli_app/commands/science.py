@@ -358,6 +358,14 @@ def validate(
     ),
     parameter_set: str = typer.Option("Chen2020", "--parameter-set"),
     strict: bool = typer.Option(False, "--strict", help="Treat warnings and NOT CHECKED as failures."),
+    normalize_unicode_numbers: bool = typer.Option(
+        False,
+        "--normalize-unicode-numbers",
+        help=(
+            "Opt-in: normalize Unicode scientific notation (e.g. 3.42·10−6) "
+            "before validation while preserving the original payload/raw text."
+        ),
+    ),
 ) -> int:
     """Run deterministic scientific checks over extraction candidates."""
     from ...registry.model import candidate_sha256, validate_extraction_schema
@@ -372,6 +380,10 @@ def validate(
         check_qualifier,
         check_value_unit,
         detect_conflict,
+    )
+    from ...validation.unicode_numeric import (
+        normalize_numeric_text,
+        parse_numeric_value,
     )
 
     state = _state(ctx)
@@ -425,31 +437,51 @@ def validate(
     results: list[dict[str, Any]] = []
     total = {"PASSED": 0, "WARNING": 0, "FAILED": 0, "NOT CHECKED": 0}
     for payload, kind in items:
+        working_payload = payload
+        normalization: dict[str, Any] | None = None
+        if normalize_unicode_numbers:
+            raw_value = payload.get("value")
+            if isinstance(raw_value, str):
+                normalized_text = normalize_numeric_text(raw_value)
+                if (
+                    normalized_text != raw_value
+                    and parse_numeric_value(raw_value) is not None
+                ):
+                    # Work on a copy: check functions see the normalized
+                    # string while the emitted payload and raw_value_text
+                    # remain untouched.
+                    working_payload = dict(payload)
+                    working_payload["value"] = normalized_text
+                    normalization = {
+                        "field": "value",
+                        "raw": raw_value,
+                        "normalized": normalized_text,
+                    }
         report = ReviewReport()
-        schema_ok, schema_reason = validate_extraction_schema(payload)
+        schema_ok, schema_reason = validate_extraction_schema(working_payload)
         report.add("schema", "ok" if schema_ok else "fail", schema_reason)
         for fn in (check_definition, check_conditions, check_qualifier):
-            level, detail = fn(payload)
+            level, detail = fn(working_payload)
             report.add(fn.__name__, level, detail)
         if doc_texts:
-            level, detail = check_provenance(payload, doc_texts)
+            level, detail = check_provenance(working_payload, doc_texts)
             report.add("check_provenance", level, detail)
         else:
             report.add("check_provenance", "not_checked", "no --documents store supplied")
         try:
-            canonical, value, _ = check_value_unit(payload)
+            canonical, value, _ = check_value_unit(working_payload)
             report.add("unit_conversion", "ok", f"converted to {value:g} {canonical}")
         except (ValueError, KeyError) as exc:
             report.add("unit_conversion", "fail", str(exc))
-        level, detail = check_plausibility(payload, None)
+        level, detail = check_plausibility(working_payload, None)
         report.add("physical_plausibility", level, detail)
         if store is not None:
-            level, detail = detect_conflict(payload, store)
+            level, detail = detect_conflict(working_payload, store)
             report.add("conflicting_evidence", level, detail)
             if installed_names is not None:
-                level, detail = check_pybamm_mapping(payload, store, installed_names)
+                level, detail = check_pybamm_mapping(working_payload, store, installed_names)
             else:
-                level, detail = check_pybamm_mapping(payload, store)
+                level, detail = check_pybamm_mapping(working_payload, store)
             report.add("pybamm_mapping", level, detail)
         else:
             report.add("conflicting_evidence", "not_checked", "no registry supplied")
@@ -462,18 +494,19 @@ def validate(
         )
         for check in report.checks:
             total[status_text(check.level).plain] += 1
-        results.append(
-            {
-                "parameter": payload.get("parameter_name", ""),
-                "kind": kind,
-                "candidate_hash": candidate_sha256(payload),
-                "state": state_name,
-                "checks": [
-                    {"name": c.name, "level": status_text(c.level).plain, "detail": c.detail}
-                    for c in report.checks
-                ],
-            }
-        )
+        result_item: dict[str, Any] = {
+            "parameter": payload.get("parameter_name", ""),
+            "kind": kind,
+            "candidate_hash": candidate_sha256(payload),
+            "state": state_name,
+            "checks": [
+                {"name": c.name, "level": status_text(c.level).plain, "detail": c.detail}
+                for c in report.checks
+            ],
+        }
+        if normalization is not None:
+            result_item["value_normalization"] = normalization
+        results.append(result_item)
 
     failed = total["FAILED"] > 0
     needs_review = total["WARNING"] > 0 or total["NOT CHECKED"] > 0
