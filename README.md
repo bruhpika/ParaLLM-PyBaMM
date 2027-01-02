@@ -16,7 +16,7 @@
 
 PARALLM is a research prototype for building reviewable PyBaMM parameter sets from literature evidence. It turns extracted evidence into per-parameter dossiers with provenance, applicability/conflict decisions, and an explicit human-approval gate before export. LLM components interpret evidence; deterministic code handles validation and export eligibility.
 
-> **Status:** Research prototype (`v0.2.0b1`, pre-release). No independent experimental validation is claimed.
+> **Status:** Research prototype (`v0.2.0b1`, pre-release). No independent experimental validation is claimed. Automated assembly is proven end to end only on a synthetic fixture; on real papers the offline extractor remains incomplete and may abstain rather than emit ungrounded values.
 
 <p align="center">
   <img src="docs/assets/parallm-evidence.gif" alt="PARALLM evidence inspection CLI" width="760">
@@ -86,9 +86,9 @@ Without `--gate`, the approved export is empty by design. Add `--gate` only afte
 
 Numbers below are from committed artifacts under `results/`; see [Benchmark results](docs/BENCHMARK_RESULTS.md) for full context.
 
-- **Applicability assembly:** 0.958 decision match on 24 project-owner-reviewed cases (`results/v2/applicability/summary.md`); descriptive, not a multi-reviewer study.
-- **Real-retrieval LLM extraction (v3, 3 repeats):** value extraction 0.573 ± 0.037, provenance 0.605 ± 0.012, false extraction 0.137 ± 0.016 (`results/real_retrieval/REPORT.md`).
-- **Oracle-located control (same benchmark):** value extraction 0.968 ± 0.001, but evidence windows were centered on the answer; this is not real-retrieval performance.
+- **Applicability assembly:** 0.958 decision match on 24 cases reviewed by the project owner (`results/v2/applicability/summary.md`); descriptive, not a multi-reviewer study.
+- **Real-retrieval LLM arm (v3, 3 repeats):** value extraction 0.573 ± 0.037, provenance 0.605 ± 0.012, false extraction 0.137 ± 0.016 (`results/real_retrieval/REPORT.md`); this is a public benchmark run, not a blind held-out estimate.
+- **Oracle-located control (same benchmark):** value extraction 0.968 ± 0.001, but evidence windows were centred on the answer; this is not real-retrieval performance.
 - **Synthetic end-to-end validation:** held-out RMSE improved for the positive control and not for the negative control across 5/5 seeds (`results/v2/synthetic_validation/summary.md`); synthetic diagnostic only.
 
 ## Limitations
@@ -121,9 +121,9 @@ Numbers below are from committed artifacts under `results/`; see [Benchmark resu
 | `data/raw_documents/` | Provenance-tracked source documents |
 | `tests/` | Software-correctness tests |
 
-## AI disclosure
+## AI assistance disclosure
 
-AI assistance was used for the reported extraction-benchmark LLM arms (`mimo-v2.6-flash`, OpenAI-compatible, evidence interpretation only) and for code/documentation editing in this repository; no LLM-generated value, source, or label was accepted as scientific evidence without deterministic checks and explicit human approval (details: [Scientific limitations](docs/SCIENTIFIC_LIMITATIONS.md)).
+AI assistance was used for the reported extraction-benchmark LLM arms (`mimo-v2.6-flash`, OpenAI-compatible, evidence interpretation only) and for code/documentation editing in this repository with an OpenCode AI agent; no LLM-generated value, source, or label was accepted as scientific evidence without deterministic checks and explicit human approval (details: [Scientific limitations](docs/SCIENTIFIC_LIMITATIONS.md)).
 
 ## Data and license
 
