@@ -13,20 +13,23 @@ pybamm **26.8.0.0** · pybop **26.10** · pyprobe **2.6.1** · numpy 2.5.4 ·
 scipy 1.18.1 · pandas 3.1.1 · pydantic 2.12.5 · pypdf 6.21.4 · polars 1.44.2.
 The PyBaMM engine refuses to run on a version mismatch.
 
-## Quick install (from GitHub, not on PyPI yet)
+## Quick install
 
 Package name `parallm-pybamm` (import: `pybamm_closed_loop`):
 
 ```bash
-# core (Python 3.10–3.14)
-pip install "git+https://github.com/bruhpika/ParaLLM-PyBaMM.git"
+# PyPI (latest published pre-release)
+pip install parallm-pybamm
 
-# + ecosystem extras (use Python 3.10–3.12; PyProBE-Data < 3.13)
-pip install "parallm-pybamm[ecosystem] @ git+https://github.com/bruhpika/ParaLLM-PyBaMM.git"
+# ecosystem extras (use Python 3.10–3.12; PyProBE-Data < 3.13)
+pip install "parallm-pybamm[ecosystem]"
 
 # from a local clone
 pip install -e ".[dev]"            # core
 pip install -e ".[dev,ecosystem]"  # full (Python 3.12)
+
+# latest development version from GitHub
+pip install "git+https://github.com/bruhpika/ParaLLM-PyBaMM.git"
 ```
 
 ## Reproducible pinned install (lockfiles, recommended for benchmarks)

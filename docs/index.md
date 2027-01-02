@@ -1,13 +1,12 @@
 # PARALLM
 
-LLM-assisted, provenance-grounded parameterization for PyBaMM.
+**Provenance-grounded parameter assembly for PyBaMM.**
 
-PARALLM's unit of work is the **per-parameter dossier**: literature evidence ->
-applicability/conflict assembly -> dossier with a mandatory human approval gate
--> observability-based CALIBRATE/FIX/MEASURE decisions. The LLM reads evidence
-and proposes; it never decides values.
+PARALLM is a research prototype that turns literature evidence into reviewable PyBaMM parameter sets. Each parameter is tracked as a dossier with provenance, applicability/conflict decisions, observability context, and an explicit human-approval gate before export. LLM components interpret evidence; deterministic code handles validation and export eligibility.
 
-## Start here
+> **Status:** Research prototype (`v0.2.0b1`, pre-release). No independent experimental validation is claimed.
+
+## Get started
 
 <div class="pl-card-grid">
   <a class="pl-card" href="QUICKSTART/">
@@ -16,48 +15,38 @@ and proposes; it never decides values.
   </a>
   <a class="pl-card" href="INSTALLATION/">
     <span class="pl-card__label">Installation</span>
-    <span class="pl-card__hint">Environment and dependencies</span>
+    <span class="pl-card__hint">PyPI, source, and pinned environments</span>
   </a>
   <a class="pl-card" href="CLI/">
     <span class="pl-card__label">CLI guide</span>
-    <span class="pl-card__hint">Commands, statuses and error codes</span>
+    <span class="pl-card__hint">Commands, statuses, and error codes</span>
   </a>
   <a class="pl-card" href="BENCHMARK_RESULTS/">
     <span class="pl-card__label">Benchmark results</span>
-    <span class="pl-card__hint">Committed scientific results</span>
+    <span class="pl-card__hint">Committed scientific artifacts</span>
   </a>
 </div>
 
+## Install
+
+```bash
+pip install parallm-pybamm
+parallm --version
+```
+
+See [Installation](INSTALLATION.md) for ecosystem extras, lockfiles, and source installs.
+
 ## Scientific stance
 
-!!! note "Scientific stance"
-    Every number in the results sections comes from a committed file under
-    `results/`. Synthetic recovery is not experimental validation; a successful
-    optimization is not parameter identifiability. See
-    [Scientific limitations](SCIENTIFIC_LIMITATIONS.md).
+!!! note "Evidence and limits"
+    Every reported number is backed by a committed artifact under `results/`. Synthetic recovery is not experimental validation, and a successful optimization does not prove parameter identifiability. See [Scientific limitations](SCIENTIFIC_LIMITATIONS.md).
 
-V2.5 is formally closed with the exit criterion unmet; V2.6 remains
-hard-gated on V2.5 (D9), but a bounded, auditable SYNTHETIC demo landed under
-the owner's 2026-12-21 override — a software/workflow audit only, not
-scientific validation. See the
-[V2.5 closure record](issues/V2.5_exit_criterion_not_met.md).
+## Key references
 
-## Current records
-
-- [Sensitivity study](SENSITIVITY_STUDY.md) — §7.3 documents the first
-  human-approved LG M50 export (82 values: 9 `USE` + 73 `FIX`; 14 `CALIBRATE`
-  excluded) and §12.5 documents the exact-protocol convergence gate:
-  default mesh unconverged, pre-declared `rp_480` mesh `MESH_CONVERGED`
-  (13/13 pass, EIS mesh-only), prerequisite P2 met, and the T2 five-seed
-  stage-specific converged fit completed (4/14 `CALIBRATE` within 10 %, 8/14
-  within 25 % on the common intersection across all 5 seeds). All synthetic
-  diagnostics; no identifiability or experimental validation claimed.
-- [Diffusivity action decision](D_NEG_ACTION_DECISION.md) — owner decision C
-  (conditional `CALIBRATE`) stands with its four prerequisites pending; under
-  rule 10 the committed `results/sensitivity/assembly_lgm50/report.json`
-  records `FIX` / `UNOBSERVABLE`, unchanged.
-- [Roadmap v0.2](ROADMAP_V0.2.md) and
-  [V2 execution plan](V2_EXECUTION_PLAN.md) — milestone status and D9 hard-gate
-  context, including the recorded 2026-12-21 owner override.
+- [Benchmark results](BENCHMARK_RESULTS.md) — committed extraction, assembly, and synthetic-validation summaries.
+- [Sensitivity study](SENSITIVITY_STUDY.md) — observability evidence and approved-export records.
+- [Scientific validation](SCIENTIFIC_VALIDATION.md) — validation scope and evidence boundaries.
+- [Data provenance](DATA_PROVENANCE.md) — source-document terms and acquisition records.
+- [Architecture](ARCHITECTURE.md) — system design and module boundaries.
 
 <div class="pl-next">next: parallm doctor</div>
